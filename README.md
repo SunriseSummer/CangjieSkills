@@ -1,24 +1,27 @@
-# 仓颉知识库与编程 Skill · 1.0.6
+# 仓颉通用程序开发 Skill· 1.0.6
 
-让 Agent 在写仓颉代码前查到可用的声明，遇到参数、异常和边界问题时读到原文依据，再用目标工具链验证。适用于 **仓颉 1.0.6 cjnative 与 stdx 1.0.6.1**。
+将仓颉语言特性、工具链、标准库和扩展标准库等核心知识，精炼整理后写入 SQLite 数据库，并基于自训练的轻量**梯度提升树模型**增强知识检索，离线支持自然语言查询，不依赖机器学习框架或云服务。最后将知识库、脚本工具和用法指导等封装为 `cangjie-coding` Skill，可有效指导 AI Agent 开发仓颉项目，实现仓颉编码自由🎉
 
-[安装与查询](#安装与查询) · [维护台](#维护台) · [检索评测](docs/retrieval-v3.md) · [SDK 验证报告](docs/verification-1.0.6.md) · [测试指南](docs/testing.md) · [勘误与升级](docs/maintenance.md) · [内部设计](docs/architecture.md)
+当前版本（v2）相比 `cangjie-1.0.5` 版本（v1）的优化情况：
 
-![仓颉知识库维护台，查看用 HashMap 统计词频的代码与测试](docs/workbench.png)
+<img width="1920" height="1502" alt="download" src="https://github.com/user-attachments/assets/c68c1234-394c-4549-a8b1-db98cc099d2c" />
 
-## 安装与查询
 
-检索和编辑在本地运行，使用 Python 3.11+ 和支持 FTS5、JSON 函数的 SQLite。随包提供离线排序模型，无需安装机器学习框架或启动服务。编译仓颉项目另需 [1.0.6 SDK](https://cangjie-lang.cn/download/1.0.6)。
+## 快速使用
+
+`.agents/skills/cangjie-coding` 是 Skill 发布件，将该目录复制到您的 Coding Agent 所支持的 Skills 路径，即可体验仓颉 AI Coding。如果系统已安装 node/npx，也可以执行以下命令一键安装配置：
+
+npx skills add SunriseSummer/CangjieSkills
+
+> 基于这套 Skill 开发仓颉项目之前，请确保系统已全局安装 `Cangjie SDK 1.0.x` 和 `Python 3.11+`。
+
+## 知识库查询
 
 ```sh
-git clone --single-branch --branch cangjie-1.0.6 https://github.com/SunriseSummer/CangjieSkills.git
-cd CangjieSkills
 python build.py --check
 python scripts/search_docs.py --query "如何统计词频" --query "ArrayList.add" --max-results 2
 python scripts/search_docs.py --node examples.collections.hashmap-counting --view leaves
 ```
-
-把整个 [cangjie-coding](.agents/skills/cangjie-coding) 目录复制到目标项目的 `.agents/skills/` 或客户端支持的 Skills 目录。若已有同名版本，先备份本地修订。确认 Agent 加载的 [SKILL.md](.agents/skills/cangjie-coding/SKILL.md) 是 1.0.6 版。安装后使用该目录内的查询脚本，工作目录可任意选择。
 
 | 开发问题 | 查询方式 |
 | --- | --- |
@@ -28,9 +31,9 @@ python scripts/search_docs.py --node examples.collections.hashmap-counting --vie
 | 核实异常和边界 | `--node std.collection.class.arraylist.add --view leaves --json` |
 | 要了解一个主题的结构 | `--node language.collections --view indexes --depth 1` |
 
-一次调用可重复传入 `--query`。优先核实接收者和包名。遇到空结果时，拆开操作、条件与错误信息再查。标注“暂不可用”的条目保留供校对，禁止用它们生成调用。
+## 知识库管理
 
-## 维护台
+![仓颉知识库维护台，查看用 HashMap 统计词频的代码与测试](docs/workbench.png)
 
 ```sh
 python web/server.py
@@ -44,7 +47,7 @@ python web/server.py
 
 ## 交给 Agent 维护
 
-日常使用只需安装 Skill。若要升级，在此仓库中直接告诉 Agent 目标版本，例如“把项目适配到仓颉 X.Y.Z”。[仓库维护规则](AGENTS.md)和[升级流程](docs/agent-maintenance.md)负责指引 Agent 核对官方资料、生成影响清单、迁移勘误、验证 SDK 与浏览器、打包和核验交付。维护台的“Agent 试查 → 检索报告”可查看待改进问题、跳转到目标条目或按当前知识库重查。
+日常使用只需安装 Skill。若要升级，在此仓库中直接告诉 Agent 目标版本，例如“把项目适配到仓颉 X.Y.Z”。[仓库维护规则](AGENTS.md)和[升级流程](docs/agent-maintenance.md)负责指引 Agent 核对官方资料、生成影响清单、迁移勘误、验证 SDK 与浏览器、打包和核验交付。管理台的“Agent 试查 → 检索报告”可查看待改进问题、跳转到目标条目或按当前知识库重查。
 
 ```sh
 python maintain.py doctor
@@ -58,8 +61,7 @@ python maintain.py triage --reference
 
 本版共 7,624 个节点，覆盖语言、53 个 API 包、工具链及 79 个应用示例。基于既有编辑成果，重新提取了官方声明和部分规则，保留原始来源、锚点与内容指纹。详见[来源与署名](NOTICE.md)。
 
-- **契约与示例**　Linux 1.0.6 发布基线的 619 项主测试通过。415 个语法片段均有工具链检查，其中 114 个还验证执行结果。6,657 条成员声明中，6,653 条通过编译验证，4 条保留隔离标记并核对预期诊断。当前清单另含 5 个已在 Windows x64 上实测的[独立契约探针](tests/contracts/README.md)。
-- **Windows 运行环境**　遇到 TLS 加载 OpenSSL 失败时，可查 [运行库诊断与复现](docs/windows-runtime.md)，或搜索 `SSL_CTX_new` 了解如何检查 DLL 候选及 cjpm 运行环境。
+- **契约与示例**　Linux 1.0.6 发布基线的 619 项主测试通过。415 个语法片段均有工具链检查，其中 114 个还验证执行结果。6,657 条成员声明中，6,653 条通过编译验证，4 条保留隔离标记并核对预期诊断。
 - **知识覆盖**　按知识 ID 去重，6,488 个叶节点中有 6,410 个关联实际 SDK 测试。尚有 74 个指南条目和 4 个隔离成员缺少正向实测。关联测试仅覆盖对应断言。
 - **检索效果**　[1,122 道合成查询](docs/retrieval-v3.md)中，942 道正例有 877 道首位命中、920 道进入前五，180 道负例全部正确留空。总分包含训练题。单看未用于训练的 106 道预留正例，直接查询有 85 道进入前五，原问与改写交替取五条时为 95 道。另有 8,285 道根据库内声明、原句和标题生成的检查，单独计分。
 - **适用范围**　实测平台为 Linux x86‑64。详见[检索评测](docs/retrieval-v3.md) · [SDK 验证报告](docs/verification-1.0.6.md)、[逐条缺口](docs/data/verification106.json)和[成员检查边界](tests/api_calls/coverage.md)。
@@ -71,4 +73,6 @@ python verify.py --symbols --paired
 
 这两个命令均不执行知识库里的示例。准备好 SDK 后，按[测试指南](docs/testing.md)运行独立安装、编译和工程验证。
 
-项目代码遵循 [MIT 许可证](LICENSE)。仓颉官方资料的归属与授权见 [NOTICE.md](NOTICE.md)。
+## 更多内容
+
+ [检索评测](docs/retrieval-v3.md) · [SDK 验证报告](docs/verification-1.0.6.md) · [测试指南](docs/testing.md) · [勘误与升级](docs/maintenance.md) · [内部设计](docs/architecture.md)
