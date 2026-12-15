@@ -7,8 +7,9 @@ from functools import lru_cache
 
 from .backend import current_backend
 from .catalog import selected_domains, selected_kinds
+from .hybrid import fields_for
 from .models import Hit
-from .query import domain_match
+from .query import domain_match, folded_term_present, routing_terms_for
 from .sqlite_backend import METADATA_COLUMNS, as_record
 from .symbols import reference
 
@@ -69,6 +70,13 @@ def members(backend, package, owner):
     )
 
 
+def _api_hit(query: str, record: dict, evidence: str) -> Hit:
+    # Routing uses case-sensitive declarations, but diagnostics compare folded query terms.
+    _, text = fields_for(record)
+    matched = tuple(term for term in routing_terms_for(query) if folded_term_present(text, term))
+    return Hit(200000, record, matched, evidence=(evidence,))
+
+
 def route(query, args):
     """Return None to defer to FTS, [] only for a known unsupported requirement."""
     domains, kinds = selected_domains(args), selected_kinds(args)
@@ -115,7 +123,7 @@ def route(query, args):
         ):
             direct = [r for r in direct if r["parent"] not in groups]
         if len(direct) == 1:
-            return [Hit(200000, direct[0], (owner, ref.name), evidence=("qualified-declaration",))]
+            return [_api_hit(query, direct[0], "qualified-declaration")]
     # Quoting a distinctive clause is common when looking up the original API
     # from an IDE tooltip. Check for literal source support before ranking.
     text = normalize(query)
@@ -129,5 +137,5 @@ def route(query, args):
     indexes = {r["id"] for r in exact if r["kind"] == "api-member-index"}
     exact = [r for r in exact if r.get("parent") not in indexes]
     if len(exact) == 1:
-        return [Hit(200000, exact[0], (owner,), evidence=("receiver-and-quote",))]
+        return [_api_hit(query, exact[0], "receiver-and-quote")]
     return None
