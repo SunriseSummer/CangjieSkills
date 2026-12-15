@@ -7,9 +7,9 @@ symbol in a parameter list cannot impersonate the owner of a method.
 
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass
 from functools import lru_cache
-import re
 
 from .backend import current_backend
 from .content import searchable_page_content
@@ -22,9 +22,7 @@ _QUALIFIED = re.compile(
     rf"(?P<name>@?{_IDENT})(?![\w.])",
     re.ASCII,
 )
-_MEMBER = re.compile(
-    rf"^([A-Z]\w*)[^.]*\.(?:(?:static|func|prop|mut) )*({_IDENT})\b", re.ASCII
-)
+_MEMBER = re.compile(rf"^([A-Z]\w*)[^.]*\.(?:(?:static|func|prop|mut) )*({_IDENT})\b", re.ASCII)
 _NAME = re.compile(rf"^(@?{_IDENT})(?:$|[<( ])")
 _EXTENSION = re.compile(rf"适用扩展：\[extend(?:<[^>]+>)? ({_IDENT})\b", re.ASCII)
 _API_KINDS = {"api-member", "api-member-index", "api-type"}
@@ -48,11 +46,7 @@ class Reference:
 
     def match(self, record: dict) -> int:
         """Return 3 for exact spelling, 2 for case folding and 1 for a near miss."""
-        if (
-            record["kind"] not in _API_KINDS
-            or self.package
-            and record.get("package") != self.package
-        ):
+        if record["kind"] not in _API_KINDS or self.package and record.get("package") != self.package:
             return 0
         title = record["title"]
         if not self.owner:
@@ -71,13 +65,9 @@ class Reference:
         if action.casefold() == self.name.casefold():
             if receiver.casefold() == self.owner.casefold():
                 return 3 if (receiver, action) == (self.owner, self.name) else 2
-            if self.owner in _EXTENSION.findall(
-                searchable_page_content(record["path"])
-            ):
+            if self.owner in _EXTENSION.findall(searchable_page_content(record["path"])):
                 return 3 if action == self.name else 2
-            if len(self.owner) >= 5 and edit_one(
-                receiver.casefold(), self.owner.casefold()
-            ):
+            if len(self.owner) >= 5 and edit_one(receiver.casefold(), self.owner.casefold()):
                 return 1
         elif (
             receiver == self.owner
@@ -95,9 +85,7 @@ def reference(query: str) -> Reference | None:
     # Peel inner type arguments without interpreting ordinary comparisons.
     # Nested generics remain bounded even for malformed editor selections.
     for _ in range(6):
-        stripped = re.sub(
-            r"(?<=\w)<[A-Za-z0-9_,. ]{1,128}>(?=[>,.])", "", clean, flags=re.ASCII
-        )
+        stripped = re.sub(r"(?<=\w)<[A-Za-z0-9_,. ]{1,128}>(?=[>,.])", "", clean, flags=re.ASCII)
         if stripped == clean:
             break
         clean = stripped
@@ -124,9 +112,7 @@ def exact_declarations(ref: Reference, domains: set[str], kinds: set[str]):
     selected = kinds & _API_KINDS if kinds else _API_KINDS
     if not selected:
         return []
-    hits = current_backend().candidates(
-        ref.expression(), domains, selected, weighted=True, limit=128
-    )
+    hits = current_backend().candidates(ref.expression(), domains, selected, weighted=True, limit=128)
     exact = [(r, weight) for r, weight in hits if ref.match(r) == 3]
     # A bare overload should open its table, not arbitrary instantiations.
     groups = {r["id"] for r, _ in exact if r["kind"] == "api-member-index"}
@@ -141,30 +127,21 @@ def qualified_candidates(query, records, scores, domains):
     evidence = {r["id"]: ref.match(r) for r in records}
     strongest = max(evidence.values(), default=0)
     # With an additional question the type is a receiver, not the answer.
-    if not ref.standalone and any(
-        r["kind"] == "api-type" and evidence[r["id"]] == 3 for r in records
-    ):
+    if not ref.standalone and any(r["kind"] == "api-type" and evidence[r["id"]] == 3 for r in records):
         return records, {}
     # Prefixes such as std.collection.concurrent may themselves name a package.
     full_name = f"{ref.package}.{ref.name}"
     if not ref.owner and any(rec["id"] == full_name for rec in records):
         return records, {}
     if strongest:
-        if (
-            strongest == 1
-            and len({r["title"] for r in records if evidence[r["id"]]}) != 1
-        ):
+        if strongest == 1 and len({r["title"] for r in records if evidence[r["id"]]}) != 1:
             return [], {}
         if ref.standalone:
             records = [r for r in records if evidence[r["id"]] == strongest]
         elif strongest == 3:
             # A prose tail can make the wrong casing look relevant. Preserve
             # both declarations only if both spellings occur explicitly.
-            records = [
-                r
-                for r in records
-                if evidence[r["id"]] not in {1, 2} or r["title"] in query
-            ]
+            records = [r for r in records if evidence[r["id"]] not in {1, 2} or r["title"] in query]
         return records, evidence
     if domains and domains <= {"examples", "tools", "language", "guides"}:
         return records, {}
@@ -174,7 +151,12 @@ def qualified_candidates(query, records, scores, domains):
         not ref.owner
         and not ref.package
         and (ref.name + "(" in query or "调用" in query)
+        and not re.search(r"\btype\s+\w+\s*=", query, re.ASCII)
     ):
+        if re.search(r"\b" + re.escape(ref.name) + r"\s*\(", query, re.ASCII) and re.search(
+            r"\?\?|\?\.|\[.*\]\s*=", query
+        ):
+            return records, {}
         if not any(ref.name in searchable_page_content(r["path"]) for r in records):
             return [], {}
     if ref.owner:

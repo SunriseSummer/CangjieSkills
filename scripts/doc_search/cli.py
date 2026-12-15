@@ -2,28 +2,45 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 import sqlite3
+import sys
 import time
 from pathlib import Path
 
-from .backend import load_pages, load_records, configure_backend, current_backend
-from .sqlite_backend import SQLiteBackend
+from edition import CANGJIE
+
+from .backend import configure_backend, current_backend, load_pages, load_records
 from .catalog import build_catalog
 from .constants import DEFAULT_MAX_CHARS, DEFAULT_MAX_PAGES
-from .expansion import enforce_expansion_limits, expand_records, expansion_payload, keep_bounded_roots
-from .output import append_trace, batch_match_payload, print_expansion, print_manifest, rendered
+from .expansion import (
+    enforce_expansion_limits,
+    expand_records,
+    expansion_payload,
+    keep_bounded_roots,
+)
+from .output import (
+    append_trace,
+    batch_match_payload,
+    print_expansion,
+    print_manifest,
+    rendered,
+)
 from .query import routing_terms_for
 from .ranking import compact_routing_hits, manifest_hits
-from .signals import Plan, STOP
 from .resolve import resolve_query_batch_tolerant
+from .signals import STOP, Plan
+from .sqlite_backend import SQLiteBackend
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Search the Cangjie 1.0.6 SQLite knowledge base.")
-    parser.add_argument("--strategy", choices=("baseline", "hybrid"), default="hybrid",
-                        help="Plain BM25 or weighted FTS + symbol and intent reranking (default)")
-    parser.add_argument("--db", type=Path, help="Use an alternate 1.0.6 knowledge.sqlite3")
+    parser = argparse.ArgumentParser(description=f"Search the Cangjie {CANGJIE} SQLite knowledge base.")
+    parser.add_argument(
+        "--strategy",
+        choices=("baseline", "rules", "hybrid"),
+        default="hybrid",
+        help="BM25, rules only, or rules with offline tree reranking (default)",
+    )
+    parser.add_argument("--db", type=Path, help=f"Use an alternate {CANGJIE} knowledge.sqlite3")
     parser.add_argument("--explain", action="store_true", help="Show ranking evidence")
     parser.add_argument("query", nargs="*", help="Words, qualified symbol, or subtree name")
     parser.add_argument(
@@ -33,7 +50,12 @@ def parse_args() -> argparse.Namespace:
         default=[],
         help="Independent compact query; repeat to batch several lookups in one process",
     )
-    parser.add_argument("--domain", action="append", default=[], help="language/std/stdx/tools/api/examples/all; repeatable")
+    parser.add_argument(
+        "--domain",
+        action="append",
+        default=[],
+        help="language/std/stdx/tools/api/examples/all; repeatable",
+    )
     parser.add_argument("--kind", action="append", default=[], help="Filter manifest kind; repeatable")
     parser.add_argument("--max-results", type=int, default=3, help="Maximum results, 1-30 (default: 3)")
     parser.add_argument("--all-terms", action="store_true", help="Require all query terms")
@@ -50,10 +72,18 @@ def parse_args() -> argparse.Namespace:
         help="Exact document ID or path to expand; repeat to combine subtrees",
     )
     parser.add_argument("--depth", type=int, help="Maximum descendant distance for subtree expansion")
-    parser.add_argument("--estimate", action="store_true", help="With --view indexes/leaves, size expansion without page bodies")
+    parser.add_argument(
+        "--estimate",
+        action="store_true",
+        help="With --view indexes/leaves, size expansion without page bodies",
+    )
     parser.add_argument("--max-pages", type=int, default=DEFAULT_MAX_PAGES, help="Expansion page limit")
-    parser.add_argument("--max-chars", type=int, default=DEFAULT_MAX_CHARS, help="Expansion character limit")
-    parser.add_argument("--force", action="store_true", help="Allow an expansion beyond page/character limits")
+    parser.add_argument(
+        "--max-chars", type=int, default=DEFAULT_MAX_CHARS, help="Expansion character limit"
+    )
+    parser.add_argument(
+        "--force", action="store_true", help="Allow an expansion beyond page/character limits"
+    )
     parser.add_argument("--json", action="store_true", help="Emit JSON")
     parser.add_argument(
         "--trace-file",
@@ -61,6 +91,7 @@ def parse_args() -> argparse.Namespace:
         help="Append one machine-readable JSONL audit record for this invocation",
     )
     return parser.parse_args()
+
 
 def main() -> int:
     started = time.perf_counter()
@@ -76,7 +107,9 @@ def main() -> int:
     if args.max_chars < 1:
         raise SystemExit("--max-chars must be at least 1")
     positional_query = " ".join(args.query).strip()
-    queries = ([positional_query] if positional_query else []) + [item.strip() for item in args.batch_queries if item.strip()]
+    queries = ([positional_query] if positional_query else []) + [
+        item.strip() for item in args.batch_queries if item.strip()
+    ]
     if args.trace_file and args.trace_file.resolve() == current_backend().database.resolve():
         raise SystemExit("--trace-file must not refer to the knowledge database")
     try:
@@ -99,15 +132,23 @@ def main() -> int:
             payload = expansion_payload(args.view, roots, pages, args.estimate, warnings)
             output = (
                 json.dumps(payload, ensure_ascii=False, indent=2)
-                if args.json else rendered(print_expansion, payload, args.estimate)
+                if args.json
+                else rendered(print_expansion, payload, args.estimate)
             )
             sys.stdout.write(output + ("" if output.endswith("\n") else "\n"))
-            append_trace(args, {
-                "mode": args.view, "queries": queries, "result_count": len(payload["pages"]),
-                "result_ids": [item["id"] for item in payload["pages"]],
-                "content_characters": payload["stats"]["characters"], "response_characters": len(output),
-                "warnings": warnings,
-            }, started)
+            append_trace(
+                args,
+                {
+                    "mode": args.view,
+                    "queries": queries,
+                    "result_count": len(payload["pages"]),
+                    "result_ids": [item["id"] for item in payload["pages"]],
+                    "content_characters": payload["stats"]["characters"],
+                    "response_characters": len(output),
+                    "warnings": warnings,
+                },
+                started,
+            )
         else:
             groups = []
             outputs = []
@@ -118,26 +159,39 @@ def main() -> int:
                 # grounds for dropping valid sibling questions from a batch.
                 hits = manifest_hits(item, item_terms, args, limit=None) if item_terms else []
                 if args.strategy == "baseline":
-                    item_hits = hits[:args.max_results]
+                    item_hits = hits[: args.max_results]
                 else:
                     item_hits = compact_routing_hits(hits, item, args.max_results)
                 if Plan.build(item, item_terms, True).question:
                     item_terms = [x for x in item_terms if x.isascii() and x not in STOP]
                 groups.append((item, item_terms, item_hits))
                 if not args.json:
-                    outputs.append(rendered(print_manifest, item_hits, item, item_terms, seen_documents))
+                    outputs.append(
+                        rendered(print_manifest, item_hits, item, item_terms, seen_documents)
+                    )
             if args.json:
                 result = batch_match_payload(groups)
-                output = json.dumps(result[0]["results"] if len(result) == 1 else {"queries": result}, ensure_ascii=False, indent=2)
+                output = json.dumps(
+                    result[0]["results"] if len(result) == 1 else {"queries": result},
+                    ensure_ascii=False,
+                    indent=2,
+                )
             else:
                 output = "\n".join(part.rstrip() for part in outputs) + "\n"
             sys.stdout.write(output + ("" if output.endswith("\n") else "\n"))
-            append_trace(args, {
-                "mode": "matches", "queries": queries,
-                "result_count": sum(len(item_hits) for _, _, item_hits in groups),
-                "result_ids": [str(hit.record["id"]) for _, _, item_hits in groups for hit in item_hits],
-                "response_characters": len(output),
-            }, started)
+            append_trace(
+                args,
+                {
+                    "mode": "matches",
+                    "queries": queries,
+                    "result_count": sum(len(item_hits) for _, _, item_hits in groups),
+                    "result_ids": [
+                        str(hit.record["id"]) for _, _, item_hits in groups for hit in item_hits
+                    ],
+                    "response_characters": len(output),
+                },
+                started,
+            )
     except (ValueError, sqlite3.Error, OSError) as exc:
         if not isinstance(exc, OSError):
             append_trace(args, {"mode": args.view, "queries": queries, "error": str(exc)}, started)

@@ -285,3 +285,22 @@ dialog::backdrop, #scrim { background: #102d2966; }
 @media (max-width: 355px) {
   .editing #back { display: none; }
 }
+
+.trial-tabs { margin-top: 0; }
+.scorecard { background: #eff7f4; border-radius: 12px; padding: 15px 18px; }
+.figures { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5px; margin: 11px 0 8px; }
+.figures span, .quality small { font-size: 12px; color: var(--secondary); }
+.figures b { display: block; font: 600 clamp(14px, 3.6vw, 20px)/1.5 var(--mono); color: var(--green); }
+.report-note { margin: 14px 0 20px; line-height: 1.85; color: var(--secondary); }
+.issue-tools, .issue div { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.issue-tools { justify-content: space-between; padding-bottom: 12px; }
+.issue-tools select { font-size: 13px; }
+.issue { padding: 12px 0; border-top: 1px solid var(--line); overflow-wrap: anywhere; }
+.issue p { margin: 5px 0 8px; }
+.issue .flat { height: auto; padding: 5px 8px; font-size: 13px; text-align: left; white-space: normal; }
+.issue .replay { background: var(--mint); color: var(--green); }
+@media (max-width: 450px) {
+  .scorecard { padding: 12px; }
+  .figures b { font-size: 13px; letter-spacing: -.5px; }
+  .issue-tools { gap: 4px; }
+}

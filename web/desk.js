@@ -71,11 +71,37 @@ export function tryQuery(panel, api, open, initial, domain, domains) {
   const choices = Object.entries(domains)
     .filter(([key]) => key !== 'index').map(([key, [name]]) => [key, name]);
   const scope = selector('试查范围', [['', '所有分类'], ...choices], domain);
-  const strategy = selector('检索策略', [['hybrid', '混合检索'], ['baseline', 'BM25 对照']], 'hybrid');
+  const strategy = selector('检索策略', [['hybrid', '混合检索'], ['rules', '仅用规则'], ['baseline', 'BM25 对照']], 'hybrid');
   const result = el('section', 'trial-result');
   result.setAttribute('aria-live', 'polite');
   form.append(input, submit, scope, strategy);
-  panel.append(form, el('p', 'hint', '查询当前数据库中已保存的内容。最多列出五项，分数仅用于同次查询的排序。'), result);
+  const tabs = el('div', 'tabs trial-tabs');
+  const live = el('section');
+  const overview = el('section', 'quality');
+  const choose = report => {
+    live.hidden = report;
+    overview.hidden = !report;
+    current.setAttribute('aria-pressed', !report);
+    history.setAttribute('aria-pressed', report);
+    if (!report) input.focus();
+  };
+  const current = control('即时查询', () => choose(false));
+  const history = control('检索报告', () => {
+    choose(true);
+    if (!overview.childElementCount) showQuality(overview, api, open, test);
+  });
+  function test(item) {
+    choose(false);
+    input.value = item.query;
+    scope.value = item.domain;
+    strategy.value = 'hybrid';
+    reset();
+    form.requestSubmit();
+  }
+  tabs.append(current, history);
+  panel.append(tabs, live, overview);
+  choose(false);
+  live.append(form, el('p', 'hint', '查询当前数据库中已保存的内容。最多列出五项，分数仅用于同次查询的排序。'), result);
   input.focus();
   input.select();
 
@@ -155,5 +181,63 @@ export async function showReferences(panel, api, open, item, kinds) {
     (incoming.length ? tabs.firstChild : tabs.lastChild).click();
   } catch (e) {
     loading.replaceWith(el('p', 'warn', e.message));
+  }
+}
+
+async function showQuality(panel, api, open, replay) {
+  const loading = el('p', 'hint', '正在核对发布记录…');
+  panel.append(loading);
+  try {
+    const { matches, overall, reserved, cases } = await api('quality');
+    const { positive, negative, hits_at_1, hits_at_5, correct_abstentions } = overall;
+    const head = el('section', 'scorecard');
+    head.append(el('strong', '', '发布基线 · ' + (positive + negative).toLocaleString('zh-CN') + ' 道合成题'));
+    const figures = el('div', 'figures');
+    for (const [name, n, total] of [
+      ['首位命中', hits_at_1, positive],
+      ['前五命中', hits_at_5, positive],
+      ['正确留空', correct_abstentions, negative],
+    ]) {
+      const cell = el('div');
+      cell.append(el('span', '', name), el('b', '', n + ' / ' + total));
+      figures.append(cell);
+    }
+    head.append(figures, el('small', '', '总分包含训练所用题目。预留题更能反映新问题的表现。'));
+    loading.replaceWith(head);
+    if (!matches) panel.append(el('p', 'warn', '当前知识库或检索代码与发布版不同。下列数据来自发布版，重查使用当前版本。'));
+    const raw = reserved.original;
+    const paired = reserved.alternating;
+    panel.append(el('p', 'report-note', '预留题中有 ' + raw.positive + ' 道正例。直接查询有 '
+      + raw.hits_at_5 + ' 道进入前五，交替查看原问和改写的前五个候选时为 '
+      + paired.hits_at_5 + ' 道。另有 ' + raw.negative + ' 道负例，直接查询正确留空 '
+      + raw.correct_abstentions + ' 道。'));
+    const toolbar = el('div', 'issue-tools');
+    const names = { miss: '未进前五', ranking: '首项偏离', false_positive: '应当留空' };
+    const choices = Object.entries(names).map(([key, label]) => [key,
+      label + ' · ' + cases.filter(item => item.issue === key).length]);
+    const scope = selector('筛选待改进查询', [['', '全部 · ' + cases.length], ...choices], '');
+    toolbar.append(el('strong', '', '待改进的直接查询'), scope);
+    const rows = el('section');
+    panel.append(toolbar, rows);
+    scope.onchange = () => {
+      rows.replaceChildren();
+      for (const item of cases) {
+        if (scope.value && item.issue !== scope.value) continue;
+        const row = el('article', 'issue');
+        const status = item.rank ? '第 ' + item.rank + ' 位' : names[item.issue];
+        row.append(el('small', '', status + '　' + item.reference), el('p', '', item.query));
+        const buttons = el('div');
+        buttons.append(control('重查', () => replay(item), 'flat replay'));
+        for (const target of item.targets) {
+          buttons.append(control('目标 · ' + target.title.replaceAll('`', ''), () => open(target.id)));
+        }
+        row.append(buttons);
+        rows.append(row);
+      }
+      if (!rows.childElementCount) rows.append(el('p', 'empty', '这类问题全部通过。'));
+    };
+    scope.onchange();
+  } catch (error) {
+    panel.replaceChildren(el('p', 'warn', error.message));
   }
 }

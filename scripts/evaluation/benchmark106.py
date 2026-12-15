@@ -183,6 +183,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--dataset", type=Path, default=DATA)
     parser.add_argument("--output", type=Path, default=ROOT / "reports/benchmark106.json")
+    parser.add_argument("--rules", action="store_true", help="Also measure the same candidates without the trained reranker")
     parser.add_argument("--native", action="store_true", help="Also test prebuilt native hybrid and tree")
     parser.add_argument("--binary", type=Path, default=NATIVE / ("cj-doc-router.exe" if os.name == "nt" else "cj-doc-router"))
     parser.add_argument("--index", type=Path, default=NATIVE / "router.idx")
@@ -200,8 +201,10 @@ def main():
     labels = load_dataset(args.dataset, catalog)
     py = [sys.executable, str(SCRIPTS / "search_docs.py"), "--max-results", str(TOP_K), "--json", "--strategy"]
     specs = {"python_" + name: (py + [name], False) for name in ("baseline", "hybrid")}
+    if args.rules:
+        specs["python_rules"] = (py + ["rules"], False)
     inputs = [args.dataset, DEFAULT_DB, Path(__file__), SCRIPTS / "search_docs.py",
-              SCRIPTS / "knowledge.py", *sorted((SCRIPTS / "doc_search").glob("*.py"))]
+              SCRIPTS / "knowledge.py", SCRIPTS / "edition.py", *sorted((SCRIPTS / "doc_search").glob("*.py"))]
     if args.native:
         if not args.binary.is_file() or not args.index.is_file():
             parser.error("build the native router and index first with python scripts/maintenance/build_router.py")

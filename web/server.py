@@ -68,6 +68,39 @@ def context(db, _params):
             "workspace": hashlib.sha256(path.encode()).hexdigest()}
 
 
+def quality(db, _params):
+    """Serve the reviewed reference, never local process logs or private searches."""
+    from maintenance import gates
+
+    try:
+        paired = gates.read(gates.REFERENCES / "paired-challenge106.json")
+        cases = gates.triage(gates.REFERENCES)["queries"]
+        report = gates.read(gates.REFERENCES / "challenge106.json")
+        published = report["sha256"]
+        database = Path(db.execute("PRAGMA database_list").fetchone()["file"])
+        db_key = DEFAULT_DB.relative_to(gates.ROOT).as_posix()
+        matches = (gates.digest(database) == published[db_key]
+                   and not Path(str(database) + "-wal").exists()
+                   and all(gates.digest(gates.ROOT / key) == sha
+                           for key, sha in published.items() if key.startswith("scripts/")
+                           and not key.startswith("scripts/tests/")))
+        totals = {key: 0 for key in ("positive", "negative", "hits_at_1", "hits_at_5", "correct_abstentions")}
+        for name in gates.CORPORA:
+            run = gates.read(gates.REFERENCES / f"{name}.json")
+            for key in totals:
+                totals[key] += run["variants"]["python_hybrid"]["overall"][key]
+        catalog = {p: {"id": i, "title": t} for p, i, t in db.execute("SELECT path,id,title FROM documents")}
+        return {
+            "matches": matches, "overall": totals,
+            "reserved": {mode: values["overall"] for mode, values in paired["variants"].items()},
+            "cases": [{"query": c["query"], "domain": c.get("domain", ""), "rank": c["rank"],
+                       "issue": c["issue"], "reference": f'{c["corpus"]} · {c["row"]}',
+                       "targets": [catalog[p] for p in c["relevant"] if p in catalog]} for c in cases],
+        }
+    except (OSError, KeyError, ValueError) as error:
+        raise RuntimeError("发布报告缺失或题集发生变化，请重新校验。") from error
+
+
 def references(db, params):
     """Resolve references against the saved bodies in one read snapshot."""
     row = db.execute("SELECT path,revision FROM documents WHERE id=?", (params.get("id"),)).fetchone()
@@ -98,7 +131,7 @@ def agent_search(database, payload):
     domain, strategy = payload.get("domain", ""), payload.get("strategy", "hybrid")
     if not isinstance(query, str) or not query.strip() or len(query) > 240 or "\0" in query:
         raise ValueError("请输入 1 至 240 个字符的查询。")
-    if domain not in DOMAINS or strategy not in ("baseline", "hybrid"):
+    if domain not in DOMAINS or strategy not in ("baseline", "rules", "hybrid"):
         raise ValueError("未知的检索范围或策略。")
     command = [sys.executable, "-I", "-B", str(HERE.parent / "scripts/search_docs.py"),
                "--json", "--explain", "--db", str(database), "--max-results", "5",
@@ -281,7 +314,7 @@ def stats(db, _params):
     return [dict(r) for r in rows]
 
 
-GET_ROUTES = {"/api/context": context, "/api/references": references,
+GET_ROUTES = {"/api/context": context, "/api/quality": quality, "/api/references": references,
               "/api/stats": stats, "/api/list": catalogue,
               "/api/document": details, "/api/history": history}
 

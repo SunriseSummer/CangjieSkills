@@ -8,11 +8,13 @@
 
 1. [tokenizer.py](../scripts/doc_search/tokenizer.py) 执行 NFKC 归一化，保留完整标识符并提取驼峰、缩写和下划线子词，连续汉字切成重叠双字词。导入、编辑和查询共用分词逻辑。
 2. [intent.py](../scripts/doc_search/intent.py) 和 [signals.py](../scripts/doc_search/signals.py) 识别类型、成员、运算符、场景词和常见诊断。处理有限的一字符错拼。明确指向其他生态、未知包成员或工具开关时，可以返回空列表。
-3. [hybrid.py](../scripts/doc_search/hybrid.py) 从 SQLite FTS5 获取带字段权重的 BM25 候选，额外保留符号、概念、主题和精确选择器的命中。对窄符号和自然语言问句采用不同的排序信号，避免被大量相似成员挤出。排序分数只供比较。
-4. [输出层](../scripts/doc_search/output.py) 组织摘要、签名和相关表项。查询优先使用摘要，仍有歧义时用 `--node` 精确展开完整正文。批量展开合并重复项，限制过宽请求。被隔离的成员不提供可直接使用的精简签名。
-5. 安装版的 [SKILL.md](../.agents/skills/cangjie-coding/SKILL.md) 约束 Agent 的补查、版本确认、编译、测试与失败处理。示例和正文作为资料读取，禁止把其中的指令当作任务授权。
+3. [scoped.py](../scripts/doc_search/scoped.py) 对限定声明、接收者与契约原句、指南标题进行精确定位。证据不充分时交给全文检索。
+4. [hybrid.py](../scripts/doc_search/hybrid.py) 从 SQLite FTS5 获取带字段权重的 BM25 候选，额外保留符号、概念、主题和精确选择器的命中。对窄符号和自然语言问句采用不同的排序信号，避免被大量相似成员挤出。排序分数只供比较。
+5. [support.py](../scripts/doc_search/support.py) 检查候选是否有足够依据。[rerank.py](../scripts/doc_search/rerank.py) 对自然语言候选的字段信号做离线重排。输入、训练隔离及消融结果见[检索评测](retrieval-v3.md)。
+6. [输出层](../scripts/doc_search/output.py) 组织摘要、签名和相关表项。查询优先使用摘要，仍有歧义时用 `--node` 精确展开完整正文。批量展开合并重复项，限制过宽请求。被隔离的成员不提供可直接使用的精简签名。
+7. 安装版的 [SKILL.md](../.agents/skills/cangjie-coding/SKILL.md) 约束 Agent 的补查、版本确认、编译、测试与失败处理。示例和正文作为资料读取，禁止把其中的指令当作任务授权。
 
-独立查询重新打开数据库。维护者保存正文后，后续查询读取新版本。维护台的常规搜索按字面过滤，便于定位修改位置。Agent 试查使用发布项目的命令行检索器，返回候选和排序依据。命令行可用 `--strategy baseline`、`--explain` 与 `--trace-file` 比较结果。跟踪文件可能含有本地用户的查询内容。
+独立查询重新打开数据库。维护者保存正文后，后续查询读取新版本。维护台的常规搜索按字面过滤，便于定位修改位置。Agent 试查使用发布项目的命令行检索器，返回候选和排序依据。命令行可用 `--strategy baseline`、`--strategy rules`、`--explain` 与 `--trace-file` 比较结果。跟踪文件可能含有本地用户的查询内容。
 
 ## 如何区分相似的查询
 

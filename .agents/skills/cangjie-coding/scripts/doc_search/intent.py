@@ -6,13 +6,13 @@ import re
 from functools import lru_cache
 
 from .backend import current_backend
-from .context import related_concepts
 from .content import searchable_page_content
+from .context import related_concepts
 from .tokenizer import words
 
 FOREIGN = re.compile(
     r"(?<![A-Za-z_0-9])(?:python|rust|kotlin|typescript|javascript|java|swift(?:ui)?|scala|ruby|php|"
-    r"react|node\.js|pytorch|numpy|vue|spring|postgresql|kubernetes|c\+\+|c#|^go)(?![A-Za-z0-9_])",
+    r"pandas|matplotlib|npm|react|node\.js|pytorch|numpy|vue|spring|postgresql|kubernetes|c\+\+|c#|^go)(?![A-Za-z0-9_])",
     re.I,
 )
 PACKAGE_REF = re.compile(r"(?<![a-zA-Z0-9_])stdx?(?:\.@?[a-zA-Z_][a-zA-Z_0-9]*){2,}")
@@ -23,16 +23,31 @@ NUMBER = re.compile(r"\b(?:u?int(?:8|16|32|64|native)|float(?:16|32|64))\b", re.
 
 
 def unsupported_request(query: str) -> bool:
-    if FOREIGN.search(query) and not re.search(
-        r"仓颉|cangjie|ffi|互操作|迁移|equivalent|对应", query, re.I
+    if re.search(
+        r"输入法|仓颉造字|五笔|五线谱|调号|小调|重码|键盘|\bmoon\b", query, re.I
+    ) and not re.search(r"代码|程序|仓颉语言|cangjie|\b(?:stdx?|class|package)\b", query, re.I):
+        return True
+    if (
+        FOREIGN.search(query)
+        and not PACKAGE_REF.search(query)
+        and not re.search(r"仓颉|cangjie|ffi|互操作|迁移|equivalent|对应", query, re.I)
     ):
         return True
     if re.search(r"\bcj(?:pm|c|cov|lint|db|fmt|prof)\b", query, re.ASCII):
         for flag in re.findall(r"(?<![\w-])--[A-Za-z][a-zA-Z0-9_-]*", query):
-            row = current_backend().connection().execute(
-                "SELECT 1 FROM documents WHERE domain='tools' AND instr(body,?) LIMIT 1",
-                (flag,),
-            ).fetchone()
+            if re.search(r"\bcjpm\s+run\b", query, re.ASCII) and re.search(
+                r"转发|透传|传给|pass through", query, re.I
+            ):
+                continue
+            row = (
+                current_backend()
+                .connection()
+                .execute(
+                    "SELECT 1 FROM documents WHERE domain='tools' AND instr(body,?) LIMIT 1",
+                    (flag,),
+                )
+                .fetchone()
+            )
             if row is None:
                 return True
     return False
@@ -55,12 +70,10 @@ def supports_packages(query, records):
             if not rec.get("package"):
                 continue
             package = rec["package"].casefold().split(".")
-            if package != parts[:len(package)]:
+            if package != parts[: len(package)]:
                 continue
-            declarations = {
-                word.casefold() for word in words(rec["title"] + " " + rec["id"])
-            }
-            if all(part in declarations for part in parts[len(package):]):
+            declarations = {word.casefold() for word in words(rec["title"] + " " + rec["id"])}
+            if all(part in declarations for part in parts[len(package) :]):
                 valid = True
                 break
         if not valid:
@@ -69,7 +82,10 @@ def supports_packages(query, records):
         for owner, action in re.findall(r"([A-Z][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)", query):
             name = owner.casefold(), action.casefold()
             if not any(
-                all(term in {w.casefold() for w in words(rec["title"] + " " + rec["id"])} for term in name)
+                all(
+                    term in {w.casefold() for w in words(rec["title"] + " " + rec["id"])}
+                    for term in name
+                )
                 for rec in records
             ):
                 return False
@@ -84,10 +100,11 @@ def edit_one(a: str, b: str) -> bool:
         a, b = b, a
     idx = next((i for i, char in enumerate(a) if char != b[i]), len(a))
     if len(a) < len(b):
-        return a[idx:] == b[idx + 1:]
+        return a[idx:] == b[idx + 1 :]
     return idx < len(a) and (
-        a[idx + 1:] == b[idx + 1:]
-        or a[idx:idx + 2][::-1] == b[idx:idx + 2] and a[idx + 2:] == b[idx + 2:]
+        a[idx + 1 :] == b[idx + 1 :]
+        or a[idx : idx + 2][::-1] == b[idx : idx + 2]
+        and a[idx + 2 :] == b[idx + 2 :]
     )
 
 

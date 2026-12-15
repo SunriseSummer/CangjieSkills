@@ -9,6 +9,7 @@ import re
 import sqlite3
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
+from edition import CANGJIE
 from doc_search.tokenizer import index_values
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -56,7 +57,7 @@ CREATE INDEX by_source ON evidence(url);
 
 
 def connect(
-    path: Path = DEFAULT_DB, writable: bool = False, *, expected_version: str | None = "1.0.6"
+    path: Path = DEFAULT_DB, writable: bool = False, *, expected_version: str | None = CANGJIE
 ) -> sqlite3.Connection:
     """Only offline review tools may opt into comparing other schema-compatible versions."""
     uri = Path(path).resolve().as_uri() + ("?mode=rw" if writable else "?mode=ro")

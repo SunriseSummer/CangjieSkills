@@ -1,0 +1,935 @@
+[
+  {
+    "query": "URL.rawUserInfo 返回的是解码前的信息吗？",
+    "relevant": [
+      "api/stdx/encoding/url/classes/url/prop-rawuserinfo.md"
+    ],
+    "category": "stdx",
+    "domain": "stdx"
+  },
+  {
+    "query": "用 std.ast 把一串 tokens 解析成表达式，有哪些解析函数？",
+    "relevant": [
+      "language/macro/overview/4-std-ast-包与语法节点/4-3-解析函数.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "怎样让实例支持像函数一样的 obj(x) 调用？",
+    "relevant": [
+      "language/function/8-运算符重载/8-4-函数调用运算符.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "格式化器如何处理代码块的大括号？",
+    "relevant": [
+      "tools/cjfmt/5-格式化规则摘要/5-2-大括号.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "通过 cjpm 引入外部 C 动态库，从清单哪个表开始配置？",
+    "relevant": [
+      "tools/cjpm/6-高级配置/6-2-c-语言-ffi-集成.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "枚举体中不同构造器要用什么符号分隔？",
+    "relevant": [
+      "language/enum/1-枚举类型定义/1-1-定义规则.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Array.slice 的第二个参数是终点下标还是取出的长度？",
+    "relevant": [
+      "language/collections/array/5-切片与分割/5-3-slice-获取切片.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "for 遍历元组序列时怎样直接拆成两个变量？",
+    "relevant": [
+      "language/for/4-迭代进阶/4-1-元组解构.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Can I create a Condition from an existing mutex?",
+    "relevant": [
+      "language/concurrency/4-同步机制/4-3-条件变量-condition.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "How do I call a lambda immediately after defining it?",
+    "relevant": [
+      "language/function/4-lambda-表达式/4-3-lambda-调用.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "拼音和五笔输入法各有什么优势",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "想用 std.sort 改变原 Array 的元素顺序，有哪些调用形式？",
+    "relevant": [
+      "language/collections/array/14-排序-使用-std-sort.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "JsonValue.asNull 遇到其他 JSON 类型会发生什么？",
+    "relevant": [
+      "api/stdx/encoding/json/classes/jsonvalue/asnull.md"
+    ],
+    "category": "stdx"
+  },
+  {
+    "query": "How can I read trailers on HttpRequest?",
+    "relevant": [
+      "api/stdx/net/http/classes/httprequest/prop-trailers.md"
+    ],
+    "category": "stdx",
+    "domain": "stdx"
+  },
+  {
+    "query": "C++ template requires 子句如何表达接口约束",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "How do I construct an ArrayList from existing elements?",
+    "relevant": [
+      "language/collections/arraylist/2-构造/构造函数签名.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "CompressOutputStream.write 的输入缓冲区是什么类型？",
+    "relevant": [
+      "api/stdx/compress/zlib/classes/compressoutputstream/write.md"
+    ],
+    "category": "stdx"
+  },
+  {
+    "query": "数组两端有重复的占位值，怎样分别从首尾裁剪？",
+    "relevant": [
+      "language/collections/array/10-搜索与查找-需要-t/10-5-trimstart-trimend.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "能自己 new 一个 Thread 实例吗？",
+    "relevant": [
+      "language/concurrency/6-访问线程/6-2-thread-类.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "五线谱上的升降号在下一小节还生效吗",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "Which Error method prints the stack trace?",
+    "relevant": [
+      "language/error_handle/1-异常层次与定义/1-4-error-api.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Who releases a CString allocated by LibC.mallocCString?",
+    "relevant": [
+      "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "有符号整数可以直接按位取反吗，支持哪些运算？",
+    "relevant": [
+      "language/basic_data_type/1-整数类型/1-5-整数支持的运算.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Can an enum constructor store a value of type T?",
+    "relevant": [
+      "language/generic/6-泛型枚举/6-1-声明.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Seekable.seek 的偏移量用哪个整数类型？",
+    "relevant": [
+      "api/std/io/interfaces/seekable/seek.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "Vue 的 computed 缓存什么时候会失效",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "C 库链接阶段有哪些安全加固选项可以配置？",
+    "relevant": [
+      "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-6-链接安全加固选项.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Can a child interface remove a default implementation by redeclaring a method?",
+    "relevant": [
+      "language/interface/3-接口继承/3-2-子接口覆盖父接口成员.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "DateTime 的星期几属性是不是 Int64？",
+    "relevant": [
+      "api/std/time/structs/datetime/prop-dayofweek.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "怎样从一个 SQL Connection 中取得数据库元数据？",
+    "relevant": [
+      "api/std/database-sql/interfaces/connection/getmetadata.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "倒着走的区间字面量怎么指定步长和终点？",
+    "relevant": [
+      "language/basic_data_type/10-区间类型-range/10-1-区间字面量.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "仓颉里如何声明指向 C 数据的类型化指针？",
+    "relevant": [
+      "language/cffi/overview/2-类型映射/2-3-cpointer-指针.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "TypeScript 的 const enum 会被保留到编译后的 JS 里吗",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "哪些声明可以直接放在文件顶层，不进 main 的大括号？",
+    "relevant": [
+      "language/basic_concepts/2-程序结构/2-1-顶层作用域.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "对 Array 用 std.sort.sort 排序，比较器接收两个元素时要返回 Bool 吗？",
+    "relevant": [
+      "api/std/sort/functions/sort/sort-t-array-t-t-t-bool-bool-bool.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "zlib 的 CompressLevel 使用默认压缩级别是哪个值？",
+    "relevant": [
+      "api/stdx/compress/zlib/enums/compresslevel/value-defaultcompression.md"
+    ],
+    "category": "stdx"
+  },
+  {
+    "query": "泛型同时约束多个接口用逗号还是 & 号？",
+    "relevant": [
+      "language/generic/7-泛型约束/7-5-规则.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "哪里有在堆上分配内存给 C 再释放的代码？",
+    "relevant": [
+      "language/cffi/overview/6-完整示例/6-2-堆内存分配.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "反射出来的字段列表，可以依赖它的顺序来读写对象吗？",
+    "relevant": [
+      "language/reflect_and_annotation/2-反射-动态特性/2-2-访问成员.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "流式写 JSON 时 WriteConfig 里的 newline 是什么类型？",
+    "relevant": [
+      "api/stdx/encoding/json-stream/structs/writeconfig/prop-newline.md"
+    ],
+    "category": "stdx",
+    "domain": "stdx"
+  },
+  {
+    "query": "std.regex.Regex 的 maxRetrySteps 这个命名参数必填吗？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "比较两个值是否相等和判断大小分别用什么运算符？",
+    "relevant": [
+      "language/basic_data_type/11-基本运算符/11-4-关系运算符.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "仓颉运行时预置了哪些常见异常？",
+    "relevant": [
+      "language/error_handle/4-内置运行时异常.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "包名怎样对应子目录结构，有实例吗？",
+    "relevant": [
+      "language/package/2-包声明/2-2-目录结构与包声明示例.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "仓颉 AST 的 SpawnExpr 怎么访问它内部的 Lambda？",
+    "relevant": [
+      "api/std/ast/classes/spawnexpr/prop-lambdaexpr.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "cjfmt --rewrite-macros 会修改宏调用处吗",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "用 extend 给一个类型补计算属性和运算符，展示声明写法。",
+    "relevant": [
+      "language/extend/2-直接扩展/2-2-为类型添加属性和运算符.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Where can I use @BeforeAll?",
+    "relevant": [
+      "api/std/unittest-testmacro/macros/beforeall.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "我想传递一个函数给另一个函数，能先把它存到变量里吗？",
+    "relevant": [
+      "language/function/3-函数类型-一等公民/3-3-函数作为一等值.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "没写 import std.core，为什么还可以用其中的名字？",
+    "relevant": [
+      "language/package/4-包导入/4-4-隐式-core-导入.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "一次扩展实现多个接口如何写？",
+    "relevant": [
+      "language/extend/3-接口扩展/3-2-实现多个接口.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "UnicodeStringExtension.isBlank 按什么标准判断空白？",
+    "relevant": [
+      "api/std/unicode/interfaces/unicodestringextension/isblank.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "Mutex 在同一线程里重复锁了三次，要调用几次 unlock？",
+    "relevant": [
+      "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "遍历 HashSet 能依赖每次的顺序一样吗？",
+    "relevant": [
+      "language/for/6-最优实践/6-4-注意无序集合.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "if let 解构出来的变量在 else 里可见吗？",
+    "relevant": [
+      "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "仓颉的 Lambda 形参列表和函数体之间用什么符号？",
+    "relevant": [
+      "language/function/4-lambda-表达式/4-1-lambda-语法.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "cjdb --trace-every-fiber 在哪个阶段启动",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "递归函数怎样用宏做记忆化，缓存要放到哪里？",
+    "relevant": [
+      "language/macro/overview/6-典型示例代码/6-2-记忆化-自动缓存.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "IntNative 属于哪一组整数，和 UIntNative 都有哪些同类？",
+    "relevant": [
+      "language/basic_data_type/1-整数类型/1-1-类型列表.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "UnicodeRuneExtension 中哪个函数用来判断字母？",
+    "relevant": [
+      "api/std/unicode/interfaces/unicoderuneextension/isletter.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "How are two HashMaps compared, and does the value type need Equatable?",
+    "relevant": [
+      "language/collections/hashmap/11-相等比较-需要-v.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Why can't I use an integer subscript on a HashSet?",
+    "relevant": [
+      "language/collections/hashset/5-查询/5-3-无下标访问.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "怎样对一个实现了 Iterable 的对象逐个处理，for 的头部如何写？",
+    "relevant": [
+      "language/basic_concepts/3-表达式/3-4-for-in-循环.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "std.env.ConsoleReader.read 接收的参数和返回值是什么？",
+    "relevant": [
+      "api/std/env/classes/consolereader/read.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "逻辑与和逻辑或会不会把右边的表达式也算一遍？",
+    "relevant": [
+      "language/basic_data_type/11-基本运算符/11-5-逻辑运算符.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "想设置 BigInt 的某一位，setBit 是否返回修改后的值？",
+    "relevant": [
+      "api/std/math-numeric/structs/bigint/setbit.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "同一份 cjpm.toml 可以同时写 package 和 workspace 两个表吗？",
+    "relevant": [
+      "tools/cjpm/8-关键规则速查.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "给 Byte 变量赋一个 ASCII 字符串字面量，需要手工转成数字吗？",
+    "relevant": [
+      "language/basic_data_type/5-字符串类型/5-2-隐式转换.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Range 的类型声明及泛型限制是什么？",
+    "relevant": [
+      "language/for/2-range-区间类型/2-4-range-类型签名.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "原有成员与扩展方法签名相同，能让扩展遮蔽原来的吗？",
+    "relevant": [
+      "language/extend/4-访问规则/4-7-不能遮蔽.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "把 struct 传给函数，函数修改副本会影响原来的值吗？",
+    "relevant": [
+      "language/struct/2-创建结构体实例/2-3-值语义-赋值-传参时复制.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "stdx.log.LogRecord.compressPayload 是实例方法吗？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "Where is the entry point of the HTML coverage report generated by cjcov?",
+    "relevant": [
+      "tools/cjcov/4-典型使用示例/4-1-生成详细-html-报告.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "cjfmt 默认缩进用几个空格？",
+    "relevant": [
+      "tools/cjfmt/5-格式化规则摘要/5-1-缩进.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "用 for 直接遍历中文 String，拿到的是字符还是 UTF-8 编码单元？",
+    "relevant": [
+      "language/basic_data_type/5-字符串类型/5-5-字符串迭代.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "ServerSocket 的 bind 操作有没有参数？",
+    "relevant": [
+      "api/std/net/interfaces/serversocket/bind.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "How can I nest an enum pattern inside a tuple pattern?",
+    "relevant": [
+      "language/pattern_match/2-模式类型/2-7-模式嵌套.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "整个 cjpm 工程的多文件覆盖率怎么收集？",
+    "relevant": [
+      "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "std.fs.File.renameWithoutOverwrite 的签名是什么？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "Can I repeat an Array zero times?",
+    "relevant": [
+      "language/collections/array/6-拼接与重复/6-2-repeat-重复.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "What happens when getOrThrow is called on None?",
+    "relevant": [
+      "language/option/5-解构方式/5-4-getorthrow.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Option 是枚举还是类，它怎么表示缺失值？",
+    "relevant": [
+      "language/enum/4-option-类型.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "如何让 cjdb 在 model.cj 的第 38 行停下？",
+    "relevant": [
+      "tools/cjdb/3-断点/3-1-源码断点.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "以 std.sync.Mutex 为接收者调用 tryLockUntilEpoch 毫秒参数是多少？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "单模块的 cjpm.toml 至少要写哪些 package 字段？",
+    "relevant": [
+      "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "用 CheckedOp.checkedInc 做自增，溢出时返回什么？",
+    "relevant": [
+      "api/std/overflow/interfaces/checkedop/checkedinc.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "我需要工程计数法的 Decimal 字符串，哪个方法能产生？",
+    "relevant": [
+      "api/std/math-numeric/structs/decimal/toengstring.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "How to pass an array to a PHP variadic function?",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "std.collection.ArrayList.removeMatchingIndexes 怎么用？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "@AfterEach 在测试类中什么时候会执行？",
+    "relevant": [
+      "api/std/unittest-testmacro/macros/aftereach.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "想查看可读的 CHIR 中间表示，应怎样调用 chir-dis？",
+    "relevant": [
+      "tools/chir-dis/1-命令.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "枚举派生时 @DeriveOrder 有什么作用？",
+    "relevant": [
+      "api/std/deriving/macros/deriveorder.md"
+    ],
+    "category": "std",
+    "domain": "std"
+  },
+  {
+    "query": "What is the lifetime of a Rust iterator over a mutable slice?",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "cjpm build --resolve-workspace-v2 支持子模块吗",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "std.collection.HashMap.removeLastEntry 是否会抛异常？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "两个 HashSet 仅保留共有元素的二元运算符是什么？",
+    "relevant": [
+      "language/collections/hashset/7-集合运算/7-1-交集.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "写函数参数表时，命名参数和普通参数怎么排列？",
+    "relevant": [
+      "language/function/1-函数定义/1-2-参数列表.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "std.env.ConsoleWriter.enableTrueColor 怎么关闭？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "cjlint 的 G.CHK 和 G.CON 涵盖哪些问题？",
+    "relevant": [
+      "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "元组模式能同时匹配其中某个常数并绑定其他分量吗？",
+    "relevant": [
+      "language/pattern_match/2-模式类型/2-4-元组模式.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Node.js 的 Buffer 可以直接读小端浮点数吗？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "宏输入类型不符合要求时，怎样报告错误并定位到相关节点？",
+    "relevant": [
+      "language/macro/overview/7-最优实践指导/7-2-输入验证.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "给 std.collection.ArrayDeque 指定 evictionPolicy 参数，能否自动丢弃队首？",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "BlockCipher 接口的解密方法要传入什么缓冲区？",
+    "relevant": [
+      "api/std/crypto/cipher/interfaces/blockcipher/decrypt.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "Array.indexOf 可以接受一个更短的数组作为搜索目标吗？",
+    "relevant": [
+      "language/collections/array/10-搜索与查找-需要-t/10-2-indexof-查找元素-子数组位置.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "从 HashMap 按键移除条目后怎么知道原来的值？",
+    "relevant": [
+      "language/collections/hashmap/6-删除/6-1-按键删除.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "DataModelBool 要怎样取回原生布尔值？",
+    "relevant": [
+      "api/stdx/serialization/classes/datamodelbool/getvalue.md"
+    ],
+    "category": "stdx"
+  },
+  {
+    "query": "What constraints are needed to compare two arrays for equality?",
+    "relevant": [
+      "language/collections/array/11-相等比较-需要-t.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "MultiOutputStream 怎样把挂起的字节刷到下游？",
+    "relevant": [
+      "api/std/io/classes/multioutputstream/flush.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "在 VerifyStatement 上如何表达某个操作至少发生一次？",
+    "relevant": [
+      "api/std/unittest-mock/classes/verifystatement/atleastonce.md"
+    ],
+    "category": "std"
+  },
+  {
+    "query": "怎样把 ArrayList 再变回一个 Array？",
+    "relevant": [
+      "language/collections/arraylist/11-转换/11-1-转为-array.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Which directories does cjpm use for source and build products?",
+    "relevant": [
+      "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md"
+    ],
+    "category": "tools",
+    "domain": "tools"
+  },
+  {
+    "query": "How can I test if a HashMap is empty?",
+    "relevant": [
+      "language/collections/hashmap/9-判空.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "类成员有哪些级别的访问修饰符？",
+    "relevant": [
+      "language/class/1-类定义/1-8-访问修饰符-4-级.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "How do I spell a Unicode code point as a Rune literal?",
+    "relevant": [
+      "language/basic_data_type/4-字符类型-rune/三种字面量形式.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "Bool 变量的合法字面量有哪些？",
+    "relevant": [
+      "language/basic_data_type/3-布尔类型.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "在另一个函数体里还能声明有名字的函数吗？",
+    "relevant": [
+      "language/function/6-嵌套函数.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "古诗的平仄格式怎么看",
+    "relevant": [],
+    "category": "negative"
+  },
+  {
+    "query": "String 的 size 是字符数还是字节数？",
+    "relevant": [
+      "language/string/3-属性.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "仓颉里从 Int32 到 Int64 是否自动提升？",
+    "relevant": [
+      "language/type_system/4-类型转换/4-1-无隐式转换.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "JsonObject.put 如果覆盖已有属性会返回什么？",
+    "relevant": [
+      "api/stdx/encoding/json/classes/jsonobject/put.md"
+    ],
+    "category": "stdx"
+  },
+  {
+    "query": "宏包作为一个独立模块时，cjpm.toml 怎么配置？",
+    "relevant": [
+      "language/macro/build/3-使用-cjpm-构建-推荐/3-2-宏模块-cjpm-toml.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "How can I test at runtime whether a value is of type T?",
+    "relevant": [
+      "language/type_system/4-类型转换/4-4-is-运算符.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "C 的 long 跨平台是否一定对应 Int64？",
+    "relevant": [
+      "language/cffi/overview/2-类型映射/2-1-基本类型.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "一个类的实例变量和静态变量分别怎么定义、通过什么访问？",
+    "relevant": [
+      "language/class/1-类定义/1-3-成员变量.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  },
+  {
+    "query": "直接扩展与接口扩展有哪些差异？",
+    "relevant": [
+      "language/extend/1-扩展概述/1-4-两个类别.md"
+    ],
+    "category": "language",
+    "domain": "language"
+  }
+]

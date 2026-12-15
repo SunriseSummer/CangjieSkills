@@ -5,12 +5,15 @@ import argparse
 import hashlib
 import json
 import os
-from pathlib import Path
 import subprocess
 import sys
+from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
+REFERENCES = ROOT / "docs/data/v3"
+sys.path.insert(0, str(ROOT / "scripts"))
+from maintenance.upgrade import CORPORA
 
 
 def run(*args):
@@ -40,24 +43,21 @@ def compare_predictions(label, reference, current):
 
 
 def retrieval():
-    # Keep the labeled sets disjoint. Never pass the expected paths to the CLI.
+    # Workflow coverage deliberately revisits examples from earlier corpora.
+    # The wording of every question and all other sets of targets stay disjoint.
     seen_queries, seen_targets = set(), set()
-    for dataset, minimum in [
-        ("queries106", (211, 219, 41)),
-        ("holdout106", (110, 113, 27)),
-        ("blind2", (128, 128, 32)),
-        ("fresh106", (48, 65, 17)),
-    ]:
+    for dataset in CORPORA:
         path = ROOT / "scripts/tests/data" / (dataset + ".json")
         rows = json.loads(path.read_text(encoding="utf-8"))
         queries = {r["query"].casefold() for r in rows}
         targets = {p.casefold() for r in rows for p in r["relevant"]}
         if len(queries) != len(rows):
             raise ValueError(f"{dataset} contains duplicate questions")
-        if seen_queries & queries or seen_targets & targets:
+        if seen_queries & queries or (dataset != "workflows106" and seen_targets & targets):
             raise ValueError("overlap between labeled retrieval sets")
         seen_queries.update(queries)
-        seen_targets.update(targets)
+        if dataset != "workflows106":
+            seen_targets.update(targets)
         output = REPORTS / (dataset + "-check.json")
         run(
             "scripts/evaluation/benchmark106.py",
@@ -69,16 +69,26 @@ def retrieval():
             "0",
         )
         current = json.loads(output.read_text(encoding="utf-8"))["variants"]["python_hybrid"]
-        name = "benchmark106.json" if dataset == "queries106" else f"{dataset}-report.json"
-        reference = json.loads((ROOT / "docs/data" / name).read_text(encoding="utf-8"))
+        reference = json.loads((REFERENCES / f"{dataset}.json").read_text(encoding="utf-8"))
         key = path.relative_to(ROOT).as_posix()
         if reference["sha256"][key] != hashlib.sha256(path.read_bytes()).hexdigest():
             raise ValueError(f"{dataset} changed; review annotations and publish a new reference")
         compare_predictions(dataset, reference["variants"]["python_hybrid"], current)
-        scores = current["overall"]
-        values = tuple(scores[k] for k in ("hits_at_1", "hits_at_5", "correct_abstentions"))
-        if any(x < limit for x, limit in zip(values, minimum)):
-            raise ValueError(f"{dataset} retrieval regression: {values} below {minimum}")
+
+
+def paired():
+    for name, file, flags in [
+        ("paired106", "reformulations106", []),
+        ("paired-challenge106", "challenge-rewrites106", ["--challenge"]),
+    ]:
+        run("scripts/evaluation/paired106.py", *flags)
+        reference = json.loads((REFERENCES / f"{name}.json").read_text(encoding="utf-8"))
+        current = json.loads((REPORTS / f"{name}.json").read_text(encoding="utf-8"))
+        key = f"scripts/tests/data/{file}.json"
+        if reference["sha256"][key] != current["sha256"][key]:
+            raise ValueError("review changed reformulations and publish a new reference")
+        for mode, previous in reference["variants"].items():
+            compare_predictions(f"{name}/{mode}", previous, current["variants"][mode])
 
 
 def main():
@@ -86,7 +96,9 @@ def main():
     parser.add_argument(
         "--symbols", action="store_true", help="Also scan every eligible Type.member query"
     )
-    parser.add_argument("--paired", action="store_true", help="Replay independent agent reformulations")
+    parser.add_argument(
+        "--paired", action="store_true", help="Replay fixed development and reserved question pairs"
+    )
     args = parser.parse_args()
     REPORTS.mkdir(exist_ok=True)
     run("build.py", "--check")
@@ -103,14 +115,7 @@ def main():
     if args.symbols:
         run("scripts/evaluation/symbols106.py")
     if args.paired:
-        run("scripts/evaluation/paired106.py")
-        reference = json.loads((ROOT / "docs/data/paired106.json").read_text(encoding="utf-8"))
-        current = json.loads((REPORTS / "paired106.json").read_text(encoding="utf-8"))
-        key = "scripts/tests/data/reformulations106.json"
-        if reference["sha256"][key] != current["sha256"][key]:
-            raise ValueError("review changed reformulations and publish a new reference")
-        for mode, previous in reference["variants"].items():
-            compare_predictions(mode, previous, current["variants"][mode])
+        paired()
     print("Local checks passed. See docs/testing.md for SDK and browser runs.")
 
 

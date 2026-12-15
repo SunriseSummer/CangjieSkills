@@ -27,6 +27,7 @@ from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import edition
 import knowledge
 
 
@@ -468,7 +469,7 @@ def create_single_project(root: Path, source: str, test_id: str) -> None:
         source = f"package {name}\n\n{source}"
     manifest = (
         "[package]\n"
-        'cjc-version = "1.0.6"\n'
+        f'cjc-version = "{edition.CANGJIE}"\n'
         f'name = "{name}"\n'
         'version = "0.1.0"\n'
         'output-type = "executable"\n'
@@ -837,8 +838,8 @@ def main() -> int:
     if execute and any(b.mode in selected_modes - {"syntax"} or is_build_script(b) for b in runnable):
         for tool in ("cjc", "cjpm"):
             version = environment[tool] = tool_version([tool, "-v"])
-            if not re.search(r"(?<![\d.])1\.0\.6(?![\d.])", version):
-                raise SystemExit(f"Expected {tool} 1.0.6, got {version!r}")
+            if not edition.matches_toolchain(version):
+                raise SystemExit(f"Expected {tool} {edition.CANGJIE}, got {version!r}")
 
     def check(block: Block) -> Result:
         if not execute:

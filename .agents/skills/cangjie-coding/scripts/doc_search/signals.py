@@ -6,10 +6,10 @@ import re
 from dataclasses import dataclass
 
 from .constants import QUERY_TERM_ALIASES
-from .query import folded_term_present, operator_term
-from .tokenizer import tokens, words
 from .intent import concept_terms
-
+from .query import folded_term_present, operator_term
+from .semantics import concepts as semantic_terms
+from .tokenizer import tokens, words
 
 # Vocabulary describes tasks, not result IDs. Aliases participate in recall;
 # a hit always displays the real declaration, never an invented alias.
@@ -96,20 +96,24 @@ INTENT_GROUPS = (
     ("格式化输出 补零 对齐", "formattable"),
 )
 EXPANSIONS = {key: value.split() for keys, value in INTENT_GROUPS for key in keys.split()}
-STOP = set("""
+STOP = set(
+    """
 the a an is how why i what which when in into under and or with without by to on of
 using this have use does will can do would you please my own show work cangjie 仓颉 语言 怎么 如何
 怎样 什么 一个 可以 不能 是否 哪些 能否 应该 为什么 自己 现在 知道 需要 有没有
 情况 这里 这个 那个 时候 能够 还是 才能 如果 想要 我想 希望 所有 一下 已经
 两个 哪个 对应 列出 其中 时候 给我 时候 一种 实际 什么 看到 同时 哪里 进行 方法
-""".split())
-GENERIC = set("""
+""".split()
+)
+GENERIC = set(
+    """
 类型 参数 方法 成员 函数 程序 语言 代码 使用 返回 获取 处理 定义 变量 文件 运行 项目
 作用 场景 应用 修改 影响 实现 保存 一样 规则 选项 方式 配置 工具 数据 相关 数值
 分别 适合 控制 时间 推荐 附近 解释 什么 共同 提供 设置 多少 语法 对应 文件 关于 year standard find
 使用方法 发生 生时 看起 起来 发现 感觉 看到 结果
 string sort find read write array get int int64 bool class function method file code
-""".split())
+""".split()
+)
 
 
 def fts_expression(pieces: list[str]) -> str:
@@ -131,35 +135,61 @@ class Plan:
         if not hybrid:
             return cls(raw, [], False)
         pieces = words(query)
-        question = any(not x.isascii() and (len(x) > 4 or any(
-            word in x for word in ("怎么", "如何", "怎样", "为何", "为什么", "能否", "是否")
-        )) for x in pieces)
+        question = any(
+            not x.isascii()
+            and (
+                len(x) > 4
+                or any(word in x for word in ("怎么", "如何", "怎样", "为何", "为什么", "能否", "是否"))
+            )
+            for x in pieces
+        )
         concepts = concept_terms(query)
         question = question or (
             sum(len(x) for x in terms if not x.isascii()) >= 6
-            or bool(re.match(r"^(how|what|when|why|can|does|is|which|show|where|could|should)\b", query, re.I))
-            or len(terms) >= 4 and query.rstrip().endswith("?")
-            or bool(concepts) and (
-                len(terms) >= 5 or any(not x.isascii() for x in pieces)
-                or query.isascii() and any(not x.isascii() for x in concepts)
+            or bool(
+                re.match(
+                    r"^(how|what|when|why|can|does|is|which|show|where|could|should)\b", query, re.I
+                )
+            )
+            or len(terms) >= 4
+            and query.rstrip().endswith("?")
+            or (
+                len(terms) >= 5
+                and query.isascii()
+                and bool(semantic_terms(query))
+                and re.search(r"\b(?:a|the|with|to|all|how|me|using|my|of|in)\b", query, re.I)
+                is not None
+            )
+            or bool(concepts)
+            and (
+                len(terms) >= 5
+                or any(not x.isascii() for x in pieces)
+                or query.isascii()
+                and any(not x.isascii() for x in concepts)
             )
         )
         # Short keyword lists headed by a declaration are subject lookups.
         # Translating their trailing terms must not discard the subject index.
-        if (2 <= len(terms) <= 4 and query.isascii() and not query.rstrip().endswith("?")
-                and terms[0] in {"enum", "class", "struct", "interface", "extend", "func", "macro"}
-                and all(t.isalpha() for t in query.split())):
+        if (
+            2 <= len(terms) <= 4
+            and query.isascii()
+            and not query.rstrip().endswith("?")
+            and terms[0] in {"enum", "class", "struct", "interface", "extend", "func", "macro"}
+            and all(t.isalpha() for t in query.split())
+        ):
             question = False
         if question:
             # Avoid cross-boundary bigrams such as 用线 in “如何使用线程”.
             clean = re.sub(r"怎么|如何|仓颉|使用|怎样|一个|是否|什么|为什么|可以", " ", query)
-            primary = list(dict.fromkeys(
-                x for x in tokens(clean, split_symbols=False) if len(x) >= 2 and x not in STOP
-            ))
+            primary = list(
+                dict.fromkeys(
+                    x for x in tokens(clean, split_symbols=False) if len(x) >= 2 and x not in STOP
+                )
+            )
         else:
-            primary = list(dict.fromkeys(
-                x for term in terms for x in tokens(term, split_symbols=False)
-            ))
+            primary = list(
+                dict.fromkeys(x for term in terms for x in tokens(term, split_symbols=False))
+            )
         if operator := operator_term(query):
             primary = list(dict.fromkeys([*tokens(operator), *primary]))
         hints = []
@@ -169,7 +199,11 @@ class Plan:
         for key, aliases in EXPANSIONS.items():
             if key in query:
                 hints.extend(tokens(" ".join(aliases), split_symbols=False))
-        if "线程" in query and len(primary) <= 3 and not any(x in query for x in ("安全", "锁", "局部")):
+        if (
+            "线程" in query
+            and len(primary) <= 3
+            and not any(x in query for x in ("安全", "锁", "局部"))
+        ):
             hints.append("spawn")
         if "循环" in query and "for" not in primary:
             hints.append("for")
@@ -188,15 +222,19 @@ class Plan:
         return cls(primary or raw, list(dict.fromkeys(hints)), question, tuple(concepts))
 
     def expression(self) -> str:
-        return fts_expression(list(dict.fromkeys(self.primary + self.hints + list(tokens(" ".join(self.concepts))))))
+        return fts_expression(
+            list(dict.fromkeys(self.primary + self.hints + list(tokens(" ".join(self.concepts)))))
+        )
 
     def sufficient(self, matched: set[str], length: int) -> bool:
         """Reject long questions supported only by isolated generic words."""
         if length < 5:
             return bool(matched)
         concrete = {
-            term for term in matched - STOP - GENERIC
-            if not re.search("[的这我你他它为要了会]", term) and not term.startswith(("少", "个", "用", "给", "按"))
+            term
+            for term in matched - STOP - GENERIC
+            if not re.search("[的这我你他它为要了会]", term)
+            and not term.startswith(("少", "个", "用", "给", "按"))
         }
         return len(concrete) >= 2 and len(matched) >= max(2, min(4, length // 6))
 

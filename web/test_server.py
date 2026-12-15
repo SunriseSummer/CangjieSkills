@@ -52,6 +52,16 @@ class WebTest(unittest.TestCase):
                 return res.status
             return json.loads(content) if res.headers.get_content_type() == "application/json" else content
 
+    def test_reference_summary_and_live_copy(self):
+        data = self.request("/api/quality")
+        scores = data["overall"]
+        self.assertEqual(scores["positive"] + scores["negative"], 1122)
+        self.assertEqual(len(data["cases"]), scores["positive"] - scores["hits_at_1"]
+                         + scores["negative"] - scores["correct_abstentions"])
+        self.assertTrue(data["cases"][0]["targets"])
+        self.assertNotIn(str(self.path.parent), json.dumps(data))
+        self.assertIsInstance(data["matches"],bool)
+
     def test_static_and_local_origin(self):
         for path in server.ASSETS:
             self.assertTrue(self.request(path))
@@ -210,7 +220,7 @@ class WebTest(unittest.TestCase):
         changed = dict(doc, summary=doc["summary"] + " 核对标记", reason="试查")
         rev = self.request("/api/update", body=changed)["revision"]
         try:
-            for strategy in ("hybrid", "baseline"):
+            for strategy in ("hybrid", "rules", "baseline"):
                 results = self.request("/api/search", body={"query": "ArrayList.add", "domain": "std",
                                                            "strategy": strategy})
                 self.assertLessEqual(len(results), 5)

@@ -1,0 +1,634 @@
+[
+  {
+    "query": "做一个能被 for-in 消费的自定义序列，演示从创建迭代器到耗尽。",
+    "relevant": [
+      "examples/abstractions/custom-iterator.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "不改现有的类型定义，能否从外面加一个可以用点号调用的新方法？",
+    "relevant": [
+      "examples/abstractions/direct-extension.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "给泛型函数规定元素必须同时实现两个协议，想看完整的调用。",
+    "relevant": [
+      "examples/abstractions/generic-constraint.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "同一泛型容器上的方法，有的只供某个具体类型用，有的所有实例都有，怎样实现？",
+    "relevant": [
+      "examples/abstractions/generic-extension.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "My class already implements all the methods. Show how to declare the conformance outside it.",
+    "relevant": [
+      "examples/abstractions/interface-extension.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "需要通过共同的接口调用两个不同实现，用最小程序说明动态分派。",
+    "relevant": [
+      "examples/abstractions/interface-polymorphism.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "二进制协议里的数字是网络序，怎样读出一个 64 位有符号值并处理截断？",
+    "relevant": [
+      "examples/binary/big-endian.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "写二进制帧头，哪种情况能直接写字节常量，哪种要强转？",
+    "relevant": [
+      "examples/binary/byte-literal-conversion.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "把不同来源的几段字节拼到一个可写入的缓冲区再读回来。",
+    "relevant": [
+      "examples/binary/bytebuffer.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "给一个 C 函数读写仓颉数组的可编译工程。",
+    "relevant": [
+      "examples/cffi/native-array.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "在回调里调用外部 C 函数，怎样把不安全操作限制在最小范围？",
+    "relevant": [
+      "examples/cffi/unsafe-lambda.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "Show a CLI parser handling both repeated flags and positional files.",
+    "relevant": [
+      "examples/cli-process/argopt-options.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "我想让命令行工具失败时返回非零退出码，怎样从外面验证？",
+    "relevant": [
+      "examples/cli-process/cli-exit-status.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "仓颉程序怎么逐一打印传入的命令行实参？",
+    "relevant": [
+      "examples/cli-process/command-line-arguments.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "运行另一个可执行文件，拿到它写到标准输出的内容。",
+    "relevant": [
+      "examples/cli-process/process-output.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "把格式化和静态检查串成一条本机质量检查流程。",
+    "relevant": [
+      "examples/code-quality/format-lint-gate.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "文章已经拆成单词，怎样统计每个单词分别出现了多少次？",
+    "relevant": [
+      "examples/collections/hashmap-counting.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "从字典中读取可能不存在的键，演示安全兜底。",
+    "relevant": [
+      "examples/collections/hashmap-safe-get.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "Can I iterate over a map and unpack both parts of each entry?",
+    "relevant": [
+      "examples/collections/hashmap-tuple-iteration.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "多字段比较器，先按分数再按姓名排列，有能运行的例子吗？",
+    "relevant": [
+      "examples/collections/sort-by-comparator.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "把记录按计算出的键排序，键相同时保持输入顺序。",
+    "relevant": [
+      "examples/collections/sort-by-key.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "字节内容用 Deflate 压缩再解压，验证还原前后相等。",
+    "relevant": [
+      "examples/compression/zlib-roundtrip.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "多个并发任务对同一个整数做原子自增，最后如何检查总数？",
+    "relevant": [
+      "examples/concurrency/atomic-counter.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "我想写一个有容量上限、支持关闭的生产者消费者通道。",
+    "relevant": [
+      "examples/concurrency/bounded-channel-lifecycle.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "并行统计每个键各自出现的次数，映射和计数器都要线程安全。",
+    "relevant": [
+      "examples/concurrency/concurrent-key-counter.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "并发写入同名键，怎么让只有一次插入成功？",
+    "relevant": [
+      "examples/concurrency/concurrent-map-insert.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "Launch work in the background and read its result once it completes.",
+    "relevant": [
+      "examples/concurrency/spawn-future.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "需要从 synchronized 块中带出一个计算结果。",
+    "relevant": [
+      "examples/concurrency/synchronized-value.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "让枚举支持相等判断，想对照派生方案与手写比较。",
+    "relevant": [
+      "examples/data-model/enum-equatable.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "如何用递归枚举表示嵌套的算术表达式并对它求值？",
+    "relevant": [
+      "examples/data-model/recursive-enum.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "演示修改 struct 的副本之后为什么原变量没变。",
+    "relevant": [
+      "examples/data-model/struct-mut.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "给一段二进制数据计算信息摘要并输出。",
+    "relevant": [
+      "examples/digests/digest-array.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "不想把大文件一次全放入内存，能否分块更新 SHA-256？",
+    "relevant": [
+      "examples/digests/sha256.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "二进制数据编码为 Base64 文本后要能无损解码。",
+    "relevant": [
+      "examples/encoding/base64.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "自定义一种业务异常，演示如何抛出、捕获并报告。",
+    "relevant": [
+      "examples/failure/custom-exception.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "一个分支返回正常值，另一个分支直接 throw，展示 Nothing 在类型推断里的作用。",
+    "relevant": [
+      "examples/failure/nothing-branch.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "访问多层可空对象时如何沿链路遇到 None 就停止？",
+    "relevant": [
+      "examples/failure/option-navigation.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "资源使用过程中抛出异常也必须执行关闭动作，怎么写？",
+    "relevant": [
+      "examples/failure/try-resource.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "读取本地文件并把其中的 UTF-8 字节还原为字符串。",
+    "relevant": [
+      "examples/files/file-read.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "如何将一段中文文本写到磁盘文件？",
+    "relevant": [
+      "examples/files/file-write.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "Walk all subdirectories and list only ordinary files.",
+    "relevant": [
+      "examples/files/recursive-directory-walk.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "要返回一个记住上次调用次数的闭包，怎样保留可变状态？",
+    "relevant": [
+      "examples/functions/closure-state.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "给个带多个可选具名实参的函数，展示省略和覆盖两种调用。",
+    "relevant": [
+      "examples/functions/default-parameters.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "自己实现容器类的方括号取值和赋值。",
+    "relevant": [
+      "examples/functions/index-operator.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "返回一个嵌套函数，它引用外层不可变配置。",
+    "relevant": [
+      "examples/functions/nested-function.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "外部 JSON 里是一组对象，怎样逐项还原并处理反序列化失败？",
+    "relevant": [
+      "examples/json/array-workaround.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "按数字下标访问 JsonArray 中的所有项目。",
+    "relevant": [
+      "examples/json/json-array-iteration.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "解析 JSON 时要求某个字段一定存在且类型正确。",
+    "relevant": [
+      "examples/json/json-kind-validation.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "有严格和宽松两类 JSON 输入，如何辨认支持的语法？",
+    "relevant": [
+      "examples/json/json-parse.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "Give me a round trip of nested objects through JSON text.",
+    "relevant": [
+      "examples/json/json-roundtrip.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "我要给自己的模型实现 Serializable，来回转换一次。",
+    "relevant": [
+      "examples/json/serializable.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "流式 JSON 读写如何同时处理对象、数组和可选值？",
+    "relevant": [
+      "examples/json/streaming-json-record.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "想把上下文属性和消息一起写进结构化 JSON 日志。",
+    "relevant": [
+      "examples/logging/global-logger.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "用 Visitor 统计语法树里所有函数调用表达式。",
+    "relevant": [
+      "examples/macros/ast-call-visitor.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "自动给声明补一个字符串表示方法，宏怎么写？",
+    "relevant": [
+      "examples/macros/auto-to-string.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "请给一个独立宏包和调用它的主程序，连同构建步骤。",
+    "relevant": [
+      "examples/macros/macro-package.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "宏一次吐出好几条语句时怎样避免生成的源码语法错误？",
+    "relevant": [
+      "examples/macros/multi-statement-codegen.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "演示通过 HTTP 传输经 Deflate 压缩过的 JSON。",
+    "relevant": [
+      "examples/network/compressed-json-http-roundtrip.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "搭个回环地址上的 HTTP 服务，客户端发送请求并取回 JSON。",
+    "relevant": [
+      "examples/network/http-local-roundtrip.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "演示怎样组装一个 HTTP 请求对象。",
+    "relevant": [
+      "examples/network/http-request.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "想校验输入 URL 后拆出它的各个部分。",
+    "relevant": [
+      "examples/network/url-parse.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "Show a local WebSocket client and server exchanging a message then closing.",
+    "relevant": [
+      "examples/network/websocket-local-roundtrip.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "三角函数需要弧度输入，怎么跟角度互相转换？",
+    "relevant": [
+      "examples/numeric/angle-conversion.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "大整数转进更小的整数类型前，如何先避免超出取值范围？",
+    "relevant": [
+      "examples/numeric/checked-narrowing.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "商品价格是小数字符串，怎样精确换算成分？",
+    "relevant": [
+      "examples/numeric/exact-decimal-value.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "从空目录开始构建一个最小可运行的 cjpm 工程。",
+    "relevant": [
+      "examples/project-build/cjpm-minimal.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "演示单元测试文件怎么组织并运行单测。",
+    "relevant": [
+      "examples/project-build/unit-test.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "同一个随机种子要反复生成一致的区间随机序列。",
+    "relevant": [
+      "examples/random/seeded-range.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "运行时通过反射按字段名称找到它并检查注解。",
+    "relevant": [
+      "examples/reflection/field-annotation.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "有没有 RSA-OAEP 加密后再签名的完整样例？",
+    "relevant": [
+      "examples/security/rsa-signed-envelope.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "HTTPS 客户端如何指定自己的 CA 作为信任根？",
+    "relevant": [
+      "examples/security/tls-custom-ca.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "希望能重复运行同一组 X.509 证书验证测试。",
+    "relevant": [
+      "examples/security/x509-verify-option.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "把输入文本按指定进制转换成整数。",
+    "relevant": [
+      "examples/text/int64-parse.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "命令行表格里的数字怎样固定列宽对齐？",
+    "relevant": [
+      "examples/text/numeric-format-table.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "找出 Unicode 字符串里所有正则匹配并读出每组捕获内容。",
+    "relevant": [
+      "examples/text/regex-find-all.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "怎样枚举文本里的 Unicode 字符并查看对应码点？",
+    "relevant": [
+      "examples/text/rune-code-point.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "我只想把字符串切成至多三段，最后一段保留剩下的内容。",
+    "relevant": [
+      "examples/text/split-limit.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "Parse a calendar date using a custom format pattern.",
+    "relevant": [
+      "examples/time/datetime-parse.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  },
+  {
+    "query": "想测量一段操作耗时，不希望受系统时钟调整影响。",
+    "relevant": [
+      "examples/time/monotime-elapsed.md"
+    ],
+    "domain": "examples",
+    "category": "workflow"
+  }
+]

@@ -5,15 +5,23 @@ from __future__ import annotations
 import re
 
 from .backend import current_backend
-from .context import Context
-from .intent import unsupported_request, supports_packages, corrections, APPLICATION, NUMBER
-from .tokenizer import tokens
 from .catalog import normalized_selector
 from .content import normalized_search_record
+from .context import Context
+from .intent import (
+    NUMBER,
+    corrections,
+    supports_packages,
+    unsupported_request,
+)
 from .models import Hit
 from .query import domain_match, folded_term_present, operator_term
+from .rerank import rerank
+from .semantics import concepts
+from .signals import Plan, field_evidence, fts_expression
+from .support import admit, qualified_member
 from .symbols import exact_declarations, reference
-from .signals import Plan, field_evidence, STOP, GENERIC, fts_expression
+from .tokenizer import tokens
 
 
 def recall(query, terms, args, domains, kinds):
@@ -47,6 +55,14 @@ def recall(query, terms, args, domains, kinds):
             expanded = fts_expression(list(tokens(" ".join(plan.concepts))))
             if expanded:
                 extra.append("{title symbols} : (" + expanded + ")")
+        if plan.question:
+            aliases = concepts(query)
+            if aliases:
+                extra.append(
+                    "{title symbols summary} : ("
+                    + fts_expression(list(tokens(" ".join(aliases))))
+                    + ")"
+                )
         if extra:
             for record, score in backend.candidates(
                 " OR ".join(dict.fromkeys(extra)), domains, kinds, weighted=True, limit=48
@@ -100,18 +116,6 @@ def evidence(hit, fields, bm25):
     hit.evidence = (signal, *spelling, *field_evidence(hit.matched_terms, fields)[:12])
 
 
-def qualified_member(query, record):
-    """An explicit Type.member inside a longer request anchors its API leaf."""
-    if record["kind"] not in {"api-member", "api-member-index"}:
-        return False
-    owner = record["id"].rsplit(".", 1)[0].split(".")[-1].casefold()
-    member = record["title"].rsplit(".", 1)[-1].casefold()
-    return any(
-        left.casefold() == owner and right.casefold() == member
-        for left, right in re.findall(r"([A-Z][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)", query)
-    )
-
-
 def lexical_hits(records, scores, plan, terms, args):
     hits = []
     for record in records:
@@ -133,6 +137,9 @@ def question_hits(records, scores, plan, query, terms, args, matches):
     anchors = [x for x in plan.primary if x.isascii()]
     operator = operator_term(query)
     context = Context.parse(query)
+    aliases = concepts(query)
+    domains = set(args.domain)
+    ref = reference(query)
     for record in records:
         fields, blob = fields_for(record)
         if args.all_terms and not all(folded_term_present(blob, x) for x in terms):
@@ -140,18 +147,22 @@ def question_hits(records, scores, plan, query, terms, args, matches):
         present = tuple(x for x in plan.primary if folded_term_present(blob, x))
         label = fields["title"] + " " + fields["id"]
         concept_matches = [
-            x for x in plan.concepts if x in label
-            and (not x.isascii() or folded_term_present(label, x)
-                 or (not NUMBER.fullmatch(x) and fields["id"].rsplit(".", 1)[-1].endswith(x)))
+            x
+            for x in plan.concepts
+            if x in label
+            and (
+                not x.isascii()
+                or folded_term_present(label, x)
+                or (not NUMBER.fullmatch(x) and fields["id"].rsplit(".", 1)[-1].endswith(x))
+            )
         ]
-        if not present and not concept_matches:
+        similar = [s for s in aliases if folded_term_present(label, s)]
+        if not present and not concept_matches and not similar:
             continue
         rank = scores[record["id"]]
         score = rank * 20 + 525 * len(concept_matches)
         score += context.score(query, record, fields, present)
-        if any(
-            x in fields["id"].split(".")[:-1] for x in concept_matches if x.isascii()
-        ):
+        if any(x in fields["id"].split(".")[:-1] for x in concept_matches if x.isascii()):
             score += 120
         if any(x == fields["id"].split(".")[-1].removeprefix("prop-") for x in concept_matches):
             score += 320
@@ -179,7 +190,12 @@ def question_hits(records, scores, plan, query, terms, args, matches):
             score += 480
         if anchors and any(x in fields["id"].split(".") for x in anchors):
             score += 110
-        if len(anchors) == 1 and anchors[0] in fields["id"].split(".") and len(present) >= 2 and anchors[0] not in {"for", "if"}:
+        if (
+            len(anchors) == 1
+            and anchors[0] in fields["id"].split(".")
+            and len(present) >= 2
+            and anchors[0] not in {"for", "if"}
+        ):
             score += 245
         if record.get("domain") == "tools" and any(x.startswith("cj") for x in anchors):
             score += 225
@@ -198,54 +214,32 @@ def question_hits(records, scores, plan, query, terms, args, matches):
         if record["kind"] == "api-member" and len(anchors) >= 2:
             if all(folded_term_present(label, x) for x in anchors[:2]):
                 score += 200
+        if similar:
+            score += min(500, 120 * len(similar))
+            if domains == {"examples"} and record["kind"] == "example-leaf":
+                score += 300 * sum(len(w) >= 3 and w in fields["title"] for w in similar)
+        if record["kind"] == "guide-leaf" and record["id"].split(".")[0] in domains:
+            score += 170
+            if (
+                ref
+                and ref.owner
+                and (
+                    ref.owner.lower() in record["id"].split(".")
+                    or ref.owner.lower() in fields["content"]
+                )
+                and ref.name.lower() in label
+            ):
+                score += 850
         hit = Hit(round(score), record, present, approximate=quality in (1, 2))
         if getattr(args, "explain", False):
             evidence(hit, fields, rank)
             hit.evidence += tuple(f"concept={term}" for term in concept_matches)
+            hit.evidence += tuple(f"related={term}" for term in similar)
         hits.append(hit)
     hits.sort(key=lambda hit: (-hit.score, hit.record["path"]))
     if not hits:
         return []
-    top = hits[0]
-    if matches.get(top.record["id"]):
-        return hits
-    if any(
-        clue in (top.record["id"] + " " + top.record["title"]).casefold()
-        for clue in plan.concepts
-    ):
-        return hits
-    if qualified_member(query, top.record):
-        return hits
-    anchors = {x for x in anchors if x not in STOP | GENERIC}
-    if len(anchors) >= 2 and not APPLICATION.search(query) and not anchors.intersection(top.matched_terms):
-        return []
-    if not any(plan.sufficient(set(hit.matched_terms), len(plan.primary)) for hit in hits[:3]):
-        if len(plan.primary) > 10 and len(top.matched_terms) < 2 and not operator and not anchors:
-            return []
-        # A known type plus a matching intent alias (e.g. 线程 + ThreadLocal)
-        # can be more specific than several accidental prose bigrams.
-        name = top.record["id"].lower()
-        has_alias = any(hint in name or hint in top.record["summary"].casefold() for hint in plan.hints)
-        if not ((has_alias or operator) and (
-            top.record["kind"] in {"guide-topic", "guide-leaf", "guide-index", "api-type", "example-leaf"}
-            or any(x.isascii() and x in name for x in top.matched_terms)
-        )):
-            return []
-    return hits
-
-
-def supported(terms, hits, query):
-    """Avoid suggesting arbitrary matches from other ecosystems or broad prose."""
-    if re.fullmatch(r"[A-Za-z_]\w*(?:\.[A-Za-z_]\w*)+(?:\(\))?", query, re.ASCII):
-        # A receiver by itself cannot attest to a method that does not exist.
-        return any(set(terms).issubset(hit.matched_terms) for hit in hits)
-    if len(terms) < 4 or not hits:
-        return True
-    usable = {x for x in terms if len(x) > 1 and x not in STOP | {"for", "if", "and", "or"}}
-    if len(usable) <= 2:
-        return True
-    return any(
-        len(usable.intersection(hit.matched_terms)) >= max(2, (len(usable) + 2) // 3)
-        and bool(usable.intersection(hit.matched_terms) - GENERIC)
-        for hit in hits[:5]
-    )
+    ordered = admit(hits, query, plan, matches, anchors, operator, aliases)
+    if getattr(args, "strategy", "hybrid") == "rules":
+        return ordered
+    return rerank(query, plan, args, ordered)

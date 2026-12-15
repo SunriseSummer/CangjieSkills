@@ -2,13 +2,13 @@
 
 让 Agent 在写仓颉代码前查到可用的声明，遇到参数、异常和边界问题时读到原文依据，再用目标工具链验证。适用于 **仓颉 1.0.6 cjnative 与 stdx 1.0.6.1**。
 
-[安装与查询](#安装与查询) · [维护台](#维护台) · [验证报告](docs/verification-1.0.6.md) · [测试指南](docs/testing.md) · [勘误与升级](docs/maintenance.md) · [内部设计](docs/architecture.md)
+[安装与查询](#安装与查询) · [维护台](#维护台) · [检索评测](docs/retrieval-v3.md) · [SDK 验证报告](docs/verification-1.0.6.md) · [测试指南](docs/testing.md) · [勘误与升级](docs/maintenance.md) · [内部设计](docs/architecture.md)
 
 ![仓颉知识库维护台，查看用 HashMap 统计词频的代码与测试](docs/workbench.png)
 
 ## 安装与查询
 
-检索和编辑在本地运行，使用 Python 3.11+ 和支持 FTS5、JSON 函数的 SQLite。无需安装模型或启动服务。编译仓颉项目另需 [1.0.6 SDK](https://cangjie-lang.cn/download/1.0.6)。
+检索和编辑在本地运行，使用 Python 3.11+ 和支持 FTS5、JSON 函数的 SQLite。随包提供离线排序模型，无需安装机器学习框架或启动服务。编译仓颉项目另需 [1.0.6 SDK](https://cangjie-lang.cn/download/1.0.6)。
 
 ```sh
 git clone --single-branch --branch cangjie-1.0.6 https://github.com/SunriseSummer/CangjieSkills.git
@@ -42,14 +42,26 @@ python web/server.py
 
 升级前先[比较两版官方资料](docs/source-delta.md)，定位变更的声明及引用它们的条目。多人修订与新版本合入可用[三份数据库对照](docs/maintenance.md#多人勘误与版本迁移)，只将复核后的修改写入新副本。
 
+## 交给 Agent 维护
+
+日常使用只需安装 Skill。若要升级，在此仓库中直接告诉 Agent 目标版本，例如“把项目适配到仓颉 X.Y.Z”。[仓库维护规则](AGENTS.md)和[升级流程](docs/agent-maintenance.md)负责指引 Agent 核对官方资料、生成影响清单、迁移勘误、验证 SDK 与浏览器、打包和核验交付。维护台的“Agent 试查 → 检索报告”可查看待改进问题、跳转到目标条目或按当前知识库重查。
+
+```sh
+python maintain.py doctor
+python maintain.py check
+python maintain.py triage --reference
+```
+
+上述命令用于在仓库内检查维护环境、执行回归、查看已发布的检索缺口。发布验收另需目标工具链、官方资料快照和浏览器。
+
 ## 验证与已知边界
 
 本版共 7,624 个节点，覆盖语言、53 个 API 包、工具链及 79 个应用示例。基于既有编辑成果，重新提取了官方声明和部分规则，保留原始来源、锚点与内容指纹。详见[来源与署名](NOTICE.md)。
 
 - **契约与示例**　619 项主测试通过。415 个语法片段均有工具链检查，其中 114 个还验证执行结果。6,657 条成员声明中，6,653 条通过编译验证，4 条保留隔离标记并核对预期诊断。
 - **知识覆盖**　按知识 ID 去重，6,488 个叶节点中有 6,410 个关联实际 SDK 测试。尚有 74 个指南条目和 4 个隔离成员缺少正向实测。关联测试仅覆盖对应断言。
-- **检索效果**　4,166 个可提取的 `Type.member` 均首位命中。最新一批独立合成题中，直接查询前五命中 65/80，按 Skill 指引独立改写后为 73/80，两者均正确拒答 17/20。改写由 Agent 完成，未在运行时引入模型。
-- **适用范围**　实测平台为 Linux x86‑64。详见[验证报告](docs/verification-1.0.6.md)、[逐条缺口](docs/data/verification106.json)和[成员检查边界](tests/api_calls/coverage.md)。
+- **检索效果**　[1,122 道合成查询](docs/retrieval-v3.md)中，942 道正例有 877 道首位命中、920 道进入前五，180 道负例全部正确留空。总分包含训练题。单看未用于训练的 106 道预留正例，直接查询有 85 道进入前五，原问与改写交替取五条时为 95 道。另有 8,285 道根据库内声明、原句和标题生成的检查，单独计分。
+- **适用范围**　实测平台为 Linux x86‑64。详见[检索评测](docs/retrieval-v3.md) · [SDK 验证报告](docs/verification-1.0.6.md)、[逐条缺口](docs/data/verification106.json)和[成员检查边界](tests/api_calls/coverage.md)。
 
 ```sh
 python verify.py

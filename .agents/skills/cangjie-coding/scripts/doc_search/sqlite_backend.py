@@ -10,7 +10,7 @@ from pathlib import Path
 
 from .models import Page
 
-_COLUMNS = (
+METADATA_COLUMNS = (
     "id,kind,level,parent_id,path,title,summary,domain,package,"
     "signature,signatures,source,revision,availability"
 )
@@ -49,8 +49,15 @@ class SQLiteBackend:
         if self._connection is not None:
             self._connection.close()
             self._connection = None
-            from .content import normalized_search_fields, normalized_search_record, searchable_page_content
+            from .content import (
+                normalized_search_fields,
+                normalized_search_record,
+                searchable_page_content,
+            )
+            from .scoped import headings, members
 
+            headings.cache_clear()
+            members.cache_clear()
             normalized_search_fields.cache_clear()
             normalized_search_record.cache_clear()
             searchable_page_content.cache_clear()
@@ -61,14 +68,17 @@ class SQLiteBackend:
     def load_records(self) -> list[dict]:
         return [
             as_record(row)
-            for row in self.connection().execute(f"SELECT {_COLUMNS} FROM documents ORDER BY rowid")
+            for row in self.connection().execute(
+                f"SELECT {METADATA_COLUMNS} FROM documents ORDER BY rowid"
+            )
         ]
 
     def children(self, parent_id: str) -> list[dict]:
         return [
             as_record(row)
             for row in self.connection().execute(
-                f"SELECT {_COLUMNS} FROM documents WHERE parent_id=? ORDER BY rowid", (parent_id,)
+                f"SELECT {METADATA_COLUMNS} FROM documents WHERE parent_id=? ORDER BY rowid",
+                (parent_id,),
             )
         ]
 
@@ -76,14 +86,19 @@ class SQLiteBackend:
         return [
             as_record(row)
             for row in self.connection().execute(
-                f"SELECT {_COLUMNS} FROM documents WHERE id=? OR path=? ORDER BY rowid",
+                f"SELECT {METADATA_COLUMNS} FROM documents WHERE id=? OR path=? ORDER BY rowid",
                 (selector, selector),
             )
         ]
 
     def candidates(
-        self, expression: str, domains: set[str], kinds: set[str],
-        *, weighted: bool, limit: int,
+        self,
+        expression: str,
+        domains: set[str],
+        kinds: set[str],
+        *,
+        weighted: bool,
+        limit: int,
     ) -> list[tuple[dict, float]]:
         """Rank only rowids before materializing candidate metadata."""
         params: list = [expression]
@@ -108,7 +123,7 @@ class SQLiteBackend:
                 FROM search {join} WHERE search MATCH ? {where}
                 ORDER BY cost, doc LIMIT ?
             )
-            SELECT {_COLUMNS}, cost FROM candidates
+            SELECT {METADATA_COLUMNS}, cost FROM candidates
             JOIN documents ON documents.rowid=candidates.doc
             ORDER BY cost, doc
         """
@@ -129,14 +144,14 @@ class SQLiteBackend:
 
     @lru_cache(maxsize=512)
     def load_page_content(self, relative_path: str) -> str:
-        row = self.connection().execute(
-            "SELECT body FROM documents WHERE path=?", (relative_path,)
-        ).fetchone()
+        row = (
+            self.connection()
+            .execute("SELECT body FROM documents WHERE path=?", (relative_path,))
+            .fetchone()
+        )
         return "" if row is None else row[0]
 
-    def load_pages(
-        self, selected: list[tuple[dict, int]], include_content: bool = True
-    ) -> list[Page]:
+    def load_pages(self, selected: list[tuple[dict, int]], include_content: bool = True) -> list[Page]:
         ids = [str(record["id"]) for record, _ in selected]
         stored: dict[str, tuple[int, str | None]] = {}
         for start in range(0, len(ids), 500):

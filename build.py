@@ -19,7 +19,7 @@ from knowledge import DEFAULT_DB, SKILL
 
 def publish(check):
     files = {ROOT/'SKILL': SKILL/'SKILL.md', ROOT/'NOTICE.md': SKILL/'NOTICE.md'}
-    for p in [SCRIPTS/'search_docs.py', SCRIPTS/'setup_stdx.py', SCRIPTS/'knowledge.py',
+    for p in [SCRIPTS/'search_docs.py', SCRIPTS/'setup_stdx.py', SCRIPTS/'knowledge.py', SCRIPTS/'edition.py',
               *sorted(SCRIPTS.glob('doc_search/*.py')), *sorted(SCRIPTS.glob('stdx_setup/*.py'))]:
         files[p] = SKILL/p.relative_to(ROOT)
     unexpected = set((SKILL/'scripts').rglob('*.py'))-set(files.values())

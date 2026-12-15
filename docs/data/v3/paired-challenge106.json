@@ -1,0 +1,4696 @@
+{
+  "sha256": {
+    "scripts/tests/data/challenge106.json": "7578bb695650b7c3bb69a81d3da2a03d80975c113f54de52f63b4cbff97a4e88",
+    "scripts/tests/data/challenge-rewrites106.json": "b8f1967199f8ff6691000109b1af6daf221976c179ce596abff39971f8a33c92",
+    ".agents/skills/cangjie-coding/references/knowledge.sqlite3": "8f06367043d12daa10d0d438da1eed657f8201777a33318502f0422408e32742",
+    ".agents/skills/cangjie-coding/SKILL.md": "ded6aacd46a5aceff9781931477dee0d539a2cb68b002ca5616e70c0b9d1dbcf",
+    "scripts/evaluation/paired106.py": "a895cecd88e0cde47349c68d80432790c34dbe789c351ccf62a861edd0a8d377",
+    "scripts/evaluation/benchmark106.py": "c5b1af124069511ccf75fb4b288ec4152804c610bf939f01e17bf9f2a40b67d5",
+    ".agents/skills/cangjie-coding/scripts/doc_search/__init__.py": "8a8337a609ca4ef7c8cabaa9b10ce48e6b34de8f002a07ae302068f811610a46",
+    ".agents/skills/cangjie-coding/scripts/doc_search/backend.py": "76acab68bd6b1f189b6a30005784fe1a691f189720deb0ca22d69faf3826338c",
+    ".agents/skills/cangjie-coding/scripts/doc_search/catalog.py": "6342c022a2acd45aca2c2a887d6751ba34d3aab159efd2b69a8c642213cbae1c",
+    ".agents/skills/cangjie-coding/scripts/doc_search/cli.py": "9049f995bbb10a48019e4bf2be987700f1a7e95f8a896448ba0dd95c74c48726",
+    ".agents/skills/cangjie-coding/scripts/doc_search/constants.py": "93877b5134697979071ab2b144f8445aadb0d079137bef28914468c12c39203a",
+    ".agents/skills/cangjie-coding/scripts/doc_search/content.py": "5223f9170ab6e9227a0b3c1dd65ea2240fecc4e1009abd1ddfb9c4eaaabcf75a",
+    ".agents/skills/cangjie-coding/scripts/doc_search/context.py": "d5e345d66a0c92ec87d4d46faa628a330ff111822a641a679d595d57c9c03b5a",
+    ".agents/skills/cangjie-coding/scripts/doc_search/expansion.py": "8725ac61c6d418b6d306be71e54eac8717d6b3b96d15fc97fb6b634860aa598d",
+    ".agents/skills/cangjie-coding/scripts/doc_search/hybrid.py": "2d6bcaefb8c7c341e5f7357c93ea20bc28c13eb526ca87428b5c5702bf42c622",
+    ".agents/skills/cangjie-coding/scripts/doc_search/intent.py": "bba39e190fd9d997586be4f7ca6b757b90bcbde9c2dcbccf434333aebd3e3b31",
+    ".agents/skills/cangjie-coding/scripts/doc_search/models.py": "de298d60c64296efc44a0ad819c3831a4bad691719f0366d4c6b21e9b33121c3",
+    ".agents/skills/cangjie-coding/scripts/doc_search/output.py": "0e8d32b569a1a4fb9f1072a9e61a3c0ec6feb07a1b1771d2f138f0b848a786de",
+    ".agents/skills/cangjie-coding/scripts/doc_search/query.py": "f458d441920f964a6d118d4f37af128d59c419dd192a320b1019ad3742fea5c2",
+    ".agents/skills/cangjie-coding/scripts/doc_search/rank_model.py": "9a750054e4d6c7036e67b83c5e15ff6901b485caed6432d2899a9bd7f4891050",
+    ".agents/skills/cangjie-coding/scripts/doc_search/ranking.py": "543b77c052ff0ae3a54f1cb2840dc12ed633ae687d60e4ae85664d82899c9c8d",
+    ".agents/skills/cangjie-coding/scripts/doc_search/rerank.py": "3513e26053d7e64ebe876671fff91b631bf212ab5108dc88ff6f2630a2c30355",
+    ".agents/skills/cangjie-coding/scripts/doc_search/resolve.py": "866012e8a7ba74abdc382ea61fcf0e49ee2e687f71f4d7a025e5679c9a022e40",
+    ".agents/skills/cangjie-coding/scripts/doc_search/scoped.py": "2ce73a5267cfa7697d1b2d5dd459cf52f2d1f259161ad9b406c0266616df145c",
+    ".agents/skills/cangjie-coding/scripts/doc_search/semantics.py": "9052911803141b404addb6fa5fb984f0ef5901f835d6d3903acebef56a9b16a1",
+    ".agents/skills/cangjie-coding/scripts/doc_search/signals.py": "2b3d214d53c1efd82e0d1858af7c75cb8abb25f02b6b00ea3c1087640d0abc18",
+    ".agents/skills/cangjie-coding/scripts/doc_search/sqlite_backend.py": "e04204c222599dc4aab364896ae342c35ca1b4fb509d2e7095fa0e650dfa9bb6",
+    ".agents/skills/cangjie-coding/scripts/doc_search/support.py": "3b239983f3b155a9b98df3feeff54ae3a8662dfd8aed4621aab4ef51354553d8",
+    ".agents/skills/cangjie-coding/scripts/doc_search/symbols.py": "fc9e861a8b7863a0c5f9a17766f8b7e06a4d0b2fffa338fe6b18131803432eb1",
+    ".agents/skills/cangjie-coding/scripts/doc_search/tokenizer.py": "c8ed246816cd0fb3972ff880bd17c38dea42ad4f70a053d275b456ca6a4f8756",
+    ".agents/skills/cangjie-coding/scripts/edition.py": "aa17f27cee05599a7ba08d1144664a35329f89229abe68b8ddac5c44971165cb",
+    ".agents/skills/cangjie-coding/scripts/knowledge.py": "afc3b4b62bba4d5de2ec0d107a9daebbd50a00332d0780ffd31d29bc8c3d45e1",
+    ".agents/skills/cangjie-coding/scripts/search_docs.py": "91f8c7c3c5042fb83e21955a7e2b86d0b0464157c055bd8382ac85bcbbbfe174",
+    ".agents/skills/cangjie-coding/scripts/setup_stdx.py": "564e92d211f649b83927f04e57eb034710af0c66b3906774f86bc654a730818a",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/__init__.py": "bcfed33283634368a4460fc3880ab383f0dc923ea819258aa647db0d4df2d81e",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/archive.py": "f2e0db7dec0ee7399c4588e4552d6b60f3703ac7083a3567654dde161657624f",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/cli.py": "021f943978a52207fcffc374f4d22d64f12491f6d565c3afb4d833e7f440d071",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/errors.py": "4b25330056dcb0df0849e718e2c10a27017e48ae063d6f86598a18ce934f81c0",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/manifest.py": "8a3df682358c708fd129e329d766f0bd3b910aa7fbc831fa7af6be02327dc17a",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/models.py": "2d34cf653755b19f12be3cd04559373015a9feeca8f97b59382c26874c522c3b",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/policy.py": "c5bb1d27dfa9be92256cc22bf2c863247a20da31f47206c6277c815adc7b1c54",
+    ".agents/skills/cangjie-coding/scripts/stdx_setup/system.py": "2765e6b70358cee6be64a6b5d8900a51d73565b0f5da86c9cc1288f0c86784b2"
+  },
+  "top_k": 5,
+  "variants": {
+    "original": {
+      "overall": {
+        "positive": 106,
+        "hits_at_1": 63,
+        "hits_at_5": 85,
+        "hit_at_1": 0.59434,
+        "hit_at_5": 0.801887,
+        "mrr_at_5": 0.666195,
+        "negative": 20,
+        "correct_abstentions": 20,
+        "abstention_accuracy": 1.0
+      },
+      "by_domain": {
+        "language": {
+          "positive": 69,
+          "hits_at_1": 35,
+          "hits_at_5": 53,
+          "hit_at_1": 0.507246,
+          "hit_at_5": 0.768116,
+          "mrr_at_5": 0.599517,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "std": {
+          "positive": 18,
+          "hits_at_1": 13,
+          "hits_at_5": 16,
+          "hit_at_1": 0.722222,
+          "hit_at_5": 0.888889,
+          "mrr_at_5": 0.777778,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 8,
+          "hits_at_1": 7,
+          "hits_at_5": 7,
+          "hit_at_1": 0.875,
+          "hit_at_5": 0.875,
+          "mrr_at_5": 0.875,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 8,
+          "hits_at_5": 9,
+          "hit_at_1": 0.727273,
+          "hit_at_5": 0.818182,
+          "mrr_at_5": 0.75,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_category": {
+        "language": {
+          "positive": 69,
+          "hits_at_1": 35,
+          "hits_at_5": 53,
+          "hit_at_1": 0.507246,
+          "hit_at_5": 0.768116,
+          "mrr_at_5": 0.599517,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "std": {
+          "positive": 18,
+          "hits_at_1": 13,
+          "hits_at_5": 16,
+          "hit_at_1": 0.722222,
+          "hit_at_5": 0.888889,
+          "mrr_at_5": 0.777778,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 8,
+          "hits_at_1": 7,
+          "hits_at_5": 7,
+          "hit_at_1": 0.875,
+          "hit_at_5": 0.875,
+          "mrr_at_5": 0.875,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 8,
+          "hits_at_5": 9,
+          "hit_at_1": 0.727273,
+          "hit_at_5": 0.818182,
+          "mrr_at_5": 0.75,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_filter": {
+        "all": {
+          "positive": 15,
+          "hits_at_1": 10,
+          "hits_at_5": 13,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 0.866667,
+          "mrr_at_5": 0.733333,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "language": {
+          "positive": 69,
+          "hits_at_1": 35,
+          "hits_at_5": 53,
+          "hit_at_1": 0.507246,
+          "hit_at_5": 0.768116,
+          "mrr_at_5": 0.599517,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "std": {
+          "positive": 8,
+          "hits_at_1": 7,
+          "hits_at_5": 7,
+          "hit_at_1": 0.875,
+          "hit_at_5": 0.875,
+          "mrr_at_5": 0.875,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 3,
+          "hits_at_1": 3,
+          "hits_at_5": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 8,
+          "hits_at_5": 9,
+          "hit_at_1": 0.727273,
+          "hit_at_5": 0.818182,
+          "mrr_at_5": 0.75,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "details": [
+        {
+          "row": 1,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/url/classes/url/prop-rawuserinfo.md",
+            "api/stdx/encoding/url/classes/userinfo/index.md",
+            "api/stdx/encoding/url/classes/url/index.md",
+            "api/stdx/encoding/url/classes/url/parse.md",
+            "api/stdx/encoding/url/classes/url/prop-fragment.md"
+          ]
+        },
+        {
+          "row": 2,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/4-std-ast-包与语法节点/4-3-解析函数.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-1-std-ast-包概述.md",
+            "language/macro/overview/2-token-与-tokens-类型/2-3-quote-表达式与插值.md",
+            "examples/macros/ast-call-visitor.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-6-visitor-遍历模式.md"
+          ]
+        },
+        {
+          "row": 3,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/class/2-对象创建与使用/2-1-创建对象.md",
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "language/struct/1-结构体定义/1-5-成员函数.md",
+            "language/class/4-属性-prop-在类中的使用/4-6-实例属性与静态属性.md",
+            "language/const/3-const-函数/3-2-规则.md"
+          ]
+        },
+        {
+          "row": 4,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjfmt/5-格式化规则摘要/5-2-大括号.md",
+            "tools/cjfmt/5-格式化规则摘要/index.md",
+            "tools/cjfmt/5-格式化规则摘要/5-4-空行与分号.md",
+            "tools/cjfmt/5-格式化规则摘要/5-1-缩进.md",
+            "tools/cjfmt/2-基本用法/2-3-片段格式化.md"
+          ]
+        },
+        {
+          "row": 5,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/6-高级配置/6-2-c-语言-ffi-集成.md",
+            "tools/cjpm/1-基本用法.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-3-扩展-cjpm-子命令.md",
+            "tools/cjpm/6-高级配置/6-1-profile-配置.md",
+            "tools/cjpm/6-高级配置/6-5-包级别配置.md"
+          ]
+        },
+        {
+          "row": 6,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/enum/1-枚举类型定义/1-2-定义示例.md",
+            "language/enum/2-枚举的使用/2-1-创建枚举值.md",
+            "language/enum/5-完整可运行示例.md",
+            "language/enum/1-枚举类型定义/1-1-定义规则.md",
+            "language/enum/index.md"
+          ]
+        },
+        {
+          "row": 7,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/5-切片与分割/5-3-slice-获取切片.md",
+            "language/collections/array/5-切片与分割/index.md",
+            "language/collections/array/7-拷贝/7-2-copyto-拷贝到目标数组.md",
+            "language/collections/array/5-切片与分割/5-4-splitat-在指定位置分割.md",
+            "language/collections/array/5-切片与分割/5-1-范围下标切片.md"
+          ]
+        },
+        {
+          "row": 8,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/for/4-迭代进阶/4-1-元组解构.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/for/3-iterable-与-iterator-接口/index.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md"
+          ]
+        },
+        {
+          "row": 9,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md",
+            "language/concurrency/4-同步机制/index.md",
+            "language/pattern_match/1-match-表达式/index.md",
+            "language/pattern_match/1-match-表达式/1-3-模式守卫-where.md"
+          ]
+        },
+        {
+          "row": 10,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/function/9-函数调用语法糖/9-1-尾随-lambda.md",
+            "language/function/4-lambda-表达式/4-1-lambda-语法.md",
+            "language/function/4-lambda-表达式/4-3-lambda-调用.md",
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
+            "examples/cffi/unsafe-lambda.md"
+          ]
+        },
+        {
+          "row": 11,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 12,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/14-排序-使用-std-sort.md",
+            "language/collections/array/7-拷贝/7-1-clone-深拷贝.md",
+            "language/collections/array/9-映射与扁平化/9-1-map-元素映射.md",
+            "language/collections/arraylist/15-排序/15-1-使用-std-sort.md",
+            "language/collections/array/4-元素访问与修改/4-3-交换元素-swap.md"
+          ]
+        },
+        {
+          "row": 13,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonvalue/asnull.md",
+            "api/stdx/encoding/json/classes/jsonvalue/index.md",
+            "examples/json/json-kind-validation.md",
+            "api/stdx/encoding/json/enums/jsonkind/index.md",
+            "api/stdx/encoding/json/classes/jsonvalue/kind.md"
+          ]
+        },
+        {
+          "row": 14,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/http/classes/httprequest/prop-trailers.md",
+            "api/stdx/net/http/classes/httprequest/tostring.md",
+            "api/stdx/net/http/classes/httprequest/index.md",
+            "api/stdx/net/http/classes/httprequest/prop-readtimeout.md",
+            "api/stdx/net/http/classes/httprequest/prop-body.md"
+          ]
+        },
+        {
+          "row": 15,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 16,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/arraylist/5-添加元素/5-1-尾部追加.md",
+            "language/collections/arraylist/2-构造/构造函数签名.md",
+            "language/collections/arraylist/11-转换/11-1-转为-array.md",
+            "language/collections/arraylist/12-判空与包含/12-1-contains-需要-t.md",
+            "language/collections/arraylist/3-属性.md"
+          ]
+        },
+        {
+          "row": 17,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/compress/zlib/classes/compressoutputstream/write.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/index.md",
+            "api/std/io/interfaces/outputstream/index.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/init.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/flush.md"
+          ]
+        },
+        {
+          "row": 18,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/string/8-裁剪-trim/8-2-自定义裁剪.md",
+            "language/string/8-裁剪-trim/index.md",
+            "language/collections/array/6-拼接与重复/6-2-repeat-重复.md",
+            "language/string/8-裁剪-trim/8-1-ascii-空白裁剪.md",
+            "language/collections/array/3-属性.md"
+          ]
+        },
+        {
+          "row": 19,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/6-访问线程/6-2-thread-类.md",
+            "language/concurrency/2-创建线程/2-2-示例.md",
+            "language/concurrency/1-并发概述/1-1-线程模型.md",
+            "language/concurrency/6-访问线程/6-1-future-线程句柄.md",
+            "language/concurrency/3-线程睡眠/3-1-sleep-函数.md"
+          ]
+        },
+        {
+          "row": 20,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 21,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 22,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md",
+            "language/cffi/overview/3-内存管理/3-1-libc-工具类.md",
+            "language/cffi/overview/3-内存管理/3-2-cpointerresource-与-cstringresource.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-3-inout-参数.md",
+            "language/string/13-转换/13-4-tostring.md"
+          ]
+        },
+        {
+          "row": 23,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "language/basic_data_type/1-整数类型/1-1-类型列表.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md",
+            "language/basic_data_type/1-整数类型/index.md",
+            "language/basic_data_type/2-浮点类型/2-4-浮点支持的运算.md"
+          ]
+        },
+        {
+          "row": 24,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/enum/2-枚举的使用/2-1-创建枚举值.md",
+            "language/struct/1-结构体定义/1-4-构造函数.md",
+            "language/class/3-继承/3-3-父类构造函数调用.md",
+            "language/const/4-const-init/4-1-基本语法.md",
+            "language/enum/1-枚举类型定义/1-2-定义示例.md"
+          ]
+        },
+        {
+          "row": 25,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/io/interfaces/seekable/seek.md",
+            "api/std/io/interfaces/seekable/index.md",
+            "api/std/io/classes/stringreader/extensions/extend-t-stringreader-t-seekable-where-t-seekable.md",
+            "api/std/io/classes/stringwriter/extensions/extend-t-stringwriter-t-seekable-where-t-seekable.md",
+            "api/std/io/classes/bufferedinputstream/extensions/extend-t-bufferedinputstream-t-seekable-where-t-seekable.md"
+          ]
+        },
+        {
+          "row": 26,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 27,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-6-链接安全加固选项.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/index.md",
+            "language/cffi/build/1-cjc-编译器链接选项.md",
+            "language/macro/overview/7-最优实践指导/7-5-调试与安全.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-4-其他相关-cjpm-toml-配置项.md"
+          ]
+        },
+        {
+          "row": 28,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/interface/4-默认实现/4-2-静态成员默认实现.md",
+            "language/interface/7-属性-prop-在接口中的使用/7-2-默认实现属性.md",
+            "language/interface/4-默认实现/4-1-实例成员默认实现.md",
+            "language/interface/6-any-类型.md",
+            "language/interface/1-接口定义/1-3-sealed-interface.md"
+          ]
+        },
+        {
+          "row": 29,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/time/structs/datetime/prop-date.md",
+            "api/std/time/structs/datetime/prop-time.md",
+            "api/std/time/structs/datetime/prop-hour.md",
+            "api/std/time/structs/datetime/prop-dayofmonth.md",
+            "api/std/time/structs/datetime/prop-year.md"
+          ]
+        },
+        {
+          "row": 30,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/database-sql/interfaces/connection/getmetadata.md",
+            "api/std/database-sql/interfaces/connection/index.md",
+            "api/std/database-sql/interfaces/connection/prop-state.md",
+            "api/std/database-sql/index.md",
+            "api/std/database-sql/interfaces/connection/createtransaction.md"
+          ]
+        },
+        {
+          "row": 31,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/for/2-range-区间类型/2-2-逆向与步长.md",
+            "language/for/2-range-区间类型/2-1-区间字面量.md",
+            "language/for/2-range-区间类型/index.md",
+            "language/basic_data_type/10-区间类型-range/10-1-区间字面量.md",
+            "language/basic_data_type/10-区间类型-range/index.md"
+          ]
+        },
+        {
+          "row": 32,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/cffi/overview/1-从仓颉调用-c/1-2-cfunc-类型.md",
+            "language/cffi/overview/2-类型映射/2-3-cpointer-指针.md",
+            "language/generic/6-泛型枚举/6-1-声明.md",
+            "language/type_system/5-类型别名/5-1-声明.md",
+            "language/generic/3-泛型类/3-1-声明.md"
+          ]
+        },
+        {
+          "row": 33,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 34,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_concepts/2-程序结构/2-1-顶层作用域.md",
+            "language/package/3-程序入口/3-1-main-函数.md",
+            "language/package/3-程序入口/3-2-main-函数示例.md",
+            "language/basic_concepts/2-程序结构/2-5-作用域规则.md",
+            "language/package/5-顶层访问修饰符/5-2-默认修饰符.md"
+          ]
+        },
+        {
+          "row": 35,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/sort/functions/sort/sort-t-k-array-t-t-k-bool-bool-where-k-comparable-k.md",
+            "api/std/sort/functions/sort/index.md",
+            "api/std/sort/functions/sort/sort-t-array-t-t-t-ordering-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-array-t-bool-bool-where-t-comparable-t.md",
+            "api/std/sort/index.md"
+          ]
+        },
+        {
+          "row": 36,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/compress/zlib/enums/compresslevel/value-defaultcompression.md",
+            "api/stdx/compress/zlib/enums/compresslevel/index.md",
+            "api/stdx/compress/zlib/enums/compresslevel/value-bestcompression.md",
+            "api/stdx/compress/zlib/enums/compresslevel/value-bestspeed.md",
+            "api/stdx/compress/zlib/index.md"
+          ]
+        },
+        {
+          "row": 37,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/generic/7-泛型约束/7-3-接口约束.md",
+            "examples/abstractions/generic-constraint.md",
+            "language/generic/7-泛型约束/index.md",
+            "language/generic/7-泛型约束/7-5-规则.md",
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md"
+          ]
+        },
+        {
+          "row": 38,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/6-完整示例/6-2-堆内存分配.md",
+            "language/cffi/overview/6-完整示例/index.md",
+            "language/cffi/overview/3-内存管理/3-1-libc-工具类.md",
+            "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md",
+            "language/collections/arraylist/7-容量管理/overview.md"
+          ]
+        },
+        {
+          "row": 39,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "examples/reflection/field-annotation.md",
+            "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md",
+            "language/collections/arraylist/13-相等比较-需要-t.md",
+            "language/reflect_and_annotation/2-反射-动态特性/2-2-访问成员.md",
+            "language/collections/arraylist/5-添加元素/5-1-尾部追加.md"
+          ]
+        },
+        {
+          "row": 40,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json-stream/structs/writeconfig/prop-newline.md",
+            "api/stdx/encoding/json-stream/structs/writeconfig/index.md",
+            "api/stdx/encoding/json/classes/jsonarray/kind.md",
+            "api/stdx/encoding/json-stream/structs/writeconfig/field-compact.md",
+            "examples/json/json-kind-validation.md"
+          ]
+        },
+        {
+          "row": 41,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 42,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/basic_data_type/5-字符串类型/5-4-支持的运算.md",
+            "language/basic_data_type/11-基本运算符/11-4-关系运算符.md",
+            "language/string/11-比较/index.md",
+            "language/collections/hashset/7-集合运算/7-4-子集判断.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md"
+          ]
+        },
+        {
+          "row": 43,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/error_handle/4-内置运行时异常.md",
+            "language/collections/arraylist/7-容量管理/7-2-运行时扩容.md",
+            "language/for/6-最优实践/6-5-常见错误.md",
+            "language/enum/3-枚举与-equatable/常见错误.md",
+            "language/collections/arraylist/7-容量管理/7-1-构造时预分配.md"
+          ]
+        },
+        {
+          "row": 44,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/2-包声明/2-2-目录结构与包声明示例.md",
+            "language/package/2-包声明/index.md",
+            "language/struct/2-创建结构体实例/2-2-修改实例成员须满足两个条件.md",
+            "language/struct/2-创建结构体实例/2-1-创建.md",
+            "language/package/2-包声明/2-1-语法.md"
+          ]
+        },
+        {
+          "row": 45,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/ast/classes/spawnexpr/prop-lambdaexpr.md",
+            "api/std/ast/classes/spawnexpr/index.md",
+            "api/std/ast/classes/visitor/visit/visit-d565c9ea82.md",
+            "api/std/ast/classes/spawnexpr/prop-keyword.md",
+            "api/std/ast/classes/spawnexpr/init.md"
+          ]
+        },
+        {
+          "row": 46,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 47,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/2-直接扩展/2-2-为类型添加属性和运算符.md",
+            "language/extend/1-扩展概述/1-2-可添加的内容.md",
+            "language/extend/1-扩展概述/index.md",
+            "language/extend/2-直接扩展/index.md",
+            "language/extend/4-访问规则/4-10-导出规则.md"
+          ]
+        },
+        {
+          "row": 48,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/beforeall.md",
+            "api/std/unittest/classes/testsuitebuilder/beforeall.md",
+            "examples/text/regex-find-all.md",
+            "api/std/collection/classes/treeset/retain.md",
+            "api/std/collection/classes/treeset/contains.md"
+          ]
+        },
+        {
+          "row": 49,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 50,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/4-包导入/4-4-隐式-core-导入.md",
+            "language/collections/arraylist/15-排序/15-1-使用-std-sort.md",
+            "language/package/4-包导入/4-5-import-as-重命名导入.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-6-visitor-遍历模式.md",
+            "language/package/4-包导入/4-6-重新导出.md"
+          ]
+        },
+        {
+          "row": 51,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/3-接口扩展/3-2-实现多个接口.md",
+            "examples/abstractions/interface-extension.md",
+            "language/generic/7-泛型约束/7-3-接口约束.md",
+            "language/interface/2-接口实现/2-3-三种实现途径.md",
+            "language/extend/index.md"
+          ]
+        },
+        {
+          "row": 52,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unicode/interfaces/unicodestringextension/isblank.md",
+            "api/std/unicode/interfaces/unicodestringextension/index.md",
+            "api/std/unicode/interfaces/unicodestringextension/extensions/extend-string-unicodestringextension.md",
+            "api/std/unicode/index.md",
+            "api/std/unicode/interfaces/unicodestringextension/trimstart.md"
+          ]
+        },
+        {
+          "row": 53,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md",
+            "language/concurrency/4-同步机制/index.md",
+            "language/collections/array/6-拼接与重复/6-2-repeat-重复.md",
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "language/concurrency/5-终止线程/5-2-synccounter.md"
+          ]
+        },
+        {
+          "row": 54,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/collections/hashset/8-遍历.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/for/6-最优实践/6-4-注意无序集合.md",
+            "language/collections/hashset/12-相等比较.md",
+            "language/collections/hashset/1-概述.md"
+          ]
+        },
+        {
+          "row": 55,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md",
+            "language/option/6-if-let-条件解构/overview.md",
+            "language/option/6-if-let-条件解构/index.md",
+            "language/option/6-if-let-条件解构/6-3-或条件.md",
+            "language/option/6-if-let-条件解构/6-1-基本用法.md"
+          ]
+        },
+        {
+          "row": 56,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/4-lambda-表达式/4-1-lambda-语法.md",
+            "language/function/4-lambda-表达式/index.md",
+            "language/function/9-函数调用语法糖/9-1-尾随-lambda.md",
+            "language/function/1-函数定义/1-2-参数列表.md",
+            "language/function/1-函数定义/1-1-基本语法.md"
+          ]
+        },
+        {
+          "row": 57,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 58,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-2-记忆化-自动缓存.md",
+            "language/macro/overview/6-典型示例代码/index.md",
+            "language/struct/1-结构体定义/1-8-禁止递归结构体.md",
+            "language/enum/5-完整可运行示例.md",
+            "language/enum/1-枚举类型定义/1-2-定义示例.md"
+          ]
+        },
+        {
+          "row": 59,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/1-整数类型/1-1-类型列表.md",
+            "language/type_system/4-类型转换/4-2-数值转换.md",
+            "language/basic_concepts/0-关键字.md",
+            "language/basic_data_type/1-整数类型/1-2-整数字面量.md",
+            "language/type_system/4-类型转换/4-3-rune-整数转换.md"
+          ]
+        },
+        {
+          "row": 60,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unicode/interfaces/unicoderuneextension/isletter.md",
+            "api/std/unicode/interfaces/unicoderuneextension/index.md",
+            "api/std/unicode/interfaces/unicoderuneextension/extensions/extend-rune-unicoderuneextension.md",
+            "api/std/unicode/interfaces/unicoderuneextension/iswhitespace.md",
+            "api/std/unicode/interfaces/unicoderuneextension/istitlecase.md"
+          ]
+        },
+        {
+          "row": 61,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashmap/11-相等比较-需要-v.md",
+            "language/collections/hashmap/14-注意事项.md",
+            "language/collections/hashmap/1-概述.md",
+            "language/collections/array/11-相等比较-需要-t.md",
+            "language/collections/hashmap/7-遍历.md"
+          ]
+        },
+        {
+          "row": 62,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashset/11-拷贝.md",
+            "language/collections/hashset/5-查询/5-3-无下标访问.md",
+            "language/collections/hashset/6-删除/6-3-条件删除.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/collections/hashset/8-遍历.md"
+          ]
+        },
+        {
+          "row": 63,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
+            "language/for/3-iterable-与-iterator-接口/3-3-已实现-iterable-的内置类型.md",
+            "language/for/3-iterable-与-iterator-接口/index.md",
+            "examples/abstractions/custom-iterator.md",
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md"
+          ]
+        },
+        {
+          "row": 64,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/env/classes/consolereader/read.md"
+          ]
+        },
+        {
+          "row": 65,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-3-扩展-dprint-多表达式打印.md",
+            "language/const/2-const-表达式.md",
+            "language/macro/overview/2-token-与-tokens-类型/2-3-quote-表达式与插值.md",
+            "language/basic_data_type/3-布尔类型.md",
+            "language/pattern_match/1-match-表达式/1-4-match-表达式类型.md"
+          ]
+        },
+        {
+          "row": 66,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/bigint/setbit.md",
+            "api/std/math-numeric/structs/bigint/clearbit.md",
+            "api/std/math-numeric/structs/bigint/init/init-9317d7dd56.md",
+            "api/std/math-numeric/structs/bigint/randomprobableprime.md",
+            "api/std/math-numeric/structs/bigint/tofloat16.md"
+          ]
+        },
+        {
+          "row": 67,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-3-工作空间-cjpm-toml.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "tools/cjpm/1-基本用法.md"
+          ]
+        },
+        {
+          "row": 68,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/5-字符串类型/5-2-隐式转换.md",
+            "language/pattern_match/2-模式类型/2-1-常量模式.md",
+            "language/basic_data_type/4-字符类型-rune/支持的运算.md",
+            "language/basic_data_type/5-字符串类型/5-3-字符串插值.md",
+            "language/string/12-拼接与重复/12-3-字符串插值-expr.md"
+          ]
+        },
+        {
+          "row": 69,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/generic/3-泛型类/3-2-静态成员限制.md",
+            "language/class/4-属性-prop-在类中的使用/4-3-mut-限制.md",
+            "language/generic/1-泛型概述/1-2-术语.md",
+            "language/type_system/5-类型别名/5-2-规则.md",
+            "language/type_system/5-类型别名/5-3-使用场景.md"
+          ]
+        },
+        {
+          "row": 70,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/4-访问规则/4-7-不能遮蔽.md",
+            "language/interface/2-接口实现/2-1-基本实现.md",
+            "language/extend/4-访问规则/4-6-不能访问-private-成员.md",
+            "language/package/4-包导入/4-3-遮蔽与重载.md",
+            "language/extend/2-直接扩展/2-4-扩展中的额外泛型约束.md"
+          ]
+        },
+        {
+          "row": 71,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/struct/3-mut-函数/3-7-接口中的-mut.md",
+            "examples/data-model/struct-mut.md",
+            "language/struct/3-mut-函数/3-2-解决方案.md",
+            "language/struct/2-创建结构体实例/2-3-值语义-赋值-传参时复制.md",
+            "language/struct/1-结构体定义/1-5-成员函数.md"
+          ]
+        },
+        {
+          "row": 72,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 73,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "tools/cjcov/1-概述.md",
+            "tools/cjcov/2-基本流程/2-1-单文件场景.md",
+            "tools/cjcov/4-典型使用示例/4-4-含分支覆盖率.md",
+            "tools/cjcov/4-典型使用示例/4-1-生成详细-html-报告.md",
+            "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md"
+          ]
+        },
+        {
+          "row": 74,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjfmt/5-格式化规则摘要/5-1-缩进.md",
+            "tools/cjfmt/5-格式化规则摘要/5-3-空格.md",
+            "tools/cjfmt/5-格式化规则摘要/index.md",
+            "tools/cjfmt/index.md",
+            "tools/cjfmt/4-配置文件.md"
+          ]
+        },
+        {
+          "row": 75,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/5-字符串类型/5-5-字符串迭代.md",
+            "language/string/14-下标访问与切片/14-1-按字节索引.md",
+            "language/string/1-概述.md",
+            "language/string/3-属性.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md"
+          ]
+        },
+        {
+          "row": 76,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/net/interfaces/serversocket/bind.md",
+            "api/std/net/interfaces/serversocket/index.md",
+            "api/std/net/classes/unixserversocket/index.md",
+            "api/std/net/classes/tcpserversocket/bind.md",
+            "api/std/net/classes/tcpserversocket/index.md"
+          ]
+        },
+        {
+          "row": 77,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/for/4-迭代进阶/4-1-元组解构.md",
+            "language/basic_data_type/8-元组类型/8-4-多元赋值.md",
+            "language/basic_data_type/8-元组类型/index.md",
+            "language/basic_data_type/8-元组类型/8-3-元组相等性.md"
+          ]
+        },
+        {
+          "row": 78,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md",
+            "tools/cjcov/index.md",
+            "tools/cjpm/5-测试与基准/5-1-编写测试.md",
+            "tools/cjpm/8-关键规则速查.md",
+            "tools/cjpm/3-常用命令选项表/3-3-test-选项.md"
+          ]
+        },
+        {
+          "row": 79,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 80,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/6-拼接与重复/6-2-repeat-重复.md",
+            "language/collections/array/7-拷贝/7-2-copyto-拷贝到目标数组.md",
+            "language/basic_data_type/9-数组类型/9-1-array.md",
+            "language/collections/array/9-映射与扁平化/9-2-flatten-扁平化二维数组.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-2-indexof-查找元素-子数组位置.md"
+          ]
+        },
+        {
+          "row": 81,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/option/5-解构方式/5-4-getorthrow.md",
+            "language/error_handle/2-抛出与处理异常/2-1-throw-关键字.md",
+            "language/for/5-自定义可迭代类型.md",
+            "language/option/index.md",
+            "language/option/4-显式-none.md"
+          ]
+        },
+        {
+          "row": 82,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "language/option/3-自动包装.md",
+            "language/option/1-定义.md",
+            "language/option/index.md",
+            "language/option/4-显式-none.md",
+            "language/enum/4-option-类型.md"
+          ]
+        },
+        {
+          "row": 83,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-6-宏.md",
+            "tools/cjc/2-核心选项速查/2-9-覆盖率与性能分析.md",
+            "tools/cjc/2-核心选项速查/2-5-测试.md",
+            "tools/cjc/2-核心选项速查/2-1-输出控制.md",
+            "tools/cjc/2-核心选项速查/2-10-交叉编译.md"
+          ]
+        },
+        {
+          "row": 84,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 85,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-3-工作空间-cjpm-toml.md",
+            "tools/cjpm/1-基本用法.md",
+            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md"
+          ]
+        },
+        {
+          "row": 86,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/overflow/interfaces/checkedop/checkedinc.md",
+            "api/std/overflow/interfaces/checkedop/index.md",
+            "api/std/overflow/interfaces/checkedop/checkeddec.md",
+            "api/std/overflow/interfaces/checkedop/checkedmod.md",
+            "api/std/overflow/interfaces/checkedop/checkedmul.md"
+          ]
+        },
+        {
+          "row": 87,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/decimal/toengstring.md",
+            "api/std/math-numeric/structs/decimal/index.md",
+            "api/std/math-numeric/structs/decimal/toscistring.md",
+            "api/std/math-numeric/structs/decimal/extensions/extend-decimal-parsable-decimal.md",
+            "api/std/math-numeric/structs/decimal/extensions/extend-decimal-formattable.md"
+          ]
+        },
+        {
+          "row": 88,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 89,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 90,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/aftereach.md",
+            "api/std/unittest/classes/testsuitebuilder/aftereach.md",
+            "api/std/unittest-testmacro/index.md",
+            "api/std/unittest-mock/classes/expectationfailedexception.md",
+            "api/std/unittest-testmacro/macros/testcase.md"
+          ]
+        },
+        {
+          "row": 91,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/chir-dis/1-命令.md",
+            "tools/chir-dis/overview.md",
+            "tools/chir-dis/index.md",
+            "tools/chir-dis/2-转换文件.md",
+            "tools/cjc/optimizer.md"
+          ]
+        },
+        {
+          "row": 92,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/deriving/macros/deriveorder.md",
+            "api/std/deriving/index.md",
+            "examples/collections/sort-by-key.md",
+            "api/std/deriving/macros/derive.md",
+            "api/std/ast/enums/tokenkind/extensions/extend.md"
+          ]
+        },
+        {
+          "row": 93,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 94,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 95,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 96,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashset/7-集合运算/7-1-交集.md",
+            "language/collections/hashset/7-集合运算/7-5-保留交集元素-retain.md",
+            "language/collections/hashset/7-集合运算/index.md",
+            "language/collections/hashset/7-集合运算/7-4-子集判断.md",
+            "language/collections/hashset/7-集合运算/overview.md"
+          ]
+        },
+        {
+          "row": 97,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/function/2-函数调用/2-3-命名参数调用.md",
+            "language/function/2-函数调用/2-2-非命名参数调用.md",
+            "language/function/1-函数定义/1-2-参数列表.md",
+            "language/const/3-const-函数/3-1-基本语法.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md"
+          ]
+        },
+        {
+          "row": 98,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 99,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md",
+            "tools/cjlint/2-基本用法.md",
+            "tools/cjlint/4-告警屏蔽/4-1-规则级屏蔽.md",
+            "tools/cjlint/3-命令选项.md",
+            "tools/cjlint/1-概述.md"
+          ]
+        },
+        {
+          "row": 100,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/pattern_match/2-模式类型/index.md",
+            "language/pattern_match/2-模式类型/2-1-常量模式.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/index.md"
+          ]
+        },
+        {
+          "row": 101,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 102,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/7-最优实践指导/7-2-输入验证.md",
+            "language/generic/8-泛型子类型关系/8-2-型变-用户自定义类型不变.md",
+            "examples/failure/custom-exception.md",
+            "language/macro/overview/7-最优实践指导/index.md",
+            "language/enum/3-枚举与-equatable/常见错误.md"
+          ]
+        },
+        {
+          "row": 103,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 104,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/crypto/cipher/interfaces/blockcipher/index.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/decrypt.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/prop-algorithm.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/prop-blocksize.md",
+            "api/std/crypto/cipher/index.md"
+          ]
+        },
+        {
+          "row": 105,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/10-搜索与查找-需要-t/10-2-indexof-查找元素-子数组位置.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-3-lastindexof-查找最后出现位置.md",
+            "language/basic_data_type/9-数组类型/9-1-array.md",
+            "language/collections/array/7-拷贝/7-2-copyto-拷贝到目标数组.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-5-trimstart-trimend.md"
+          ]
+        },
+        {
+          "row": 106,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashmap/6-删除/6-1-按键删除.md",
+            "language/collections/hashmap/5-查询/5-5-entryview-获取条目引用视图.md",
+            "language/collections/hashmap/6-删除/index.md",
+            "language/collections/hashmap/6-删除/6-3-条件删除.md",
+            "language/collections/hashmap/2-构造/构造函数签名.md"
+          ]
+        },
+        {
+          "row": 107,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 108,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/collections/hashmap/11-相等比较-需要-v.md",
+            "language/collections/hashset/12-相等比较.md",
+            "language/collections/arraylist/13-相等比较-需要-t.md",
+            "language/collections/array/11-相等比较-需要-t.md",
+            "language/basic_data_type/8-元组类型/8-3-元组相等性.md"
+          ]
+        },
+        {
+          "row": 109,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "api/std/io/classes/multioutputstream/init.md",
+            "api/std/io/classes/multioutputstream/write.md",
+            "api/std/io/classes/multioutputstream/index.md",
+            "api/std/io/classes/multioutputstream/flush.md",
+            "api/std/io/classes/bufferedoutputstream/index.md"
+          ]
+        },
+        {
+          "row": 110,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "api/std/unittest-mock/classes/verifystatement/once.md",
+            "api/std/unittest-mock/classes/verifystatement/index.md",
+            "api/std/unittest-mock/classes/verifystatement/fromstub.md",
+            "api/std/unittest-mock/classes/verifystatement/atleastonce.md",
+            "api/std/unittest-mock/classes/verifystatement/atleasttimes.md"
+          ]
+        },
+        {
+          "row": 111,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/arraylist/11-转换/11-1-转为-array.md",
+            "language/collections/array/9-映射与扁平化/9-2-flatten-扁平化二维数组.md",
+            "language/collections/arraylist/10-拷贝.md",
+            "language/collections/arraylist/2-构造/构造函数签名.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-2-indexof-查找元素-子数组位置.md"
+          ]
+        },
+        {
+          "row": 112,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md",
+            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md",
+            "tools/cjpm/3-常用命令选项表/3-3-test-选项.md",
+            "tools/cjpm/3-常用命令选项表/3-1-build-选项.md",
+            "tools/cjpm/3-常用命令选项表/3-4-依赖检查与锁文件.md"
+          ]
+        },
+        {
+          "row": 113,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashmap/12-转为字符串-需要-k-tostring-v-tostring.md",
+            "language/collections/hashmap/9-判空.md",
+            "language/collections/hashmap/13-常见用法总结.md",
+            "language/collections/hashmap/6-删除/6-3-条件删除.md",
+            "language/collections/hashmap/3-属性.md"
+          ]
+        },
+        {
+          "row": 114,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/package/5-顶层访问修饰符/5-3-访问级别约束.md",
+            "language/package/5-顶层访问修饰符/5-1-四个级别.md",
+            "language/interface/8-接口成员访问修饰符.md",
+            "language/struct/1-结构体定义/1-7-访问修饰符.md",
+            "language/package/5-顶层访问修饰符/index.md"
+          ]
+        },
+        {
+          "row": 115,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/text/rune-code-point.md",
+            "language/basic_data_type/4-字符类型-rune/三种字面量形式.md",
+            "language/basic_data_type/4-字符类型-rune/支持的运算.md",
+            "language/type_system/4-类型转换/4-3-rune-整数转换.md",
+            "language/basic_data_type/1-整数类型/1-4-字节字面量.md"
+          ]
+        },
+        {
+          "row": 116,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/const/2-const-表达式.md",
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "language/basic_data_type/3-布尔类型.md",
+            "language/basic_data_type/1-整数类型/1-2-整数字面量.md",
+            "language/for/2-range-区间类型/2-1-区间字面量.md"
+          ]
+        },
+        {
+          "row": 117,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "language/extend/3-接口扩展/3-1-基本语法.md",
+            "language/struct/1-结构体定义/1-1-基本语法.md",
+            "language/interface/1-接口定义/1-1-基本语法.md",
+            "language/function/1-函数定义/1-4-函数体.md"
+          ]
+        },
+        {
+          "row": 118,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 119,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/string/3-属性.md",
+            "language/string/2-构造.md",
+            "language/string/index.md",
+            "language/basic_data_type/5-字符串类型/5-5-字符串迭代.md",
+            "language/string/13-转换/13-1-转为字节数组.md"
+          ]
+        },
+        {
+          "row": 120,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 121,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonobject/put.md",
+            "api/stdx/encoding/json/classes/jsonobject/index.md",
+            "language/collections/hashmap/4-添加与更新/4-1-add-添加单个键值对.md",
+            "api/std/collection/interfaces/map/operator-indexer.md",
+            "examples/collections/hashmap-counting.md"
+          ]
+        },
+        {
+          "row": 122,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-1-项目结构.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-3-主项目-cjpm-toml.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-2-宏模块-cjpm-toml.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-2-cjpm-toml-配置.md",
+            "examples/macros/macro-package.md"
+          ]
+        },
+        {
+          "row": 123,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/collections/arraylist/5-添加元素/5-2-在指定位置插入.md",
+            "language/type_system/5-类型别名/5-1-声明.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-4-构建与运行.md",
+            "language/class/4-属性-prop-在类中的使用/4-1-定义.md",
+            "language/type_system/5-类型别名/5-3-使用场景.md"
+          ]
+        },
+        {
+          "row": 124,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-1-基本类型.md",
+            "language/basic_data_type/1-整数类型/1-1-类型列表.md",
+            "language/collections/arraylist/4-元素访问/4-1-下标访问.md",
+            "language/string/13-转换/13-5-hashcode.md",
+            "language/function/4-lambda-表达式/4-3-lambda-调用.md"
+          ]
+        },
+        {
+          "row": 125,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/class/1-类定义/1-3-成员变量.md",
+            "language/struct/1-结构体定义/1-2-成员变量.md",
+            "language/basic_concepts/2-程序结构/2-2-变量定义.md",
+            "language/reflect_and_annotation/2-反射-动态特性/2-2-访问成员.md",
+            "language/generic/3-泛型类/3-2-静态成员限制.md"
+          ]
+        },
+        {
+          "row": 126,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md",
+            "examples/abstractions/interface-extension.md",
+            "language/extend/3-接口扩展/index.md",
+            "language/extend/3-接口扩展/3-1-基本语法.md",
+            "language/extend/index.md"
+          ]
+        }
+      ]
+    },
+    "rewritten": {
+      "overall": {
+        "positive": 106,
+        "hits_at_1": 57,
+        "hits_at_5": 96,
+        "hit_at_1": 0.537736,
+        "hit_at_5": 0.90566,
+        "mrr_at_5": 0.691667,
+        "negative": 20,
+        "correct_abstentions": 20,
+        "abstention_accuracy": 1.0
+      },
+      "by_domain": {
+        "language": {
+          "positive": 69,
+          "hits_at_1": 33,
+          "hits_at_5": 60,
+          "hit_at_1": 0.478261,
+          "hit_at_5": 0.869565,
+          "mrr_at_5": 0.64058,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "std": {
+          "positive": 18,
+          "hits_at_1": 13,
+          "hits_at_5": 17,
+          "hit_at_1": 0.722222,
+          "hit_at_5": 0.944444,
+          "mrr_at_5": 0.810185,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 8,
+          "hits_at_1": 6,
+          "hits_at_5": 8,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.875,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 5,
+          "hits_at_5": 11,
+          "hit_at_1": 0.454545,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.684848,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_category": {
+        "language": {
+          "positive": 69,
+          "hits_at_1": 33,
+          "hits_at_5": 60,
+          "hit_at_1": 0.478261,
+          "hit_at_5": 0.869565,
+          "mrr_at_5": 0.64058,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "std": {
+          "positive": 18,
+          "hits_at_1": 13,
+          "hits_at_5": 17,
+          "hit_at_1": 0.722222,
+          "hit_at_5": 0.944444,
+          "mrr_at_5": 0.810185,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 8,
+          "hits_at_1": 6,
+          "hits_at_5": 8,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.875,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 5,
+          "hits_at_5": 11,
+          "hit_at_1": 0.454545,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.684848,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_filter": {
+        "all": {
+          "positive": 15,
+          "hits_at_1": 10,
+          "hits_at_5": 14,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 0.933333,
+          "mrr_at_5": 0.772222,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "language": {
+          "positive": 69,
+          "hits_at_1": 33,
+          "hits_at_5": 60,
+          "hit_at_1": 0.478261,
+          "hit_at_5": 0.869565,
+          "mrr_at_5": 0.64058,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "std": {
+          "positive": 8,
+          "hits_at_1": 6,
+          "hits_at_5": 8,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.875,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 3,
+          "hits_at_1": 3,
+          "hits_at_5": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 5,
+          "hits_at_5": 11,
+          "hit_at_1": 0.454545,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.684848,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "details": [
+        {
+          "row": 1,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/url/classes/url/prop-rawuserinfo.md"
+          ]
+        },
+        {
+          "row": 2,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/macros/ast-call-visitor.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-1-std-ast-包概述.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-3-解析函数.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-2-ast-节点层次.md",
+            "language/macro/overview/2-token-与-tokens-类型/2-3-quote-表达式与插值.md"
+          ]
+        },
+        {
+          "row": 3,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/8-运算符重载/8-4-函数调用运算符.md",
+            "language/function/8-运算符重载/index.md",
+            "language/function/8-运算符重载/8-3-索引运算符.md",
+            "language/function/7-函数重载/7-3-重载解析.md",
+            "language/function/8-运算符重载/8-1-语法.md"
+          ]
+        },
+        {
+          "row": 4,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjfmt/5-格式化规则摘要/5-2-大括号.md",
+            "tools/cjfmt/5-格式化规则摘要/5-4-空行与分号.md",
+            "tools/cjfmt/5-格式化规则摘要/index.md",
+            "tools/cjfmt/4-配置文件.md",
+            "tools/cjfmt/5-格式化规则摘要/5-3-空格.md"
+          ]
+        },
+        {
+          "row": 5,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjpm/index.md",
+            "tools/cjpm/6-高级配置/6-2-c-语言-ffi-集成.md",
+            "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-3-工作空间-cjpm-toml.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md"
+          ]
+        },
+        {
+          "row": 6,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/enum/2-枚举的使用/2-1-创建枚举值.md",
+            "language/enum/1-枚举类型定义/1-1-定义规则.md",
+            "language/enum/1-枚举类型定义/1-2-定义示例.md",
+            "language/enum/index.md",
+            "language/enum/2-枚举的使用/2-2-名称冲突.md"
+          ]
+        },
+        {
+          "row": 7,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/5-切片与分割/5-3-slice-获取切片.md",
+            "language/string/14-下标访问与切片/index.md",
+            "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
+            "language/collections/arraylist/8-切片.md",
+            "language/string/14-下标访问与切片/14-2-切片.md"
+          ]
+        },
+        {
+          "row": 8,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/for/4-迭代进阶/index.md",
+            "language/for/4-迭代进阶/4-1-元组解构.md",
+            "language/basic_concepts/3-表达式/3-4-for-in-循环.md"
+          ]
+        },
+        {
+          "row": 9,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "language/concurrency/index.md",
+            "language/concurrency/4-同步机制/index.md",
+            "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md",
+            "language/pattern_match/1-match-表达式/1-3-模式守卫-where.md"
+          ]
+        },
+        {
+          "row": 10,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/functions/closure-state.md",
+            "language/function/4-lambda-表达式/4-3-lambda-调用.md",
+            "language/function/4-lambda-表达式/index.md",
+            "language/function/5-闭包/5-4-捕获规则.md",
+            "language/function/5-闭包/index.md"
+          ]
+        },
+        {
+          "row": 11,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 12,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/14-排序-使用-std-sort.md",
+            "language/collections/arraylist/15-排序/15-1-使用-std-sort.md",
+            "language/collections/arraylist/16-常见用法总结.md",
+            "language/collections/array/index.md",
+            "language/collections/arraylist/index.md"
+          ]
+        },
+        {
+          "row": 13,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonvalue/asnull.md"
+          ]
+        },
+        {
+          "row": 14,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/http/classes/httprequest/prop-trailers.md",
+            "api/stdx/net/http/classes/httprequest/index.md",
+            "api/stdx/net/http/classes/httprequest/tostring.md",
+            "api/stdx/net/http/classes/httprequestbuilder/addtrailers.md",
+            "api/stdx/net/http/classes/httprequestbuilder/settrailers.md"
+          ]
+        },
+        {
+          "row": 15,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 16,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/arraylist/index.md",
+            "language/collections/arraylist/2-构造/构造函数签名.md",
+            "language/collections/arraylist/7-容量管理/7-1-构造时预分配.md",
+            "language/collections/arraylist/2-构造/overview.md",
+            "language/class/1-类定义/1-5-构造函数.md"
+          ]
+        },
+        {
+          "row": 17,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/compress/zlib/classes/compressoutputstream/write.md"
+          ]
+        },
+        {
+          "row": 18,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/collections/array/index.md",
+            "language/string/8-裁剪-trim/8-2-自定义裁剪.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-5-trimstart-trimend.md",
+            "language/collections/array/10-搜索与查找-需要-t/index.md",
+            "language/string/8-裁剪-trim/index.md"
+          ]
+        },
+        {
+          "row": 19,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/6-访问线程/6-2-thread-类.md",
+            "language/concurrency/2-创建线程/2-2-示例.md",
+            "language/concurrency/6-访问线程/6-1-future-线程句柄.md",
+            "language/concurrency/index.md",
+            "language/concurrency/1-并发概述/1-1-线程模型.md"
+          ]
+        },
+        {
+          "row": 20,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 21,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/error_handle/1-异常层次与定义/1-4-error-api.md",
+            "language/error_handle/1-异常层次与定义/1-3-exception-api.md",
+            "language/error_handle/2-抛出与处理异常/2-1-throw-关键字.md",
+            "language/error_handle/1-异常层次与定义/1-1-两种基础异常类型.md",
+            "language/error_handle/1-异常层次与定义/index.md"
+          ]
+        },
+        {
+          "row": 22,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md",
+            "language/cffi/overview/3-内存管理/3-2-cpointerresource-与-cstringresource.md",
+            "language/cffi/overview/3-内存管理/3-1-libc-工具类.md",
+            "language/cffi/overview/2-类型映射/index.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md"
+          ]
+        },
+        {
+          "row": 23,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md",
+            "language/function/8-运算符重载/8-2-可重载的运算符.md",
+            "language/basic_data_type/1-整数类型/1-5-整数支持的运算.md",
+            "language/reflect_and_annotation/1-注解/1-1-整数溢出注解.md"
+          ]
+        },
+        {
+          "row": 24,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/enum/2-枚举的使用/2-1-创建枚举值.md",
+            "language/generic/6-泛型枚举/6-1-声明.md",
+            "language/enum/index.md",
+            "language/generic/6-泛型枚举/index.md",
+            "language/enum/1-枚举类型定义/1-2-定义示例.md"
+          ]
+        },
+        {
+          "row": 25,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/io/interfaces/seekable/seek.md"
+          ]
+        },
+        {
+          "row": 26,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 27,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-6-链接安全加固选项.md",
+            "language/cffi/build/1-cjc-编译器链接选项.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/index.md",
+            "language/cffi/build/2-使用-cjc-直接编译/2-4-安全编译建议.md",
+            "language/cffi/build/2-使用-cjc-直接编译/2-1-linux.md"
+          ]
+        },
+        {
+          "row": 28,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/interface/3-接口继承/3-2-子接口覆盖父接口成员.md",
+            "language/extend/3-接口扩展/3-4-接口继承与检查顺序.md",
+            "language/interface/index.md",
+            "language/interface/7-属性-prop-在接口中的使用/7-2-默认实现属性.md",
+            "language/interface/3-接口继承/index.md"
+          ]
+        },
+        {
+          "row": 29,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/time/structs/datetime/index.md",
+            "api/std/time/classes/datetimeformat/index.md",
+            "api/std/time/structs/datetime/adddays.md",
+            "api/std/time/structs/datetime/addseconds.md",
+            "api/std/time/structs/datetime/addweeks.md"
+          ]
+        },
+        {
+          "row": 30,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/database-sql/interfaces/connection/getmetadata.md",
+            "api/std/database-sql/interfaces/connection/index.md",
+            "api/std/database-sql/interfaces/connection/prop-state.md",
+            "api/std/database-sql/interfaces/connection/createtransaction.md",
+            "api/std/database-sql/interfaces/connection/preparestatement.md"
+          ]
+        },
+        {
+          "row": 31,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/for/2-range-区间类型/2-2-逆向与步长.md",
+            "language/for/2-range-区间类型/2-3-空区间.md",
+            "language/basic_data_type/10-区间类型-range/10-2-空区间.md",
+            "language/for/2-range-区间类型/2-1-区间字面量.md",
+            "language/macro/overview/6-典型示例代码/6-3-扩展-dprint-多表达式打印.md"
+          ]
+        },
+        {
+          "row": 32,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-3-cpointer-指针.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-2-cfunc-类型.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-3-inout-参数.md",
+            "language/cffi/overview/2-类型映射/2-1-基本类型.md",
+            "language/cffi/overview/2-类型映射/index.md"
+          ]
+        },
+        {
+          "row": 33,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 34,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_concepts/2-程序结构/2-1-顶层作用域.md",
+            "language/class/1-类定义/1-1-基本语法.md",
+            "language/basic_concepts/2-程序结构/2-5-作用域规则.md",
+            "language/generic/4-泛型接口/4-1-声明.md",
+            "language/class/1-类定义/index.md"
+          ]
+        },
+        {
+          "row": 35,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/sort/functions/sort/sort-t-list-t-t-t-ordering-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-array-t-t-t-bool-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-array-t-t-t-ordering-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-arraylist-t-t-t-ordering-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-k-array-t-t-k-bool-bool-where-k-comparable-k.md"
+          ]
+        },
+        {
+          "row": 36,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/stdx/compress/zlib/enums/compresslevel/index.md",
+            "api/stdx/compress/zlib/enums/compresslevel/value-defaultcompression.md",
+            "api/stdx/compress/zlib/classes/compressinputstream/init.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/init.md",
+            "api/stdx/compress/zlib/enums/compresslevel/value-bestcompression.md"
+          ]
+        },
+        {
+          "row": 37,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/generic/7-泛型约束/7-3-接口约束.md",
+            "examples/abstractions/generic-constraint.md",
+            "language/generic/7-泛型约束/index.md",
+            "language/generic/7-泛型约束/7-5-规则.md",
+            "language/generic/7-泛型约束/7-4-类约束.md"
+          ]
+        },
+        {
+          "row": 38,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/cffi/overview/3-内存管理/3-1-libc-工具类.md",
+            "language/cffi/overview/3-内存管理/3-2-cpointerresource-与-cstringresource.md",
+            "language/cffi/overview/3-内存管理/index.md",
+            "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md",
+            "language/cffi/index.md"
+          ]
+        },
+        {
+          "row": 39,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/reflection/field-annotation.md",
+            "language/reflect_and_annotation/2-反射-动态特性/2-2-访问成员.md",
+            "language/reflect_and_annotation/2-反射-动态特性/overview.md",
+            "language/collections/hashset/12-相等比较.md",
+            "language/reflect_and_annotation/2-反射-动态特性/2-1-获取-typeinfo.md"
+          ]
+        },
+        {
+          "row": 40,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json-stream/structs/writeconfig/prop-newline.md"
+          ]
+        },
+        {
+          "row": 41,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 42,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-4-关系运算符.md",
+            "language/basic_data_type/11-基本运算符/11-8-合并运算符.md",
+            "language/basic_data_type/5-字符串类型/5-4-支持的运算.md",
+            "language/string/11-比较/运算符比较.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md"
+          ]
+        },
+        {
+          "row": 43,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/error_handle/1-异常层次与定义/1-1-两种基础异常类型.md",
+            "language/generic/8-泛型子类型关系/8-3-内置例外.md",
+            "language/error_handle/4-内置运行时异常.md",
+            "language/interface/6-any-类型.md",
+            "language/for/3-iterable-与-iterator-接口/3-3-已实现-iterable-的内置类型.md"
+          ]
+        },
+        {
+          "row": 44,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/2-包声明/2-2-目录结构与包声明示例.md",
+            "language/package/2-包声明/index.md",
+            "language/cffi/overview/6-完整示例/6-1-结构体-inout.md",
+            "language/const/4-const-init/4-3-完整示例.md",
+            "language/interface/2-接口实现/2-6-mut-函数实现示例.md"
+          ]
+        },
+        {
+          "row": 45,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "api/std/ast/classes/spawnexpr/index.md",
+            "api/std/ast/index.md",
+            "api/std/ast/classes/spawnexpr/prop-lambdaexpr.md",
+            "api/std/ast/classes/spawnexpr/init.md",
+            "api/std/ast/classes/spawnexpr/prop-keyword.md"
+          ]
+        },
+        {
+          "row": 46,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 47,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/2-直接扩展/2-2-为类型添加属性和运算符.md",
+            "language/extend/index.md",
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "examples/abstractions/direct-extension.md",
+            "language/struct/1-结构体定义/1-6-成员属性-prop.md"
+          ]
+        },
+        {
+          "row": 48,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/beforeall.md",
+            "api/std/unittest/classes/testsuitebuilder/beforeall.md",
+            "api/std/unittest-testmacro/index.md",
+            "api/std/unittest-testmacro/macros/parallel.md",
+            "api/std/unittest/classes/testsuitebuilder/index.md"
+          ]
+        },
+        {
+          "row": 49,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/3-函数类型-一等公民/3-3-函数作为一等值.md",
+            "language/function/3-函数类型-一等公民/index.md",
+            "language/struct/3-mut-函数/3-8-mut-函数使用限制.md",
+            "language/const/3-const-函数/3-2-规则.md",
+            "language/function/6-嵌套函数.md"
+          ]
+        },
+        {
+          "row": 50,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/4-包导入/4-4-隐式-core-导入.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-5-在-quote-中插值节点.md",
+            "language/package/4-包导入/index.md",
+            "language/collections/arraylist/1-概述.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-4-构建与运行.md"
+          ]
+        },
+        {
+          "row": 51,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/3-接口扩展/3-2-实现多个接口.md",
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md",
+            "examples/abstractions/interface-extension.md",
+            "language/extend/3-接口扩展/index.md",
+            "language/extend/index.md"
+          ]
+        },
+        {
+          "row": 52,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unicode/interfaces/unicodestringextension/isblank.md"
+          ]
+        },
+        {
+          "row": 53,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md",
+            "language/concurrency/4-同步机制/index.md",
+            "language/concurrency/4-同步机制/4-4-synchronized-关键字.md",
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "language/concurrency/index.md"
+          ]
+        },
+        {
+          "row": 54,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/collections/hashset/index.md",
+            "language/collections/hashset/8-遍历.md",
+            "language/for/6-最优实践/6-4-注意无序集合.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/collections/hashset/1-概述.md"
+          ]
+        },
+        {
+          "row": 55,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md",
+            "language/option/6-if-let-条件解构/index.md",
+            "language/pattern_match/2-模式类型/2-3-绑定模式-id.md",
+            "language/option/6-if-let-条件解构/overview.md",
+            "language/option/6-if-let-条件解构/6-3-或条件.md"
+          ]
+        },
+        {
+          "row": 56,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/4-lambda-表达式/4-1-lambda-语法.md",
+            "language/function/4-lambda-表达式/index.md",
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
+            "language/const/2-const-表达式.md",
+            "language/function/4-lambda-表达式/4-3-lambda-调用.md"
+          ]
+        },
+        {
+          "row": 57,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 58,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-2-记忆化-自动缓存.md",
+            "language/macro/overview/6-典型示例代码/index.md",
+            "language/macro/overview/7-最优实践指导/7-4-ast-操作.md",
+            "language/enum/1-枚举类型定义/1-2-定义示例.md",
+            "language/class/4-属性-prop-在类中的使用/4-2-getter-与-setter.md"
+          ]
+        },
+        {
+          "row": 59,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/1-整数类型/1-1-类型列表.md",
+            "language/type_system/4-类型转换/index.md",
+            "language/basic_data_type/1-整数类型/index.md",
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "language/basic_data_type/1-整数类型/1-5-整数支持的运算.md"
+          ]
+        },
+        {
+          "row": 60,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/unicode/interfaces/unicoderuneextension/index.md",
+            "api/std/unicode/interfaces/unicoderuneextension/isletter.md",
+            "api/std/unicode/interfaces/unicoderuneextension/istitlecase.md",
+            "api/std/unicode/interfaces/unicoderuneextension/extensions/extend-rune-unicoderuneextension.md",
+            "api/std/unicode/interfaces/unicoderuneextension/islowercase.md"
+          ]
+        },
+        {
+          "row": 61,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashmap/index.md",
+            "language/collections/hashmap/11-相等比较-需要-v.md",
+            "language/collections/array/11-相等比较-需要-t.md",
+            "language/collections/arraylist/13-相等比较-需要-t.md",
+            "language/collections/hashset/12-相等比较.md"
+          ]
+        },
+        {
+          "row": 62,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashset/15-注意事项.md",
+            "language/collections/hashset/5-查询/5-3-无下标访问.md",
+            "language/collections/array/4-元素访问与修改/4-1-下标访问.md",
+            "language/collections/arraylist/4-元素访问/4-1-下标访问.md",
+            "language/collections/array/4-元素访问与修改/4-2-安全访问-get.md"
+          ]
+        },
+        {
+          "row": 63,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/for/3-iterable-与-iterator-接口/3-3-已实现-iterable-的内置类型.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
+            "examples/abstractions/custom-iterator.md",
+            "language/for/6-最优实践/index.md"
+          ]
+        },
+        {
+          "row": 64,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/env/classes/consolereader/read.md"
+          ]
+        },
+        {
+          "row": 65,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-5-逻辑运算符.md",
+            "language/option/5-解构方式/5-2-coalescing-操作符.md",
+            "language/basic_data_type/11-基本运算符/11-8-合并运算符.md",
+            "language/basic_data_type/3-布尔类型.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md"
+          ]
+        },
+        {
+          "row": 66,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/bigint/setbit.md"
+          ]
+        },
+        {
+          "row": 67,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "tools/cjpm/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-3-工作空间-cjpm-toml.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "tools/cjpm/8-关键规则速查.md"
+          ]
+        },
+        {
+          "row": 68,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/basic_data_type/1-整数类型/1-4-字节字面量.md",
+            "language/string/14-下标访问与切片/14-1-按字节索引.md",
+            "language/string/13-转换/13-3-迭代.md",
+            "language/basic_data_type/5-字符串类型/5-2-隐式转换.md",
+            "language/streams/io.md"
+          ]
+        },
+        {
+          "row": 69,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/generic/7-泛型约束/7-3-接口约束.md",
+            "language/generic/7-泛型约束/index.md",
+            "language/generic/7-泛型约束/7-5-规则.md",
+            "language/extend/2-直接扩展/2-4-扩展中的额外泛型约束.md",
+            "examples/abstractions/generic-constraint.md"
+          ]
+        },
+        {
+          "row": 70,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/extend/1-扩展概述/1-3-不能做的事.md",
+            "language/extend/4-访问规则/4-7-不能遮蔽.md",
+            "language/generic/3-泛型类/3-2-静态成员限制.md",
+            "language/struct/1-结构体定义/1-5-成员函数.md",
+            "language/extend/index.md"
+          ]
+        },
+        {
+          "row": 71,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/struct/2-创建结构体实例/2-3-值语义-赋值-传参时复制.md",
+            "language/cffi/overview/2-类型映射/2-2-c-struct-结构体.md",
+            "language/struct/3-mut-函数/3-1-问题.md",
+            "language/struct/2-创建结构体实例/index.md",
+            "language/struct/1-结构体定义/1-6-成员属性-prop.md"
+          ]
+        },
+        {
+          "row": 72,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 73,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjcov/index.md",
+            "tools/cjcov/4-典型使用示例/4-1-生成详细-html-报告.md",
+            "tools/cjcov/4-典型使用示例/index.md",
+            "tools/cjcov/4-典型使用示例/4-2-生成-xml-报告.md",
+            "tools/cjcov/1-概述.md"
+          ]
+        },
+        {
+          "row": 74,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjfmt/index.md",
+            "tools/cjfmt/5-格式化规则摘要/5-1-缩进.md",
+            "tools/cjfmt/5-格式化规则摘要/5-3-空格.md",
+            "tools/cjfmt/5-格式化规则摘要/index.md",
+            "tools/cjfmt/5-格式化规则摘要/5-6-注释.md"
+          ]
+        },
+        {
+          "row": 75,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/string/index.md",
+            "examples/collections/hashmap-tuple-iteration.md",
+            "examples/text/rune-code-point.md",
+            "examples/macros/auto-to-string.md",
+            "examples/reflection/field-annotation.md"
+          ]
+        },
+        {
+          "row": 76,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/net/interfaces/serversocket/bind.md"
+          ]
+        },
+        {
+          "row": 77,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/pattern_match/2-模式类型/2-7-模式嵌套.md",
+            "language/pattern_match/2-模式类型/2-6-枚举模式.md",
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/pattern_match/2-模式类型/index.md",
+            "language/pattern_match/2-模式类型/2-3-绑定模式-id.md"
+          ]
+        },
+        {
+          "row": 78,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md",
+            "tools/cjcov/2-基本流程/2-1-单文件场景.md",
+            "tools/cjcov/4-典型使用示例/4-4-含分支覆盖率.md",
+            "tools/cjcov/index.md",
+            "tools/cjcov/5-注意事项.md"
+          ]
+        },
+        {
+          "row": 79,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 80,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/6-拼接与重复/6-2-repeat-重复.md",
+            "language/collections/array/6-拼接与重复/6-1-concat-拼接.md",
+            "language/collections/array/6-拼接与重复/index.md",
+            "language/collections/array/9-映射与扁平化/9-2-flatten-扁平化二维数组.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-5-trimstart-trimend.md"
+          ]
+        },
+        {
+          "row": 81,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/option/index.md",
+            "language/option/5-解构方式/5-4-getorthrow.md",
+            "language/option/9-完整可运行示例.md",
+            "language/option/5-解构方式/index.md",
+            "language/option/8-常见用法总结.md"
+          ]
+        },
+        {
+          "row": 82,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/option/index.md",
+            "examples/failure/option-navigation.md",
+            "examples/macros/auto-to-string.md",
+            "language/option/1-定义.md",
+            "language/option/4-显式-none.md"
+          ]
+        },
+        {
+          "row": 83,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjdb/3-断点/3-1-源码断点.md",
+            "tools/cjdb/3-断点/3-2-函数断点.md",
+            "tools/cjdb/3-断点/index.md",
+            "tools/cjdb/3-断点/3-3-条件断点.md",
+            "tools/cjdb/7-观察点.md"
+          ]
+        },
+        {
+          "row": 84,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 85,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "tools/cjpm/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-3-工作空间-cjpm-toml.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-4-示例主程序.md"
+          ]
+        },
+        {
+          "row": 86,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/overflow/interfaces/checkedop/checkedinc.md"
+          ]
+        },
+        {
+          "row": 87,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/decimal/toengstring.md",
+            "api/std/math-numeric/structs/decimal/index.md",
+            "api/std/math-numeric/structs/decimal/toscistring.md",
+            "api/std/math-numeric/structs/decimal/extensions/extend-decimal-parsable-decimal.md",
+            "api/std/math-numeric/structs/decimal/extensions/extend-decimal-formattable.md"
+          ]
+        },
+        {
+          "row": 88,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 89,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 90,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/aftereach.md",
+            "api/std/unittest/classes/testsuitebuilder/aftereach.md",
+            "api/std/unittest-testmacro/index.md",
+            "api/std/unittest-testmacro/macros/testcase.md",
+            "api/std/unittest/classes/testsuitebuilder/index.md"
+          ]
+        },
+        {
+          "row": 91,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/chir-dis/index.md",
+            "tools/chir-dis/1-命令.md",
+            "tools/chir-dis/overview.md",
+            "tools/chir-dis/2-转换文件.md",
+            "tools/cjfmt/4-配置文件.md"
+          ]
+        },
+        {
+          "row": 92,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/deriving/macros/deriveorder.md",
+            "api/std/deriving/index.md"
+          ]
+        },
+        {
+          "row": 93,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 94,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 95,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 96,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashset/7-集合运算/7-5-保留交集元素-retain.md",
+            "language/collections/hashset/7-集合运算/7-1-交集.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/collections/hashset/7-集合运算/overview.md",
+            "language/collections/hashset/7-集合运算/index.md"
+          ]
+        },
+        {
+          "row": 97,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/function/2-函数调用/2-2-非命名参数调用.md",
+            "language/function/2-函数调用/2-3-命名参数调用.md",
+            "language/function/1-函数定义/1-2-参数列表.md",
+            "examples/functions/default-parameters.md",
+            "language/function/2-函数调用/2-4-默认值.md"
+          ]
+        },
+        {
+          "row": 98,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 99,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md",
+            "tools/cjlint/index.md",
+            "tools/cjlint/4-告警屏蔽/4-1-规则级屏蔽.md",
+            "tools/cjlint/5-常用规则分类/5-8-默认不启用规则.md",
+            "tools/cjlint/5-常用规则分类/index.md"
+          ]
+        },
+        {
+          "row": 100,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/pattern_match/2-模式类型/2-1-常量模式.md",
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/pattern_match/2-模式类型/index.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/basic_concepts/2-程序结构/2-2-变量定义.md"
+          ]
+        },
+        {
+          "row": 101,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 102,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/7-最优实践指导/7-2-输入验证.md",
+            "language/for/6-最优实践/6-5-常见错误.md",
+            "language/enum/3-枚举与-equatable/常见错误.md",
+            "language/macro/builtin.md",
+            "language/collections/arraylist/5-添加元素/5-2-在指定位置插入.md"
+          ]
+        },
+        {
+          "row": 103,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 104,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/crypto/cipher/interfaces/blockcipher/decrypt.md"
+          ]
+        },
+        {
+          "row": 105,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/10-搜索与查找-需要-t/10-2-indexof-查找元素-子数组位置.md",
+            "language/collections/array/index.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-3-lastindexof-查找最后出现位置.md",
+            "language/collections/array/15-常见用法总结.md",
+            "language/collections/array/10-搜索与查找-需要-t/index.md"
+          ]
+        },
+        {
+          "row": 106,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashmap/index.md",
+            "language/collections/hashmap/6-删除/6-1-按键删除.md",
+            "language/collections/hashmap/6-删除/index.md",
+            "language/collections/hashmap/6-删除/6-2-批量删除.md",
+            "language/collections/hashmap/10-拷贝.md"
+          ]
+        },
+        {
+          "row": 107,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/stdx/serialization/classes/datamodelbool/index.md",
+            "api/stdx/serialization/classes/datamodelbool/getvalue.md",
+            "api/stdx/serialization/classes/datamodelbool/init.md",
+            "api/stdx/serialization/interfaces/serializable/serialize/serialize-b9f40d1220.md",
+            "api/stdx/serialization/interfaces/serializable/extensions/extend-bool-serializable.md"
+          ]
+        },
+        {
+          "row": 108,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/11-相等比较-需要-t.md",
+            "language/collections/arraylist/12-判空与包含/12-1-contains-需要-t.md",
+            "language/enum/3-枚举与-equatable/overview.md",
+            "language/collections/arraylist/13-相等比较-需要-t.md",
+            "language/collections/hashmap/11-相等比较-需要-v.md"
+          ]
+        },
+        {
+          "row": 109,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/io/classes/multioutputstream/flush.md"
+          ]
+        },
+        {
+          "row": 110,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "api/std/unittest-mock/classes/verifystatement/index.md",
+            "api/std/unittest-mock/classes/verify/unordered.md",
+            "api/std/unittest-mock/classes/verifystatement/once.md",
+            "api/std/unittest-mock/classes/verifystatement/atleastonce.md",
+            "api/std/unittest-mock/classes/verifystatement/never.md"
+          ]
+        },
+        {
+          "row": 111,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/arraylist/index.md",
+            "language/collections/arraylist/11-转换/11-1-转为-array.md",
+            "language/collections/arraylist/16-常见用法总结.md",
+            "language/collections/arraylist/11-转换/index.md",
+            "language/macro/overview/2-token-与-tokens-类型/2-3-quote-表达式与插值.md"
+          ]
+        },
+        {
+          "row": 112,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md",
+            "tools/cjpm/6-高级配置/6-3-交叉编译-target.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "tools/cjc/2-核心选项速查/2-10-交叉编译.md",
+            "tools/cjpm/1-基本用法.md"
+          ]
+        },
+        {
+          "row": 113,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashmap/9-判空.md",
+            "language/collections/hashmap/10-拷贝.md",
+            "language/collections/hashmap/3-属性.md",
+            "language/collections/hashmap/7-遍历.md",
+            "language/collections/hashmap/6-删除/6-3-条件删除.md"
+          ]
+        },
+        {
+          "row": 114,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "language/package/5-顶层访问修饰符/5-3-访问级别约束.md",
+            "language/struct/1-结构体定义/1-7-访问修饰符.md",
+            "language/interface/8-接口成员访问修饰符.md",
+            "language/class/4-属性-prop-在类中的使用/4-4-修饰符.md",
+            "language/class/1-类定义/1-8-访问修饰符-4-级.md"
+          ]
+        },
+        {
+          "row": 115,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/text/rune-code-point.md",
+            "language/basic_data_type/4-字符类型-rune/三种字面量形式.md",
+            "language/basic_data_type/4-字符类型-rune/index.md",
+            "language/basic_data_type/1-整数类型/1-4-字节字面量.md",
+            "language/basic_data_type/5-字符串类型/5-1-三类字面量.md"
+          ]
+        },
+        {
+          "row": 116,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/3-布尔类型.md",
+            "language/pattern_match/2-模式类型/2-1-常量模式.md",
+            "language/basic_data_type/index.md",
+            "language/basic_data_type/1-整数类型/1-3-整数字面量后缀.md",
+            "language/basic_data_type/1-整数类型/1-4-字节字面量.md"
+          ]
+        },
+        {
+          "row": 117,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/const/3-const-函数/3-1-基本语法.md",
+            "language/const/4-const-init/4-1-基本语法.md",
+            "language/generic/2-泛型函数/2-2-分类.md",
+            "language/for/1-for-in-基本语法/1-2-执行流程.md",
+            "language/extend/3-接口扩展/3-1-基本语法.md"
+          ]
+        },
+        {
+          "row": 118,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 119,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/string/index.md",
+            "language/string/3-属性.md",
+            "examples/text/split-limit.md",
+            "examples/collections/hashmap-tuple-iteration.md",
+            "language/string/7-分割/7-1-split-按分隔符分割.md"
+          ]
+        },
+        {
+          "row": 120,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/type_system/4-类型转换/4-1-无隐式转换.md",
+            "language/basic_data_type/5-字符串类型/5-2-隐式转换.md",
+            "language/basic_data_type/1-整数类型/1-6-数值类型转换.md",
+            "language/type_system/4-类型转换/index.md",
+            "language/type_system/5-类型别名/5-4-限制.md"
+          ]
+        },
+        {
+          "row": 121,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonobject/put.md"
+          ]
+        },
+        {
+          "row": 122,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-2-cjpm-toml-配置.md",
+            "examples/macros/macro-package.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-4-其他相关-cjpm-toml-配置项.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-5-不同平台的-cjpm-toml-配置.md",
+            "language/macro/overview/5-宏包编译与构建/基本规则.md"
+          ]
+        },
+        {
+          "row": 123,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md",
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "language/type_system/4-类型转换/4-4-is-运算符.md",
+            "language/type_system/4-类型转换/4-5-as-运算符.md",
+            "language/basic_data_type/11-基本运算符/11-1-赋值运算符.md"
+          ]
+        },
+        {
+          "row": 124,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-7-ctype-接口.md",
+            "language/cffi/overview/2-类型映射/2-1-基本类型.md",
+            "language/cffi/overview/2-类型映射/index.md",
+            "language/cffi/index.md",
+            "language/cffi/overview/2-类型映射/2-4-varray-数组.md"
+          ]
+        },
+        {
+          "row": 125,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/class/1-类定义/1-3-成员变量.md",
+            "language/struct/1-结构体定义/1-2-成员变量.md",
+            "language/generic/3-泛型类/3-2-静态成员限制.md",
+            "language/struct/1-结构体定义/1-3-静态初始化器.md",
+            "language/reflect_and_annotation/2-反射-动态特性/2-2-访问成员.md"
+          ]
+        },
+        {
+          "row": 126,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/abstractions/interface-extension.md",
+            "language/extend/index.md",
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md",
+            "language/extend/3-接口扩展/index.md",
+            "language/extend/2-直接扩展/index.md"
+          ]
+        }
+      ]
+    },
+    "alternating": {
+      "overall": {
+        "positive": 106,
+        "hits_at_1": 66,
+        "hits_at_5": 95,
+        "hit_at_1": 0.622642,
+        "hit_at_5": 0.896226,
+        "mrr_at_5": 0.729717,
+        "negative": 20,
+        "correct_abstentions": 20,
+        "abstention_accuracy": 1.0
+      },
+      "by_domain": {
+        "language": {
+          "positive": 69,
+          "hits_at_1": 38,
+          "hits_at_5": 60,
+          "hit_at_1": 0.550725,
+          "hit_at_5": 0.869565,
+          "mrr_at_5": 0.676087,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "std": {
+          "positive": 18,
+          "hits_at_1": 13,
+          "hits_at_5": 17,
+          "hit_at_1": 0.722222,
+          "hit_at_5": 0.944444,
+          "mrr_at_5": 0.802778,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 8,
+          "hits_at_1": 7,
+          "hits_at_5": 8,
+          "hit_at_1": 0.875,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9375,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 8,
+          "hits_at_5": 10,
+          "hit_at_1": 0.727273,
+          "hit_at_5": 0.909091,
+          "mrr_at_5": 0.795455,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_category": {
+        "language": {
+          "positive": 69,
+          "hits_at_1": 38,
+          "hits_at_5": 60,
+          "hit_at_1": 0.550725,
+          "hit_at_5": 0.869565,
+          "mrr_at_5": 0.676087,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "std": {
+          "positive": 18,
+          "hits_at_1": 13,
+          "hits_at_5": 17,
+          "hit_at_1": 0.722222,
+          "hit_at_5": 0.944444,
+          "mrr_at_5": 0.802778,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 8,
+          "hits_at_1": 7,
+          "hits_at_5": 8,
+          "hit_at_1": 0.875,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9375,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 8,
+          "hits_at_5": 10,
+          "hit_at_1": 0.727273,
+          "hit_at_5": 0.909091,
+          "mrr_at_5": 0.795455,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_filter": {
+        "all": {
+          "positive": 15,
+          "hits_at_1": 10,
+          "hits_at_5": 14,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 0.933333,
+          "mrr_at_5": 0.78,
+          "negative": 20,
+          "correct_abstentions": 20,
+          "abstention_accuracy": 1.0
+        },
+        "language": {
+          "positive": 69,
+          "hits_at_1": 38,
+          "hits_at_5": 60,
+          "hit_at_1": 0.550725,
+          "hit_at_5": 0.869565,
+          "mrr_at_5": 0.676087,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "std": {
+          "positive": 8,
+          "hits_at_1": 7,
+          "hits_at_5": 8,
+          "hit_at_1": 0.875,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.90625,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 3,
+          "hits_at_1": 3,
+          "hits_at_5": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 11,
+          "hits_at_1": 8,
+          "hits_at_5": 10,
+          "hit_at_1": 0.727273,
+          "hit_at_5": 0.909091,
+          "mrr_at_5": 0.795455,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "details": [
+        {
+          "row": 1,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/url/classes/url/prop-rawuserinfo.md",
+            "api/stdx/encoding/url/classes/userinfo/index.md",
+            "api/stdx/encoding/url/classes/url/index.md",
+            "api/stdx/encoding/url/classes/url/parse.md",
+            "api/stdx/encoding/url/classes/url/prop-fragment.md"
+          ]
+        },
+        {
+          "row": 2,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/4-std-ast-包与语法节点/4-3-解析函数.md",
+            "examples/macros/ast-call-visitor.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-1-std-ast-包概述.md",
+            "language/macro/overview/2-token-与-tokens-类型/2-3-quote-表达式与插值.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-2-ast-节点层次.md"
+          ]
+        },
+        {
+          "row": 3,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/class/2-对象创建与使用/2-1-创建对象.md",
+            "language/function/8-运算符重载/8-4-函数调用运算符.md",
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "language/function/8-运算符重载/index.md",
+            "language/struct/1-结构体定义/1-5-成员函数.md"
+          ]
+        },
+        {
+          "row": 4,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjfmt/5-格式化规则摘要/5-2-大括号.md",
+            "tools/cjfmt/5-格式化规则摘要/index.md",
+            "tools/cjfmt/5-格式化规则摘要/5-4-空行与分号.md",
+            "tools/cjfmt/5-格式化规则摘要/5-1-缩进.md",
+            "tools/cjfmt/4-配置文件.md"
+          ]
+        },
+        {
+          "row": 5,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/6-高级配置/6-2-c-语言-ffi-集成.md",
+            "tools/cjpm/index.md",
+            "tools/cjpm/1-基本用法.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-3-扩展-cjpm-子命令.md",
+            "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md"
+          ]
+        },
+        {
+          "row": 6,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/enum/1-枚举类型定义/1-2-定义示例.md",
+            "language/enum/2-枚举的使用/2-1-创建枚举值.md",
+            "language/enum/1-枚举类型定义/1-1-定义规则.md",
+            "language/enum/5-完整可运行示例.md",
+            "language/enum/index.md"
+          ]
+        },
+        {
+          "row": 7,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/5-切片与分割/5-3-slice-获取切片.md",
+            "language/collections/array/5-切片与分割/index.md",
+            "language/string/14-下标访问与切片/index.md",
+            "language/collections/array/7-拷贝/7-2-copyto-拷贝到目标数组.md",
+            "language/collections/array/5-切片与分割/5-1-范围下标切片.md"
+          ]
+        },
+        {
+          "row": 8,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/for/4-迭代进阶/4-1-元组解构.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/for/3-iterable-与-iterator-接口/index.md",
+            "language/for/4-迭代进阶/index.md"
+          ]
+        },
+        {
+          "row": 9,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md",
+            "language/concurrency/index.md",
+            "language/concurrency/4-同步机制/index.md",
+            "language/pattern_match/1-match-表达式/index.md"
+          ]
+        },
+        {
+          "row": 10,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/function/9-函数调用语法糖/9-1-尾随-lambda.md",
+            "examples/functions/closure-state.md",
+            "language/function/4-lambda-表达式/4-1-lambda-语法.md",
+            "language/function/4-lambda-表达式/4-3-lambda-调用.md",
+            "language/function/4-lambda-表达式/index.md"
+          ]
+        },
+        {
+          "row": 11,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 12,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/14-排序-使用-std-sort.md",
+            "language/collections/array/7-拷贝/7-1-clone-深拷贝.md",
+            "language/collections/arraylist/15-排序/15-1-使用-std-sort.md",
+            "language/collections/array/9-映射与扁平化/9-1-map-元素映射.md",
+            "language/collections/arraylist/16-常见用法总结.md"
+          ]
+        },
+        {
+          "row": 13,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonvalue/asnull.md",
+            "api/stdx/encoding/json/classes/jsonvalue/index.md",
+            "examples/json/json-kind-validation.md",
+            "api/stdx/encoding/json/enums/jsonkind/index.md",
+            "api/stdx/encoding/json/classes/jsonvalue/kind.md"
+          ]
+        },
+        {
+          "row": 14,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/http/classes/httprequest/prop-trailers.md",
+            "api/stdx/net/http/classes/httprequest/tostring.md",
+            "api/stdx/net/http/classes/httprequest/index.md",
+            "api/stdx/net/http/classes/httprequest/prop-readtimeout.md",
+            "api/stdx/net/http/classes/httprequestbuilder/addtrailers.md"
+          ]
+        },
+        {
+          "row": 15,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 16,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/collections/arraylist/5-添加元素/5-1-尾部追加.md",
+            "language/collections/arraylist/index.md",
+            "language/collections/arraylist/2-构造/构造函数签名.md",
+            "language/collections/arraylist/11-转换/11-1-转为-array.md",
+            "language/collections/arraylist/7-容量管理/7-1-构造时预分配.md"
+          ]
+        },
+        {
+          "row": 17,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/compress/zlib/classes/compressoutputstream/write.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/index.md",
+            "api/std/io/interfaces/outputstream/index.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/init.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/flush.md"
+          ]
+        },
+        {
+          "row": 18,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "language/string/8-裁剪-trim/8-2-自定义裁剪.md",
+            "language/collections/array/index.md",
+            "language/string/8-裁剪-trim/index.md",
+            "language/collections/array/6-拼接与重复/6-2-repeat-重复.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-5-trimstart-trimend.md"
+          ]
+        },
+        {
+          "row": 19,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/6-访问线程/6-2-thread-类.md",
+            "language/concurrency/2-创建线程/2-2-示例.md",
+            "language/concurrency/1-并发概述/1-1-线程模型.md",
+            "language/concurrency/6-访问线程/6-1-future-线程句柄.md",
+            "language/concurrency/index.md"
+          ]
+        },
+        {
+          "row": 20,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 21,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/error_handle/1-异常层次与定义/1-4-error-api.md",
+            "language/error_handle/1-异常层次与定义/1-3-exception-api.md",
+            "language/error_handle/2-抛出与处理异常/2-1-throw-关键字.md",
+            "language/error_handle/1-异常层次与定义/1-1-两种基础异常类型.md",
+            "language/error_handle/1-异常层次与定义/index.md"
+          ]
+        },
+        {
+          "row": 22,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md",
+            "language/cffi/overview/3-内存管理/3-1-libc-工具类.md",
+            "language/cffi/overview/3-内存管理/3-2-cpointerresource-与-cstringresource.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-3-inout-参数.md",
+            "language/cffi/overview/2-类型映射/index.md"
+          ]
+        },
+        {
+          "row": 23,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "language/basic_data_type/1-整数类型/1-1-类型列表.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md",
+            "language/function/8-运算符重载/8-2-可重载的运算符.md",
+            "language/basic_data_type/1-整数类型/index.md"
+          ]
+        },
+        {
+          "row": 24,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/enum/2-枚举的使用/2-1-创建枚举值.md",
+            "language/struct/1-结构体定义/1-4-构造函数.md",
+            "language/generic/6-泛型枚举/6-1-声明.md",
+            "language/class/3-继承/3-3-父类构造函数调用.md",
+            "language/enum/index.md"
+          ]
+        },
+        {
+          "row": 25,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/io/interfaces/seekable/seek.md",
+            "api/std/io/interfaces/seekable/index.md",
+            "api/std/io/classes/stringreader/extensions/extend-t-stringreader-t-seekable-where-t-seekable.md",
+            "api/std/io/classes/stringwriter/extensions/extend-t-stringwriter-t-seekable-where-t-seekable.md",
+            "api/std/io/classes/bufferedinputstream/extensions/extend-t-bufferedinputstream-t-seekable-where-t-seekable.md"
+          ]
+        },
+        {
+          "row": 26,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 27,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-6-链接安全加固选项.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/index.md",
+            "language/cffi/build/1-cjc-编译器链接选项.md",
+            "language/macro/overview/7-最优实践指导/7-5-调试与安全.md",
+            "language/cffi/build/2-使用-cjc-直接编译/2-4-安全编译建议.md"
+          ]
+        },
+        {
+          "row": 28,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/interface/4-默认实现/4-2-静态成员默认实现.md",
+            "language/interface/3-接口继承/3-2-子接口覆盖父接口成员.md",
+            "language/interface/7-属性-prop-在接口中的使用/7-2-默认实现属性.md",
+            "language/extend/3-接口扩展/3-4-接口继承与检查顺序.md",
+            "language/interface/4-默认实现/4-1-实例成员默认实现.md"
+          ]
+        },
+        {
+          "row": 29,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/time/structs/datetime/prop-date.md",
+            "api/std/time/structs/datetime/index.md",
+            "api/std/time/structs/datetime/prop-time.md",
+            "api/std/time/classes/datetimeformat/index.md",
+            "api/std/time/structs/datetime/prop-hour.md"
+          ]
+        },
+        {
+          "row": 30,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/database-sql/interfaces/connection/getmetadata.md",
+            "api/std/database-sql/interfaces/connection/index.md",
+            "api/std/database-sql/interfaces/connection/prop-state.md",
+            "api/std/database-sql/index.md",
+            "api/std/database-sql/interfaces/connection/createtransaction.md"
+          ]
+        },
+        {
+          "row": 31,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/for/2-range-区间类型/2-2-逆向与步长.md",
+            "language/for/2-range-区间类型/2-1-区间字面量.md",
+            "language/for/2-range-区间类型/2-3-空区间.md",
+            "language/for/2-range-区间类型/index.md",
+            "language/basic_data_type/10-区间类型-range/10-2-空区间.md"
+          ]
+        },
+        {
+          "row": 32,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/cffi/overview/1-从仓颉调用-c/1-2-cfunc-类型.md",
+            "language/cffi/overview/2-类型映射/2-3-cpointer-指针.md",
+            "language/generic/6-泛型枚举/6-1-声明.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-3-inout-参数.md",
+            "language/type_system/5-类型别名/5-1-声明.md"
+          ]
+        },
+        {
+          "row": 33,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 34,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_concepts/2-程序结构/2-1-顶层作用域.md",
+            "language/package/3-程序入口/3-1-main-函数.md",
+            "language/class/1-类定义/1-1-基本语法.md",
+            "language/package/3-程序入口/3-2-main-函数示例.md",
+            "language/basic_concepts/2-程序结构/2-5-作用域规则.md"
+          ]
+        },
+        {
+          "row": 35,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "api/std/sort/functions/sort/sort-t-k-array-t-t-k-bool-bool-where-k-comparable-k.md",
+            "api/std/sort/functions/sort/sort-t-list-t-t-t-ordering-bool-bool.md",
+            "api/std/sort/functions/sort/index.md",
+            "api/std/sort/functions/sort/sort-t-array-t-t-t-bool-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-array-t-t-t-ordering-bool-bool.md"
+          ]
+        },
+        {
+          "row": 36,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/compress/zlib/enums/compresslevel/value-defaultcompression.md",
+            "api/stdx/compress/zlib/enums/compresslevel/index.md",
+            "api/stdx/compress/zlib/enums/compresslevel/value-bestcompression.md",
+            "api/stdx/compress/zlib/classes/compressinputstream/init.md",
+            "api/stdx/compress/zlib/enums/compresslevel/value-bestspeed.md"
+          ]
+        },
+        {
+          "row": 37,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/generic/7-泛型约束/7-3-接口约束.md",
+            "examples/abstractions/generic-constraint.md",
+            "language/generic/7-泛型约束/index.md",
+            "language/generic/7-泛型约束/7-5-规则.md",
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md"
+          ]
+        },
+        {
+          "row": 38,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/6-完整示例/6-2-堆内存分配.md",
+            "language/cffi/overview/3-内存管理/3-1-libc-工具类.md",
+            "language/cffi/overview/6-完整示例/index.md",
+            "language/cffi/overview/3-内存管理/3-2-cpointerresource-与-cstringresource.md",
+            "language/cffi/overview/3-内存管理/index.md"
+          ]
+        },
+        {
+          "row": 39,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/reflection/field-annotation.md",
+            "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md",
+            "language/reflect_and_annotation/2-反射-动态特性/2-2-访问成员.md",
+            "language/collections/arraylist/13-相等比较-需要-t.md",
+            "language/reflect_and_annotation/2-反射-动态特性/overview.md"
+          ]
+        },
+        {
+          "row": 40,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json-stream/structs/writeconfig/prop-newline.md",
+            "api/stdx/encoding/json-stream/structs/writeconfig/index.md",
+            "api/stdx/encoding/json/classes/jsonarray/kind.md",
+            "api/stdx/encoding/json-stream/structs/writeconfig/field-compact.md",
+            "examples/json/json-kind-validation.md"
+          ]
+        },
+        {
+          "row": 41,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 42,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/basic_data_type/5-字符串类型/5-4-支持的运算.md",
+            "language/basic_data_type/11-基本运算符/11-4-关系运算符.md",
+            "language/basic_data_type/11-基本运算符/11-8-合并运算符.md",
+            "language/string/11-比较/index.md",
+            "language/collections/hashset/7-集合运算/7-4-子集判断.md"
+          ]
+        },
+        {
+          "row": 43,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/error_handle/4-内置运行时异常.md",
+            "language/error_handle/1-异常层次与定义/1-1-两种基础异常类型.md",
+            "language/collections/arraylist/7-容量管理/7-2-运行时扩容.md",
+            "language/generic/8-泛型子类型关系/8-3-内置例外.md",
+            "language/for/6-最优实践/6-5-常见错误.md"
+          ]
+        },
+        {
+          "row": 44,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/2-包声明/2-2-目录结构与包声明示例.md",
+            "language/package/2-包声明/index.md",
+            "language/struct/2-创建结构体实例/2-2-修改实例成员须满足两个条件.md",
+            "language/cffi/overview/6-完整示例/6-1-结构体-inout.md",
+            "language/struct/2-创建结构体实例/2-1-创建.md"
+          ]
+        },
+        {
+          "row": 45,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/ast/classes/spawnexpr/prop-lambdaexpr.md",
+            "api/std/ast/classes/spawnexpr/index.md",
+            "api/std/ast/index.md",
+            "api/std/ast/classes/visitor/visit/visit-d565c9ea82.md",
+            "api/std/ast/classes/spawnexpr/prop-keyword.md"
+          ]
+        },
+        {
+          "row": 46,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 47,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/2-直接扩展/2-2-为类型添加属性和运算符.md",
+            "language/extend/1-扩展概述/1-2-可添加的内容.md",
+            "language/extend/index.md",
+            "language/extend/1-扩展概述/index.md",
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md"
+          ]
+        },
+        {
+          "row": 48,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/beforeall.md",
+            "api/std/unittest/classes/testsuitebuilder/beforeall.md",
+            "examples/text/regex-find-all.md",
+            "api/std/unittest-testmacro/index.md",
+            "api/std/collection/classes/treeset/retain.md"
+          ]
+        },
+        {
+          "row": 49,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/3-函数类型-一等公民/3-3-函数作为一等值.md",
+            "language/function/3-函数类型-一等公民/index.md",
+            "language/struct/3-mut-函数/3-8-mut-函数使用限制.md",
+            "language/const/3-const-函数/3-2-规则.md",
+            "language/function/6-嵌套函数.md"
+          ]
+        },
+        {
+          "row": 50,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/4-包导入/4-4-隐式-core-导入.md",
+            "language/collections/arraylist/15-排序/15-1-使用-std-sort.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-5-在-quote-中插值节点.md",
+            "language/package/4-包导入/4-5-import-as-重命名导入.md",
+            "language/package/4-包导入/index.md"
+          ]
+        },
+        {
+          "row": 51,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/3-接口扩展/3-2-实现多个接口.md",
+            "examples/abstractions/interface-extension.md",
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md",
+            "language/generic/7-泛型约束/7-3-接口约束.md",
+            "language/interface/2-接口实现/2-3-三种实现途径.md"
+          ]
+        },
+        {
+          "row": 52,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unicode/interfaces/unicodestringextension/isblank.md",
+            "api/std/unicode/interfaces/unicodestringextension/index.md",
+            "api/std/unicode/interfaces/unicodestringextension/extensions/extend-string-unicodestringextension.md",
+            "api/std/unicode/index.md",
+            "api/std/unicode/interfaces/unicodestringextension/trimstart.md"
+          ]
+        },
+        {
+          "row": 53,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md",
+            "language/concurrency/4-同步机制/index.md",
+            "language/collections/array/6-拼接与重复/6-2-repeat-重复.md",
+            "language/concurrency/4-同步机制/4-4-synchronized-关键字.md",
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md"
+          ]
+        },
+        {
+          "row": 54,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/collections/hashset/8-遍历.md",
+            "language/collections/hashset/index.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/for/6-最优实践/6-4-注意无序集合.md",
+            "language/collections/hashset/12-相等比较.md"
+          ]
+        },
+        {
+          "row": 55,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md",
+            "language/option/6-if-let-条件解构/overview.md",
+            "language/option/6-if-let-条件解构/index.md",
+            "language/pattern_match/2-模式类型/2-3-绑定模式-id.md",
+            "language/option/6-if-let-条件解构/6-3-或条件.md"
+          ]
+        },
+        {
+          "row": 56,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/4-lambda-表达式/4-1-lambda-语法.md",
+            "language/function/4-lambda-表达式/index.md",
+            "language/function/9-函数调用语法糖/9-1-尾随-lambda.md",
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
+            "language/function/1-函数定义/1-2-参数列表.md"
+          ]
+        },
+        {
+          "row": 57,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 58,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-2-记忆化-自动缓存.md",
+            "language/macro/overview/6-典型示例代码/index.md",
+            "language/struct/1-结构体定义/1-8-禁止递归结构体.md",
+            "language/macro/overview/7-最优实践指导/7-4-ast-操作.md",
+            "language/enum/5-完整可运行示例.md"
+          ]
+        },
+        {
+          "row": 59,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/1-整数类型/1-1-类型列表.md",
+            "language/type_system/4-类型转换/4-2-数值转换.md",
+            "language/type_system/4-类型转换/index.md",
+            "language/basic_concepts/0-关键字.md",
+            "language/basic_data_type/1-整数类型/index.md"
+          ]
+        },
+        {
+          "row": 60,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unicode/interfaces/unicoderuneextension/isletter.md",
+            "api/std/unicode/interfaces/unicoderuneextension/index.md",
+            "api/std/unicode/interfaces/unicoderuneextension/extensions/extend-rune-unicoderuneextension.md",
+            "api/std/unicode/interfaces/unicoderuneextension/istitlecase.md",
+            "api/std/unicode/interfaces/unicoderuneextension/iswhitespace.md"
+          ]
+        },
+        {
+          "row": 61,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashmap/11-相等比较-需要-v.md",
+            "language/collections/hashmap/index.md",
+            "language/collections/hashmap/14-注意事项.md",
+            "language/collections/hashmap/1-概述.md",
+            "language/collections/array/11-相等比较-需要-t.md"
+          ]
+        },
+        {
+          "row": 62,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/collections/hashset/11-拷贝.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/collections/hashset/5-查询/5-3-无下标访问.md",
+            "language/collections/hashset/6-删除/6-3-条件删除.md",
+            "language/collections/array/4-元素访问与修改/4-1-下标访问.md"
+          ]
+        },
+        {
+          "row": 63,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
+            "language/for/3-iterable-与-iterator-接口/3-3-已实现-iterable-的内置类型.md",
+            "language/for/3-iterable-与-iterator-接口/index.md",
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
+            "examples/abstractions/custom-iterator.md"
+          ]
+        },
+        {
+          "row": 64,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/env/classes/consolereader/read.md"
+          ]
+        },
+        {
+          "row": 65,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-3-扩展-dprint-多表达式打印.md",
+            "language/basic_data_type/11-基本运算符/11-5-逻辑运算符.md",
+            "language/const/2-const-表达式.md",
+            "language/option/5-解构方式/5-2-coalescing-操作符.md",
+            "language/macro/overview/2-token-与-tokens-类型/2-3-quote-表达式与插值.md"
+          ]
+        },
+        {
+          "row": 66,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/bigint/setbit.md",
+            "api/std/math-numeric/structs/bigint/clearbit.md",
+            "api/std/math-numeric/structs/bigint/init/init-9317d7dd56.md",
+            "api/std/math-numeric/structs/bigint/randomprobableprime.md",
+            "api/std/math-numeric/structs/bigint/tofloat16.md"
+          ]
+        },
+        {
+          "row": 67,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md",
+            "tools/cjpm/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-3-工作空间-cjpm-toml.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md"
+          ]
+        },
+        {
+          "row": 68,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/5-字符串类型/5-2-隐式转换.md",
+            "language/basic_data_type/1-整数类型/1-4-字节字面量.md",
+            "language/pattern_match/2-模式类型/2-1-常量模式.md",
+            "language/string/14-下标访问与切片/14-1-按字节索引.md",
+            "language/basic_data_type/4-字符类型-rune/支持的运算.md"
+          ]
+        },
+        {
+          "row": 69,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/generic/3-泛型类/3-2-静态成员限制.md",
+            "language/generic/7-泛型约束/7-3-接口约束.md",
+            "language/class/4-属性-prop-在类中的使用/4-3-mut-限制.md",
+            "language/generic/7-泛型约束/index.md",
+            "language/generic/1-泛型概述/1-2-术语.md"
+          ]
+        },
+        {
+          "row": 70,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/extend/4-访问规则/4-7-不能遮蔽.md",
+            "language/extend/1-扩展概述/1-3-不能做的事.md",
+            "language/interface/2-接口实现/2-1-基本实现.md",
+            "language/extend/4-访问规则/4-6-不能访问-private-成员.md",
+            "language/generic/3-泛型类/3-2-静态成员限制.md"
+          ]
+        },
+        {
+          "row": 71,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/struct/3-mut-函数/3-7-接口中的-mut.md",
+            "language/struct/2-创建结构体实例/2-3-值语义-赋值-传参时复制.md",
+            "examples/data-model/struct-mut.md",
+            "language/cffi/overview/2-类型映射/2-2-c-struct-结构体.md",
+            "language/struct/3-mut-函数/3-2-解决方案.md"
+          ]
+        },
+        {
+          "row": 72,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 73,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "tools/cjcov/1-概述.md",
+            "tools/cjcov/index.md",
+            "tools/cjcov/2-基本流程/2-1-单文件场景.md",
+            "tools/cjcov/4-典型使用示例/4-1-生成详细-html-报告.md",
+            "tools/cjcov/4-典型使用示例/4-4-含分支覆盖率.md"
+          ]
+        },
+        {
+          "row": 74,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjfmt/5-格式化规则摘要/5-1-缩进.md",
+            "tools/cjfmt/index.md",
+            "tools/cjfmt/5-格式化规则摘要/5-3-空格.md",
+            "tools/cjfmt/5-格式化规则摘要/index.md",
+            "tools/cjfmt/4-配置文件.md"
+          ]
+        },
+        {
+          "row": 75,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/5-字符串类型/5-5-字符串迭代.md",
+            "language/string/index.md",
+            "language/string/14-下标访问与切片/14-1-按字节索引.md",
+            "examples/collections/hashmap-tuple-iteration.md",
+            "language/string/1-概述.md"
+          ]
+        },
+        {
+          "row": 76,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/net/interfaces/serversocket/bind.md",
+            "api/std/net/interfaces/serversocket/index.md",
+            "api/std/net/classes/unixserversocket/index.md",
+            "api/std/net/classes/tcpserversocket/bind.md",
+            "api/std/net/classes/tcpserversocket/index.md"
+          ]
+        },
+        {
+          "row": 77,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/pattern_match/2-模式类型/2-7-模式嵌套.md",
+            "language/for/4-迭代进阶/4-1-元组解构.md",
+            "language/pattern_match/2-模式类型/2-6-枚举模式.md",
+            "language/basic_data_type/8-元组类型/8-4-多元赋值.md"
+          ]
+        },
+        {
+          "row": 78,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md",
+            "tools/cjcov/index.md",
+            "tools/cjcov/2-基本流程/2-1-单文件场景.md",
+            "tools/cjpm/5-测试与基准/5-1-编写测试.md",
+            "tools/cjcov/4-典型使用示例/4-4-含分支覆盖率.md"
+          ]
+        },
+        {
+          "row": 79,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 80,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/6-拼接与重复/6-2-repeat-重复.md",
+            "language/collections/array/7-拷贝/7-2-copyto-拷贝到目标数组.md",
+            "language/collections/array/6-拼接与重复/6-1-concat-拼接.md",
+            "language/basic_data_type/9-数组类型/9-1-array.md",
+            "language/collections/array/6-拼接与重复/index.md"
+          ]
+        },
+        {
+          "row": 81,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/option/5-解构方式/5-4-getorthrow.md",
+            "language/option/index.md",
+            "language/error_handle/2-抛出与处理异常/2-1-throw-关键字.md",
+            "language/for/5-自定义可迭代类型.md",
+            "language/option/9-完整可运行示例.md"
+          ]
+        },
+        {
+          "row": 82,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/option/3-自动包装.md",
+            "language/option/index.md",
+            "language/option/1-定义.md",
+            "examples/failure/option-navigation.md",
+            "examples/macros/auto-to-string.md"
+          ]
+        },
+        {
+          "row": 83,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-6-宏.md",
+            "tools/cjdb/3-断点/3-1-源码断点.md",
+            "tools/cjc/2-核心选项速查/2-9-覆盖率与性能分析.md",
+            "tools/cjdb/3-断点/3-2-函数断点.md",
+            "tools/cjc/2-核心选项速查/2-5-测试.md"
+          ]
+        },
+        {
+          "row": 84,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 85,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "tools/cjpm/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/index.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-3-工作空间-cjpm-toml.md",
+            "tools/cjpm/1-基本用法.md"
+          ]
+        },
+        {
+          "row": 86,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/overflow/interfaces/checkedop/checkedinc.md",
+            "api/std/overflow/interfaces/checkedop/index.md",
+            "api/std/overflow/interfaces/checkedop/checkeddec.md",
+            "api/std/overflow/interfaces/checkedop/checkedmod.md",
+            "api/std/overflow/interfaces/checkedop/checkedmul.md"
+          ]
+        },
+        {
+          "row": 87,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/decimal/toengstring.md",
+            "api/std/math-numeric/structs/decimal/index.md",
+            "api/std/math-numeric/structs/decimal/toscistring.md",
+            "api/std/math-numeric/structs/decimal/extensions/extend-decimal-parsable-decimal.md",
+            "api/std/math-numeric/structs/decimal/extensions/extend-decimal-formattable.md"
+          ]
+        },
+        {
+          "row": 88,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 89,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 90,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/aftereach.md",
+            "api/std/unittest/classes/testsuitebuilder/aftereach.md",
+            "api/std/unittest-testmacro/index.md",
+            "api/std/unittest-mock/classes/expectationfailedexception.md",
+            "api/std/unittest-testmacro/macros/testcase.md"
+          ]
+        },
+        {
+          "row": 91,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/chir-dis/1-命令.md",
+            "tools/chir-dis/index.md",
+            "tools/chir-dis/overview.md",
+            "tools/chir-dis/2-转换文件.md",
+            "tools/cjc/optimizer.md"
+          ]
+        },
+        {
+          "row": 92,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/deriving/macros/deriveorder.md",
+            "api/std/deriving/index.md",
+            "examples/collections/sort-by-key.md",
+            "api/std/deriving/macros/derive.md",
+            "api/std/ast/enums/tokenkind/extensions/extend.md"
+          ]
+        },
+        {
+          "row": 93,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 94,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 95,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 96,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashset/7-集合运算/7-1-交集.md",
+            "language/collections/hashset/7-集合运算/7-5-保留交集元素-retain.md",
+            "language/collections/hashset/7-集合运算/index.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/collections/hashset/7-集合运算/7-4-子集判断.md"
+          ]
+        },
+        {
+          "row": 97,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/function/2-函数调用/2-3-命名参数调用.md",
+            "language/function/2-函数调用/2-2-非命名参数调用.md",
+            "language/function/1-函数定义/1-2-参数列表.md",
+            "language/const/3-const-函数/3-1-基本语法.md",
+            "examples/functions/default-parameters.md"
+          ]
+        },
+        {
+          "row": 98,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 99,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md",
+            "tools/cjlint/2-基本用法.md",
+            "tools/cjlint/index.md",
+            "tools/cjlint/4-告警屏蔽/4-1-规则级屏蔽.md",
+            "tools/cjlint/3-命令选项.md"
+          ]
+        },
+        {
+          "row": 100,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/pattern_match/2-模式类型/2-1-常量模式.md",
+            "language/pattern_match/2-模式类型/index.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/index.md"
+          ]
+        },
+        {
+          "row": 101,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 102,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/overview/7-最优实践指导/7-2-输入验证.md",
+            "language/generic/8-泛型子类型关系/8-2-型变-用户自定义类型不变.md",
+            "language/for/6-最优实践/6-5-常见错误.md",
+            "examples/failure/custom-exception.md",
+            "language/enum/3-枚举与-equatable/常见错误.md"
+          ]
+        },
+        {
+          "row": 103,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 104,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/crypto/cipher/interfaces/blockcipher/index.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/decrypt.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/prop-algorithm.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/prop-blocksize.md",
+            "api/std/crypto/cipher/index.md"
+          ]
+        },
+        {
+          "row": 105,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/array/10-搜索与查找-需要-t/10-2-indexof-查找元素-子数组位置.md",
+            "language/collections/array/10-搜索与查找-需要-t/10-3-lastindexof-查找最后出现位置.md",
+            "language/collections/array/index.md",
+            "language/basic_data_type/9-数组类型/9-1-array.md",
+            "language/collections/array/7-拷贝/7-2-copyto-拷贝到目标数组.md"
+          ]
+        },
+        {
+          "row": 106,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashmap/6-删除/6-1-按键删除.md",
+            "language/collections/hashmap/index.md",
+            "language/collections/hashmap/5-查询/5-5-entryview-获取条目引用视图.md",
+            "language/collections/hashmap/6-删除/index.md",
+            "language/collections/hashmap/6-删除/6-3-条件删除.md"
+          ]
+        },
+        {
+          "row": 107,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/stdx/serialization/classes/datamodelbool/index.md",
+            "api/stdx/serialization/classes/datamodelbool/getvalue.md",
+            "api/stdx/serialization/classes/datamodelbool/init.md",
+            "api/stdx/serialization/interfaces/serializable/serialize/serialize-b9f40d1220.md",
+            "api/stdx/serialization/interfaces/serializable/extensions/extend-bool-serializable.md"
+          ]
+        },
+        {
+          "row": 108,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashmap/11-相等比较-需要-v.md",
+            "language/collections/array/11-相等比较-需要-t.md",
+            "language/collections/hashset/12-相等比较.md",
+            "language/collections/arraylist/12-判空与包含/12-1-contains-需要-t.md",
+            "language/collections/arraylist/13-相等比较-需要-t.md"
+          ]
+        },
+        {
+          "row": 109,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/io/classes/multioutputstream/init.md",
+            "api/std/io/classes/multioutputstream/flush.md",
+            "api/std/io/classes/multioutputstream/write.md",
+            "api/std/io/classes/multioutputstream/index.md",
+            "api/std/io/classes/bufferedoutputstream/index.md"
+          ]
+        },
+        {
+          "row": 110,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "api/std/unittest-mock/classes/verifystatement/once.md",
+            "api/std/unittest-mock/classes/verifystatement/index.md",
+            "api/std/unittest-mock/classes/verify/unordered.md",
+            "api/std/unittest-mock/classes/verifystatement/fromstub.md",
+            "api/std/unittest-mock/classes/verifystatement/atleastonce.md"
+          ]
+        },
+        {
+          "row": 111,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/arraylist/11-转换/11-1-转为-array.md",
+            "language/collections/arraylist/index.md",
+            "language/collections/array/9-映射与扁平化/9-2-flatten-扁平化二维数组.md",
+            "language/collections/arraylist/10-拷贝.md",
+            "language/collections/arraylist/16-常见用法总结.md"
+          ]
+        },
+        {
+          "row": 112,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md",
+            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md",
+            "tools/cjpm/6-高级配置/6-3-交叉编译-target.md",
+            "tools/cjpm/3-常用命令选项表/3-3-test-选项.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md"
+          ]
+        },
+        {
+          "row": 113,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/hashmap/12-转为字符串-需要-k-tostring-v-tostring.md",
+            "language/collections/hashmap/9-判空.md",
+            "language/collections/hashmap/10-拷贝.md",
+            "language/collections/hashmap/13-常见用法总结.md",
+            "language/collections/hashmap/3-属性.md"
+          ]
+        },
+        {
+          "row": 114,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/package/5-顶层访问修饰符/5-3-访问级别约束.md",
+            "language/package/5-顶层访问修饰符/5-1-四个级别.md",
+            "language/struct/1-结构体定义/1-7-访问修饰符.md",
+            "language/interface/8-接口成员访问修饰符.md",
+            "language/class/4-属性-prop-在类中的使用/4-4-修饰符.md"
+          ]
+        },
+        {
+          "row": 115,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/text/rune-code-point.md",
+            "language/basic_data_type/4-字符类型-rune/三种字面量形式.md",
+            "language/basic_data_type/4-字符类型-rune/支持的运算.md",
+            "language/basic_data_type/4-字符类型-rune/index.md",
+            "language/type_system/4-类型转换/4-3-rune-整数转换.md"
+          ]
+        },
+        {
+          "row": 116,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/const/2-const-表达式.md",
+            "language/basic_data_type/3-布尔类型.md",
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "language/pattern_match/2-模式类型/2-1-常量模式.md",
+            "language/basic_data_type/index.md"
+          ]
+        },
+        {
+          "row": 117,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "language/const/3-const-函数/3-1-基本语法.md",
+            "language/extend/3-接口扩展/3-1-基本语法.md",
+            "language/const/4-const-init/4-1-基本语法.md",
+            "language/struct/1-结构体定义/1-1-基本语法.md"
+          ]
+        },
+        {
+          "row": 118,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 119,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/string/3-属性.md",
+            "language/string/index.md",
+            "language/string/2-构造.md",
+            "examples/text/split-limit.md",
+            "language/basic_data_type/5-字符串类型/5-5-字符串迭代.md"
+          ]
+        },
+        {
+          "row": 120,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/type_system/4-类型转换/4-1-无隐式转换.md",
+            "language/basic_data_type/5-字符串类型/5-2-隐式转换.md",
+            "language/basic_data_type/1-整数类型/1-6-数值类型转换.md",
+            "language/type_system/4-类型转换/index.md",
+            "language/type_system/5-类型别名/5-4-限制.md"
+          ]
+        },
+        {
+          "row": 121,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonobject/put.md",
+            "api/stdx/encoding/json/classes/jsonobject/index.md",
+            "language/collections/hashmap/4-添加与更新/4-1-add-添加单个键值对.md",
+            "api/std/collection/interfaces/map/operator-indexer.md",
+            "examples/collections/hashmap-counting.md"
+          ]
+        },
+        {
+          "row": 122,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-1-项目结构.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-2-cjpm-toml-配置.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-3-主项目-cjpm-toml.md",
+            "examples/macros/macro-package.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-2-宏模块-cjpm-toml.md"
+          ]
+        },
+        {
+          "row": 123,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/collections/arraylist/5-添加元素/5-2-在指定位置插入.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md",
+            "language/type_system/5-类型别名/5-1-声明.md",
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-4-构建与运行.md"
+          ]
+        },
+        {
+          "row": 124,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-1-基本类型.md",
+            "language/cffi/overview/2-类型映射/2-7-ctype-接口.md",
+            "language/basic_data_type/1-整数类型/1-1-类型列表.md",
+            "language/collections/arraylist/4-元素访问/4-1-下标访问.md",
+            "language/cffi/overview/2-类型映射/index.md"
+          ]
+        },
+        {
+          "row": 125,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/class/1-类定义/1-3-成员变量.md",
+            "language/struct/1-结构体定义/1-2-成员变量.md",
+            "language/basic_concepts/2-程序结构/2-2-变量定义.md",
+            "language/generic/3-泛型类/3-2-静态成员限制.md",
+            "language/reflect_and_annotation/2-反射-动态特性/2-2-访问成员.md"
+          ]
+        },
+        {
+          "row": 126,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md",
+            "examples/abstractions/interface-extension.md",
+            "language/extend/index.md",
+            "language/extend/3-接口扩展/index.md",
+            "language/extend/3-接口扩展/3-1-基本语法.md"
+          ]
+        }
+      ]
+    }
+  }
+}

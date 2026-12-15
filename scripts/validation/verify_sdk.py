@@ -1,4 +1,4 @@
-"""Reproduce the Linux 1.0.6 SDK acceptance run in a new report directory."""
+"""Reproduce the Linux SDK acceptance run in a new report directory."""
 
 from __future__ import annotations
 
@@ -11,6 +11,9 @@ import sys
 import tempfile
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+import edition
+
 DATABASE = ROOT / ".agents/skills/cangjie-coding/references/knowledge.sqlite3"
 
 
@@ -38,7 +41,7 @@ def main():
         help="Allow reviewed examples, native C, build scripts, local network services and macros",
     )
     parser.add_argument("--stdx", type=Path, required=True, help="dynamic/stdx import directory")
-    parser.add_argument("--stdx-archive", type=Path, required=True, help="local stdx 1.0.6.1 archive")
+    parser.add_argument("--stdx-archive", type=Path, required=True, help="local stdx archive")
     parser.add_argument("--jobs", type=int, default=3)
     opts = parser.parse_args()
     stdx = opts.stdx.resolve()
@@ -74,7 +77,7 @@ def main():
         "--stdx-archive",
         archive,
         "--min-pass",
-        "619",
+        str(edition.MIN_EXAMPLES),
         "--max-compiler-warnings",
         "0",
         "--json",
@@ -94,7 +97,7 @@ def main():
         "--stdx",
         stdx,
         "--min-checked",
-        "6653",
+        str(edition.MIN_API_CALLS),
         "--report",
         folder / "api_calls.json",
     )

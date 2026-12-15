@@ -1,0 +1,2036 @@
+{
+  "dataset": "workflows106.json",
+  "queries": 79,
+  "documents": 7624,
+  "top_k": 5,
+  "batch_size": 64,
+  "repeats": 1,
+  "sha256": {
+    "workflows106.json": "2acbe363f991d7203f7716f0824ce8e919223f42d9570228c4a168aaf7ed2b06",
+    ".agents/skills/cangjie-coding/references/knowledge.sqlite3": "8f06367043d12daa10d0d438da1eed657f8201777a33318502f0422408e32742",
+    "scripts/evaluation/benchmark106.py": "2afa940446e208c127b2bc67a3420af99d9ddb3ffd4291bc4e334833b6c384e4",
+    "scripts/search_docs.py": "91f8c7c3c5042fb83e21955a7e2b86d0b0464157c055bd8382ac85bcbbbfe174",
+    "scripts/knowledge.py": "f56c738be5130f51c3b53ddb6b71f64c5ac59c14f862bfe8731b7d39e14636eb",
+    "scripts/doc_search/__init__.py": "8a8337a609ca4ef7c8cabaa9b10ce48e6b34de8f002a07ae302068f811610a46",
+    "scripts/doc_search/backend.py": "76acab68bd6b1f189b6a30005784fe1a691f189720deb0ca22d69faf3826338c",
+    "scripts/doc_search/catalog.py": "6342c022a2acd45aca2c2a887d6751ba34d3aab159efd2b69a8c642213cbae1c",
+    "scripts/doc_search/cli.py": "55f1c5f9901063f3739749867e40330ba7daaf66d828bd47f166c0cde257a581",
+    "scripts/doc_search/constants.py": "93877b5134697979071ab2b144f8445aadb0d079137bef28914468c12c39203a",
+    "scripts/doc_search/content.py": "5223f9170ab6e9227a0b3c1dd65ea2240fecc4e1009abd1ddfb9c4eaaabcf75a",
+    "scripts/doc_search/context.py": "d5e345d66a0c92ec87d4d46faa628a330ff111822a641a679d595d57c9c03b5a",
+    "scripts/doc_search/expansion.py": "8725ac61c6d418b6d306be71e54eac8717d6b3b96d15fc97fb6b634860aa598d",
+    "scripts/doc_search/hybrid.py": "a3a4c8b151e4d41180f46c26c8580745873cba9e17ff522235f221d922c18f2a",
+    "scripts/doc_search/intent.py": "5e09122a5c46c327b1a1771bd20658af38a0d9d4318cac4369668d113f461d96",
+    "scripts/doc_search/models.py": "de298d60c64296efc44a0ad819c3831a4bad691719f0366d4c6b21e9b33121c3",
+    "scripts/doc_search/output.py": "0e8d32b569a1a4fb9f1072a9e61a3c0ec6feb07a1b1771d2f138f0b848a786de",
+    "scripts/doc_search/query.py": "f458d441920f964a6d118d4f37af128d59c419dd192a320b1019ad3742fea5c2",
+    "scripts/doc_search/ranking.py": "cdc62e7b249f8e577dbcf5e077de122ba9ca65167eabecd83294b963d9b42388",
+    "scripts/doc_search/resolve.py": "866012e8a7ba74abdc382ea61fcf0e49ee2e687f71f4d7a025e5679c9a022e40",
+    "scripts/doc_search/signals.py": "5626a3f7b953cf1c4424656e09a9c03aee1c414d120b161ce26c5672a3dffbe9",
+    "scripts/doc_search/sqlite_backend.py": "4face43ccc731e9bafc2c7075cbac93c78e54baa554bb34ee9696d2824d9627b",
+    "scripts/doc_search/symbols.py": "07c1143e1dd80d03bc28a4a877e325063661e5c8e7d01da914da76adfdfbc4b9",
+    "scripts/doc_search/tokenizer.py": "c8ed246816cd0fb3972ff880bd17c38dea42ad4f70a053d275b456ca6a4f8756"
+  },
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "variants": {
+    "python_baseline": {
+      "overall": {
+        "positive": 79,
+        "hits_at_1": 41,
+        "hits_at_5": 70,
+        "hit_at_1": 0.518987,
+        "hit_at_5": 0.886076,
+        "mrr_at_5": 0.674895,
+        "negative": 0,
+        "correct_abstentions": 0,
+        "abstention_accuracy": null
+      },
+      "by_domain": {
+        "examples": {
+          "positive": 79,
+          "hits_at_1": 41,
+          "hits_at_5": 70,
+          "hit_at_1": 0.518987,
+          "hit_at_5": 0.886076,
+          "mrr_at_5": 0.674895,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_category": {
+        "workflow": {
+          "positive": 79,
+          "hits_at_1": 41,
+          "hits_at_5": 70,
+          "hit_at_1": 0.518987,
+          "hit_at_5": 0.886076,
+          "mrr_at_5": 0.674895,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_filter": {
+        "examples": {
+          "positive": 79,
+          "hits_at_1": 41,
+          "hits_at_5": 70,
+          "hit_at_1": 0.518987,
+          "hit_at_5": 0.886076,
+          "mrr_at_5": 0.674895,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "details": [
+        {
+          "row": 1,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/abstractions/custom-iterator.md",
+            "examples/collections/hashmap-tuple-iteration.md",
+            "examples/abstractions/index.md",
+            "examples/files/recursive-directory-walk.md",
+            "examples/json/streaming-json-record.md"
+          ]
+        },
+        {
+          "row": 2,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/abstractions/generic-constraint.md",
+            "examples/abstractions/index.md",
+            "examples/macros/index.md",
+            "examples/macros/auto-to-string.md",
+            "examples/macros/ast-call-visitor.md"
+          ]
+        },
+        {
+          "row": 3,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/abstractions/index.md",
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "examples/cffi/unsafe-lambda.md",
+            "examples/cffi/index.md",
+            "examples/macros/ast-call-visitor.md"
+          ]
+        },
+        {
+          "row": 4,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/abstractions/index.md",
+            "examples/abstractions/generic-extension.md",
+            "examples/failure/nothing-branch.md",
+            "examples/digests/index.md",
+            "examples/abstractions/interface-polymorphism.md"
+          ]
+        },
+        {
+          "row": 5,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/text/regex-find-all.md",
+            "examples/text/index.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/cffi/native-array.md",
+            "examples/files/file-write.md"
+          ]
+        },
+        {
+          "row": 6,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "examples/cffi/index.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/cffi/unsafe-lambda.md",
+            "examples/abstractions/index.md",
+            "examples/abstractions/interface-polymorphism.md"
+          ]
+        },
+        {
+          "row": 7,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/text/rune-code-point.md",
+            "examples/text/int64-parse.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/text/index.md",
+            "examples/time/datetime-parse.md"
+          ]
+        },
+        {
+          "row": 8,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/text/rune-code-point.md",
+            "examples/text/index.md",
+            "examples/digests/sha256.md",
+            "examples/data-model/enum-equatable.md",
+            "examples/network/compressed-json-http-roundtrip.md"
+          ]
+        },
+        {
+          "row": 9,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "examples/binary/big-endian.md",
+            "examples/binary/index.md",
+            "examples/files/file-write.md",
+            "examples/binary/byte-literal-conversion.md",
+            "examples/binary/bytebuffer.md"
+          ]
+        },
+        {
+          "row": 10,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/cffi/native-array.md",
+            "examples/project-build/index.md",
+            "examples/project-build/cjpm-minimal.md",
+            "examples/macros/index.md",
+            "examples/cffi/index.md"
+          ]
+        },
+        {
+          "row": 11,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/cffi/index.md",
+            "examples/numeric/index.md",
+            "examples/cffi/unsafe-lambda.md",
+            "examples/numeric/checked-narrowing.md",
+            "examples/functions/closure-state.md"
+          ]
+        },
+        {
+          "row": 12,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/files/recursive-directory-walk.md",
+            "examples/files/file-write.md",
+            "examples/files/file-read.md",
+            "examples/cli-process/index.md",
+            "examples/cli-process/cli-exit-status.md"
+          ]
+        },
+        {
+          "row": 13,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/cli-process/index.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/code-quality/index.md"
+          ]
+        },
+        {
+          "row": 14,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/index.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/text/split-limit.md",
+            "examples/index.md"
+          ]
+        },
+        {
+          "row": 15,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/project-build/cjpm-minimal.md",
+            "examples/cli-process/process-output.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/files/file-write.md",
+            "examples/files/file-read.md"
+          ]
+        },
+        {
+          "row": 16,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/code-quality/index.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/cffi/index.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/text/numeric-format-table.md"
+          ]
+        },
+        {
+          "row": 17,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/collections/hashmap-counting.md",
+            "examples/collections/index.md",
+            "examples/time/monotime-elapsed.md",
+            "examples/functions/index-operator.md",
+            "examples/time/index.md"
+          ]
+        },
+        {
+          "row": 18,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/collections/hashmap-safe-get.md",
+            "examples/collections/index.md",
+            "examples/text/regex-find-all.md",
+            "examples/failure/option-navigation.md",
+            "examples/network/url-parse.md"
+          ]
+        },
+        {
+          "row": 19,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "examples/text/split-limit.md",
+            "examples/abstractions/generic-constraint.md",
+            "examples/files/recursive-directory-walk.md",
+            "examples/collections/hashmap-tuple-iteration.md",
+            "examples/code-quality/format-lint-gate.md"
+          ]
+        },
+        {
+          "row": 20,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/collections/index.md",
+            "examples/collections/sort-by-comparator.md",
+            "examples/project-build/index.md",
+            "examples/index.md",
+            "examples/files/file-read.md"
+          ]
+        },
+        {
+          "row": 21,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/collections/index.md",
+            "examples/collections/sort-by-key.md",
+            "examples/collections/sort-by-comparator.md",
+            "examples/network/url-parse.md",
+            "examples/numeric/index.md"
+          ]
+        },
+        {
+          "row": 22,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/compression/index.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/security/index.md",
+            "examples/binary/bytebuffer.md"
+          ]
+        },
+        {
+          "row": 23,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/concurrency/index.md",
+            "examples/concurrency/spawn-future.md",
+            "examples/concurrency/concurrent-key-counter.md",
+            "examples/index.md",
+            "examples/concurrency/concurrent-map-insert.md"
+          ]
+        },
+        {
+          "row": 24,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "examples/concurrency/index.md",
+            "examples/compression/index.md",
+            "examples/collections/hashmap-safe-get.md",
+            "examples/text/split-limit.md"
+          ]
+        },
+        {
+          "row": 25,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/concurrent-key-counter.md",
+            "examples/concurrency/index.md",
+            "examples/collections/index.md",
+            "examples/collections/hashmap-counting.md",
+            "examples/collections/sort-by-key.md"
+          ]
+        },
+        {
+          "row": 26,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/concurrent-map-insert.md",
+            "examples/concurrency/index.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/concurrency/spawn-future.md",
+            "examples/concurrency/concurrent-key-counter.md"
+          ]
+        },
+        {
+          "row": 27,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/json/array-workaround.md",
+            "examples/macros/auto-to-string.md",
+            "examples/project-build/unit-test.md",
+            "examples/digests/digest-array.md",
+            "examples/concurrency/bounded-channel-lifecycle.md"
+          ]
+        },
+        {
+          "row": 28,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/synchronized-value.md",
+            "examples/concurrency/index.md",
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "examples/text/rune-code-point.md",
+            "examples/digests/index.md"
+          ]
+        },
+        {
+          "row": 29,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/enum-equatable.md",
+            "examples/data-model/index.md",
+            "examples/collections/sort-by-key.md",
+            "examples/collections/index.md",
+            "examples/project-build/unit-test.md"
+          ]
+        },
+        {
+          "row": 30,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/recursive-enum.md",
+            "examples/data-model/index.md",
+            "examples/index.md",
+            "examples/failure/nothing-branch.md",
+            "examples/json/index.md"
+          ]
+        },
+        {
+          "row": 31,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/struct-mut.md",
+            "examples/data-model/index.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/concurrency/index.md"
+          ]
+        },
+        {
+          "row": 32,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "examples/digests/sha256.md",
+            "examples/digests/index.md",
+            "examples/text/rune-code-point.md",
+            "examples/digests/digest-array.md",
+            "examples/index.md"
+          ]
+        },
+        {
+          "row": 33,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/digests/sha256.md",
+            "examples/digests/index.md",
+            "examples/digests/digest-array.md",
+            "examples/security/index.md",
+            "examples/security/rsa-signed-envelope.md"
+          ]
+        },
+        {
+          "row": 34,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/encoding/base64.md",
+            "examples/encoding/index.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/files/file-read.md",
+            "examples/text/index.md"
+          ]
+        },
+        {
+          "row": 35,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/custom-exception.md",
+            "examples/failure/index.md",
+            "examples/functions/index.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/data-model/enum-equatable.md"
+          ]
+        },
+        {
+          "row": 36,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/nothing-branch.md",
+            "examples/failure/index.md",
+            "examples/data-model/recursive-enum.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/failure/try-resource.md"
+          ]
+        },
+        {
+          "row": 37,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/option-navigation.md",
+            "examples/json/streaming-json-record.md",
+            "examples/cli-process/argopt-options.md",
+            "examples/reflection/index.md",
+            "examples/collections/hashmap-safe-get.md"
+          ]
+        },
+        {
+          "row": 38,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/try-resource.md",
+            "examples/failure/index.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/collections/sort-by-comparator.md",
+            "examples/network/index.md"
+          ]
+        },
+        {
+          "row": 39,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/files/file-read.md",
+            "examples/files/index.md",
+            "examples/binary/big-endian.md",
+            "examples/files/file-write.md",
+            "examples/binary/bytebuffer.md"
+          ]
+        },
+        {
+          "row": 40,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/files/file-read.md",
+            "examples/files/index.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/encoding/index.md",
+            "examples/encoding/base64.md"
+          ]
+        },
+        {
+          "row": 41,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/files/recursive-directory-walk.md",
+            "examples/files/index.md",
+            "examples/files/file-write.md",
+            "examples/files/file-read.md",
+            "examples/text/regex-find-all.md"
+          ]
+        },
+        {
+          "row": 42,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/functions/index.md",
+            "examples/functions/closure-state.md",
+            "examples/functions/nested-function.md",
+            "examples/cli-process/index.md",
+            "examples/cli-process/argopt-options.md"
+          ]
+        },
+        {
+          "row": 43,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/functions/default-parameters.md",
+            "examples/cffi/unsafe-lambda.md",
+            "examples/abstractions/generic-constraint.md",
+            "examples/functions/index.md",
+            "examples/cffi/index.md"
+          ]
+        },
+        {
+          "row": 44,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/functions/index-operator.md",
+            "examples/functions/index.md",
+            "examples/abstractions/custom-iterator.md",
+            "examples/data-model/index.md",
+            "examples/data-model/enum-equatable.md"
+          ]
+        },
+        {
+          "row": 45,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/functions/nested-function.md",
+            "examples/functions/index.md",
+            "examples/network/http-request.md",
+            "examples/functions/closure-state.md",
+            "examples/json/json-roundtrip.md"
+          ]
+        },
+        {
+          "row": 46,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/json/index.md",
+            "examples/json/array-workaround.md",
+            "examples/json/json-array-iteration.md",
+            "examples/time/datetime-parse.md",
+            "examples/json/streaming-json-record.md"
+          ]
+        },
+        {
+          "row": 47,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/json/index.md",
+            "examples/json/json-array-iteration.md",
+            "examples/functions/index-operator.md",
+            "examples/functions/index.md",
+            "examples/project-build/index.md"
+          ]
+        },
+        {
+          "row": 48,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "examples/json/index.md",
+            "examples/json/json-parse.md",
+            "examples/network/index.md",
+            "examples/json/json-kind-validation.md",
+            "examples/collections/sort-by-comparator.md"
+          ]
+        },
+        {
+          "row": 49,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/json-parse.md",
+            "examples/json/index.md",
+            "examples/json/streaming-json-record.md",
+            "examples/functions/index-operator.md",
+            "examples/collections/sort-by-comparator.md"
+          ]
+        },
+        {
+          "row": 50,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/files/recursive-directory-walk.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/streaming-json-record.md",
+            "examples/text/split-limit.md",
+            "examples/text/rune-code-point.md"
+          ]
+        },
+        {
+          "row": 51,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/serializable.md",
+            "examples/concurrency/concurrent-key-counter.md",
+            "examples/digests/digest-array.md",
+            "examples/json/index.md",
+            "examples/json/json-roundtrip.md"
+          ]
+        },
+        {
+          "row": 52,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/json/index.md",
+            "examples/json/streaming-json-record.md",
+            "examples/index.md",
+            "examples/failure/index.md",
+            "examples/encoding/base64.md"
+          ]
+        },
+        {
+          "row": 53,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/logging/index.md",
+            "examples/logging/global-logger.md",
+            "examples/network/url-parse.md",
+            "examples/data-model/enum-equatable.md",
+            "examples/network/index.md"
+          ]
+        },
+        {
+          "row": 54,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/macros/ast-call-visitor.md",
+            "examples/macros/index.md",
+            "examples/collections/index.md",
+            "examples/failure/index.md",
+            "examples/time/monotime-elapsed.md"
+          ]
+        },
+        {
+          "row": 55,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/text/split-limit.md",
+            "examples/text/index.md",
+            "examples/macros/auto-to-string.md",
+            "examples/encoding/base64.md",
+            "examples/text/rune-code-point.md"
+          ]
+        },
+        {
+          "row": 56,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/macros/index.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/macros/macro-package.md",
+            "examples/cli-process/index.md",
+            "examples/index.md"
+          ]
+        },
+        {
+          "row": 57,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/macros/multi-statement-codegen.md",
+            "examples/macros/index.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/macros/ast-call-visitor.md",
+            "examples/cli-process/process-output.md"
+          ]
+        },
+        {
+          "row": 58,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/network/index.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/compression/index.md",
+            "examples/network/http-local-roundtrip.md"
+          ]
+        },
+        {
+          "row": 59,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/network/index.md",
+            "examples/network/http-local-roundtrip.md",
+            "examples/security/tls-custom-ca.md",
+            "examples/network/http-request.md"
+          ]
+        },
+        {
+          "row": 60,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/network/http-request.md",
+            "examples/network/index.md",
+            "examples/binary/bytebuffer.md",
+            "examples/binary/index.md",
+            "examples/network/compressed-json-http-roundtrip.md"
+          ]
+        },
+        {
+          "row": 61,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/json/json-parse.md",
+            "examples/network/url-parse.md",
+            "examples/network/index.md",
+            "examples/network/http-request.md",
+            "examples/json/index.md"
+          ]
+        },
+        {
+          "row": 62,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/network/websocket-local-roundtrip.md",
+            "examples/network/index.md",
+            "examples/network/http-local-roundtrip.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/security/tls-custom-ca.md"
+          ]
+        },
+        {
+          "row": 63,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/numeric/angle-conversion.md",
+            "examples/numeric/index.md",
+            "examples/text/int64-parse.md",
+            "examples/index.md",
+            "examples/json/json-parse.md"
+          ]
+        },
+        {
+          "row": 64,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/text/numeric-format-table.md",
+            "examples/text/int64-parse.md",
+            "examples/numeric/checked-narrowing.md",
+            "examples/text/index.md",
+            "examples/json/json-parse.md"
+          ]
+        },
+        {
+          "row": 65,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/numeric/exact-decimal-value.md",
+            "examples/numeric/index.md",
+            "examples/numeric/angle-conversion.md",
+            "examples/text/rune-code-point.md",
+            "examples/cli-process/index.md"
+          ]
+        },
+        {
+          "row": 66,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/project-build/index.md",
+            "examples/project-build/cjpm-minimal.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/index.md"
+          ]
+        },
+        {
+          "row": 67,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/project-build/index.md",
+            "examples/project-build/unit-test.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/index.md"
+          ]
+        },
+        {
+          "row": 68,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/random/seeded-range.md",
+            "examples/random/index.md",
+            "examples/compression/index.md",
+            "examples/failure/nothing-branch.md",
+            "examples/index.md"
+          ]
+        },
+        {
+          "row": 69,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/reflection/field-annotation.md",
+            "examples/reflection/index.md",
+            "examples/json/array-workaround.md",
+            "examples/network/url-parse.md",
+            "examples/json/index.md"
+          ]
+        },
+        {
+          "row": 70,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/security/rsa-signed-envelope.md",
+            "examples/security/index.md",
+            "examples/compression/index.md",
+            "examples/cffi/native-array.md",
+            "examples/text/rune-code-point.md"
+          ]
+        },
+        {
+          "row": 71,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/security/tls-custom-ca.md",
+            "examples/security/index.md",
+            "examples/network/url-parse.md",
+            "examples/concurrency/concurrent-key-counter.md",
+            "examples/network/http-request.md"
+          ]
+        },
+        {
+          "row": 72,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/security/index.md",
+            "examples/security/x509-verify-option.md",
+            "examples/project-build/index.md",
+            "examples/binary/byte-literal-conversion.md",
+            "examples/cli-process/index.md"
+          ]
+        },
+        {
+          "row": 73,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/int64-parse.md",
+            "examples/text/index.md",
+            "examples/numeric/index.md",
+            "examples/json/json-parse.md",
+            "examples/text/numeric-format-table.md"
+          ]
+        },
+        {
+          "row": 74,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/numeric-format-table.md",
+            "examples/cli-process/index.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/text/index.md",
+            "examples/digests/index.md"
+          ]
+        },
+        {
+          "row": 75,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/regex-find-all.md",
+            "examples/text/index.md",
+            "examples/network/url-parse.md",
+            "examples/text/rune-code-point.md",
+            "examples/index.md"
+          ]
+        },
+        {
+          "row": 76,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/rune-code-point.md",
+            "examples/text/index.md",
+            "examples/text/regex-find-all.md",
+            "examples/encoding/base64.md",
+            "examples/text/split-limit.md"
+          ]
+        },
+        {
+          "row": 77,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/split-limit.md",
+            "examples/text/index.md",
+            "examples/cli-process/argopt-options.md",
+            "examples/text/int64-parse.md",
+            "examples/network/url-parse.md"
+          ]
+        },
+        {
+          "row": 78,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/network/url-parse.md",
+            "examples/time/datetime-parse.md",
+            "examples/time/index.md",
+            "examples/text/index.md",
+            "examples/text/int64-parse.md"
+          ]
+        },
+        {
+          "row": 79,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/time/index.md",
+            "examples/time/monotime-elapsed.md",
+            "examples/index.md",
+            "examples/binary/bytebuffer.md",
+            "examples/data-model/struct-mut.md"
+          ]
+        }
+      ],
+      "timing": {
+        "batch_sizes": [
+          64,
+          15
+        ],
+        "full_pass_wall_ms": [
+          412.14
+        ],
+        "median_amortized_ms_per_query": 5.217,
+        "single_process_samples": [],
+        "single_p50_ms": null,
+        "single_p95_ms": null
+      }
+    },
+    "python_hybrid": {
+      "overall": {
+        "positive": 79,
+        "hits_at_1": 57,
+        "hits_at_5": 69,
+        "hit_at_1": 0.721519,
+        "hit_at_5": 0.873418,
+        "mrr_at_5": 0.786287,
+        "negative": 0,
+        "correct_abstentions": 0,
+        "abstention_accuracy": null
+      },
+      "by_domain": {
+        "examples": {
+          "positive": 79,
+          "hits_at_1": 57,
+          "hits_at_5": 69,
+          "hit_at_1": 0.721519,
+          "hit_at_5": 0.873418,
+          "mrr_at_5": 0.786287,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_category": {
+        "workflow": {
+          "positive": 79,
+          "hits_at_1": 57,
+          "hits_at_5": 69,
+          "hit_at_1": 0.721519,
+          "hit_at_5": 0.873418,
+          "mrr_at_5": 0.786287,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_filter": {
+        "examples": {
+          "positive": 79,
+          "hits_at_1": 57,
+          "hits_at_5": 69,
+          "hit_at_1": 0.721519,
+          "hit_at_5": 0.873418,
+          "mrr_at_5": 0.786287,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "details": [
+        {
+          "row": 1,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/abstractions/custom-iterator.md",
+            "examples/json/streaming-json-record.md",
+            "examples/data-model/enum-equatable.md",
+            "examples/json/serializable.md",
+            "examples/security/tls-custom-ca.md"
+          ]
+        },
+        {
+          "row": 2,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 3,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/macros/ast-call-visitor.md",
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "examples/json/streaming-json-record.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/macros/macro-package.md"
+          ]
+        },
+        {
+          "row": 4,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/abstractions/generic-extension.md",
+            "examples/abstractions/index.md",
+            "examples/failure/nothing-branch.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/abstractions/generic-constraint.md"
+          ]
+        },
+        {
+          "row": 5,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 6,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/cffi/unsafe-lambda.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/cli-process/process-output.md",
+            "examples/cffi/index.md"
+          ]
+        },
+        {
+          "row": 7,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/text/int64-parse.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/text/rune-code-point.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/time/datetime-parse.md"
+          ]
+        },
+        {
+          "row": 8,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/binary/byte-literal-conversion.md",
+            "examples/text/rune-code-point.md",
+            "examples/binary/bytebuffer.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/text/int64-parse.md"
+          ]
+        },
+        {
+          "row": 9,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "examples/files/file-write.md",
+            "examples/binary/big-endian.md",
+            "examples/binary/index.md",
+            "examples/binary/bytebuffer.md",
+            "examples/binary/byte-literal-conversion.md"
+          ]
+        },
+        {
+          "row": 10,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/json/streaming-json-record.md",
+            "examples/macros/macro-package.md",
+            "examples/cffi/native-array.md",
+            "examples/macros/auto-to-string.md",
+            "examples/project-build/cjpm-minimal.md"
+          ]
+        },
+        {
+          "row": 11,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/cffi/index.md",
+            "examples/numeric/checked-narrowing.md",
+            "examples/cffi/unsafe-lambda.md",
+            "examples/functions/closure-state.md",
+            "examples/failure/option-navigation.md"
+          ]
+        },
+        {
+          "row": 12,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/cli-process/argopt-options.md",
+            "examples/files/file-write.md",
+            "examples/files/file-read.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/files/recursive-directory-walk.md"
+          ]
+        },
+        {
+          "row": 13,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/cli-process/cli-exit-status.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/index.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/concurrency/synchronized-value.md"
+          ]
+        },
+        {
+          "row": 14,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/cli-process/index.md",
+            "examples/text/split-limit.md",
+            "examples/cli-process/process-output.md"
+          ]
+        },
+        {
+          "row": 15,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/project-build/cjpm-minimal.md",
+            "examples/cli-process/process-output.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/files/file-write.md",
+            "examples/cli-process/cli-exit-status.md"
+          ]
+        },
+        {
+          "row": 16,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/code-quality/format-lint-gate.md",
+            "examples/code-quality/index.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/text/numeric-format-table.md",
+            "examples/cffi/native-array.md"
+          ]
+        },
+        {
+          "row": 17,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 18,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/collections/hashmap-safe-get.md",
+            "examples/collections/hashmap-counting.md",
+            "examples/files/file-read.md",
+            "examples/text/regex-find-all.md",
+            "examples/collections/hashmap-tuple-iteration.md"
+          ]
+        },
+        {
+          "row": 19,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/collections/hashmap-tuple-iteration.md",
+            "examples/concurrency/concurrent-map-insert.md",
+            "examples/text/split-limit.md",
+            "examples/files/recursive-directory-walk.md",
+            "examples/abstractions/generic-constraint.md"
+          ]
+        },
+        {
+          "row": 20,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/collections/sort-by-comparator.md",
+            "examples/collections/index.md",
+            "examples/abstractions/interface-extension.md",
+            "examples/project-build/unit-test.md",
+            "examples/files/file-read.md"
+          ]
+        },
+        {
+          "row": 21,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/collections/sort-by-comparator.md",
+            "examples/collections/sort-by-key.md",
+            "examples/files/recursive-directory-walk.md",
+            "examples/digests/sha256.md",
+            "examples/collections/index.md"
+          ]
+        },
+        {
+          "row": 22,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/compression/zlib-roundtrip.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/compression/index.md",
+            "examples/binary/bytebuffer.md",
+            "examples/security/rsa-signed-envelope.md"
+          ]
+        },
+        {
+          "row": 23,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/concurrency/spawn-future.md",
+            "examples/concurrency/index.md",
+            "examples/concurrency/concurrent-key-counter.md",
+            "examples/concurrency/concurrent-map-insert.md",
+            "examples/numeric/checked-narrowing.md"
+          ]
+        },
+        {
+          "row": 24,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "examples/text/split-limit.md",
+            "examples/collections/hashmap-safe-get.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/concurrency/index.md"
+          ]
+        },
+        {
+          "row": 25,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/concurrent-key-counter.md",
+            "examples/collections/hashmap-counting.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/collections/index.md",
+            "examples/concurrency/index.md"
+          ]
+        },
+        {
+          "row": 26,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/concurrent-map-insert.md",
+            "examples/files/file-write.md",
+            "examples/concurrency/concurrent-key-counter.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/concurrency/spawn-future.md"
+          ]
+        },
+        {
+          "row": 27,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 28,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/synchronized-value.md",
+            "examples/digests/sha256.md",
+            "examples/digests/digest-array.md",
+            "examples/concurrency/spawn-future.md",
+            "examples/concurrency/bounded-channel-lifecycle.md"
+          ]
+        },
+        {
+          "row": 29,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/enum-equatable.md",
+            "examples/collections/sort-by-key.md",
+            "examples/project-build/unit-test.md",
+            "examples/text/rune-code-point.md",
+            "examples/collections/sort-by-comparator.md"
+          ]
+        },
+        {
+          "row": 30,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/recursive-enum.md",
+            "examples/data-model/index.md",
+            "examples/macros/ast-call-visitor.md",
+            "examples/data-model/enum-equatable.md",
+            "examples/files/recursive-directory-walk.md"
+          ]
+        },
+        {
+          "row": 31,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/struct-mut.md",
+            "examples/cffi/native-array.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/concurrency/atomic-counter.md"
+          ]
+        },
+        {
+          "row": 32,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/digests/sha256.md",
+            "examples/digests/digest-array.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/security/rsa-signed-envelope.md",
+            "examples/text/rune-code-point.md"
+          ]
+        },
+        {
+          "row": 33,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/digests/sha256.md",
+            "examples/security/rsa-signed-envelope.md",
+            "examples/digests/digest-array.md",
+            "examples/files/file-read.md",
+            "examples/concurrency/atomic-counter.md"
+          ]
+        },
+        {
+          "row": 34,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/encoding/base64.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/encoding/index.md",
+            "examples/binary/bytebuffer.md",
+            "examples/text/rune-code-point.md"
+          ]
+        },
+        {
+          "row": 35,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/custom-exception.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/data-model/enum-equatable.md",
+            "examples/json/serializable.md",
+            "examples/security/tls-custom-ca.md"
+          ]
+        },
+        {
+          "row": 36,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/nothing-branch.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/json/json-kind-validation.md",
+            "examples/data-model/recursive-enum.md",
+            "examples/failure/index.md"
+          ]
+        },
+        {
+          "row": 37,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/option-navigation.md",
+            "examples/json/streaming-json-record.md",
+            "examples/collections/hashmap-safe-get.md",
+            "examples/cli-process/argopt-options.md",
+            "examples/collections/hashmap-counting.md"
+          ]
+        },
+        {
+          "row": 38,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/try-resource.md",
+            "examples/failure/index.md",
+            "examples/failure/custom-exception.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/text/int64-parse.md"
+          ]
+        },
+        {
+          "row": 39,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/files/file-read.md",
+            "examples/files/file-write.md",
+            "examples/encoding/base64.md",
+            "examples/binary/bytebuffer.md",
+            "examples/binary/big-endian.md"
+          ]
+        },
+        {
+          "row": 40,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "examples/files/file-read.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/encoding/base64.md",
+            "examples/text/rune-code-point.md",
+            "examples/files/file-write.md"
+          ]
+        },
+        {
+          "row": 41,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 42,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/functions/closure-state.md",
+            "examples/functions/nested-function.md",
+            "examples/functions/index.md",
+            "examples/cli-process/argopt-options.md",
+            "examples/cli-process/cli-exit-status.md"
+          ]
+        },
+        {
+          "row": 43,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/cffi/unsafe-lambda.md",
+            "examples/functions/default-parameters.md",
+            "examples/abstractions/generic-constraint.md",
+            "examples/macros/ast-call-visitor.md",
+            "examples/cli-process/command-line-arguments.md"
+          ]
+        },
+        {
+          "row": 44,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/functions/index-operator.md",
+            "examples/abstractions/custom-iterator.md",
+            "examples/data-model/enum-equatable.md",
+            "examples/data-model/struct-mut.md",
+            "examples/json/json-parse.md"
+          ]
+        },
+        {
+          "row": 45,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/functions/nested-function.md",
+            "examples/functions/index.md",
+            "examples/functions/closure-state.md",
+            "examples/network/http-request.md",
+            "examples/json/json-roundtrip.md"
+          ]
+        },
+        {
+          "row": 46,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/array-workaround.md",
+            "examples/json/index.md",
+            "examples/json/streaming-json-record.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/json-array-iteration.md"
+          ]
+        },
+        {
+          "row": 47,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/json-array-iteration.md",
+            "examples/functions/index-operator.md",
+            "examples/collections/hashmap-tuple-iteration.md",
+            "examples/cffi/unsafe-lambda.md",
+            "examples/macros/ast-call-visitor.md"
+          ]
+        },
+        {
+          "row": 48,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/json-kind-validation.md",
+            "examples/json/json-parse.md",
+            "examples/json/serializable.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/streaming-json-record.md"
+          ]
+        },
+        {
+          "row": 49,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/json-parse.md",
+            "examples/json/streaming-json-record.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/json-array-iteration.md",
+            "examples/json/json-kind-validation.md"
+          ]
+        },
+        {
+          "row": 50,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 51,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/serializable.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/array-workaround.md",
+            "examples/digests/digest-array.md",
+            "examples/abstractions/generic-constraint.md"
+          ]
+        },
+        {
+          "row": 52,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/streaming-json-record.md",
+            "examples/json/index.md",
+            "examples/json/array-workaround.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/json-kind-validation.md"
+          ]
+        },
+        {
+          "row": 53,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/logging/global-logger.md",
+            "examples/json/streaming-json-record.md",
+            "examples/logging/index.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/json-array-iteration.md"
+          ]
+        },
+        {
+          "row": 54,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/macros/ast-call-visitor.md",
+            "examples/macros/index.md",
+            "examples/data-model/recursive-enum.md",
+            "examples/failure/nothing-branch.md",
+            "examples/time/monotime-elapsed.md"
+          ]
+        },
+        {
+          "row": 55,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/text/split-limit.md",
+            "examples/encoding/base64.md",
+            "examples/network/url-parse.md",
+            "examples/failure/try-resource.md",
+            "examples/text/rune-code-point.md"
+          ]
+        },
+        {
+          "row": 56,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/macros/macro-package.md",
+            "examples/macros/index.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/code-quality/format-lint-gate.md"
+          ]
+        },
+        {
+          "row": 57,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/macros/multi-statement-codegen.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/macros/ast-call-visitor.md",
+            "examples/macros/index.md",
+            "examples/cli-process/process-output.md"
+          ]
+        },
+        {
+          "row": 58,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/compression/zlib-roundtrip.md",
+            "examples/network/http-local-roundtrip.md",
+            "examples/network/index.md",
+            "examples/json/json-roundtrip.md"
+          ]
+        },
+        {
+          "row": 59,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/network/http-local-roundtrip.md",
+            "examples/security/tls-custom-ca.md",
+            "examples/network/http-request.md",
+            "examples/json/json-roundtrip.md"
+          ]
+        },
+        {
+          "row": 60,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/network/http-request.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/network/http-local-roundtrip.md",
+            "examples/security/tls-custom-ca.md",
+            "examples/network/index.md"
+          ]
+        },
+        {
+          "row": 61,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/network/url-parse.md",
+            "examples/json/json-parse.md",
+            "examples/network/http-request.md",
+            "examples/json/json-kind-validation.md",
+            "examples/network/websocket-local-roundtrip.md"
+          ]
+        },
+        {
+          "row": 62,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/network/websocket-local-roundtrip.md",
+            "examples/network/http-local-roundtrip.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/failure/custom-exception.md",
+            "examples/security/tls-custom-ca.md"
+          ]
+        },
+        {
+          "row": 63,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/numeric/angle-conversion.md",
+            "examples/numeric/index.md",
+            "examples/json/json-parse.md",
+            "examples/text/int64-parse.md",
+            "examples/binary/byte-literal-conversion.md"
+          ]
+        },
+        {
+          "row": 64,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/text/int64-parse.md",
+            "examples/numeric/checked-narrowing.md",
+            "examples/json/json-parse.md",
+            "examples/text/numeric-format-table.md",
+            "examples/functions/index-operator.md"
+          ]
+        },
+        {
+          "row": 65,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/numeric/exact-decimal-value.md",
+            "examples/text/rune-code-point.md",
+            "examples/numeric/angle-conversion.md",
+            "examples/text/split-limit.md",
+            "examples/network/url-parse.md"
+          ]
+        },
+        {
+          "row": 66,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/project-build/cjpm-minimal.md",
+            "examples/project-build/index.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/cli-process/command-line-arguments.md"
+          ]
+        },
+        {
+          "row": 67,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/project-build/unit-test.md",
+            "examples/project-build/index.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/cli-process/command-line-arguments.md"
+          ]
+        },
+        {
+          "row": 68,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/random/seeded-range.md",
+            "examples/random/index.md",
+            "examples/macros/multi-statement-codegen.md",
+            "examples/compression/index.md",
+            "examples/json/array-workaround.md"
+          ]
+        },
+        {
+          "row": 69,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/reflection/field-annotation.md",
+            "examples/reflection/index.md",
+            "examples/json/array-workaround.md",
+            "examples/network/url-parse.md",
+            "examples/code-quality/format-lint-gate.md"
+          ]
+        },
+        {
+          "row": 70,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/security/rsa-signed-envelope.md",
+            "examples/cffi/native-array.md",
+            "examples/security/index.md",
+            "examples/text/rune-code-point.md",
+            "examples/project-build/cjpm-minimal.md"
+          ]
+        },
+        {
+          "row": 71,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/security/tls-custom-ca.md",
+            "examples/security/index.md",
+            "examples/network/url-parse.md",
+            "examples/network/http-request.md",
+            "examples/network/compressed-json-http-roundtrip.md"
+          ]
+        },
+        {
+          "row": 72,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/security/x509-verify-option.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/security/index.md",
+            "examples/project-build/unit-test.md",
+            "examples/cli-process/command-line-arguments.md"
+          ]
+        },
+        {
+          "row": 73,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/int64-parse.md",
+            "examples/text/rune-code-point.md",
+            "examples/json/json-parse.md",
+            "examples/text/index.md",
+            "examples/numeric/checked-narrowing.md"
+          ]
+        },
+        {
+          "row": 74,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/numeric-format-table.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/cli-process/index.md",
+            "examples/binary/byte-literal-conversion.md"
+          ]
+        },
+        {
+          "row": 75,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/regex-find-all.md",
+            "examples/text/index.md",
+            "examples/text/rune-code-point.md",
+            "examples/network/url-parse.md",
+            "examples/cli-process/argopt-options.md"
+          ]
+        },
+        {
+          "row": 76,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/rune-code-point.md",
+            "examples/text/regex-find-all.md",
+            "examples/text/index.md",
+            "examples/encoding/base64.md",
+            "examples/text/split-limit.md"
+          ]
+        },
+        {
+          "row": 77,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/split-limit.md",
+            "examples/cli-process/argopt-options.md",
+            "examples/network/url-parse.md",
+            "examples/numeric/exact-decimal-value.md",
+            "examples/text/int64-parse.md"
+          ]
+        },
+        {
+          "row": 78,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/time/datetime-parse.md",
+            "examples/text/index.md",
+            "examples/abstractions/custom-iterator.md",
+            "examples/text/regex-find-all.md",
+            "examples/text/int64-parse.md"
+          ]
+        },
+        {
+          "row": 79,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/time/index.md",
+            "examples/time/monotime-elapsed.md",
+            "examples/binary/bytebuffer.md",
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "examples/data-model/struct-mut.md"
+          ]
+        }
+      ],
+      "timing": {
+        "batch_sizes": [
+          64,
+          15
+        ],
+        "full_pass_wall_ms": [
+          459.217
+        ],
+        "median_amortized_ms_per_query": 5.813,
+        "single_process_samples": [],
+        "single_p50_ms": null,
+        "single_p95_ms": null
+      }
+    }
+  }
+}

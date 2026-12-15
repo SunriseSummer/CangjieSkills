@@ -1,5 +1,6 @@
 """Replay a fixed set of agent reformulations with the same five-result budget."""
 
+import argparse
 from contextlib import closing
 from itertools import zip_longest
 import json
@@ -20,8 +21,17 @@ def interleave(raw, rewritten):
 
 
 def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--challenge", action="store_true", help="Use the reserved question pairs")
+    args = parser.parse_args()
     sources = bench.SCRIPTS / "tests/data"
-    labels_path, rewrite_path = sources / "fresh106.json", sources / "reformulations106.json"
+    if args.challenge:
+        labels_path, rewrite_path = (
+            sources / "challenge106.json",
+            sources / "challenge-rewrites106.json",
+        )
+    else:
+        labels_path, rewrite_path = sources / "fresh106.json", sources / "reformulations106.json"
     with closing(bench.connect()) as db:
         catalog = {
             path: {domain, "examples"} if path.startswith("examples/") else {domain}
@@ -74,7 +84,8 @@ def main():
     }
     for name, result in results.items():
         print(name, json.dumps(result["overall"]))
-    out = bench.ROOT / "reports/paired106.json"
+    name = "paired-challenge106.json" if args.challenge else "paired106.json"
+    out = bench.ROOT / "reports" / name
     out.parent.mkdir(exist_ok=True)
     out.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
