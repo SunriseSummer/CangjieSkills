@@ -4,14 +4,15 @@
 from __future__ import annotations
 
 import argparse
-import gzip
+from contextlib import closing
 import html
 import json
-import os
+import posixpath
+import sqlite3
 import re
 import shlex
 import sys
-from collections import Counter
+from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
 from urllib.parse import unquote
 
@@ -24,13 +25,11 @@ if hasattr(sys.stdout, "reconfigure"):
 
 
 DEV_ROOT = Path(__file__).resolve().parents[2]
-SKILL_ROOT = DEV_ROOT / ".agents" / "skills" / "cangjie-coding"
-REFERENCES = DEV_ROOT / "references"
-SEARCH_CONTENT_INDEX = REFERENCES / "search-content.json.gz"
-DEVELOPMENT_ONLY_PAGES = {"testing.md"}
-sys.dont_write_bytecode = True
-sys.path.insert(0, str(SKILL_ROOT / "scripts"))
-import search_docs
+sys.path.insert(0, str(DEV_ROOT / "scripts"))
+import knowledge
+import test_examples
+import check_fragments
+
 META_RE = re.compile(r"^<!--\s+cj-doc\s+(.+?)\s+-->$")
 FENCE_RE = re.compile(r"^```([^`]*)$", re.MULTILINE)
 LINK_TARGET_RE = re.compile(r"(?<!\\)\[(?:`[^`\n]*`|[^\]\n])*?(?<!\\)\]\(([^)\n]+)\)")
@@ -45,22 +44,13 @@ REDUNDANT_API_DECL_RE = re.compile(
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description="Validate the layered Cangjie knowledge tree.")
+    parser.add_argument("--db", type=Path, default=knowledge.DEFAULT_DB)
     parser.add_argument("--json", type=Path, help="Write validation report")
     return parser.parse_args()
 
 
-def load_records() -> list[dict]:
-    records: list[dict] = []
-    records.extend(json.loads((REFERENCES / "api" / "manifest.json").read_text(encoding="utf-8")))
-    records.extend(json.loads((REFERENCES / "guide-manifest.json").read_text(encoding="utf-8")))
-    records.append(
-        {"id": "references", "kind": "index", "level": 1, "parent": "skill", "path": "index.md"}
-    )
-    return records
-
-
-def parse_meta(page: Path) -> dict[str, str]:
-    first = page.read_text(encoding="utf-8-sig", errors="replace").splitlines()[0]
+def parse_meta(text: str) -> dict[str, str]:
+    first = text.splitlines()[0] if text else ""
     match = META_RE.match(first)
     if not match:
         raise ValueError("first line must be a cj-doc metadata comment")
@@ -75,8 +65,8 @@ def parse_meta(page: Path) -> dict[str, str]:
     return attrs
 
 
-def local_targets(page: Path, text: str) -> list[Path]:
-    targets: list[Path] = []
+def local_targets(page: PurePosixPath, text: str) -> list[PurePosixPath]:
+    targets: list[PurePosixPath] = []
     visible: list[str] = []
     in_fence = False
     for line in text.splitlines():
@@ -90,7 +80,7 @@ def local_targets(page: Path, text: str) -> list[Path]:
         if not target or target.startswith(("#", "http://", "https://", "mailto:")):
             continue
         file_part = unquote(target.split("#", 1)[0])
-        targets.append((page.parent / file_part).resolve())
+        targets.append(PurePosixPath(posixpath.normpath(str(page.parent / file_part))))
     return targets
 
 
@@ -144,60 +134,46 @@ def main() -> int:
     args = parse_args()
     errors: list[str] = []
     warnings: list[str] = []
-    records = load_records()
-    if (REFERENCES / "_source").exists():
-        errors.append("references/_source must not exist; active Markdown is authoritative")
-
-    indexed_pages: dict[str, str] = {}
     try:
-        search_payload = json.loads(gzip.decompress(SEARCH_CONTENT_INDEX.read_bytes()).decode("utf-8"))
-        if search_payload.get("format") == 1 and isinstance(search_payload.get("pages"), dict):
-            indexed_pages = search_payload["pages"]
-        indexed_paths = set(indexed_pages)
-        expected_paths = {str(record.get("path", "")) for record in records}
-        if indexed_paths != expected_paths:
-            errors.append(
-                "search content index paths differ from manifests; run scripts/maintenance/build_search_index.py"
-            )
-    except (OSError, UnicodeDecodeError, json.JSONDecodeError, AttributeError) as exc:
-        errors.append(f"cannot read search content index: {exc}")
-    by_id: dict[str, dict] = {}
-    by_path: dict[Path, dict] = {}
-
+        with closing(knowledge.connect(args.db)) as db:
+            db.execute("BEGIN")
+            knowledge.check(db)
+            records = [dict(row) for row in db.execute(
+                "SELECT *, parent_id AS parent FROM documents ORDER BY id")]
+            sources = db.execute("SELECT count(*) FROM sources").fetchone()[0]
+            evidence = dict(db.execute("SELECT doc_id,count(*) FROM evidence GROUP BY doc_id"))
+    except (ValueError, KeyError, sqlite3.Error) as exc:
+        print(f"ERROR invalid SQLite knowledge store: {exc}")
+        return 1
+    by_id = {record["id"]: record for record in records}
+    by_path = {PurePosixPath(record["path"]): record for record in records}
+    if len(by_path) != len(records):
+        errors.append("duplicate logical path")
+    children = defaultdict(list)
     for record in records:
-        doc_id = record["id"]
-        page = (REFERENCES / record["path"]).resolve()
-        if doc_id in by_id:
-            errors.append(f"duplicate id: {doc_id}")
-        else:
-            by_id[doc_id] = record
-        if page in by_path:
-            errors.append(f"duplicate page path: {record['path']}")
-        else:
-            by_path[page] = record
-        if not page.is_file():
-            errors.append(f"missing page: {record['path']}")
+        children[record["parent"]].append(record)
+        path = PurePosixPath(record["path"])
+        if path.is_absolute() or ".." in path.parts or str(path) != record["path"]:
+            errors.append(f"invalid logical path: {path}")
+        if not record["source"].strip():
+            errors.append(f"no provenance: {record['id']}")
 
-    legacy_guides = REFERENCES / "guides"
-    if legacy_guides.exists():
-        errors.append("legacy references/guides tree still exists; application examples must use references/examples")
     example_root = by_id.get("examples")
     if not example_root:
         errors.append("application example root is missing")
     else:
-        example_children = [record for record in records if record.get("parent") == "examples"]
+        example_children = children["examples"]
         for category in example_children:
             if category.get("kind") != "example-category":
                 errors.append(f"examples root has non-category child: {category['id']}")
-            leaves = [record for record in records if record.get("parent") == category["id"]]
+            leaves = children[category["id"]]
             if not leaves:
                 errors.append(f"empty application example category: {category['id']}")
             for leaf in leaves:
                 if leaf.get("kind") != "example-leaf":
                     errors.append(f"application category has non-leaf child: {leaf['id']}")
-                leaf_page = REFERENCES / str(leaf.get("path", ""))
-                if leaf_page.is_file():
-                    leaf_text = leaf_page.read_text(encoding="utf-8-sig", errors="replace")
+                leaf_text = leaf["body"]
+                if leaf_text:
                     if not re.search(r"\bcjtest=(?:run|project)\b", leaf_text):
                         errors.append(f"application example is not runnable: {leaf['id']}")
                     lines = leaf_text.splitlines()
@@ -224,29 +200,18 @@ def main() -> int:
     parent_ids = {str(record.get("parent", "")) for record in records}
     link_count = 0
     for record in records:
-        page = (REFERENCES / record["path"]).resolve()
-        if not page.is_file():
-            continue
-        text = page.read_text(encoding="utf-8-sig", errors="replace")
-        expected_search_text = search_docs.prepare_search_content(text)
-        if indexed_pages.get(record["path"]) != expected_search_text:
-            errors.append(
-                f"{record['path']}: stale search content; run scripts/maintenance/build_search_index.py"
-            )
+        page = PurePosixPath(record["path"])
+        text = record["body"]
         line_count = len(text.splitlines())
         max_lines.append((line_count, record["path"]))
-        try:
-            meta = parse_meta(page)
-        except ValueError as exc:
-            errors.append(f"{record['path']}: {exc}")
-            meta = {}
-        for key in ("id", "kind", "parent"):
-            if meta.get(key) != str(record.get(key, "")):
-                errors.append(f"{record['path']}: metadata {key}={meta.get(key)!r}, manifest={record.get(key)!r}")
-        if meta.get("level") != str(record.get("level")):
-            errors.append(f"{record['path']}: metadata level={meta.get('level')!r}, manifest={record.get('level')!r}")
-        if "source" in meta:
-            errors.append(f"{record['path']}: legacy source metadata remains")
+        if text.startswith("<!-- cj-doc"):
+            try:
+                meta = parse_meta(text)
+                for key in ("id", "kind", "parent", "level"):
+                    if meta.get(key) != str(record.get(key, "")):
+                        errors.append(f"{page}: stale embedded metadata {key}={meta.get(key)!r}")
+            except ValueError as exc:
+                errors.append(f"{page}: {exc}")
 
         parent_id = record.get("parent")
         if parent_id != "skill":
@@ -327,7 +292,7 @@ def main() -> int:
         link_count += len(targets)
         page_children: set[str] = set()
         for target in targets:
-            if not target.exists():
+            if target not in by_path:
                 errors.append(f"{record['path']}: broken link -> {target}")
             child = by_path.get(target)
             if child and child.get("parent") == record["id"]:
@@ -352,75 +317,83 @@ def main() -> int:
         if linked_children[record["id"]] != 1:
             errors.append(f"{record['path']}: parent links to this child {linked_children[record['id']]} time(s), expected 1")
 
-    macro_attr = REFERENCES / "language" / "macro" / "3-宏实现" / "3-2-属性宏.md"
-    macro_power = REFERENCES / "language" / "macro" / "6-典型示例代码" / "6-1-快速幂-编译时代码生成.md"
-    if macro_attr.is_file() and "@Foo[attrContent](inputContent)" not in macro_attr.read_text(encoding="utf-8-sig"):
-        errors.append(f"{macro_attr.relative_to(REFERENCES)}: macro attribute syntax was rewritten")
-    if macro_power.is_file() and "@power[10](n)" not in macro_power.read_text(encoding="utf-8-sig"):
-        errors.append(f"{macro_power.relative_to(REFERENCES)}: macro invocation syntax was rewritten")
-
-    coverage = json.loads((REFERENCES / "api" / "coverage.json").read_text(encoding="utf-8"))
-    # Recommended 1.0.5 surface after removing deprecated packages and declarations.
-    if coverage.get("packages") != 53:
-        errors.append(f"API coverage package count changed: {coverage.get('packages')} != 53")
-    if coverage.get("entities") != 1100:
-        errors.append(f"API coverage entity count changed: {coverage.get('entities')} != 1100")
-    if coverage.get("ignored_h2"):
-        errors.append(f"API coverage has ignored headings: {len(coverage['ignored_h2'])}")
-    api_manifest_count = len(json.loads((REFERENCES / "api" / "manifest.json").read_text(encoding="utf-8")))
-    if coverage.get("generated_pages") != api_manifest_count:
-        errors.append(
-            f"API coverage generated page count differs from manifest: "
-            f"{coverage.get('generated_pages')} != {api_manifest_count}"
-        )
-
-    active_pages = [
-        path for path in REFERENCES.rglob("*.md")
-        if path.relative_to(REFERENCES).as_posix() not in DEVELOPMENT_ONLY_PAGES
-    ]
-    obsolete_marker = re.compile(r"deprecated|已废弃|已弃用|未来版本即将废弃", re.IGNORECASE)
-    stale_references = (
-        "std.runtime.GC(",
-        "Console.stdout",
-        "DateTime 的 func toString(DateTimeFormat)",
-    )
-    for page in active_pages:
-        text = page.read_text(encoding="utf-8-sig")
-        if obsolete_marker.search(text):
-            errors.append(f"{page.relative_to(REFERENCES)}: deprecated API leaked into active tree")
-        for stale in stale_references:
-            if stale in text:
-                errors.append(
-                    f"{page.relative_to(REFERENCES)}: stale API reference leaked into active tree: {stale}"
-                )
-
-    concurrent_map = REFERENCES / "api/std/collection-concurrent/classes/concurrenthashmap/index.md"
-    if concurrent_map.is_file():
-        concurrent_text = concurrent_map.read_text(encoding="utf-8-sig")
-        for removed in ("put(key: K", "putIfAbsent(key: K"):
-            if removed in concurrent_text:
-                errors.append(f"{concurrent_map.relative_to(REFERENCES)}: removed API remains: {removed}")
-    for removed_path in (
-        REFERENCES / "api/std/console",
-        REFERENCES / "api/std/objectpool",
-        REFERENCES / "api/std/posix",
+    for key, required in (
+        ("language/macro/3-宏实现/3-2-属性宏.md", "@Foo[attrContent](inputContent)"),
+        ("language/macro/6-典型示例代码/6-1-快速幂-编译时代码生成.md", "@power[10](n)"),
     ):
-        if removed_path.exists():
-            errors.append(f"deprecated-only package remains active: {removed_path.relative_to(REFERENCES)}")
+        doc = by_path.get(PurePosixPath(key))
+        if doc and required not in doc["body"]:
+            errors.append(f"{key}: macro syntax changed")
 
-    manifested = set(by_path)
-    for page in active_pages:
-        if page.resolve() not in manifested:
-            errors.append(f"active Markdown page missing from manifest: {page.relative_to(REFERENCES)}")
-    for page in REFERENCES.rglob("README.md"):
-        errors.append(f"active tree must use index.md, not README.md: {page.relative_to(REFERENCES)}")
+    for record in records:
+        body = record["body"]
+        for stale in ("std.runtime.GC(", "Console.stdout", "DateTime 的 func toString(DateTimeFormat)",
+                      'cjc-version = "1.0.5"', "Cangjie Compiler: 1.0.5"):
+            if stale in body:
+                errors.append(f"{record['id']}: stale reference: {stale}")
+        if record["kind"] == "api-member":
+            if not record["signature"] and not json.loads(record["signatures"]):
+                errors.append(f"{record['id']}: missing structured signature")
+    for key in ("std.console", "std.objectpool", "std.posix"):
+        if key in by_id:
+            errors.append(f"deprecated-only package remains active: {key}")
+    concurrent = by_id.get("std.collection.concurrent.class.concurrenthashmap")
+    if concurrent and any(removed in concurrent["body"] for removed in ("put(key: K", "putIfAbsent(key: K")):
+        errors.append("removed ConcurrentHashMap API remains")
 
+    # A linked example is evidence of an available test, not a claim it passed.
+    blocks, issues = test_examples.extract(records)
+    links = {}
+    try:
+        probes, links = test_examples.probes(test_examples.CONTRACTS, by_id)
+        blocks.extend(probes)
+    except ValueError as exc:
+        errors.append(str(exc))
+    issues.extend(test_examples.validate(blocks))
+    errors.extend(f"{issue.path}:{issue.line}: {issue.reason}" for issue in issues)
+    classified = defaultdict(set)
+    modes = Counter()
+    try:
+        fragments = set(json.loads(check_fragments.MANIFEST.read_text(encoding="utf-8")))
+    except (ValueError, OSError) as exc:
+        errors.append(f"invalid fragment manifest: {exc}")
+        fragments = set()
+    for block in blocks:
+        mode = block.mode
+        if (mode == "skip" and block.test_id == test_examples.BUILD_SCRIPT_ID
+                and block.attrs.get("reason") == "verified-by-build-script-project-fixture"):
+            mode = "project"
+        if mode not in test_examples.RUNNABLE_MODES:
+            continue
+        modes[mode] += 1
+        docs = links.get(block.test_id) or (by_path[PurePosixPath(block.path.as_posix())]["id"],)
+        for key in docs:
+            classified[key].add(mode)
+            if block.test_id in fragments:
+                classified[key].add("fragment")
+    if fragments - {b.test_id for b in blocks if b.mode == "syntax"}:
+        errors.append("fragment manifest references unknown or non-syntax examples")
+    leaves = [r["id"] for r in records if r["id"] not in children]
+    coverage = {
+        "packages": sum(r["kind"] == "api-package" for r in records),
+        "members": sum(r["kind"] == "api-member" for r in records),
+        "signature_fences": sum(r["body"].count("role=signature") for r in records),
+        "sources": sources,
+        "documents_with_evidence": len(evidence),
+        "leaf_count": len(leaves),
+        "leaf_with_test": sum(bool(classified[key]) for key in leaves),
+        "leaf_with_sdk_test": sum(bool(classified[key] - {"syntax"}) for key in leaves),
+        "tests_by_mode": dict(modes),
+        "syntax_with_compiler_fixture": len(fragments),
+    }
     kinds = Counter(record["kind"] for record in records)
     max_lines.sort(reverse=True)
     report = {
         "records": len(records),
         "kinds": dict(sorted(kinds.items())),
-        "api_coverage": coverage,
+        "coverage": coverage,
+        "leaves_without_tests": [key for key in leaves if not classified[key]],
+        "leaves_with_only_syntax": [key for key in leaves if classified[key] == {"syntax"}],
         "largest_pages": [{"lines": lines, "path": path} for lines, path in max_lines[:20]],
         "warnings": warnings,
         "errors": errors,
@@ -429,6 +402,7 @@ def main() -> int:
         args.json.parent.mkdir(parents=True, exist_ok=True)
         args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
     print(f"structure: records={len(records)} links_checked={link_count} warnings={len(warnings)} errors={len(errors)}")
+    print("coverage: " + json.dumps(coverage, ensure_ascii=False))
     if warnings:
         for warning in warnings[:10]:
             print(f"WARNING {warning}")

@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Query the immutable SQLite knowledge base in the published Skill."""
+"""Query the SQLite knowledge base (development and installed Skill)."""
 
 from pathlib import Path
 import sys
 
 sys.dont_write_bytecode = True
-FILE_ROOT = Path(__file__).resolve().parent
-SCRIPT_ROOT = FILE_ROOT if (FILE_ROOT / "doc_search").is_dir() else FILE_ROOT.parent
+SCRIPT_ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(SCRIPT_ROOT))
 
 if hasattr(sys.stdout, "reconfigure"):

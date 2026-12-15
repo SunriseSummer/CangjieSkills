@@ -1,15 +1,18 @@
 #!/usr/bin/env python3
-"""Extract and verify explicitly marked examples from Cangjie Markdown docs."""
+"""Check SQLite example contracts and independently maintained Cangjie probes."""
 
 from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
+import importlib.metadata
 import json
 import os
 import platform
 import re
 import shlex
+import sqlite3
 import shutil
 import signal
 import subprocess
@@ -20,10 +23,11 @@ import tomllib
 from dataclasses import asdict, dataclass, field
 from pathlib import Path, PurePosixPath
 from typing import Any
+from concurrent.futures import ThreadPoolExecutor
+from contextlib import closing
 
-from markdown_it import MarkdownIt
-from tree_sitter import Language, Parser
-import tree_sitter_cangjie as cangjie
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+import knowledge
 
 
 if hasattr(sys.stdout, "reconfigure"):
@@ -33,7 +37,9 @@ if hasattr(sys.stderr, "reconfigure"):
 
 
 DEV_ROOT = Path(__file__).resolve().parents[2]
-SKILL_ROOT = DEV_ROOT / ".agents" / "skills" / "cangjie-coding"
+CONTRACTS = DEV_ROOT / "tests" / "contracts"
+LOCK = CONTRACTS / "lock.json"
+STDX_OPTIONS: list[str] = ["--offline"]
 FIXTURE_ROOT = DEV_ROOT / "scripts" / "tests" / "data" / "fixtures"
 VALID_MODES = {"syntax", "compile", "run", "project", "file", "expect", "skip"}
 RUNNABLE_MODES = {"syntax", "compile", "run", "project"}
@@ -79,6 +85,8 @@ class Result:
     stdout: str = ""
     stderr: str = ""
     diagnostics: list[dict[str, Any]] = field(default_factory=list)
+    documents: tuple[str, ...] = ()
+    fingerprint: str = ""
 
 
 @dataclass
@@ -92,15 +100,20 @@ class CommandResult:
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Verify cjtest-marked Markdown examples.")
-    parser.add_argument("paths", nargs="+", type=Path, help="Markdown files or directories")
+    parser = argparse.ArgumentParser(description="Check cjtest examples and tests/contracts probes. Default: inventory only.")
+    parser.add_argument("--db", type=Path, default=knowledge.DEFAULT_DB)
+    action = parser.add_mutually_exclusive_group()
+    action.add_argument("--execute", action="store_true", help="Run trusted examples with your local tools")
+    action.add_argument("--list", action="store_true", help="Inventory without executing code (default)")
+    action.add_argument("--refresh-lock", action="store_true", help="Record reviewed examples and linked document hashes")
+    parser.add_argument("--jobs", type=int, default=1, choices=range(1, 9))
+    parser.add_argument("--stdx-archive", type=Path, help="Local stdx ZIP (offline)")
     parser.add_argument("--mode", help="Comma-separated runnable modes (default: all)")
     parser.add_argument("--id", action="append", default=[], help="Run exact example id; repeatable")
     parser.add_argument("--strict", action="store_true", help="Fail on unclassified Cangjie fences")
     parser.add_argument("--allow", action="append", default=[], help="Allow a declared capability")
     parser.add_argument("--json", type=Path, help="Write machine-readable report")
     parser.add_argument("--keep-failed", action="store_true", help="Keep failed temporary projects")
-    parser.add_argument("--list", action="store_true", help="List classified examples without running")
     parser.add_argument("--min-pass", type=int, default=0, help="Fail when fewer examples pass")
     parser.add_argument(
         "--max-compiler-warnings", type=int, default=None,
@@ -121,17 +134,11 @@ def compiler_warning_count(result: Result) -> int:
     return len(re.findall(r"(?m)^warning:", output))
 
 
-def markdown_files(paths: list[Path]) -> list[Path]:
-    files: set[Path] = set()
-    for value in paths:
-        path = value.resolve()
-        if path.is_file() and path.suffix.lower() == ".md":
-            files.add(path)
-        elif path.is_dir():
-            files.update(item.resolve() for item in path.rglob("*.md") if item.is_file())
-        else:
-            raise ValueError(f"not a Markdown file or directory: {value}")
-    return sorted(files, key=lambda item: item.as_posix())
+def documents(path: Path) -> dict[str, sqlite3.Row]:
+    """Read one consistent snapshot. Logical paths are never opened on disk."""
+    with closing(knowledge.connect(path)) as db:
+        return {row["id"]: row for row in db.execute(
+            "SELECT id,path,title,summary,body FROM documents ORDER BY id")}
 
 
 def parse_info(info: str) -> tuple[str, dict[str, str]]:
@@ -150,28 +157,95 @@ def parse_info(info: str) -> tuple[str, dict[str, str]]:
     return language, attrs
 
 
-def extract(files: list[Path]) -> tuple[list[Block], list[Result]]:
-    parser = MarkdownIt("commonmark")
+def extract(rows) -> tuple[list[Block], list[Result]]:
+    """Parse the deliberately narrow fence format stored in SQLite.
+
+    Fences are standalone lines (up to 3 leading spaces), not blockquotes
+    or arbitrary Markdown. Closing delimiter must match character and length.
+    """
     blocks: list[Block] = []
     errors: list[Result] = []
-    for path in files:
-        text = path.read_text(encoding="utf-8-sig", errors="replace")
-        for token in parser.parse(text):
-            if token.type != "fence":
+    for row in rows:
+        path = Path(row["path"])
+        lines = iter(enumerate(row["body"].splitlines(), 1))
+        for line, raw in lines:
+            match = re.fullmatch(r"( {0,3})(`{3,}|~{3,})(.*)", raw)
+            if not match:
+                if re.search(r"[`~]{3,} *(?:cangjie|cj\b|.*?\bcjtest=)", raw, re.I):
+                    errors.append(Result("<metadata>", "metadata", "ERROR", str(path), line,
+                                         reason="unsupported nested code fence"))
                 continue
-            line = (token.map[0] + 1) if token.map else 1
+            indent, fence, info = match.groups()
+            content = []
+            for _, raw in lines:
+                if re.fullmatch(r" {0,3}" + fence[0] + "{" + str(len(fence)) + r",}\s*", raw):
+                    break
+                content.append(re.sub(r"^ {0," + str(len(indent)) + "}", "", raw) + "\n")
+            else:
+                errors.append(Result("<metadata>", "metadata", "ERROR", str(path), line, reason="unclosed fence"))
+                break
             try:
-                language, attrs = parse_info(token.info.strip())
+                language, attrs = parse_info(info.strip())
             except ValueError as exc:
                 errors.append(Result("<metadata>", "metadata", "ERROR", str(path), line, reason=str(exc)))
                 continue
-            if language == "cangjie" and attrs.get("role") == "signature":
-                continue
-            if language == "cangjie" and not attrs.get("cjtest"):
-                errors.append(Result("<unclassified>", "unclassified", "UNCLASSIFIED", str(path), line, reason="Cangjie fence lacks cjtest="))
+            if language.lower() in {"cangjie", "cj"}:
+                language = "cangjie"
+                if attrs == {"role": "signature"}:
+                    continue
+                if not attrs.get("cjtest"):
+                    errors.append(Result("<unclassified>", "unclassified", "UNCLASSIFIED", str(path), line,
+                                         reason="Cangjie fence lacks cjtest="))
             if attrs.get("cjtest"):
-                blocks.append(Block(path, line, language, token.content, attrs))
+                blocks.append(Block(path, line, language, "".join(content), attrs))
     return blocks, errors
+
+
+def probes(root: Path, docs: dict) -> tuple[list[Block], dict[str, tuple[str, ...]]]:
+    """Each standalone .cj probe declares one outcome and one or more exact document IDs."""
+    blocks = []
+    links = {}
+    for path in sorted(root.glob("*.cj")):
+        key = "probe." + path.stem
+        source = path.read_text(encoding="utf-8")
+        ids = tuple(re.findall(r"^// doc: (.+)$", source, re.M))
+        outcomes = re.findall(r"^// (stdout|error): (.+)$", source, re.M)
+        if not ids or not set(ids) <= docs.keys() or len(ids) != len(set(ids)):
+            raise ValueError(f"{path.name}: missing, duplicate or unknown doc ID {set(ids) - docs.keys()}")
+        if len(outcomes) != 1 or not outcomes[0][1].strip():
+            raise ValueError(f"{path.name}: declare exactly one stdout or error assertion")
+        stream, value = outcomes[0]
+        links[key] = ids
+        negative = stream == "error"
+        origin = Path("tests/contracts") / path.name
+        blocks.append(Block(origin, 1, "cangjie", source,
+                            {"cjtest": "compile" if negative else "run", "id": key,
+                             "exit": "1" if negative else "0", "timeout": "60s"}))
+        blocks.append(Block(origin, 1, "text", value, {"cjtest": "expect", "for": key,
+                           "stream": "stderr" if negative else "stdout",
+                           "match": "contains" if negative else "exact"}))
+    return blocks, links
+
+
+def catalog(blocks: list[Block], docs: dict, links: dict) -> dict[str, str]:
+    """Bind runnable units and attachments to the exact knowledge being tested."""
+    by_path = {Path(row["path"]): key for key, row in docs.items()}
+    grouped = {}
+    for block in blocks:
+        key = block.test_id or block.attrs.get("project") or block.attrs.get("for")
+        if key not in links:
+            links[key] = (by_path[block.path],)
+        grouped.setdefault(key, []).append([block.language, block.attrs, block.content])
+    result = {}
+    for key, unit in sorted(grouped.items()):
+        evidence = [[id_, docs[id_]["title"], docs[id_]["summary"], docs[id_]["body"]] for id_ in links[key]]
+        encoded = json.dumps([unit, evidence], sort_keys=True, ensure_ascii=False).encode()
+        result[key] = hashlib.sha256(encoded).hexdigest()
+    return result
+
+
+def changed_tests(current: dict, locked: dict) -> list[str]:
+    return sorted(key for key in current.keys() | locked.keys() if current.get(key) != locked.get(key))
 
 
 def validate(blocks: list[Block]) -> list[Result]:
@@ -232,6 +306,22 @@ def validate(blocks: list[Block]) -> list[Result]:
                 reason = "expect match must be exact/contains/regex"
         if not reason and (mode == "skip" or block.attrs.get("skip") == "true") and not block.attrs.get("reason"):
             reason = "skipped example requires reason="
+        if not reason and "exit" in block.attrs and not re.fullmatch(r"\d{1,3}", block.attrs["exit"]):
+            reason = "invalid exit code"
+        if not reason and block.attrs.get("skip", "false") not in {"true", "false"}:
+            reason = "skip must be true or false"
+        if not reason and "fixture" in block.attrs and not ID_RE.fullmatch(block.attrs["fixture"]):
+            reason = "invalid fixture name"
+        if not reason and "timeout" in block.attrs:
+            try:
+                parse_timeout(block.attrs["timeout"], 10)
+            except ValueError as exc:
+                reason = str(exc)
+        if not reason and mode in ("compile", "run") and block.language != "cangjie":
+            reason = f"{mode} requires cangjie"
+        if not reason and mode in ("project", "file"):
+            if not block.attrs.get("file"):
+                reason = "project file requires file="
         if not reason and mode in ("project", "file"):
             try:
                 safe_relative(block.attrs["file"])
@@ -240,18 +330,41 @@ def validate(blocks: list[Block]) -> list[Result]:
         if reason:
             errors.append(Result(block.test_id or "<metadata>", mode or "metadata", "ERROR", str(block.path), block.line, reason=reason))
 
-    project_ids = {block.test_id: block for block in blocks if block.mode == "project" and block.test_id}
+    expected = {}
+    project_paths = set()
     for block in blocks:
-        if block.mode == "file" and block.attrs.get("project") not in project_ids:
-            errors.append(Result("<metadata>", "file", "ERROR", str(block.path), block.line, reason="file references unknown project"))
-        if block.mode == "expect" and block.attrs.get("for") not in ids:
-            errors.append(Result("<metadata>", "expect", "ERROR", str(block.path), block.line, reason="expect references unknown id"))
+        reason = ""
+        if block.mode in ("file", "expect"):
+            target = block.attrs.get("project" if block.mode == "file" else "for")
+            owner = ids.get(target)
+            if not owner or owner.mode not in ({"project"} if block.mode == "file" else {"project", "run", "compile"}):
+                reason = f"{block.mode} references unknown or incompatible id"
+            elif owner.path != block.path:
+                reason = "attachments must stay in the same document"
+            elif block.mode == "expect":
+                if target in expected:
+                    reason = "duplicate expectation"
+                expected[target] = block
+        if block.mode in ("project", "file"):
+            target = block.attrs.get("project", block.test_id)
+            key = target, PurePosixPath(block.attrs.get("file", "").replace("\\", "/"))
+            if key in project_paths:
+                reason = "duplicate project file"
+            project_paths.add(key)
+        if reason:
+            errors.append(Result("<metadata>", block.mode, "ERROR", str(block.path), block.line, reason=reason))
+    for key, block in ids.items():
+        if block.mode == "compile" and block.attrs.get("exit", "0") != "0":
+            want = expected.get(key)
+            if not want or want.attrs.get("stream") != "stderr" or not want.content.strip():
+                errors.append(Result(key, block.mode, "ERROR", str(block.path), block.line,
+                                     reason="negative compile requires an explicit stderr assertion"))
     return errors
 
 
 def safe_relative(value: str) -> PurePosixPath:
     path = PurePosixPath(value.replace("\\", "/"))
-    if path.is_absolute() or not path.parts or any(part in ("", ".", "..") for part in path.parts):
+    if ":" in value or "\x00" in value or path.is_absolute() or not path.parts or any(part in ("", ".", "..") for part in path.parts):
         raise ValueError(f"unsafe relative file path: {value!r}")
     return path
 
@@ -315,6 +428,8 @@ def syntax_source(block: Block) -> str:
 
 
 def tree_sitter_errors(source: str) -> list[dict[str, Any]]:
+    from tree_sitter import Language, Parser
+    import tree_sitter_cangjie as cangjie
     parser = Parser(Language(cangjie.language()))
     tree = parser.parse(source.encode("utf-8"))
     errors: list[dict[str, Any]] = []
@@ -349,9 +464,11 @@ def package_name(source: str, test_id: str) -> str:
 
 def create_single_project(root: Path, source: str, test_id: str) -> None:
     name = package_name(source, test_id)
+    if not re.search(r"^\s*package\s+\w+", source, re.MULTILINE):
+        source = f"package {name}\n\n{source}"
     manifest = (
         "[package]\n"
-        'cjc-version = "1.0.5"\n'
+        'cjc-version = "1.0.6"\n'
         f'name = "{name}"\n'
         'version = "0.1.0"\n'
         'output-type = "executable"\n'
@@ -371,6 +488,8 @@ def inferred_requirements(block: Block, files: list[Block] | None = None) -> set
         for item in related
     ):
         requirements.add("stdx")
+    if any(re.search(r"\b(?:ServerBuilder|TcpSocket|TcpServerSocket|UdpSocket)\s*\(", item.content) for item in related):
+        requirements.add("network")
     return requirements
 
 
@@ -378,7 +497,7 @@ def environment_skip(
     block: Block, allowed: set[str], files: list[Block] | None = None
 ) -> str:
     target_os = block.attrs.get("os")
-    current = {"nt": "windows", "posix": "linux"}.get(os.name, sys.platform)
+    current = {"win32": "windows", "darwin": "macos"}.get(sys.platform, sys.platform)
     if target_os and target_os != current:
         return f"requires os={target_os}; current={current}"
     for name in filter(None, block.attrs.get("env", "").split(",")):
@@ -396,11 +515,11 @@ def configure_project_capabilities(
     """Prepare explicitly allowed project capabilities after files are materialized."""
     requirements = inferred_requirements(block, files)
     if "stdx" in requirements:
-        setup = SKILL_ROOT / "scripts" / "setup_stdx.py"
+        setup = DEV_ROOT / "scripts" / "setup_stdx.py"
         process = run_command(
             [
                 sys.executable, str(setup), "--project", str(root),
-                "--destination", str(STDX_TEST_ROOT),
+                "--destination", str(STDX_TEST_ROOT), *STDX_OPTIONS,
             ],
             root,
             240.0,
@@ -413,9 +532,9 @@ def configure_project_capabilities(
         source = root / "native" / "native.c"
         if not source.is_file():
             raise ValueError("requires=native-c expects native/native.c")
-        clang = shutil.which("clang")
+        clang = shutil.which("clang") or (shutil.which("gcc") if sys.platform == "linux" else None)
         if not clang:
-            raise RuntimeError("requires=native-c needs clang on PATH")
+            raise RuntimeError("requires=native-c needs clang (or gcc on Linux) on PATH")
         libraries = root / "libs"
         libraries.mkdir(parents=True, exist_ok=True)
         if os.name == "nt":
@@ -437,7 +556,7 @@ def configure_project_capabilities(
 
 def normalize_output(text: str) -> str:
     value = text.replace("\r\n", "\n").replace("\r", "\n")
-    # cjpm 1.0.5 appends this launcher banner to stdout after the program exits.
+    # cjpm 1.0.6 appends this launcher banner to stdout after the program exits.
     # Keep raw stdout in the JSON report, but exclude tool-owned noise when an
     # example declares the program's expected output.
     value = re.sub(r"\n*cjpm run finished\n?$", "", value)
@@ -474,7 +593,7 @@ def run_syntax(block: Block) -> Result:
             with tempfile.TemporaryDirectory(prefix="cjdoc-shell-") as temp:
                 script = Path(temp) / "example.sh"
                 script.write_text(block.content, encoding="utf-8", newline="\n")
-                command = run_command(["bash", "-n", str(script)], block.path.parent, parse_timeout(block.attrs.get("timeout"), 2.0))
+                command = run_command(["bash", "-n", str(script)], Path(temp), parse_timeout(block.attrs.get("timeout"), 2.0))
             diagnostics, status, reason = [], "PASS" if command.returncode == 0 else "FAIL", command.stderr
         else:
             diagnostics, status, reason = [], "ERROR", f"syntax mode does not support language {block.language!r}"
@@ -545,7 +664,8 @@ def project_runtime_environment(root: Path) -> dict[str, str]:
                         entries.append(str(candidate.resolve()))
     env = os.environ.copy()
     if entries:
-        env["PATH"] = os.pathsep.join([*entries, env.get("PATH", "")])
+        variable = {"win32": "PATH", "darwin": "DYLD_LIBRARY_PATH"}.get(sys.platform, "LD_LIBRARY_PATH")
+        env[variable] = os.pathsep.join([*entries, env.get(variable, "")])
     return env
 
 
@@ -577,7 +697,7 @@ def run_project(block: Block, files: list[Block], expected: Block | None, keep_f
         write_project_file(temp, block.attrs["file"], block.content)
         for item in files:
             if item.path != block.path:
-                raise ValueError("all files for one project must be declared in the same Markdown file")
+                raise ValueError("all files for one project must be declared in the same document")
             write_project_file(temp, item.attrs["file"], item.content)
         manifest = temp / "cjpm.toml"
         if not manifest.is_file():
@@ -605,6 +725,44 @@ def run_project(block: Block, files: list[Block], expected: Block | None, keep_f
     return result
 
 
+BUILD_SCRIPT_ID = "tools-cjpm-build-script-main"
+
+
+def run_build_script(block: Block, keep_failed: bool) -> Result:
+    """Exercise the build.cj lifecycle instead of launching the script as a user program."""
+    temp = Path(tempfile.mkdtemp(prefix="cjdoc-hook-"))
+    result = Result(block.test_id, "project", "ERROR", str(block.path), block.line)
+    try:
+        create_single_project(temp, "package hookprobe\nmain(): Unit {}\n", block.test_id)
+        write_project_file(temp, "build.cj", block.content)
+        process = run_command(["cjpm", "build"], temp, 120)
+        result.command = process.command
+        result.duration_ms = process.duration_ms
+        result.exit_code = process.returncode
+        result.stdout = process.stdout
+        result.stderr = process.stderr
+        result.status = "FAIL"
+        if process.timed_out:
+            result.reason = "build script timed out"
+        elif process.returncode:
+            result.reason = f"cjpm build exited {process.returncode}"
+        else:
+            log = temp / "build-script-cache/release/hookprobe/bin/script-log"
+            events = log.read_text(encoding="utf-8").strip().splitlines()
+            if events == ["PRE-BUILD", "POST-BUILD"]:
+                result.status = "PASS"
+            else:
+                result.reason = f"unexpected build lifecycle: {events[:10]!r}"
+    except (OSError, ValueError) as exc:
+        result.reason = str(exc)
+    finally:
+        if result.status == "PASS" or not keep_failed:
+            shutil.rmtree(temp, ignore_errors=True)
+        else:
+            result.reason += f"\nkept: {temp}"
+    return result
+
+
 def tool_version(command: list[str]) -> str:
     try:
         process = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=10)
@@ -613,22 +771,41 @@ def tool_version(command: list[str]) -> str:
         return f"unavailable: {exc}"
 
 
+def installed(package: str) -> str:
+    try:
+        return importlib.metadata.version(package)
+    except importlib.metadata.PackageNotFoundError:
+        return "unavailable"
+
+
 def main() -> int:
     args = parse_args()
     try:
-        files = markdown_files(args.paths)
+        docs = documents(args.db)
         selected_modes = set(args.mode.split(",")) if args.mode else RUNNABLE_MODES
         unknown_modes = selected_modes - RUNNABLE_MODES
         if unknown_modes:
             raise ValueError(f"unknown --mode values: {', '.join(sorted(unknown_modes))}")
-        blocks, extraction_results = extract(files)
-        metadata_results = validate(blocks)
-    except ValueError as exc:
+        blocks, results = extract(docs.values())
+        extra, links = probes(CONTRACTS, docs)
+        blocks.extend(extra)
+        results.extend(validate(blocks))
+        if not blocks:
+            raise ValueError("empty example inventory")
+        hashes = {}
+        if not results:
+            hashes = catalog(blocks, docs, links)
+            if args.refresh_lock:
+                LOCK.write_text(json.dumps(hashes, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+            else:
+                changes = changed_tests(hashes, json.loads(LOCK.read_text(encoding="utf-8")))
+                for key in changes:
+                    results.append(Result(key, "lock", "ERROR", str(LOCK), 0,
+                                   reason="example or linked knowledge changed; review before --refresh-lock"))
+    except (OSError, ValueError, sqlite3.Error) as exc:
         raise SystemExit(str(exc)) from exc
 
-    results = extraction_results + metadata_results
-    invalid_locations = {(item.path, item.line) for item in metadata_results}
-    expects = {block.attrs["for"]: block for block in blocks if block.mode == "expect" and "for" in block.attrs}
+    expects = {block.attrs.get("for"): block for block in blocks if block.mode == "expect"}
     project_files: dict[str, list[Block]] = {}
     for block in blocks:
         if block.mode == "file":
@@ -640,31 +817,53 @@ def main() -> int:
         runnable = [block for block in runnable if block.test_id in requested]
         missing = requested - {block.test_id for block in runnable}
         if missing:
-            results.append(Result(",".join(sorted(missing)), "selection", "ERROR", "<cli>", 0, reason="requested id not found"))
-
+            results.append(Result(",".join(sorted(missing)), "selection", "ERROR", "<cli>", 0,
+                                  reason="requested id not found"))
     allowed = set(args.allow)
-    for block in runnable:
-        if (str(block.path), block.line) in invalid_locations:
-            continue
-        if block.mode != "skip" and block.mode not in selected_modes:
-            continue
-        if args.list:
-            results.append(Result(block.test_id, block.mode, "LISTED", str(block.path), block.line))
-            continue
-        related_files = project_files.get(block.test_id, []) if block.mode == "project" else []
-        skip_reason = (
-            block.attrs.get("reason", "")
-            if block.mode == "skip" or block.attrs.get("skip") == "true"
-            else environment_skip(block, allowed, related_files)
-        )
-        if skip_reason:
-            results.append(Result(block.test_id, block.mode, "SKIP", str(block.path), block.line, reason=skip_reason))
-        elif block.mode == "syntax":
-            results.append(run_syntax(block))
-        elif block.mode in ("compile", "run"):
-            results.append(run_single(block, expects.get(block.test_id), args.keep_failed))
-        elif block.mode == "project":
-            results.append(run_project(block, project_files.get(block.test_id, []), expects.get(block.test_id), args.keep_failed))
+    if args.stdx_archive:
+        STDX_OPTIONS[:] = ["--offline", "--archive", str(args.stdx_archive.resolve())]
+    else:
+        STDX_OPTIONS[:] = [] if "network" in allowed else ["--offline"]
+
+    # Fail closed before executing any code if even one attachment or digest is invalid.
+    execute = bool(args.execute and not results)
+    environment = {"platform": platform.platform(), "python": sys.version.split()[0],
+                   "tree_sitter": installed("tree-sitter"), "tree_sitter_cangjie": installed("tree-sitter-cangjie")}
+    def is_build_script(block):
+        return (block.mode == "skip" and block.test_id == BUILD_SCRIPT_ID
+                and block.attrs.get("reason") == "verified-by-build-script-project-fixture"
+                and "project" in selected_modes and "build-script" in allowed)
+
+    if execute and any(b.mode in selected_modes - {"syntax"} or is_build_script(b) for b in runnable):
+        for tool in ("cjc", "cjpm"):
+            version = environment[tool] = tool_version([tool, "-v"])
+            if not re.search(r"(?<![\d.])1\.0\.6(?![\d.])", version):
+                raise SystemExit(f"Expected {tool} 1.0.6, got {version!r}")
+
+    def check(block: Block) -> Result:
+        if not execute:
+            return Result(block.test_id, block.mode, "LISTED", str(block.path), block.line)
+        if is_build_script(block):
+            return run_build_script(block, args.keep_failed)
+        related_files = project_files.get(block.test_id, [])
+        reason = (block.attrs.get("reason", "")
+                  if block.mode == "skip" or block.attrs.get("skip") == "true"
+                  else environment_skip(block, allowed, related_files))
+        if reason:
+            return Result(block.test_id, block.mode, "SKIP", str(block.path), block.line, reason=reason)
+        if block.mode == "syntax":
+            return run_syntax(block)
+        if block.mode in ("compile", "run"):
+            return run_single(block, expects.get(block.test_id), args.keep_failed)
+        return run_project(block, related_files, expects.get(block.test_id), args.keep_failed)
+
+    selected = [b for b in runnable if b.mode in selected_modes or
+                (b.mode == "skip" and (not args.mode or is_build_script(b)))]
+    with ThreadPoolExecutor(max_workers=args.jobs) as pool:
+        results.extend(pool.map(check, selected))
+    for item in results:
+        item.documents = links.get(item.test_id, ())
+        item.fingerprint = hashes.get(item.test_id, "")
 
     counts: dict[str, int] = {}
     for result in results:
@@ -683,16 +882,10 @@ def main() -> int:
     )
 
     report = {
-        "schema": 1,
+        "schema": 2,
         "generated_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()),
-        "environment": {
-            "platform": platform.platform(),
-            "python": sys.version.split()[0],
-            "cjc": tool_version(["cjc", "--version"]),
-            "cjpm": tool_version(["cjpm", "--version"]),
-            "tree_sitter": "0.25.2",
-            "tree_sitter_cangjie": "1.0.5.post1",
-        },
+        "environment": environment,
+        "executed": execute,
         "counts": counts,
         "coverage": {
             "pass": counts.get("PASS", 0),
@@ -706,8 +899,11 @@ def main() -> int:
         args.json.write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8", newline="\n")
 
     failing = counts.get("FAIL", 0) + counts.get("ERROR", 0)
-    if args.strict:
+    if args.strict or args.execute or args.refresh_lock:
         failing += counts.get("UNCLASSIFIED", 0)
+    if not selected:
+        print("ERROR no matching examples")
+        failing += 1
     if counts.get("PASS", 0) < args.min_pass:
         print(f"ERROR coverage gate: PASS {counts.get('PASS', 0)} < --min-pass {args.min_pass}")
         failing += 1

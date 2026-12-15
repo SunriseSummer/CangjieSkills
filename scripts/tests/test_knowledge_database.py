@@ -6,6 +6,8 @@ from __future__ import annotations
 import hashlib
 import json
 import os
+import re
+from contextlib import closing
 import shutil
 import sqlite3
 import subprocess
@@ -13,7 +15,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import patch
 
 
 SCRIPT_DIR = Path(__file__).resolve().parent
@@ -22,14 +23,14 @@ SKILL_ROOT = DEV_ROOT / ".agents" / "skills" / "cangjie-coding"
 DATABASE = SKILL_ROOT / "references" / "knowledge.sqlite3"
 RELEASE_SEARCH = SKILL_ROOT / "scripts" / "search_docs.py"
 EVALUATION_QUERIES = SCRIPT_DIR / "data" / "retrieval-evaluation-queries.json"
-DOCUMENT_COUNT = 7605
+DOCUMENT_COUNT = 7624
 
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(SKILL_ROOT / "scripts"))
 import search_docs
 from doc_search.sqlite_backend import SQLiteBackend
 sys.path.insert(0, str(SCRIPT_DIR.parent / "maintenance"))
-import build_knowledge_db
+import knowledge
 
 
 def run_search(script: Path, arguments: list[str]) -> subprocess.CompletedProcess[str]:
@@ -68,84 +69,124 @@ class KnowledgeDatabaseTests(unittest.TestCase):
         self.assertIn("database_sha256=", completed.stdout)
         self.assertFalse((SKILL_ROOT / "scripts" / "__pycache__").exists())
 
-    def test_release_contains_only_runtime_files(self) -> None:
-        files = {
-            path.relative_to(SKILL_ROOT).as_posix()
-            for path in SKILL_ROOT.rglob("*")
-            if path.is_file()
-        }
-        expected = {
-                "SKILL.md",
-                "references/knowledge.sqlite3",
-                "scripts/search_docs.py",
-                "scripts/setup_stdx.py",
-        }
-        expected.update(
-            f"scripts/doc_search/{name}"
-            for name in {
-                "__init__.py", "backend.py", "catalog.py", "cli.py", "constants.py",
-                "content.py", "expansion.py", "models.py", "output.py", "query.py",
-                "ranking.py", "resolve.py", "sqlite_backend.py",
-            }
-        )
-        expected.update(
-            f"scripts/stdx_setup/{name}"
-            for name in {
-                "__init__.py", "archive.py", "cli.py", "errors.py",
-                "manifest.py", "models.py", "policy.py", "system.py",
-            }
-        )
-        self.assertEqual(files, expected)
+    def test_single_authoritative_database(self):
+        self.assertFalse((DEV_ROOT/'references').exists())
+        self.assertEqual(list((SKILL_ROOT/'references').iterdir()), [DATABASE])
+        before = hashlib.sha256(DATABASE.read_bytes()).digest()
+        subprocess.run([sys.executable, DEV_ROOT/'build.py', '--check'], check=True, capture_output=True)
+        self.assertEqual(before, hashlib.sha256(DATABASE.read_bytes()).digest())
+        with closing(knowledge.connect()) as db:
+            self.assertEqual(knowledge.check(db), DOCUMENT_COUNT)
+            meta = dict(db.execute("SELECT * FROM meta"))
+            self.assertEqual(meta["stdx_version"], "1.0.6.1")
+            self.assertEqual(meta["import_stage"], "official")
+            self.assertIsNone(db.execute("""SELECT id FROM documents d WHERE
+                revision != 1 + (SELECT count(*) FROM history h WHERE h.doc_id=d.id)
+                LIMIT 1""").fetchone())
+            self.assertEqual(db.execute("SELECT count(*) FROM documents WHERE kind='api-package'").fetchone()[0],53)
 
-    def test_database_identity_schema_and_counts(self) -> None:
-        connection = sqlite3.connect(DATABASE)
-        try:
-            self.assertEqual(
-                connection.execute("PRAGMA application_id").fetchone()[0],
-                build_knowledge_db.APPLICATION_ID,
-            )
-            self.assertEqual(connection.execute("PRAGMA user_version").fetchone()[0], 2)
-            self.assertEqual(connection.execute("PRAGMA quick_check").fetchone()[0], "ok")
-            metadata = dict(connection.execute("SELECT key,value FROM meta"))
-            self.assertEqual(metadata["cangjie_version"], "1.0.5")
-            self.assertEqual(metadata["stdx_version"], "1.0.5.1")
-            self.assertEqual(int(metadata["document_count"]), DOCUMENT_COUNT)
-            self.assertNotIn("source_document_count", metadata)
-            self.assertEqual(
-                connection.execute("SELECT count(*) FROM documents").fetchone()[0], DOCUMENT_COUNT
-            )
-            tables = {
-                row[0]
-                for row in connection.execute(
-                    "SELECT name FROM sqlite_master WHERE type='table'"
-                )
-            }
-            self.assertNotIn("source_documents", tables)
-            self.assertNotIn("docs_fts", tables)
-        finally:
-            connection.close()
+    def test_official_inventory_and_signature_contracts(self):
+        inventory = DEV_ROOT/'scripts/maintenance/sources106.json'
+        with closing(knowledge.connect()) as db:
+            self.assertEqual(dict(db.execute('SELECT url,sha256 FROM sources')),
+                             json.loads(inventory.read_text(encoding='utf-8')))
+            missing = db.execute("""SELECT id FROM documents d WHERE kind IN
+                     ('api-member','api-type','api-extension','api-package')
+                     AND NOT EXISTS (SELECT 1 FROM evidence e WHERE e.doc_id=d.id)""").fetchall()
+            self.assertEqual(missing, [])
+            self.assertEqual(db.execute("""SELECT count(*) FROM evidence
+                  WHERE relation in ('declaration','heading')""").fetchone()[0],7842)
+            expected = {(r[0],r[1]):(r[2],r[3]) for r in db.execute("SELECT * FROM api_contracts")}
+            self.assertEqual(len(expected),6657)
+            for doc,body in db.execute("SELECT id,body FROM documents WHERE kind='api-member'"):
+                blocks = re.findall(r'^```cangjie role=signature\n(.*?)^```',body,re.M | re.S)
+                self.assertTrue(blocks,doc)
+                for i, sig in enumerate(blocks):
+                    digest,exceptions = expected.pop((doc,i))
+                    self.assertEqual(digest,hashlib.sha256(sig.strip().encode()).hexdigest(),doc)
+                    for exception in exceptions.split():
+                        self.assertIn(exception, body, doc)
+            self.assertFalse(expected)
 
-    def test_database_matches_every_authoritative_page(self) -> None:
-        result = build_knowledge_db.verify_database(DEV_ROOT / "references", DATABASE)
-        self.assertEqual(result["documents"], DOCUMENT_COUNT)
+    def test_quarantined_symbols_never_marked_ready(self):
+        with closing(knowledge.connect()) as db:
+            ids=[r[0] for r in db.execute("SELECT id FROM documents WHERE availability='quarantined'")]
+            self.assertEqual(len(ids),5)
+        for doc in ids:
+            result = run_search(RELEASE_SEARCH, ['--query',doc,'--json'])
+            self.assertEqual(result.returncode,0,result.stderr)
+            item=next(item for item in json.loads(result.stdout) if item['id']==doc)
+            self.assertEqual(item["availability"],"quarantined")
+            self.assertFalse(item.get("ordinary_use_ready"))
+            self.assertNotIn("signature",item)
+            self.assertNotIn("signatures",item)
 
-    def test_runtime_metadata_matches_authoring_manifests(self) -> None:
-        expected = [
-            build_knowledge_db.runtime_record(record)
-            for record in build_knowledge_db.load_records(DEV_ROOT / "references")
-        ]
-        self.assertEqual(search_docs.load_records(), expected)
+    def test_corrected_declarations_and_compact_contract_agree(self):
+        changes=json.loads((DEV_ROOT/"tests/api_calls/corrections.json").read_text(encoding="utf-8"))
+        with closing(knowledge.connect()) as db:
+            for change in changes:
+                doc=change["doc_id"]
+                body,sig,sigs=db.execute("SELECT body,signature,signatures FROM documents WHERE id=?",(doc,)).fetchone()
+                blocks = re.findall(r'^```cangjie role=signature\n(.*?)^```',body,re.M | re.S)
+                self.assertEqual(blocks[change["ordinal"]].strip(),change["new"],doc)
+                short=re.sub(r'\b(?:public|func|prop) ', '', change["new"])
+                self.assertIn(short,[sig,*json.loads(sigs)],doc)
 
-    def test_build_is_byte_deterministic(self) -> None:
-        with tempfile.TemporaryDirectory(prefix="cangjie-db-repro-") as temporary:
-            first = Path(temporary) / "first.sqlite3"
-            second = Path(temporary) / "second.sqlite3"
-            build_knowledge_db.build_database(DEV_ROOT / "references", first)
-            build_knowledge_db.build_database(DEV_ROOT / "references", second)
-            self.assertEqual(
-                hashlib.sha256(first.read_bytes()).digest(),
-                hashlib.sha256(second.read_bytes()).digest(),
-            )
+    def test_generic_extension_declarations_agree_with_owner(self):
+        with closing(knowledge.connect()) as db:
+            for n in (4, 5):
+                owner = f"std.unittest.prop_test.struct.tuplewrapper{n}"
+                title, sig, body = db.execute("""SELECT title,signature,body FROM documents
+                        WHERE parent_id=? AND kind='api-extension' AND title LIKE '%Equatable%'""",
+                        (owner,)).fetchone()
+                self.assertEqual(title, sig)
+                self.assertIn(sig, body)
+                self.assertIn(sig, db.execute("SELECT body FROM documents WHERE id=?", (owner,)).fetchone()[0])
+            self.assertIsNone(db.execute("""SELECT id FROM documents
+                           WHERE instr(body,'option<T>') OR instr(signature,'option<T>') LIMIT 1""").fetchone())
+
+    def test_import_errata(self):
+        with closing(knowledge.connect()) as db:
+            checks = [
+                ('std.core.struct.array.clone','同一对象'),
+                ('std.core.struct.array.get','静态判定'),
+                ('std.process.class.process.prop-usertime','用户态'),
+                ('std.process.class.process.prop-systemtime','系统态'),
+                ('std.ast.struct.token.addposition','column: Int32'),
+                ('std.collection.class.treeset.backward','inclusive!'),
+                ('std.ast.enum.tokenkind.operator-ne','不相等'),
+                ('std.unittest.mock.class.mockframework.closesession','关闭当前会话'),
+                ('tools.cjc.experimental','invalid option'),
+                ('examples.cli-process.command-line-arguments','1.0.6'),
+            ]
+            for doc, marker in checks:
+                text = db.execute("SELECT body FROM documents WHERE id=?",(doc,)).fetchone()[0]
+                self.assertIn(marker,text,doc)
+
+    def test_rollback_and_index_repair(self):
+        with tempfile.TemporaryDirectory() as root:
+            path=Path(root)/'working.db'
+            shutil.copy2(DATABASE,path)
+            with closing(knowledge.connect(path,writable=True)) as db:
+                row = dict(db.execute("SELECT * FROM documents WHERE id='std.collection.class.arraylist.reverse'").fetchone())
+                history_size = db.execute("SELECT count(*) FROM history").fetchone()[0]
+                def change(body):
+                    return knowledge.update_document(db,row['id'],revision=row['revision'],reason='test',
+                         title=row['title'],summary=row['summary'],body=body)
+                with self.assertRaises(ValueError):
+                    change(row['body'].replace("func reverse","func wrong"))
+                db.execute("CREATE TRIGGER abort_edit BEFORE UPDATE ON documents BEGIN SELECT RAISE(ABORT,'failed'); END")
+                with self.assertRaises(sqlite3.IntegrityError):
+                    change(row['body']+' marker')
+                self.assertEqual(db.execute("SELECT count(*) FROM history").fetchone()[0], history_size)
+                self.assertTrue(db.execute("SELECT 1 FROM search WHERE search MATCH 'reverse' AND rowid=?", (row['rowid'],)).fetchone())
+                db.execute("DROP TRIGGER abort_edit")
+                db.execute("UPDATE documents SET summary='outofbandedit' WHERE rowid=?", (row['rowid'],))
+                with self.assertRaisesRegex(ValueError, "unindexed edit"):
+                    knowledge.check(db)
+                knowledge.rebuild(db)
+                knowledge.check(db)
+                self.assertEqual(db.execute("SELECT rowid FROM search WHERE search MATCH 'outofbandedit'").fetchone()[0], row['rowid'])
 
     def test_release_connection_is_query_only(self) -> None:
         backend = SQLiteBackend(SKILL_ROOT)
@@ -164,8 +205,8 @@ class KnowledgeDatabaseTests(unittest.TestCase):
         )
         selected = search_docs.expand_records([root], catalog, "indexes", depth=1)
         backend = SQLiteBackend(SKILL_ROOT)
-        with patch("doc_search.sqlite_backend.decode_body", side_effect=AssertionError("decompressed")):
-            pages = backend.load_pages(selected, include_content=False)
+        pages = backend.load_pages(selected, include_content=False)
+        backend.close()
         self.assertTrue(pages)
         self.assertTrue(all(page.content is None and page.characters > 0 for page in pages))
 
@@ -185,7 +226,7 @@ class KnowledgeDatabaseTests(unittest.TestCase):
             finally:
                 backend.close()
 
-    def test_representative_expansions_are_complete_and_provenance_free(self) -> None:
+    def test_representative_expansions_are_complete_and_traceable(self) -> None:
         cases = [
             [
                 "--node", "language.generic", "--view", "indexes",
@@ -201,6 +242,7 @@ class KnowledgeDatabaseTests(unittest.TestCase):
                 self.assertTrue(payload["roots"])
                 self.assertTrue(payload["pages"])
                 for page in payload["pages"]:
+                    self.assertTrue(page["provenance"].startswith("https://"))
                     if "content" in page:
                         self.assertNotRegex(page["content"].splitlines()[0], r'\bsource="')
 

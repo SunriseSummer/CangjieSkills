@@ -74,6 +74,8 @@ class VersionPolicyTests(unittest.TestCase):
             "1.0.4": "1.0.4.1",
             "1.0.5-beta.1": "1.0.4.1",
             "1.0.5": "1.0.5.1",
+            "1.0.6": "1.0.6.1",
+            "1.0.6+build.1": "1.0.6.1",
             "1.1.0": "1.1.3.1",
             "1.1.99": "1.1.3.1",
             "1.2.0-beta.02": "1.2.0-beta.02.1",
@@ -84,7 +86,7 @@ class VersionPolicyTests(unittest.TestCase):
                 self.assertEqual(setup_stdx.release_for_cjc(cjc).version, stdx)
 
     def test_unspecified_future_versions_fail_closed(self) -> None:
-        for version in ("1.0.6", "1.3.0", "2.0.0", "dev", "1.0.5garbage", "1.0"):
+        for version in ("1.0.6-beta.1", "1.0.7", "1.3.0", "2.0.0", "dev", "1.0.5garbage", "1.0"):
             with self.subTest(version=version), self.assertRaises(setup_stdx.SetupError):
                 setup_stdx.release_for_cjc(version)
 
@@ -98,6 +100,22 @@ class VersionPolicyTests(unittest.TestCase):
         self.assertEqual(asset_name(RELEASES["1.0.4.1"], "mac-aarch64"), "cangjie-stdx-mac-aarch64-1.0.4.1.zip")
         with self.assertRaisesRegex(setup_stdx.SetupError, "no official mac-x64 ZIP"):
             asset_name(RELEASES["1.0.5.1"], "mac-x64")
+
+    def test_106_lts_selects_versioned_native_archives(self) -> None:
+        for target, platform in {
+            "x86_64-unknown-linux-gnu": "linux-x64",
+            "aarch64-unknown-linux-gnu": "linux-aarch64",
+            "x86_64-w64-mingw32": "windows-x64",
+            "aarch64-apple-darwin": "mac-aarch64",
+        }.items():
+            with self.subTest(target=target):
+                tool = parse_cjc_output(f"Cangjie Compiler: 1.0.6 (cjnative)\nTarget: {target}\n")
+                self.assertEqual(tool.platform, platform)
+                self.assertEqual(
+                    asset_url(tool.release, platform),
+                    "https://gitcode.com/Cangjie/cangjie_stdx/releases/download/v1.0.6.1/"
+                    f"cangjie-stdx-{platform}-1.0.6.1.zip",
+                )
 
     def test_toolchain_output_drives_version_and_platform(self) -> None:
         value = parse_cjc_output("Cangjie Compiler: 1.1.7 (cjnative)\nTarget: aarch64-apple-darwin\n")
@@ -139,6 +157,33 @@ class ArchiveTests(unittest.TestCase):
             setup_stdx.extract_archive(archive, final.parent, final, force=False)
             self.assertEqual((final / "dynamic/stdx/libstdx.demo.dll").read_bytes(), b"dynamic")
             self.assertTrue(setup_stdx.locate_binary_root(final, "static").is_dir())
+
+    def test_106_rejects_wrong_archive_or_existing_version_before_configuring(self) -> None:
+        with tempfile.TemporaryDirectory(prefix="stdx-106-") as temporary:
+            root = Path(temporary)
+            project = root / "demo"
+            project.mkdir()
+            manifest = project / "cjpm.toml"
+            manifest.write_text('[package]\nname = "demo"\ncjc-version = "1.0.6"\n', encoding="utf-8")
+            tool = parse_cjc_output("Cangjie Compiler: 1.0.6 (cjnative)\nTarget: x86_64-unknown-linux-gnu\n")
+            archives = []
+            for version in ("1.0.6.1", "1.0.5.1"):
+                path = root / f"{version}.zip"
+                fake_release(path, "linux-x64")
+                with zipfile.ZipFile(path, "a") as bundle:
+                    bundle.writestr("payload/package.json", json.dumps({"version": version}))
+                archives.append(path)
+            destination = root / "install"
+            installed = run(arguments(project, destination, archives[0]), tool)
+            metadata = Path(installed["installation"]) / "package.json"
+            initial = manifest.read_bytes()
+            with self.assertRaisesRegex(setup_stdx.SetupError, "does not match expected"):
+                run(arguments(project, destination, archives[1], force=True), tool)
+            self.assertEqual(json.loads(metadata.read_text(encoding="utf-8"))["version"], "1.0.6.1")
+            metadata.write_text('{"version":"1.0.5.1"}', encoding="utf-8")
+            with self.assertRaisesRegex(setup_stdx.SetupError, "does not match expected"):
+                run(arguments(project, destination, archives[0]), tool)
+            self.assertEqual(manifest.read_bytes(), initial)
 
     def test_incomplete_install_is_replaced(self) -> None:
         with tempfile.TemporaryDirectory(prefix="stdx-stale-") as temporary:

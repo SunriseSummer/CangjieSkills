@@ -1,6 +1,6 @@
 """Stable query and release-format constants."""
 
-SCHEMA_VERSION = "2"
+SCHEMA_VERSION = "3"
 
 APPLICATION_ID = 0x434A534B
 
@@ -39,6 +39,41 @@ SEARCHABLE_IDENTIFIER_PARTS = {"api", "ffi", "http", "https", "json", "pi", "tls
 NON_ACTION_QUERY_TERMS = {"api", "cangjie", "import", "language", "package", "std", "stdx"}
 
 QUERY_TERM_ALIASES = {
+    "null": ("none", "option"),
+    "nullable": ("option", "可空"),
+    "template": ("泛型",),
+    "generics": ("泛型",),
+    "mutating": ("mut", "修改自身"),
+    "inheritance": ("继承",),
+    "extension": ("扩展",),
+    "overloading": ("重载",),
+    "closure": ("闭包",),
+    "destructor": ("终结器",),
+    "trait": ("接口", "interface"),
+    "decode": ("解码",),
+    "encode": ("编码",),
+    "serialize": ("序列化",),
+    "deserialize": ("反序列化",),
+    "mutable": ("可变",),
+    "immutable": ("不可变",),
+    "concurrency": ("并发",),
+    "conditional": ("条件",),
+    "breakpoint": ("断点",),
+    "dictionary": ("hashmap",),
+    "散列表": ("hashmap",),
+    "哈希表": ("hashmap",),
+    "字典": ("hashmap",),
+    "可变数组": ("arraylist",),
+    "动态数组": ("arraylist",),
+    "匿名函数": ("lambda",),
+    "协程": ("spawn", "线程"),
+    "线程池": ("threadpool",),
+    "正则表达式": ("regex",),
+    "倒序": ("reverse",),
+    "反转": ("reverse",),
+    "互斥锁": ("mutex",),
+    "可空类型": ("option",),
+    "空指针": ("none", "option"),
     "exception": ("异常",),
     "exceptions": ("异常",),
     "stderr": ("标准错误",),
@@ -49,7 +84,7 @@ QUERY_TERM_ALIASES = {
     "directory": ("目录",),
     "environment": ("环境",),
     "variable": ("变量",),
-    # The 1.0.5 API type is named Server; developers often search HttpServer.
+    # The 1.0.6 API type is named Server; developers often search HttpServer.
     "httpserver": ("http 服务端",),
     "httpserverbuilder": ("serverbuilder",),
     "named": ("命名",),
@@ -76,7 +111,7 @@ QUERY_TERM_ALIASES = {
     "unwrapping": ("getorthrow", "解构", "解包"),
     "uppercase": ("toasciiupper", "toupper", "大写"),
     "lowercase": ("toasciilower", "tolower", "小写"),
-    # Translate familiar names from adjacent ecosystems to the exact 1.0.5
+    # Translate familiar names from adjacent ecosystems to the exact 1.0.6
     # vocabulary.  These remain query-time aliases; the result still exposes
     # the real Cangjie symbol so an agent cannot copy a non-existent API.
     "isdigit": ("isnumber",),

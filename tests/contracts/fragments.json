@@ -1,0 +1,696 @@
+{
+  "language.lambda.syntax": {},
+  "syntax-0074dee565-2": {},
+  "syntax-00bd671b6a-1": {},
+  "syntax-00bd671b6a-2": {
+    "entry": true
+  },
+  "syntax-02bcbd80d7-1": {},
+  "syntax-0354f6e19a-1": {},
+  "syntax-03d5d6cf10-2": {
+    "import": "collection"
+  },
+  "syntax-04389c167f-2": {
+    "context": "hashmap",
+    "import": "collection"
+  },
+  "syntax-04999a2f86-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-069c9f6521-2": {
+    "import": "collection"
+  },
+  "syntax-070a620862-2": {},
+  "syntax-08f3313d02-1": {
+    "import": "collection"
+  },
+  "syntax-0a40ac0787-1": {},
+  "syntax-0a6200755e-1": {},
+  "syntax-0bff624189-1": {},
+  "syntax-0bff624189-2": {},
+  "syntax-0bff624189-4": {},
+  "syntax-0ce4ae129b-1": {
+    "entry": true
+  },
+  "syntax-0e0716f15d-2": {
+    "import": "collection"
+  },
+  "syntax-0e37dfc352-1": {
+    "entry": true
+  },
+  "syntax-0e7c08ad3d-1": {
+    "entry": true
+  },
+  "syntax-0e9178549e-1": {},
+  "syntax-0f8a46b23e-1": {},
+  "syntax-0f9148dda7-1": {},
+  "syntax-1323223bda-1": {},
+  "syntax-137812dd77-2": {
+    "import": "collection"
+  },
+  "syntax-13e9c46cd0-1": {},
+  "syntax-13e9c46cd0-2": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-1439868cd5-2": {
+    "import": "collection"
+  },
+  "syntax-148eacf457-1": {
+    "entry": true
+  },
+  "syntax-151c7fed4b-1": {},
+  "syntax-16db245e46-1": {},
+  "syntax-1877ed7090-1": {},
+  "syntax-1950838926-1": {
+    "entry": true
+  },
+  "syntax-1b40cfd20b-1": {},
+  "syntax-1c57d7f63f-1": {
+    "entry": true
+  },
+  "syntax-1c7ad722d5-1": {
+    "entry": true
+  },
+  "syntax-1d0a1d3067-1": {},
+  "syntax-1d37923f2d-2": {
+    "context": "arraylist",
+    "import": "collection"
+  },
+  "syntax-1de40b34ef-1": {},
+  "syntax-1e1fab44bb-1": {},
+  "syntax-1f35993ca7-1": {
+    "entry": true
+  },
+  "syntax-20124a8e20-1": {
+    "entry": true
+  },
+  "syntax-204992f59a-1": {
+    "as_unit": true
+  },
+  "syntax-20687a8ccd-1": {
+    "entry": true
+  },
+  "syntax-20caa406b2-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-20caa406b2-2": {
+    "as_unit": true,
+    "entry": true
+  },
+  "syntax-2105e09692-2": {
+    "import": "collection"
+  },
+  "syntax-21116107c8-1": {},
+  "syntax-212221da66-2": {},
+  "syntax-243cd2d5de-1": {},
+  "syntax-24bad700fb-1": {},
+  "syntax-273ac11136-2": {},
+  "syntax-292e57d536-1": {},
+  "syntax-292e57d536-2": {},
+  "syntax-2a19c4f0ad-1": {},
+  "syntax-2c1bd0dfd5-2": {
+    "import": "collection"
+  },
+  "syntax-2c8f1fbf1d-2": {
+    "context": "hashmap",
+    "import": "collection"
+  },
+  "syntax-2e37ad2739-1": {
+    "entry": true
+  },
+  "syntax-2e7c4b3cd1-1": {
+    "import": "collection"
+  },
+  "syntax-2e9ebae185-1": {},
+  "syntax-2f9058fa1d-2": {
+    "import": "collection"
+  },
+  "syntax-300a81e7b2-2": {},
+  "syntax-30b76f14e6-1": {
+    "entry": true
+  },
+  "syntax-3111c6699a-1": {
+    "as_unit": true
+  },
+  "syntax-3111c6699a-2": {
+    "entry": true
+  },
+  "syntax-318b3bcac6-2": {
+    "import": "collection"
+  },
+  "syntax-3297168570-2": {
+    "import": "collection"
+  },
+  "syntax-32d1c3662e-1": {
+    "import": "collection"
+  },
+  "syntax-333c09c603-2": {},
+  "syntax-33b98f7420-1": {
+    "entry": true
+  },
+  "syntax-34ad50a5ce-2": {},
+  "syntax-34ff8edb55-2": {},
+  "syntax-3567db4b55-2": {},
+  "syntax-36e74e882b-1": {
+    "import": "sync"
+  },
+  "syntax-38fb5387b4-1": {},
+  "syntax-39c3a341c5-1": {
+    "import": "collection"
+  },
+  "syntax-39ef203b23-1": {
+    "import": "collection"
+  },
+  "syntax-3a492ce7e8-1": {
+    "entry": true
+  },
+  "syntax-3c50a15554-2": {},
+  "syntax-3c66f6b17a-1": {},
+  "syntax-3d1b7c2dd4-1": {
+    "entry": true
+  },
+  "syntax-3d93557f4d-1": {},
+  "syntax-3f6c40461d-2": {
+    "import": "collection"
+  },
+  "syntax-40ac535660-1": {},
+  "syntax-40ac535660-2": {},
+  "syntax-40ac535660-3": {},
+  "syntax-4115070983-2": {
+    "context": "arraylist",
+    "import": "collection"
+  },
+  "syntax-415990b34f-2": {
+    "import": "collection"
+  },
+  "syntax-4161cad3b3-1": {
+    "entry": true,
+    "error": "value type recursive detected: 'R1->R1'"
+  },
+  "syntax-42d5419be4-1": {
+    "entry": true
+  },
+  "syntax-4579e59fd6-1": {
+    "entry": true
+  },
+  "syntax-457a97b5ad-1": {
+    "import": "collection"
+  },
+  "syntax-4c127c5ea7-2": {
+    "import": "collection"
+  },
+  "syntax-4c600dbab8-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-4d8d8db99a-1": {},
+  "syntax-4d8d8db99a-2": {},
+  "syntax-4de6993455-2": {
+    "entry": true
+  },
+  "syntax-4e2d30c462-1": {},
+  "syntax-4f53730b0a-1": {
+    "entry": true
+  },
+  "syntax-4fecc6ba0c-2": {},
+  "syntax-5160944b97-1": {},
+  "syntax-5160944b97-2": {},
+  "syntax-51cba7ddf8-1": {
+    "context": "hashmap",
+    "import": "collection"
+  },
+  "syntax-51cba7ddf8-2": {
+    "import": "collection"
+  },
+  "syntax-52698c2f15-2": {
+    "context": "hashset",
+    "import": "collection"
+  },
+  "syntax-5296868ded-2": {
+    "import": "collection"
+  },
+  "syntax-529e880769-1": {
+    "entry": true
+  },
+  "syntax-55cd569420-1": {
+    "entry": true
+  },
+  "syntax-55febc86c5-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-563ab27be1-1": {},
+  "syntax-5a1e9f2d99-2": {
+    "import": "collection"
+  },
+  "syntax-5cd191e547-2": {},
+  "syntax-5f200bfdef-1": {
+    "entry": true
+  },
+  "syntax-5ff7a4d56f-1": {
+    "entry": true
+  },
+  "syntax-607f06cae6-1": {
+    "entry": true
+  },
+  "syntax-613b422145-1": {
+    "entry": true
+  },
+  "syntax-618008d282-2": {
+    "context": "hashset",
+    "import": "collection"
+  },
+  "syntax-620ca03c29-1": {},
+  "syntax-628dacc204-1": {},
+  "syntax-62ed8e4088-1": {},
+  "syntax-664e00a9d1-2": {
+    "import": "collection"
+  },
+  "syntax-671fc45bd1-1": {
+    "entry": true
+  },
+  "syntax-67a1fac9ca-1": {},
+  "syntax-67df6f922b-1": {},
+  "syntax-67df6f922b-3": {},
+  "syntax-691cdc2d3e-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-69488056eb-2": {
+    "import": "collection"
+  },
+  "syntax-69744be787-2": {
+    "context": "hashset",
+    "import": "collection"
+  },
+  "syntax-69ac06b7d2-1": {},
+  "syntax-6b0915b9bf-1": {},
+  "syntax-6b0915b9bf-2": {},
+  "syntax-6ba7a119d1-1": {
+    "import": "collection"
+  },
+  "syntax-6bb653d92d-2": {
+    "import": "collection"
+  },
+  "syntax-6c439abe12-2": {
+    "import": "collection"
+  },
+  "syntax-6cb0d4954d-1": {
+    "entry": true
+  },
+  "syntax-6d6801d991-2": {
+    "import": "collection"
+  },
+  "syntax-6e408d34de-1": {
+    "import": "collection"
+  },
+  "syntax-737809d495-1": {},
+  "syntax-74567e0df1-1": {
+    "entry": true
+  },
+  "syntax-76825d04fb-1": {},
+  "syntax-775d1acced-2": {
+    "context": "hashmap",
+    "import": "collection"
+  },
+  "syntax-784d0a9420-1": {},
+  "syntax-794401a963-1": {
+    "entry": true
+  },
+  "syntax-79a4711336-2": {},
+  "syntax-79f3b894eb-2": {
+    "import": "collection"
+  },
+  "syntax-7a51a3b4f4-1": {
+    "entry": true
+  },
+  "syntax-7bca9bab1e-1": {},
+  "syntax-7c4ff56896-1": {
+    "entry": true
+  },
+  "syntax-7d959a8e7c-1": {
+    "entry": true
+  },
+  "syntax-7df0e4ac2c-1": {
+    "entry": true
+  },
+  "syntax-7e34cdc639-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-80e0d1fd4b-1": {},
+  "syntax-822e0a4e71-2": {
+    "context": "hashmap",
+    "import": "collection"
+  },
+  "syntax-83cc05919c-1": {
+    "entry": true
+  },
+  "syntax-842fb65b2d-1": {},
+  "syntax-8563ca3db6-1": {},
+  "syntax-85fc0eb2e4-2": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-86367838ad-1": {
+    "import": "collection"
+  },
+  "syntax-87357ad3fe-2": {
+    "import": "collection"
+  },
+  "syntax-87b26195dd-1": {},
+  "syntax-87e481cbbf-1": {
+    "as_unit": true
+  },
+  "syntax-89b6fd9941-1": {},
+  "syntax-8c23ded023-1": {},
+  "syntax-8c23ded023-2": {},
+  "syntax-8cc3a0ae88-2": {
+    "import": "collection"
+  },
+  "syntax-8cce03e9c4-1": {},
+  "syntax-8cce03e9c4-2": {},
+  "syntax-8dae45244e-1": {},
+  "syntax-8db7830248-1": {
+    "entry": true
+  },
+  "syntax-8db7830248-2": {
+    "entry": true
+  },
+  "syntax-8e11c48086-1": {},
+  "syntax-8e11c48086-2": {
+    "entry": true
+  },
+  "syntax-8e175b73f6-1": {
+    "entry": true
+  },
+  "syntax-8ec0d38113-2": {
+    "import": "collection"
+  },
+  "syntax-8f05b73d1f-2": {
+    "import": "collection"
+  },
+  "syntax-8f895a81b9-2": {
+    "import": "collection"
+  },
+  "syntax-9051da15e4-1": {
+    "import": "collection"
+  },
+  "syntax-90be6c287d-1": {},
+  "syntax-90d6bbc1ea-2": {
+    "import": "collection"
+  },
+  "syntax-9253da6d6c-1": {
+    "entry": true
+  },
+  "syntax-92692182a8-1": {},
+  "syntax-94cbbe71b7-1": {},
+  "syntax-95557ffad9-1": {
+    "entry": true
+  },
+  "syntax-965de0a0a4-1": {
+    "entry": true
+  },
+  "syntax-965de0a0a4-2": {},
+  "syntax-9696e3d1a7-1": {},
+  "syntax-96d47fd9f5-2": {
+    "import": "collection"
+  },
+  "syntax-971e96ef68-1": {},
+  "syntax-97b240a1df-1": {
+    "entry": true
+  },
+  "syntax-989dc20b17-1": {},
+  "syntax-98f2819048-2": {
+    "import": "collection"
+  },
+  "syntax-9aa13e86bc-1": {},
+  "syntax-9bd60cd207-1": {
+    "entry": true
+  },
+  "syntax-9d11213541-2": {
+    "import": "collection"
+  },
+  "syntax-9d2ffc68b8-1": {},
+  "syntax-9d6e6ca91b-1": {
+    "entry": true
+  },
+  "syntax-a25df8ccd4-1": {
+    "import": "collection"
+  },
+  "syntax-a35ca662e9-1": {
+    "entry": true
+  },
+  "syntax-a36e66c414-1": {
+    "import": "collection"
+  },
+  "syntax-a3f31f649c-1": {},
+  "syntax-a45a713bc1-1": {},
+  "syntax-a45a713bc1-2": {},
+  "syntax-a4ca5945cc-2": {
+    "import": "collection"
+  },
+  "syntax-a588a17233-1": {
+    "entry": true
+  },
+  "syntax-a592027706-1": {
+    "entry": true
+  },
+  "syntax-a5e030803b-1": {
+    "entry": true
+  },
+  "syntax-a7d05b1e7d-1": {
+    "entry": true
+  },
+  "syntax-aa8de87c70-2": {
+    "import": "collection"
+  },
+  "syntax-aac3063ac4-1": {},
+  "syntax-ab45fd98ed-2": {},
+  "syntax-ab4fdfd4a9-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-ab665ee285-1": {},
+  "syntax-abf8c2217b-2": {
+    "import": "collection"
+  },
+  "syntax-ac71f6823e-1": {
+    "as_unit": true,
+    "entry": true,
+    "error": "expected no modifier before extend declaration"
+  },
+  "syntax-ad84c95251-1": {
+    "entry": true
+  },
+  "syntax-ae41340e13-1": {
+    "import": "collection"
+  },
+  "syntax-ae7c2149e6-1": {},
+  "syntax-af0053f552-1": {},
+  "syntax-af0053f552-2": {},
+  "syntax-af0053f552-3": {
+    "error": "return type of 'main' is not 'Integer' or 'Unit'"
+  },
+  "syntax-af0053f552-4": {
+    "error": "'main' cannot be defined with parameter whose type is not 'Array<String>'"
+  },
+  "syntax-af08059966-1": {
+    "entry": true
+  },
+  "syntax-af08059966-2": {
+    "entry": true
+  },
+  "syntax-b14129fdb5-2": {
+    "import": "collection"
+  },
+  "syntax-b20ab2a3dd-2": {
+    "import": "collection"
+  },
+  "syntax-b372b38523-2": {},
+  "syntax-b539b056e5-2": {
+    "import": "collection"
+  },
+  "syntax-b58cb8ee6e-1": {
+    "entry": true
+  },
+  "syntax-b60c05876c-1": {},
+  "syntax-b644d1e7f9-2": {
+    "import": "collection"
+  },
+  "syntax-b81c51490d-1": {},
+  "syntax-b962816f2a-2": {
+    "import": "collection"
+  },
+  "syntax-b98d6b9774-1": {
+    "entry": true
+  },
+  "syntax-bb413487a4-1": {},
+  "syntax-bc9cddb41d-1": {
+    "context": "struct",
+    "entry": true,
+    "error": "'static' and 'mut' modifiers conflict on function declaration"
+  },
+  "syntax-bd4d27eb84-2": {
+    "import": "collection"
+  },
+  "syntax-bd4e924457-1": {
+    "entry": true
+  },
+  "syntax-bed964ca2b-1": {},
+  "syntax-c05f270060-2": {},
+  "syntax-c211bd5d4e-1": {
+    "entry": true
+  },
+  "syntax-c2ee8f08ed-2": {
+    "import": "collection"
+  },
+  "syntax-c2fe3e4e8a-2": {
+    "import": "collection"
+  },
+  "syntax-c3c8852f0b-2": {
+    "import": "collection"
+  },
+  "syntax-c4ddcabc95-1": {},
+  "syntax-c50dd17b84-1": {
+    "entry": true
+  },
+  "syntax-c6942c1f86-1": {},
+  "syntax-c755b157ae-2": {
+    "import": "collection"
+  },
+  "syntax-c96b6a41ee-1": {},
+  "syntax-cb0a8a7967-1": {
+    "entry": true,
+    "import": "sync"
+  },
+  "syntax-cb9d200439-1": {
+    "as_unit": true,
+    "static": true
+  },
+  "syntax-cc7e838a4d-1": {
+    "import": "collection"
+  },
+  "syntax-cdbaebc14b-2": {
+    "import": "collection"
+  },
+  "syntax-d122ffad71-2": {
+    "import": "collection"
+  },
+  "syntax-d1868bb945-2": {
+    "import": "collection"
+  },
+  "syntax-d1a1153f43-1": {},
+  "syntax-d1aa1b8cb5-1": {},
+  "syntax-d1aa1b8cb5-2": {},
+  "syntax-d1aa1b8cb5-3": {
+    "entry": true
+  },
+  "syntax-d1fbc7990a-2": {
+    "import": "collection"
+  },
+  "syntax-d22813b2f7-1": {
+    "import": "collection"
+  },
+  "syntax-d32f2e7108-2": {
+    "import": "collection"
+  },
+  "syntax-d52e5644cc-2": {},
+  "syntax-d7108b1450-1": {},
+  "syntax-d7203e66f8-1": {
+    "context": "array",
+    "import": "collection"
+  },
+  "syntax-d72533c27b-2": {
+    "import": "collection"
+  },
+  "syntax-d90eab9987-2": {},
+  "syntax-d91f6bac3e-2": {},
+  "syntax-da5078a327-1": {},
+  "syntax-da5848b706-2": {
+    "context": "hashset",
+    "import": "collection"
+  },
+  "syntax-dd84a6c731-1": {
+    "entry": true,
+    "error": "extend member 'f' is not allowed to shadow members of 'Class-A'"
+  },
+  "syntax-ddf64dca7c-1": {},
+  "syntax-e0f581a399-1": {},
+  "syntax-e34867eac7-1": {
+    "entry": true
+  },
+  "syntax-e447e4a928-1": {},
+  "syntax-e473da5726-1": {},
+  "syntax-e59eaf4d33-2": {
+    "import": "collection"
+  },
+  "syntax-e628214019-1": {},
+  "syntax-e775d51a20-2": {},
+  "syntax-e7ccceee6c-2": {
+    "import": "collection"
+  },
+  "syntax-e808352f35-1": {
+    "entry": true
+  },
+  "syntax-e8769ae694-1": {
+    "as_unit": true
+  },
+  "syntax-e8df665ca2-1": {},
+  "syntax-ea18b2fea5-1": {},
+  "syntax-ed08b15d2a-1": {},
+  "syntax-ed08b15d2a-2": {},
+  "syntax-eedf22a7cb-1": {},
+  "syntax-efd1f9a1b2-1": {
+    "import": "collection"
+  },
+  "syntax-f4379d3f57-2": {
+    "import": "collection"
+  },
+  "syntax-f501f07e91-2": {
+    "context": "arraylist",
+    "import": "collection"
+  },
+  "syntax-f58ddde564-1": {},
+  "syntax-f600988ffc-1": {
+    "entry": true
+  },
+  "syntax-f600988ffc-2": {
+    "entry": true,
+    "error": "'public' declaration uses 'internal' types"
+  },
+  "syntax-f6e258f236-1": {
+    "entry": true
+  },
+  "syntax-f6e258f236-2": {
+    "entry": true
+  },
+  "syntax-f864b428df-1": {},
+  "syntax-f8d49ddafc-1": {
+    "entry": true
+  },
+  "syntax-fa5e9dc233-1": {
+    "entry": true
+  },
+  "syntax-fa5e9dc233-2": {
+    "entry": true
+  },
+  "syntax-fa5e9dc233-3": {
+    "context": "generic",
+    "entry": true,
+    "error": "type parameter 'R' must be used in extended type"
+  },
+  "syntax-fa729e16ed-1": {
+    "entry": true
+  },
+  "syntax-fb14bd3423-2": {
+    "import": "collection"
+  },
+  "syntax-fcf65712bc-1": {},
+  "syntax-fe5938b5ba-2": {
+    "import": "collection"
+  }
+}

@@ -17,6 +17,8 @@ import sys
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts/maintenance'))
+from corpus import known_paths
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_router import FEATURE_NAMES, MODEL_ROOT, OUTPUT_ROOT, atomic_write
 
@@ -51,7 +53,7 @@ def fit(executable: Path, index: Path, data: Path, negatives: int):
         relevant = set(label["relevant_paths"])
         if not relevant: raise ValueError(f"training query has no positive paths: {query}")
         for path in relevant:
-            if not (ROOT / path).is_file() or not path.startswith("references/"):
+            if path not in known_paths() or not path.startswith("references/"):
                 raise ValueError(f"training label path does not exist: {path}")
         command = [str(executable.resolve()), "--index", str(index.resolve()), "--query", query, "--top-k", str(negatives), "--explain", "--dump-features", "--bm25-only"]
         for path in sorted(relevant): command.extend(["--candidate-path", path])

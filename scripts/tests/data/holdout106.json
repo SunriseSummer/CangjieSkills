@@ -1,0 +1,1096 @@
+[
+  {
+    "query": "把 @sourceLine() 放进函数的默认实参，输出的是调用位置还是声明位置？",
+    "relevant": [
+      "language/macro/builtin.md"
+    ],
+    "category": "constraint",
+    "rationale": "编译标记说明默认参数中行号取自定义处。"
+  },
+  {
+    "query": "WebSocket 一条消息拆成几个帧，怎样判断什么时候拼完？",
+    "domain": "language",
+    "relevant": [
+      "language/streams/http.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "网络指南给出分段标志判断和载荷合并规则。"
+  },
+  {
+    "query": "InputStream 每次 read 后都把整个缓存当文本解码，末尾总有脏数据，问题在哪？",
+    "relevant": [
+      "language/streams/io.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "字节流指南强调只消费实际读出的部分并考虑字符跨块。"
+  },
+  {
+    "query": "仓颉的 TCP 和 UDP 在消息边界上有什么区别？",
+    "relevant": [
+      "language/streams/socket.md"
+    ],
+    "category": "concept",
+    "rationale": "网络条目对比字节流的应用层分帧和数据报。"
+  },
+  {
+    "query": "How do I profile compilation time and memory for each cjc phase?",
+    "relevant": [
+      "tools/cjc/diagnostics.md"
+    ],
+    "category": "tool",
+    "rationale": "编译资源分析页列出分阶段的时间和内存开关。"
+  },
+  {
+    "query": "1.0.6 Linux 编译器加了 experimental 仍提示 invalid option: --enable-eh",
+    "relevant": [
+      "tools/cjc/experimental.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "实验特性条目记录了发布版不识别该选项的现象。"
+  },
+  {
+    "query": "cjc 选目标 CPU 并指定另一套二进制工具目录，用哪些参数？",
+    "relevant": [
+      "tools/cjc/linker.md"
+    ],
+    "category": "tool",
+    "rationale": "目标工具链页同时列出 CPU 类型和工具目录选项。"
+  },
+  {
+    "query": "关闭 CHIR 函数内联优化的编译开关",
+    "relevant": [
+      "tools/cjc/optimizer.md"
+    ],
+    "category": "tool",
+    "rationale": "并行与 CHIR 页明确给出禁用内联的选项。"
+  },
+  {
+    "query": "怎样让 cjc 在构建过程中写出混淆符号的映射文件？",
+    "relevant": [
+      "tools/cjc/symbols.md"
+    ],
+    "category": "tool",
+    "rationale": "符号映射配置页给出输出文件的编译参数。"
+  },
+  {
+    "query": "运行时报 IncompatiblePackageException，主版本是 0 和非 0 时检查方式有何不同？",
+    "relevant": [
+      "tools/runtime/compatibility.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "包版本检查条目包含错误类型和两套兼容性条件。"
+  },
+  {
+    "query": "把仓颉产物复制到没有 SDK 的 Linux ARM64 主机，runtime 动态库路径该加在哪里？",
+    "relevant": [
+      "tools/runtime/deployment.md"
+    ],
+    "category": "scenario",
+    "rationale": "独立部署条目明确给出架构相关目录及环境变量。"
+  },
+  {
+    "query": "cjGwpAsanSampleRate 默认是多少，抽样按什么调用计数？",
+    "relevant": [
+      "tools/runtime/gwp-asan.md"
+    ],
+    "category": "tool",
+    "rationale": "内存采样条目记录默认频率和统计对象。"
+  },
+  {
+    "query": "Windows PowerShell 解压 SDK 后仍找不到 cjpm，怎么加载环境？",
+    "relevant": [
+      "tools/runtime/installation.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "安装指南明确列出 PowerShell 环境脚本加载和版本验证方式。"
+  },
+  {
+    "query": "如何让仓颉运行时把 GC 日志单独写入指定文件？",
+    "relevant": [
+      "tools/runtime/logging.md"
+    ],
+    "category": "tool",
+    "rationale": "日志配置页区分普通日志和 GC 日志输出路径。"
+  },
+  {
+    "query": "cjHeapSize 可以填哪些单位？设置得比物理内存还大怎么办？",
+    "relevant": [
+      "tools/runtime/memory.md"
+    ],
+    "category": "constraint",
+    "rationale": "运行时参数页说明堆上限的可选单位、有效范围和回退行为。"
+  },
+  {
+    "query": "从 1.0.5 切到 1.0.6，@When 的 os 和 macOS 查找动态库有哪些改动？",
+    "relevant": [
+      "tools/runtime/migration.md"
+    ],
+    "category": "migration",
+    "rationale": "迁移条目并列说明两个不兼容变更。"
+  },
+  {
+    "query": "StackOverflowError 只看到 32 层，怎样展开全部调用栈？",
+    "relevant": [
+      "tools/runtime/stack.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "栈溢出诊断页列出取消折叠的方法。"
+  },
+  {
+    "query": "普通标识符允许中文开头吗？一个下划线可以单独做变量名吗？",
+    "relevant": [
+      "language/basic_concepts/1-标识符/1-1-普通标识符.md"
+    ],
+    "category": "constraint",
+    "rationale": "普通标识符的开头规则与下划线例外直接回答两点。"
+  },
+  {
+    "query": "把没写 else 的 if 用作表达式，编译器为什么推成 Unit？",
+    "relevant": [
+      "language/basic_concepts/3-表达式/3-2-if-条件判断.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "条件表达式条目说明分支缺失时的类型。"
+  },
+  {
+    "query": "十六进制浮点字面量的指数必须写吗？用 p 还是 e？",
+    "relevant": [
+      "language/basic_data_type/2-浮点类型/2-2-浮点字面量.md"
+    ],
+    "category": "syntax",
+    "rationale": "浮点字面量条目分别说明两种进制的指数标记。"
+  },
+  {
+    "query": "字符串插值的大括号内可以先声明变量再计算吗？",
+    "relevant": [
+      "language/basic_data_type/5-字符串类型/5-3-字符串插值.md"
+    ],
+    "category": "syntax",
+    "rationale": "该页明确说明插值支持声明并取最后一个值。"
+  },
+  {
+    "query": "元组类型已经标了 name 和 price，为什么还不能通过 .price 访问？",
+    "relevant": [
+      "language/basic_data_type/8-元组类型/8-2-具名类型参数.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "具名元组类型条目区别类型标注与访问器。"
+  },
+  {
+    "query": "交换两个局部变量，不想再声明一个临时变量",
+    "domain": "language",
+    "relevant": [
+      "language/basic_data_type/8-元组类型/8-4-多元赋值.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "多元赋值页用同一条赋值完成交换。"
+  },
+  {
+    "query": "区间两端相等、步长为正，闭区间和半开区间哪个为空？",
+    "relevant": [
+      "language/basic_data_type/10-区间类型-range/10-2-空区间.md"
+    ],
+    "category": "constraint",
+    "rationale": "空区间条目并列两类区间的边界不等式。"
+  },
+  {
+    "query": "怎么在仓颉声明 printf 那样的 C 可变参数函数？",
+    "relevant": [
+      "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md"
+    ],
+    "category": "interop",
+    "rationale": "foreign 声明示例标明省略号的位置。"
+  },
+  {
+    "query": "调用 Win32 API 怎样把默认 CDECL 改为 STDCALL？",
+    "relevant": [
+      "language/cffi/overview/1-从仓颉调用-c/1-5-调用约定.md"
+    ],
+    "category": "interop",
+    "rationale": "调用约定页说明相应注解作用位置。"
+  },
+  {
+    "query": "CString 和 CPointer 有没有像资源一样离开 try 块就释放的写法？",
+    "relevant": [
+      "language/cffi/overview/3-内存管理/3-2-cpointerresource-与-cstringresource.md"
+    ],
+    "category": "interop",
+    "rationale": "内存管理示例把两种 C 资源封装为自动释放对象。"
+  },
+  {
+    "query": "类的 ~init 能不能主动调用？构造过程中抛错还会执行终结器吗？",
+    "relevant": [
+      "language/class/1-类定义/1-6-终结器-init.md"
+    ],
+    "category": "constraint",
+    "rationale": "类终结器页同时说明显式调用和未完整初始化的行为。"
+  },
+  {
+    "query": "父类没有无参构造器，子类 init 没写 super 会发生什么？",
+    "relevant": [
+      "language/class/3-继承/3-3-父类构造函数调用.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "父构造函数调用页说明缺省插入的调用。"
+  },
+  {
+    "query": "为什么在 prop 的 getter 中读取它自己就无限递归了？",
+    "relevant": [
+      "language/class/4-属性-prop-在类中的使用/4-2-getter-与-setter.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "访问器条目说明属性读写会重新进入对应函数。"
+  },
+  {
+    "query": "Array 用 arr[1..4] 取出一段再修改，会影响原数组吗？",
+    "domain": "language",
+    "relevant": [
+      "language/collections/array/5-切片与分割/5-1-范围下标切片.md"
+    ],
+    "category": "concept",
+    "rationale": "数组范围下标示例标明切片共享存储。"
+  },
+  {
+    "query": "ArrayList.removeIf 的 predicate 里继续改列表出现 ConcurrentModificationException",
+    "domain": "language",
+    "relevant": [
+      "language/collections/arraylist/6-删除元素/6-3-按条件删除.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "条件删除条目明确写出该异常及触发条件。"
+  },
+  {
+    "query": "两个 HashSet，怎样得到只属于左边集合的元素？",
+    "domain": "language",
+    "relevant": [
+      "language/collections/hashset/7-集合运算/7-3-差集.md"
+    ],
+    "category": "syntax",
+    "rationale": "差集示例展示集合减法及其方向。"
+  },
+  {
+    "query": "每个线程都想存一份互不干扰的上下文，使用后怎么移除？",
+    "domain": "language",
+    "relevant": [
+      "language/concurrency/4-同步机制/4-5-线程局部变量-threadlocal.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "ThreadLocal 介绍独立存储和传 None 清除。"
+  },
+  {
+    "query": "启动三份并发工作，想用一个计数器等到大家全部结束再继续",
+    "domain": "language",
+    "relevant": [
+      "language/concurrency/5-终止线程/5-2-synccounter.md"
+    ],
+    "category": "scenario",
+    "rationale": "SyncCounter 示例展示计数递减及等待归零。"
+  },
+  {
+    "query": "枚举构造器名和同一作用域内的变量名重了，如何指定要用构造器？",
+    "relevant": [
+      "language/enum/2-枚举的使用/2-2-名称冲突.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "名称冲突页示范用枚举名限定。"
+  },
+  {
+    "query": "一个 catch 同时匹配好几种异常，绑定变量按什么类型使用？",
+    "relevant": [
+      "language/error_handle/2-抛出与处理异常/2-4-catchpattern.md"
+    ],
+    "category": "syntax",
+    "rationale": "CatchPattern 说明联合匹配及最小公共父类型。"
+  },
+  {
+    "query": "extend Box<Int64> 与 extend<T> Box<T> 的方法各对哪些实例可见？",
+    "relevant": [
+      "language/extend/2-直接扩展/2-3-扩展泛型类型-两种形式.md",
+      "examples/abstractions/generic-extension.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "两种泛型扩展的对照说明区分特化类型和全部实例化类型。"
+  },
+  {
+    "query": "给现有类加扩展方法后，能读取它的 private 字段吗？",
+    "relevant": [
+      "language/extend/4-访问规则/4-6-不能访问-private-成员.md"
+    ],
+    "category": "constraint",
+    "rationale": "扩展访问规则直接说明私有成员的可见性。"
+  },
+  {
+    "query": "How is the return type of an empty lambda inferred without context?",
+    "relevant": [
+      "language/function/4-lambda-表达式/4-2-返回类型推断.md"
+    ],
+    "category": "concept",
+    "rationale": "Lambda 返回类型推断页说明无上下文的空函数体结果。"
+  },
+  {
+    "query": "管道运算符右侧函数带必填的命名参数，如何改写调用？",
+    "relevant": [
+      "language/function/9-函数调用语法糖/9-2-管道运算符.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "管道语法限制指出可用 Lambda 包装。"
+  },
+  {
+    "query": "接口里的静态函数什么时候能直接通过接口名调用？",
+    "relevant": [
+      "language/interface/4-默认实现/4-2-静态成员默认实现.md"
+    ],
+    "category": "constraint",
+    "rationale": "静态成员默认实现条目说明能否用接口名直接访问。"
+  },
+  {
+    "query": "宏里面的 quote 怎么输出字面量美元符号和单独的左括号？",
+    "relevant": [
+      "language/macro/overview/2-token-与-tokens-类型/2-4-quote-转义规则.md"
+    ],
+    "category": "syntax",
+    "rationale": "Quote 转义页分别列出两个记号的处理方式。"
+  },
+  {
+    "query": "直接写 let value = None 无法推断类型，怎么明确指定 Int64？",
+    "relevant": [
+      "language/option/4-显式-none.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "显式 None 条目给出无上下文场景的标注方法。"
+  },
+  {
+    "query": "while let 怎么反复解构迭代器 next() 的结果，遇到 None 自动停？",
+    "relevant": [
+      "language/option/7-while-let-循环解构.md"
+    ],
+    "category": "syntax",
+    "rationale": "循环解构页展示迭代器条件匹配和等价展开。"
+  },
+  {
+    "query": "父包的顶层 class B 与子包 a.B 重名，声明为什么报错？",
+    "relevant": [
+      "language/package/2-包声明/2-3-子包与顶层声明不能同名.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "包规则包含类和子包的同名冲突例子。"
+  },
+  {
+    "query": "public 函数只在内部用私有类型和在返回签名里用，有什么区别？",
+    "relevant": [
+      "language/package/5-顶层访问修饰符/5-3-访问级别约束.md"
+    ],
+    "category": "constraint",
+    "rationale": "访问级别约束页对比签名及实现内可见性。"
+  },
+  {
+    "query": "结构体的 mut 方法里，能不能让嵌套函数捕获 this？",
+    "relevant": [
+      "language/struct/3-mut-函数/3-6-mut-函数中-this-的限制.md"
+    ],
+    "category": "constraint",
+    "rationale": "mut 函数条目列出对接收者捕获的限制。"
+  },
+  {
+    "query": "单元测试找不到 assertEquals，仓颉里该用什么写相等性断言？",
+    "relevant": [
+      "examples/project-build/unit-test.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "测试案例列出相等断言的两种宏语法。"
+  },
+  {
+    "query": "main 明明返回非零值，Linux 脚本如何可靠验证程序退出码？",
+    "relevant": [
+      "examples/cli-process/cli-exit-status.md"
+    ],
+    "category": "scenario",
+    "rationale": "退出状态案例展示绕过命令包装、直接执行产物的测试方法。"
+  },
+  {
+    "query": "写个函数返回另一个嵌套函数，让返回值记住外面的固定偏移量",
+    "domain": "examples",
+    "relevant": [
+      "examples/functions/nested-function.md"
+    ],
+    "category": "scenario",
+    "rationale": "示例实现一个保存上层参数的偏移函数。"
+  },
+  {
+    "query": "我想设计一个统一函数接收不同类的对象，由各自实现同一接口，给个完整例子",
+    "domain": "examples",
+    "relevant": [
+      "examples/abstractions/interface-polymorphism.md"
+    ],
+    "category": "scenario",
+    "rationale": "接口多态示例展示消费函数与不同实现类。"
+  },
+  {
+    "query": "自定义 Exception 怎样初始化消息并正确显示异常类名？",
+    "relevant": [
+      "examples/failure/custom-exception.md"
+    ],
+    "category": "scenario",
+    "rationale": "自定义异常演示同时覆盖构造和类型名报告。"
+  },
+  {
+    "query": "希望用宏读出 class 的成员字段并自动生成 toString 方法",
+    "domain": "examples",
+    "relevant": [
+      "examples/macros/auto-to-string.md"
+    ],
+    "category": "scenario",
+    "rationale": "声明宏案例含解析、生成和工程使用流程。"
+  },
+  {
+    "query": "把本地 C 动态库接到 cjpm 项目，再从 C 修改仓颉数组，想看连起来的示例",
+    "domain": "examples",
+    "relevant": [
+      "examples/cffi/native-array.md"
+    ],
+    "category": "interop",
+    "rationale": "互操作项目覆盖动态库配置、声明和数组修改。"
+  },
+  {
+    "query": "for 循环遍历 HashMap 想直接拿键和值，括号到底写几层？",
+    "relevant": [
+      "examples/collections/hashmap-tuple-iteration.md",
+      "language/collections/hashmap/7-遍历.md"
+    ],
+    "category": "scenario",
+    "rationale": "迭代示例与集合指南都展示元组解构语法。"
+  },
+  {
+    "query": "按 Unicode 字符遍历字符串，还要对每个字符的码点做算术运算",
+    "domain": "examples",
+    "relevant": [
+      "examples/text/rune-code-point.md"
+    ],
+    "category": "scenario",
+    "rationale": "示例结合 runes 迭代与整数转换。"
+  },
+  {
+    "query": "按照自定日期格式解析 DateTime，并捕获非法日期的错误",
+    "domain": "examples",
+    "relevant": [
+      "examples/time/datetime-parse.md"
+    ],
+    "category": "scenario",
+    "rationale": "示例涵盖格式模板和解析异常。"
+  },
+  {
+    "query": "仓颉的 sin 接收角度还是弧度？想看用圆周率换算的例子",
+    "relevant": [
+      "examples/numeric/angle-conversion.md"
+    ],
+    "category": "scenario",
+    "rationale": "角度换算示例展示 getPI 和三角函数的配合。"
+  },
+  {
+    "query": "希望在 synchronized 里面更新共享数据，把计算出的快照当表达式返回",
+    "relevant": [
+      "examples/concurrency/synchronized-value.md"
+    ],
+    "category": "scenario",
+    "rationale": "锁块示例给出锁内生成及锁外消费快照的写法。"
+  },
+  {
+    "query": "Deflate 压缩流明明写完了，为什么解压时结尾不完整？",
+    "relevant": [
+      "examples/compression/zlib-roundtrip.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "往返示例说明关闭输出流才能完整写入尾部。"
+  },
+  {
+    "query": "不连任何服务器，如何在本地组装一个带请求头和 body 的 HTTP 请求并检查它？",
+    "domain": "examples",
+    "relevant": [
+      "examples/network/http-request.md"
+    ],
+    "category": "scenario",
+    "rationale": "请求构造案例利用 build 只创建快照。"
+  },
+  {
+    "query": "证书校验测试每次要用同一时间、域名和根证书，VerifyOption 怎么初始化？",
+    "relevant": [
+      "examples/security/x509-verify-option.md"
+    ],
+    "category": "scenario",
+    "rationale": "X.509 示例固定三项校验条件。"
+  },
+  {
+    "query": "cjc 的 --lto=thin 可以和 -Oz 一起用吗？",
+    "relevant": [
+      "tools/cjc/2-核心选项速查/2-8-优化.md"
+    ],
+    "category": "constraint",
+    "rationale": "优化参数表给出链接优化与体积优化选项的兼容限制。"
+  },
+  {
+    "query": "cjlint G.NAM.02 对源文件名有哪些要求",
+    "relevant": [
+      "tools/cjlint/5-常用规则分类/5-1-命名规范-g-nam.md"
+    ],
+    "category": "tool",
+    "rationale": "命名规范页列出该编号对应的源文件名规则。"
+  },
+  {
+    "query": "cjpm build 怎样做增量编译并限制同时启动的编译线程数？",
+    "relevant": [
+      "tools/cjpm/3-常用命令选项表/3-1-build-选项.md"
+    ],
+    "category": "tool",
+    "rationale": "构建选项表列出增量和并发参数。"
+  },
+  {
+    "query": "我在改一个底层包，用 cjpm 怎样反查哪些包依赖它？",
+    "relevant": [
+      "tools/cjpm/3-常用命令选项表/3-5-查看依赖树.md"
+    ],
+    "category": "tool",
+    "rationale": "依赖树页展示反向依赖查询。"
+  },
+  {
+    "query": "cjpm 没扫描到深层子包，中间目录只有文件夹没有 .cj 文件，是否有关？",
+    "relevant": [
+      "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-1-有效源码包.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "源码包识别规则说明每层的源码要求。"
+  },
+  {
+    "query": "cjprof 已经采样，有 data 文件，接下来怎样导出 SVG 火焰图？",
+    "relevant": [
+      "tools/cjprof/2-cpu-热点函数分析/2-2-生成报告-report.md"
+    ],
+    "category": "tool",
+    "rationale": "性能报告示例给出输入数据和火焰图输出选项。"
+  },
+  {
+    "query": "std.ast 解析一个表达式以后，还想知道下次应从 Tokens 哪个位置继续",
+    "relevant": [
+      "api/std/ast/functions/parseexprfragment-tokens-int64.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "表达式片段解析函数同时返回 Expr 和继续位置。"
+  },
+  {
+    "query": "ArrayList.remove 删单个位置与删 Range 的两个重载，返回值各是什么？",
+    "domain": "std",
+    "relevant": [
+      "api/std/collection/classes/arraylist/remove.md"
+    ],
+    "category": "overload",
+    "rationale": "重载详情并列单元素和范围删除的签名。"
+  },
+  {
+    "query": "LinkedList 想看头元素的值，不需要节点对象，空链表怎么处理？",
+    "relevant": [
+      "api/std/collection/classes/linkedlist/prop-first.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "first 返回可选元素值，空链表返回 None。"
+  },
+  {
+    "query": "LinkedList 取链表头的节点引用，有没有返回 LinkedListNode 的属性？",
+    "relevant": [
+      "api/std/collection/classes/linkedlist/prop-firstnode.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "firstNode 返回可选节点。"
+  },
+  {
+    "query": "std.collection.LinkedList.addFirst",
+    "relevant": [
+      "api/std/collection/classes/linkedlist/addfirst.md"
+    ],
+    "category": "symbol",
+    "rationale": "头部插入函数页说明返回新节点。"
+  },
+  {
+    "query": "ArrayBlockingQueue.remove 带 Duration 与无参数版本的返回类型一样吗？",
+    "relevant": [
+      "api/std/collection-concurrent/classes/arrayblockingqueue/remove.md"
+    ],
+    "category": "overload",
+    "rationale": "阻塞出队与超时出队具有不同返回类型。"
+  },
+  {
+    "query": "ArrayBlockingQueue 已满时希望入队立即返回 false，不要等",
+    "domain": "std",
+    "relevant": [
+      "api/std/collection-concurrent/classes/arrayblockingqueue/tryadd.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "tryAdd 明确队满后立即失败。"
+  },
+  {
+    "query": "仓颉阻塞队列能不能非阻塞取走队首，空时直接得到 None？",
+    "relevant": [
+      "api/std/collection-concurrent/classes/arrayblockingqueue/tryremove.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "tryRemove 具备不等待、删除队首和空时返回 None 的语义。"
+  },
+  {
+    "query": "StringBuilder.appendFromUtf8 喂了错误编码的字节数组会怎么报错？",
+    "relevant": [
+      "api/std/core/classes/stringbuilder/appendfromutf8.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "安全追加方法列出非法 UTF-8 序列的异常。"
+  },
+  {
+    "query": "判断单个 Rune 是否为 ASCII 十六进制数字",
+    "relevant": [
+      "api/std/core/intrinsics/rune/isasciihex.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "isAsciiHex 的返回契约直接覆盖字符判断。"
+  },
+  {
+    "query": "Array.copyTo(dst) 如果目标数组不够长会抛什么异常？",
+    "domain": "std",
+    "relevant": [
+      "api/std/core/structs/array/copyto.md"
+    ],
+    "category": "constraint",
+    "rationale": "整段数组拷贝重载写出目标长度限制与失败条件。"
+  },
+  {
+    "query": "Duration 转毫秒超过 Int64 表示范围怎么办？",
+    "relevant": [
+      "api/std/core/structs/duration/tomilliseconds.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "毫秒转换方法说明结果类型和溢出异常。"
+  },
+  {
+    "query": "String.count 统计空子串时按字节数还是 Rune 个数算？",
+    "relevant": [
+      "api/std/core/structs/string/count.md"
+    ],
+    "category": "constraint",
+    "rationale": "count 页明确描述空搜索串的单独规则。"
+  },
+  {
+    "query": "std.env 获取当前进程的工作目录，想直接拿 Path",
+    "relevant": [
+      "api/std/env/functions/getworkingdirectory.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "工作目录函数的签名提供所需返回类型。"
+  },
+  {
+    "query": "Directory.createTemp 接受 Path 吗，指定父目录不存在时会怎样？",
+    "relevant": [
+      "api/std/fs/classes/directory/createtemp.md"
+    ],
+    "category": "overload",
+    "rationale": "创建临时目录的 Path 重载列出失败场景。"
+  },
+  {
+    "query": "FileInfo.isSymblicLink 判断软连接",
+    "relevant": [
+      "api/std/fs/structs/fileinfo/issymboliclink.md"
+    ],
+    "category": "typo",
+    "rationale": "拼写缺少字母 o，目标是符号链接检测方法。"
+  },
+  {
+    "query": "BigInt.toString 能指定进制吗，无参数时用哪种进制？",
+    "relevant": [
+      "api/std/math-numeric/structs/bigint/tostring.md"
+    ],
+    "category": "overload",
+    "rationale": "重载页包含十进制格式化和指定基数的版本。"
+  },
+  {
+    "query": "TcpServerSocket.accept 超时参数是命名参数吗？",
+    "relevant": [
+      "api/std/net/classes/tcpserversocket/accept.md"
+    ],
+    "category": "overload",
+    "rationale": "accept 两种签名显示 timeout 的命名方式。"
+  },
+  {
+    "query": "SubProcess.stdInPipe 在父进程这边到底是输入流还是输出流？",
+    "relevant": [
+      "api/std/process/classes/subprocess/prop-stdinpipe.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "标准输入管道属性的类型明确为写入子进程的输出流。"
+  },
+  {
+    "query": "SubProcess.waitOutput 适合子进程有海量标准输出的情况吗？",
+    "relevant": [
+      "api/std/process/classes/subprocess/waitoutput.md"
+    ],
+    "category": "constraint",
+    "rationale": "该方法说明何时应自行消费标准流。"
+  },
+  {
+    "query": "Regex 只把第一个匹配替换掉，该调用哪个函数？",
+    "domain": "std",
+    "relevant": [
+      "api/std/regex/classes/regex/replace.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "replace 的契约针对第一个匹配到的子序列。"
+  },
+  {
+    "query": "MatchData 想按捕获组编号拿到匹配的起止位置",
+    "relevant": [
+      "api/std/regex/structs/matchdata/matchposition.md"
+    ],
+    "category": "overload",
+    "rationale": "matchPosition 带组号的重载返回位置信息。"
+  },
+  {
+    "query": "Timer 重复任务只运行一段限定时长，用哪个方法？",
+    "relevant": [
+      "api/std/sync/classes/timer/repeatduring.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "repeatDuring 以最大持续时间控制重复执行。"
+  },
+  {
+    "query": "Timer 怎样安排延迟启动，之后最多执行 5 次？",
+    "relevant": [
+      "api/std/sync/classes/timer/repeattimes.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "repeatTimes 同时允许设置最大执行次数和首次延迟。"
+  },
+  {
+    "query": "std.time.DateTime.nowUTC()",
+    "relevant": [
+      "api/std/time/structs/datetime/nowutc.md"
+    ],
+    "category": "symbol",
+    "rationale": "UTC 当前时间静态方法条目给出准确签名。"
+  },
+  {
+    "query": "如何取出操作系统自带的 X.509 根证书列表，支持哪些平台？",
+    "relevant": [
+      "api/stdx/crypto/x509/classes/x509certificate/systemrootcerts.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "系统信任根获取方法列出返回类型及平台范围。"
+  },
+  {
+    "query": "X509Certificate.verify 对有效期、域名和证书链的验证顺序是怎样的？",
+    "relevant": [
+      "api/stdx/crypto/x509/classes/x509certificate/verify.md"
+    ],
+    "category": "constraint",
+    "rationale": "验证方法页列出三步验证的优先级。"
+  },
+  {
+    "query": "stdx.encoding.json.JsonArray.getItems",
+    "relevant": [
+      "api/stdx/encoding/json/classes/jsonarray/getitems.md"
+    ],
+    "category": "symbol",
+    "rationale": "获取数组成员列表的实例方法。"
+  },
+  {
+    "query": "JsonArray 使用方括号读取越界索引会触发什么异常？",
+    "relevant": [
+      "api/stdx/encoding/json/classes/jsonarray/operator-indexer.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "下标操作符页给出无效索引的异常类型。"
+  },
+  {
+    "query": "JsonObject 只判断有没有某个字段，希望直接得到 Bool",
+    "relevant": [
+      "api/stdx/encoding/json/classes/jsonobject/containskey.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "containsKey 不取出具体值，返回布尔结果。"
+  },
+  {
+    "query": "JsonObject.toJsonString 调整缩进并让括号另起一行的参数有哪些？",
+    "relevant": [
+      "api/stdx/encoding/json/classes/jsonobject/tojsonstring.md"
+    ],
+    "category": "overload",
+    "rationale": "格式化重载包含缩进和括号换行控制。"
+  },
+  {
+    "query": "JsonWriter.flush 会连底层输出流一起刷新吗？",
+    "relevant": [
+      "api/stdx/encoding/json-stream/classes/jsonwriter/flush.md"
+    ],
+    "category": "constraint",
+    "rationale": "该方法明确还会调用下层输出流的 flush。"
+  },
+  {
+    "query": "URL 没有显式写端口时，port 会返回 0、空串还是 None？",
+    "relevant": [
+      "api/stdx/encoding/url/classes/url/prop-port.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "端口属性页说明缺少端口的表示。"
+  },
+  {
+    "query": "URL.queryForm 返回什么类型？",
+    "domain": "stdx",
+    "relevant": [
+      "api/stdx/encoding/url/classes/url/prop-queryform.md"
+    ],
+    "category": "symbol",
+    "rationale": "查询表单属性用 Form 表示解码结果。"
+  },
+  {
+    "query": "HTTP/2 客户端初始最大并发流数量怎么设置？",
+    "relevant": [
+      "api/stdx/net/http/classes/clientbuilder/maxconcurrentstreams.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "客户端 maxConcurrentStreams 条目说明参数类型和默认值。"
+  },
+  {
+    "query": "ClientBuilder 的 HTTP/1.1 连接池默认多大，可以配成零吗？",
+    "relevant": [
+      "api/stdx/net/http/classes/clientbuilder/poolsize.md"
+    ],
+    "category": "constraint",
+    "rationale": "连接池大小成员页说明默认值和正数限制。"
+  },
+  {
+    "query": "HttpRequestBuilder 希望用两个 String 加一对请求头键值",
+    "domain": "stdx",
+    "relevant": [
+      "api/stdx/net/http/classes/httprequestbuilder/header.md"
+    ],
+    "category": "paraphrase",
+    "rationale": "header 方法的单项键值对签名符合要求。"
+  },
+  {
+    "query": "ServerBuilder.port 为什么设置了没生效？我还提供了 listener",
+    "relevant": [
+      "api/stdx/net/http/classes/serverbuilder/port.md"
+    ],
+    "category": "diagnosis",
+    "rationale": "服务端端口页说明指定 listener 时的优先级。"
+  },
+  {
+    "query": "stdx.net.http.WebSocket.upgradeFromServer HttpContext",
+    "relevant": [
+      "api/stdx/net/http/classes/websocket/upgradefromserver.md"
+    ],
+    "category": "symbol",
+    "rationale": "服务端升级重载接收 HTTP 上下文。"
+  },
+  {
+    "query": "WebSockt.writePingFrame 发送心跳帧参数",
+    "relevant": [
+      "api/stdx/net/http/classes/websocket/writepingframe.md"
+    ],
+    "category": "typo",
+    "rationale": "类型名漏一个字母，方法名指向发送 Ping 帧。"
+  },
+  {
+    "query": "Can TlsSocket.handshake be called twice? What is the default timeout?",
+    "relevant": [
+      "api/stdx/net/tls/classes/tlssocket/handshake.md"
+    ],
+    "category": "constraint",
+    "rationale": "握手条目说明重复调用限制及默认超时时长。"
+  },
+  {
+    "query": "TlsClientConfig 里的 ALPN 协议列表留空是否会参与协商？",
+    "relevant": [
+      "api/stdx/net/tls/structs/tlsclientconfig/prop-alpnprotocolslist.md"
+    ],
+    "category": "constraint",
+    "rationale": "应用层协议属性说明空列表行为。"
+  },
+  {
+    "query": "DataModelSeq 获取全部元素，返回 ArrayList<DataModel> 的是哪个接口？",
+    "domain": "stdx",
+    "relevant": [
+      "api/stdx/serialization/classes/datamodelseq/getitems.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "序列模型 getItems 的返回签名匹配。"
+  },
+  {
+    "query": "DataModelStruct 想一次取出 ArrayList<Field>，不要逐个按名称查",
+    "relevant": [
+      "api/stdx/serialization/classes/datamodelstruct/getfields.md"
+    ],
+    "category": "disambiguation",
+    "rationale": "结构模型 getFields 提供全部字段集合。"
+  },
+  {
+    "query": "春天适合在阳台种哪些耐阴的香草？",
+    "relevant": [],
+    "category": "unrelated",
+    "rationale": "家庭园艺问题没有对应的开发知识。"
+  },
+  {
+    "query": "请给西安三日游安排一条不走回头路的路线",
+    "relevant": [],
+    "category": "unrelated",
+    "rationale": "旅行规划超出范围。"
+  },
+  {
+    "query": "电影镜头里的景深跟光圈有什么关系？",
+    "relevant": [],
+    "category": "unrelated",
+    "rationale": "摄影光学问题不涉及仓颉。"
+  },
+  {
+    "query": "Where does the Danube meet the Black Sea?",
+    "relevant": [],
+    "category": "unrelated",
+    "rationale": "地理问答超出范围。"
+  },
+  {
+    "query": "仓颉庙的建筑沿革与碑刻资料",
+    "relevant": [],
+    "category": "unrelated",
+    "rationale": "同名人物纪念建筑不属于语言知识。"
+  },
+  {
+    "query": "请解释期权合约的行权价格是什么意思",
+    "relevant": [],
+    "category": "unrelated",
+    "rationale": "金融术语不属于开发资料。"
+  },
+  {
+    "query": "Pandas groupby 后如何保留原来的行索引？",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "指定 Python 数据处理库的索引行为。"
+  },
+  {
+    "query": "Kotlin CoroutineScope.launch 如何继承父 Job？",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "这是 Kotlin 协程的专属语义。"
+  },
+  {
+    "query": "Java Stream.collect 如何构造 LinkedHashMap 并保留顺序？",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "指定 Java 集合和流处理机制。"
+  },
+  {
+    "query": "Go 的 defer 调用栈在 panic 时按什么次序执行？",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "这是 Go 的延迟执行和异常机制。"
+  },
+  {
+    "query": "C++ std::unique_ptr 如何自定义 deleter",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "指定 C++ 智能指针模板。"
+  },
+  {
+    "query": "How to make a Python FastAPI dependency override for pytest?",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "指定 FastAPI 和 pytest 测试环境。"
+  },
+  {
+    "query": "在 SwiftUI 的 View 中何时该用 @StateObject？",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "SwiftUI 状态生命周期不在仓颉资料中。"
+  },
+  {
+    "query": "JavaScript Array.prototype.flatMap 浏览器兼容性表",
+    "relevant": [],
+    "category": "foreign",
+    "rationale": "要求浏览器兼容数据和 JavaScript 原型方法。"
+  },
+  {
+    "query": "stdx.graphql.GraphQLClient.queryWithVariables",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "未收录此 GraphQL 包或客户端成员。"
+  },
+  {
+    "query": "stdx.hardware.serialport.SerialPort.setBaudRate 的重载",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "没有该串口包和波特率配置方法。"
+  },
+  {
+    "query": "std.fs.File.compressToZip 完整签名",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "File 没有该 ZIP 压缩方法。"
+  },
+  {
+    "query": "std.core.String.utf8OffsetAtGrapheme 能接收负数吗？",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "该精确字符串成员没有对应契约。"
+  },
+  {
+    "query": "stdx.crypto.digest.sha256Async 的回调参数有哪些？",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "摘要包没有此异步函数。"
+  },
+  {
+    "query": "std.collection.ArrayList.findLastOrFlatten 如何调用",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "容器不提供此组合成员。"
+  },
+  {
+    "query": "stdx.media.h264.VideoDecoder.nextFrame",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "没有视频解码器包与对应接口。"
+  },
+  {
+    "query": "cjfmt --convert-to-typescript 支持输出到哪些目录？",
+    "relevant": [],
+    "category": "unsupported",
+    "rationale": "格式化工具没有这个语言转换开关。"
+  },
+  {
+    "query": "std.net.UdpSocket.sendTo 的返回类型",
+    "domain": "language",
+    "relevant": [],
+    "category": "wrong_domain",
+    "rationale": "指定 language 区域没有该 UDP 方法的返回契约。"
+  },
+  {
+    "query": "cjprof record 的采样命令参数",
+    "domain": "std",
+    "relevant": [],
+    "category": "wrong_domain",
+    "rationale": "指定 std 范围没有性能工具的命令行手册。"
+  },
+  {
+    "query": "std.time.TimeZone.loadFromTZData 静态签名",
+    "domain": "examples",
+    "relevant": [],
+    "category": "wrong_domain",
+    "rationale": "应用案例中没有时区二进制载入方法的详情。"
+  },
+  {
+    "query": "stdx.encoding.json.JsonWriter.writeNullValue 参数",
+    "domain": "tools",
+    "relevant": [],
+    "category": "wrong_domain",
+    "rationale": "工具链条目中没有此流式写入器的成员。"
+  },
+  {
+    "query": "std.sync.AtomicBool.swap 返回值",
+    "domain": "stdx",
+    "relevant": [],
+    "category": "wrong_domain",
+    "rationale": "指定扩展库范围不包含标准库原子布尔交换契约。"
+  }
+]

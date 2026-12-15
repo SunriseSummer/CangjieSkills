@@ -116,7 +116,10 @@ def run(args: argparse.Namespace, toolchain: Toolchain | None = None) -> dict[st
             with FileLock(cache_lock):
                 archive = download(plan.asset_url, archive, args.force, args.offline)
         reused = plan.installation.is_dir() and installation_complete(plan.installation) and not args.force
-        installation = extract_archive(archive, plan.destination, plan.installation, args.force)
+        installation = extract_archive(
+            archive, plan.destination, plan.installation, args.force,
+            expected_version=active.release.version,
+        )
         binary_root = locate_binary_root(installation, plan.linkage)
         archive_sha256 = sha256_file(archive)
         record = plan.installation / "install.json"

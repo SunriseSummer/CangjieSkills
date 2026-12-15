@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>仓颉知识库 · 维护工作台</title>
+  <link rel="icon" href="/landscape.svg">
+  <link rel="stylesheet" href="/style.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <aside id="sidebar" aria-label="知识库导航">
+    <div class="brand">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <path d="M3 8 19 3l17 5v24l-17 5-16-5z" fill="#95dec3" fill-opacity=".09"/>
+        <path d="m3 8 16-5 17 5m-30 5 13-4 13 4m-13 1v20M4 14v14l11 4m19-18v14l-11 4M9 17v8l6 2m14-10v8l-6 2" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
+      </svg>
+      <div><strong>仓颉知识库</strong><small>CANGJIE &nbsp; / &nbsp; 1.0.6</small></div>
+      <button id="closeNav" class="icon-only" aria-label="关闭导航" data-i="x"></button>
+    </div>
+    <nav id="navigation">
+      <h2>工作区</h2>
+      <div id="modes"></div>
+      <h2>知识分类</h2>
+      <div id="domains"></div>
+    </nav>
+    <div class="landscape" aria-hidden="true"></div>
+    <footer><i data-i="database"></i>SQLite<span id="status">正在连接</span></footer>
+  </aside>
+  <button id="scrim" aria-label="关闭侧栏" hidden></button>
+
+  <header id="bar">
+    <button id="openNav" class="icon-only" aria-label="显示导航" data-i="menu"></button>
+    <label class="search">
+      <i data-i="search"></i>
+      <input type="search" id="search" maxlength="160" aria-label="搜索知识库" autocomplete="off"
+             placeholder="搜索标题、符号、正文或条目 ID">
+      <kbd>/</kbd>
+    </label>
+    <button id="help" class="flat" title="维护指南"><i data-i="help"></i><span>维护指南</span></button>
+  </header>
+
+  <section id="catalogue" aria-label="条目列表">
+    <div class="list-title">
+      <h2 id="mode">全部条目</h2><small id="count"></small>
+      <button class="icon-only" id="filters" aria-label="筛选与排序" title="筛选与排序" aria-expanded="false" data-i="filter"></button>
+    </div>
+    <div id="options" hidden>
+      <label>类型<select id="kind" aria-label="条目类型"></select></label>
+      <label>排序<select id="sort" aria-label="排序">
+        <option value="">默认排序</option>
+        <option value="title">按标题</option>
+        <option value="recent">最近修改</option>
+      </select></label>
+      <button id="resetFilters" class="flat">重置筛选</button>
+    </div>
+    <div id="scope" hidden></div>
+    <div id="items"></div>
+    <footer id="pager">
+      <span id="range"></span>
+      <button class="icon-only" id="prev" aria-label="上一页" data-i="left"></button>
+      <span id="pages"></span>
+      <button class="icon-only" id="next" aria-label="下一页" data-i="right"></button>
+    </footer>
+  </section>
+
+  <main id="detail">
+    <div class="tools">
+      <button id="back" class="flat" title="返回列表"><i data-i="left"></i>列表</button>
+      <div id="crumb"></div>
+      <div id="actions">
+        <button id="star" class="icon-only" title="收藏" aria-label="收藏" data-i="star"></button>
+        <button id="history" class="flat" title="修订历史"><i data-i="history"></i><span>历史</span></button>
+        <button id="edit" class="primary"><i data-i="edit"></i>编辑</button>
+      </div>
+      <div id="editing" hidden>
+        <button id="cancel" class="flat">取消</button>
+        <button id="preview" class="flat">预览</button>
+        <button id="save" class="primary"><i data-i="check"></i>保存</button>
+      </div>
+    </div>
+    <div id="scroll">
+      <article id="article"></article>
+      <form id="editor" hidden>
+        <label>标题<input id="title" maxlength="512" required></label>
+        <label>摘要<textarea id="summary" maxlength="4096" rows="3" required></textarea></label>
+        <label>正文<span class="tip">保留示例标记与签名块，修改后请重新验证</span>
+          <textarea id="body" maxlength="250000" rows="16" spellcheck="false" required></textarea></label>
+        <label>修改说明<input id="reason" required maxlength="240" placeholder="说明此次修订的原因，便于后续核查"></label>
+        <div id="conflict" role="alert" hidden></div>
+        <div class="bottom"><button class="primary"><i data-i="check"></i>检查并保存</button></div>
+      </form>
+    </div>
+  </main>
+
+  <dialog id="dialog" aria-labelledby="dialogTitle">
+    <div class="dialog-head"><h2 id="dialogTitle"></h2>
+      <button class="icon-only" id="dismiss" aria-label="关闭" data-i="x"></button>
+    </div>
+    <section id="contents"></section>
+    <footer id="dialogActions"></footer>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

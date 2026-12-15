@@ -29,6 +29,8 @@ from sklearn.model_selection import GroupKFold
 
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts/maintenance'))
+from corpus import known_paths
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from build_router import FEATURE_NAMES, atomic_write
 
@@ -98,7 +100,7 @@ def labels(seed: Path, development: Path) -> tuple[list[dict], list[dict]]:
     for row in rows.values():
         row["relevant"] = sorted(row["relevant"])
         for path in row["relevant"]:
-            if not path.startswith("references/") or not (ROOT / path).is_file():
+            if not path.startswith("references/") or path not in known_paths():
                 raise ValueError(f"invalid development relevance path: {path}")
         row["group"] = topic(row["relevant"], row["query"])
         output.append(row)

@@ -1,105 +1,61 @@
-# 维护指南
+# 如何维护 1.0.6 知识
 
-[← 项目说明](../README.md)
+[项目主页](../README.md) · [维护台操作](../web/README.md) · [测试指南](testing.md)
 
-## 维护原则
+## 修订单条知识
 
-- `references/` 下的活动 Markdown 与 manifest 是唯一权威知识源。
-- 修复应落在正确抽象层：知识错误改页面，路由错误改 manifest 或索引，查询问题改共享检索核心，Agent 行为原则才写入 `SKILL.md`。
-- `SKILL.md` 保持短小、稳定，只描述必要工作流，不堆叠具体任务补丁。
-- 非叶子摘要必须能帮助选择下一级；叶子页面只承载该特性或 API 的完整契约。
-- 不收录 deprecated API，不用其他语言的相似 API 猜测仓颉行为。
-- 原始发布资料不是常驻输入。如需核验或升级，在项目外临时准备资料并人工合并必要差异。
+1. 从最新的 `cangjie-1.0.6` 检出工作分支，确认工作区干净。多人并行时优先约定由一人合入数据库变更，其他人提交测试和修订建议。Git 无法按行合并两份 SQLite。
+2. 运行 `python web/server.py`。按 ID 搜索，核对正文、官方出处、父级成员表以及相关测试。标题和摘要应分别回答“它是什么”和“怎样正确使用它”。正文只补充参数、返回值、异常、边界和示例。
+3. 编写修改原因，预览差异，确认保存。页面保护声明块，避免普通文案编辑改变官方签名。涉及索引页中重复展示的说明时，也需核对上级目录。更改声明时应同步修改提取、勘误、声明摘要及验证用例。
+4. 运行 `python verify.py`。受影响的示例和规则会因指纹变化而被拦截，按[规则测试说明](../tests/contracts/README.md)审阅后再更新锁文件，并运行相关 SDK 测试。没有关联测试的规则应补充能区分正确用法与常见错法的最小正例或反例。
+5. 关闭维护台，检查数据库历史、变更说明和测试结果后提交。将 Skill 复制到其他项目时需同步整个目录。若独立副本存在本地修订，请先做备份和人工合并。
 
-## 修改知识页面
+### 备份及检查差异
 
-### 语言、工具链与应用示例
+以下示例适用于 Bash。用 SQLite 的备份接口可以在应用打开时获得一致的副本。备份位于 Git 忽略的 `build/` 目录，命令拒绝复用已有的备份文件。
 
-编辑 `references/language/`、`references/tools/` 或 `references/examples/`，并同步维护：
-
-1. 页面首行 `cj-doc` 的 `id/kind/level/parent`；
-2. `references/guide-manifest.json` 中的记录；
-3. 直接父索引的入口、签名式摘要或场景说明；
-4. 新增、移动或删除节点影响到的子树关系；
-5. 适用的 `cjtest` 示例标记。
-
-语言索引应说明“是什么、何时使用、关键限制”，不要用 `class Foo {` 一类示例入口充当摘要。应用示例保持单一教学目标；多文件、多代码块页面要在每个代码块前说明其角色。
-
-### std 与 stdx API
-
-编辑 `references/api/` 中的包、类型或成员页面，并同步对应 API manifest。类型页应保留：
-
-- 简洁的类型定位和适用场景；
-- 所有未废弃成员的准确签名；
-- 足以判断普通用法的一句话契约；
-- 需要进一步展开的成员链接。
-
-成员叶子说明参数、返回值、异常、边界、平台差异和复杂用法。仅为重要、易误用或需要上下文的 API 提供高质量可执行示例；常规自明成员不为追求覆盖率重复堆砌代码。
-
-## 维护检索数据
-
-共享查询逻辑位于 `scripts/doc_search/`，Markdown 与 SQLite 后端必须保持行为一致。模块应保持单一职责，单文件尽量不超过 300 行。
-
-确定性检索回归集位于：
-
-```text
-scripts/tests/data/retrieval-evaluation-queries.json
+```sh
+mkdir -p build
+python - <<'PY'
+from contextlib import closing
+from pathlib import Path
+import sqlite3
+source = Path('.agents/skills/cangjie-coding/references/knowledge.sqlite3')
+destination = Path('build/review.sqlite3')
+destination.touch(exist_ok=False)
+with closing(sqlite3.connect(source.resolve().as_uri()+'?mode=ro', uri=True)) as db:
+    with closing(sqlite3.connect(destination)) as backup:
+        db.backup(backup)
+PY
+python web/server.py --db build/review.sqlite3 --port 0
 ```
 
-新增查询时，应选择可泛化的语言特性、API、工具或场景意图，并提供合理领域和至少一个预期节点。不要为了通过某个开发任务加入高度特化的短语映射；优先改善页面标题、摘要、别名、符号切分或通用排序特征。
+回看单条修订时可在维护台打开“历史”，或在 SQLite 客户端中查询最近的变更。历史包含旧版正文与修改原因，提交前检查其中的敏感信息。
 
-若编译示例需要显式上下文模板，可把受控 fixture 放在 `scripts/tests/data/fixtures/`。不得根据自然语言上下文猜测导入、变量或所属类型。
-
-## 构建与同步发布件
-
-在项目根目录运行：
-
-```shell
-python build.py
-python build.py --check
+```sql
+SELECT h.changed_at, h.doc_id, h.revision AS old_revision, d.revision AS current_revision, h.reason
+FROM history AS h JOIN documents AS d ON d.id = h.doc_id
+ORDER BY h.changed_at DESC LIMIT 30;
 ```
 
-首次命令重新生成路由索引、同步发布脚本并构建数据库；第二条命令验证工作区没有陈旧生成物。不要手工编辑 `.agents/skills/cangjie-coding/`，其中所有内容都由根目录的 `SKILL`、`scripts/` 和 `references/` 构建产生。
+## 修改代码和发布包
 
-构建后检查发布目录只包含架构文档列出的文件。Markdown、测试、报告、缓存或临时数据库进入发布件均应视为错误。
+- 主入口 [SKILL](../SKILL) 和 [scripts](../scripts) 是运行时代码的开发源。运行 `python build.py` 将必要文件同步到 `.agents/skills/cangjie-coding`。同步时保留已经编辑的数据库。
+- `python build.py --check` 只读检查数据库和发布目录。分词变动后用 `python build.py --reindex` 从库内正文重建 FTS5，随后复测检索。
+- 实验性的 C++ 检索器使用派生索引。修改知识后运行 `python scripts/maintenance/build_router.py` 并重新评测。不要将二进制程序、索引、SDK 或本地缓存纳入提交。
 
-## 验证顺序
+## 复现初始导入
 
-每次知识或检索修改至少执行：
+这是核对初始版本和升级脚本的专用流程。它读入固定提交的历史 SQLite 及 [480 份原始资料的哈希清单](../scripts/maintenance/sources106.json)，只允许写入新文件。日常编辑的修订不会出现在新生成的初始库中。
 
-```shell
-python build.py --check
-python scripts/validation/validate_structure.py
-python -m unittest discover -s scripts/tests -p "test_*.py" -q
-python scripts/evaluation/benchmark_database_backend.py --output reports/database-benchmark.json
+```sh
+mkdir -p build
+python -m pip install beautifulsoup4==4.15.0 lxml==6.1.1
+git show fcbfba295bd49b7f3643d94d5c7b841f3411f05c:.agents/skills/cangjie-coding/references/knowledge.sqlite3 > build/base-v2.sqlite3
+python scripts/maintenance/import106.py build/base-v2.sqlite3 build/originals build/initial.sqlite3 --download
+python scripts/validation/validate_structure.py --db build/initial.sqlite3
 ```
 
-涉及示例时，再按照[测试指南](testing.md)运行对应的 syntax、compile、run 或 project 模式。涉及 stdx 安装器时，应补跑版本策略、离线包、哈希校验、项目配置和多进程并发测试。
+浅克隆如果没有历史提交，先获取该分支完整历史。已有原始资料缓存时，省略 `--download` 可完全离线导入。请求被拒、页面内容变化、签名漂移、异常名缺失或来源数不符时会中止。需核查上游变更并复核差异，不要直接跳过哈希检查。字节级复现还依赖 SQLite 版本和建库过程，本次环境使用 SQLite 3.55.0。
 
-本地 JSON 报告写入 `reports/`；该目录由 `.gitignore` 排除，不是验收依据本身。验收以命令退出状态、结构错误数、双后端一致性和示例结果为准。
-
-## 缺陷修复流程
-
-1. 用最小查询或最小仓颉项目复现问题；
-2. 判断缺陷属于知识契约、父级摘要、manifest、检索排序、运行脚本还是 Agent 指令；
-3. 在最低且可泛化的层修复；
-4. 添加能稳定捕获该缺陷的页面测试、查询回归或可执行示例；
-5. 重建发布件并运行相应全量门禁；
-6. 用至少一个不同场景确认修复没有退化为特定任务补丁。
-
-## 工具链或知识基线升级
-
-升级时，在项目外的临时目录准备对应官方资料，并记录来源、版本和校验值。按领域对照当前活动页面，以真实工具链实验确认差异，然后人工修改知识树和 manifest。不要从原始资料批量重生成已经精炼的页面。
-
-不兼容的语言或 API 语义应维护为独立发布基线，避免一个数据库同时向 Agent 暴露多套冲突契约。完成对照和验证后删除临时原始资料，不把它加入 `references/` 或发布数据库。
-
-## 发布检查清单
-
-- README、开发态 `SKILL`、发布态 `SKILL.md`、知识基线和工具行为一致；
-- manifest、父索引、页面 ID、路径和链接全部通过结构验证；
-- deprecated API 未进入检索结果；
-- 开发态和发布态查询结果一致；
-- 新增示例具有明确教学目标、代码块说明和正确测试标记；
-- `python build.py --check` 通过；
-- 发布目录无 Markdown 树、测试数据、报告、缓存或临时文件；
-- Git 工作区只包含预期源文件与确定性生成物。
+[导入器](../scripts/maintenance/import106.py) 保留已有的逻辑 ID、实践经验和测试附件，用 [API 提取器](../scripts/maintenance/api106.py) 重新解析签名和来源，再用[指南提取器](../scripts/maintenance/guide106.py)补充规则和工具链行为。[勘误流程](../scripts/maintenance/errata106.py) 校正经过复现的差异，隔离当前环境无法解析的声明。更新版本时应对新旧数据做独立比较，逐项复核本地历史后再合入活动库。

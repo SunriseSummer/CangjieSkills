@@ -1,31 +1,19 @@
-"""Storage-neutral access used by the shared query engine."""
+"""SQLite access used by the shared query engine."""
 
 from __future__ import annotations
 
 from pathlib import Path
-from typing import Protocol
 
 from .models import Page
-
-
-class Backend(Protocol):
-    skill_root: Path
-
-    def load_records(self) -> list[dict]: ...
-
-    def load_search_content_index(self) -> dict[str, str]: ...
-
-    def load_page_content(self, relative_path: str) -> str: ...
-
-    def load_pages(
-        self, selected: list[tuple[dict, int]], include_content: bool = True
-    ) -> list[Page]: ...
+from .sqlite_backend import SQLiteBackend as Backend
 
 _backend: Backend | None = None
 
 
 def configure_backend(backend: Backend) -> None:
     global _backend
+    if _backend is not None and _backend is not backend:
+        _backend.close()
     _backend = backend
 
 

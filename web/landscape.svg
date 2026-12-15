@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" preserveAspectRatio="xMidYMax meet" fill="none" stroke="#b6d7c8" stroke-width=".9" stroke-linecap="round" stroke-linejoin="round">
+  <defs>
+    <linearGradient id="mist" x2="0" y2="1">
+      <stop stop-color="#99d6c6" stop-opacity=".14"/>
+      <stop offset="1" stop-color="#99d6c6" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="sun" x2="0" y2="1">
+      <stop stop-color="#ffdf9b"/>
+      <stop offset="1" stop-color="#edb991" stop-opacity=".62"/>
+    </linearGradient>
+    <path id="ridge" d="M-8 103 10 99 20 91 25 91 39 67 45 62 48 64 56 55 64 59 82 82 84 77 100 97 118 102 135 119 156 130 168 128 207 144 252 145v28H-8z"/>
+    <path id="near" d="m-6 186 38-7 30-1 16-3 20-9 13-2 20-9 8 1 20-15 12-3 13-11 8-2 8-14 5 3 15-22 6 2 9-16 13-10v135H-6z"/>
+    <path id="pine" d="m0 0 1-13M-4-5l9-1-4-3m-4 1 7-2-3-3-4 5"/>
+  </defs>
+  <circle cx="162" cy="74" r="19" fill="url(#sun)" stroke="none" opacity=".86"/>
+  <g opacity=".62"><path d="M100 26q6 0 9 4 1-6 8-8m-31 9q5 0 7 3l5-5m16 12q5 0 7 3 3-5 10-5"/></g>
+  <g opacity=".32">
+    <path d="M-8 80 15 77 52 89 78 82 91 66 95 69 113 50 124 72 132 69 145 92 163 103 173 97 183 80 190 85 225 55 245 50v101H-8" fill="url(#mist)"/>
+    <path d="m83 106 17-10 8-20 4-19m11 23-10-30m-25 76 28-25 5-15m44 31 17-23 15-3 9-19m-12 48 31-49m-106 39h76m-88-6h36m33-3h37"/>
+    <path d="M78 116 131 109 153 91 162 95 168 90 183 102 221 115 250 113v47H63Z" fill="url(#mist)"/>
+  </g>
+  <g opacity=".55">
+    <use href="#ridge" fill="url(#mist)" stroke="none"/>
+    <path d="M-8 103 10 99 20 91 25 91 39 67 45 62 48 64 56 55 64 59 82 82 84 77 100 97 118 102 135 119 156 130 168 128 207 144M20 100 43 81 56 55 58 72 75 92 81 106 98 118 114 130M36 101l15-19 3-10m-4 39 7-27 8 10 4 17m13-29 8 19 21 13m-60 6 8-11 2-16m50 49h73m-63-5h31m-54-7h14M0 126 20 119 54 129 95 152 133 158"/>
+    <path d="m45 168 42-2 21-3 28 1 61-10m-116 17h35m-86-20h94m-80 5h39m7-11h49"/>
+  </g>
+  <g opacity=".73">
+    <use href="#near" fill="url(#mist)" stroke="none"/>
+    <path d="m-6 186 38-7 30-1 16-3 20-9 13-2 20-9 8 1 20-15 12-3 13-11 8-2 8-14 5 3 15-22 6 2 9-16 13-10m-7 21-22 35-5-3-7 16-10 2-10 17-28 8-8 7-28 4m106-59-14 26-18 10-15 12-9 1-30 16-28 1m93-27-18 9-8 8-15 7m-42-10h47m-78 14h55m-6 5h34"/>
+    <use href="#pine" x="191" y="126"/><use href="#pine" x="183" y="128"/><use href="#pine" x="150" y="148"/><use href="#pine" x="126" y="158"/>
+    <path d="M-8 95Q17 99 28 115l17 8 24 25 32 13m-21 0 24 1m-112-54 20 7 10 14 17 9 17 15m-64-24 14 8 8 14 30 11m-50-3 33 6h58m-54 6h23" fill="url(#mist)"/>
+  </g>
+  <g opacity=".82">
+    <path d="M32 210h79m-61 4h38m52-12h74m-79-6h32m-71 10h25m4 11h51m-63 7h31m-127-25h25m15 0h24"/>
+    <path d="M73 198q14 4 29-1l-6 5H79ZM82 198q7-10 12 0m-9-1 3-3m6 3 8-11M95 195l6-5"/>
+    <circle cx="101" cy="187" r="1"/>
+  </g>
+</svg>

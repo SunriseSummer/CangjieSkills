@@ -9,9 +9,8 @@ import re
 import sys
 import time
 
-from .backend import load_records
+from .backend import current_backend
 from .constants import GENERIC_ARGUMENT_TERMS
-from .content import matching_snippets
 from .models import Hit
 from .query import folded_term_present, query_shape_note, terms_for, with_identifier_aliases
 
@@ -77,6 +76,10 @@ def print_manifest(
             continue
         if seen is not None:
             seen[record_id] = query
+        if hit.evidence:
+            print("- evidence: " + ", ".join(hit.evidence))
+        if record.get("availability") == "quarantined":
+            print("- unavailable in the tested toolchain; do not generate this call.")
         for signature in output_signatures(hit, limit=4):
             print(f"- `{str(signature).replace(chr(10), ' ')}`")
         if record.get("summary"):
@@ -95,11 +98,15 @@ def print_manifest(
                 "- decision: exact active signature and ordinary-call contract are already present; "
                 "expand only for exceptions, limits, or a complete example."
             )
-        print(f"- path: references/{record['path']}\n")
+        if hit.evidence:
+            print(f"- source: {record.get('provenance', '')}")
+        print()
 
 def output_signatures(hit: Hit, limit: int = 8) -> list[str]:
     """Return only signatures useful for this hit instead of dumping large package tables."""
     record = hit.record
+    if record.get("availability") == "quarantined":
+        return []
     signatures = list(record.get("signatures") or ([record.get("signature")] if record.get("signature") else []))
     if len(signatures) <= limit:
         return [str(signature) for signature in signatures]
@@ -126,7 +133,9 @@ def focused_child_contracts(hit: Hit, limit: int = 4) -> list[dict]:
         return []
     parent_id = str(hit.record.get("id", ""))
     candidates: list[tuple[int, int, str, dict]] = []
-    for record in load_records():
+    for record in current_backend().children(parent_id):
+        if record.get("availability") == "quarantined":
+            continue
         if record.get("parent") != parent_id or record.get("kind") != "api-member":
             continue
         signatures = record.get("signatures") or ([record.get("signature", "")] if record.get("signature") else [])
@@ -162,12 +171,17 @@ def focused_child_contracts(hit: Hit, limit: int = 4) -> list[dict]:
 def ordinary_use_ready(hit: Hit) -> bool:
     """Whether compact output already carries a normal-call implementation contract."""
     if hit.record.get("kind") == "api-member":
-        return bool(output_signatures(hit) and hit.record.get("summary"))
+        # Alias expansion may discover an equivalent operation under another
+        # name. Never describe that discovery as an exact invocation.
+        member = hit.record.get("title", "").rsplit(".", 1)[-1].casefold()
+        return bool(
+            member in hit.matched_terms and output_signatures(hit) and hit.record.get("summary")
+        )
     return bool(focused_child_contracts(hit))
 
 def hit_payload(hit: Hit) -> dict:
     # Ignore legacy provenance keys if a caller supplies an old in-memory
-    # record; schema 2 does not store them, and they must never leak to output.
+    # record; current provenance uses the provenance field from SQLite.
     omitted = {"source", "source_signature", "source_signatures", "signatures", "signature"}
     payload = {
         "score": hit.score,
@@ -182,12 +196,14 @@ def hit_payload(hit: Hit) -> dict:
     total_signatures = len(hit.record.get("signatures") or [])
     if total_signatures > len(signatures):
         payload["signature_count"] = total_signatures
+    if hit.evidence:
+        payload["evidence"] = list(hit.evidence)
     if hit.matched_snippets:
         payload["matched_snippets"] = list(hit.matched_snippets)
     contracts = focused_child_contracts(hit)
     if contracts:
         payload["focused_contracts"] = contracts
-    if ordinary_use_ready(hit):
+    if contracts or (hit.record.get("kind") == "api-member" and ordinary_use_ready(hit)):
         payload["ordinary_use_ready"] = True
     return payload
 
@@ -202,9 +218,11 @@ def batch_match_payload(groups: list[tuple[str, list[str], list[Hit]]]) -> list[
             if record_id in seen:
                 rows.append({
                     "id": record_id,
+                    "path": hit.record["path"],
                     "score": hit.score,
                     "matched_terms": list(hit.matched_terms),
                     "reused_from_query": seen[record_id],
+                    **({"evidence": list(hit.evidence)} if hit.evidence else {}),
                 })
             else:
                 seen[record_id] = query
@@ -228,6 +246,7 @@ def append_trace(args: argparse.Namespace, event: dict, started: float) -> None:
         "timestamp": dt.datetime.now(dt.timezone.utc).isoformat(),
         "duration_ms": round((time.perf_counter() - started) * 1000, 3),
         "argv": sys.argv[1:],
+        "strategy": args.strategy,
         "domains": list(args.domain),
         "kinds": list(args.kind),
         **event,
@@ -248,10 +267,12 @@ def print_expansion(payload: dict, estimate: bool) -> None:
         for page in payload["pages"]:
             print(
                 f"- {page['id']} [{page['kind']} distance={page['distance']}] "
-                f"{page['characters']} chars — references/{page['path']}"
+                f"{page['characters']} chars"
             )
         return
     for page in payload["pages"]:
-        print(f"\n===== {page['id']} — references/{page['path']} =====")
+        print(f"\n===== {page['id']} · revision {page['revision']} =====")
+        if page.get("provenance"):
+            print(f"Source: {page['provenance']}")
         content = page["content"]
         print(content, end="" if content.endswith("\n") else "\n")

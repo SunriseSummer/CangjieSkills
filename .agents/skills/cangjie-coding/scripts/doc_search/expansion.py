@@ -59,6 +59,9 @@ def expansion_payload(
             "path": page.record.get("path"),
             "title": page.record.get("title"),
             "characters": page.characters,
+            "provenance": page.record.get("provenance"),
+            "revision": page.record.get("revision"),
+            "availability": page.record.get("availability"),
         }
         if not estimate:
             if page.content is None:

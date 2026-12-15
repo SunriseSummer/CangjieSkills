@@ -424,7 +424,7 @@ class SearchDocsTests(unittest.TestCase):
         expected_paths = {record["path"] for record in search_docs.load_records()}
         self.assertEqual(set(pages), expected_paths)
         sample = "examples/cli-process/command-line-arguments.md"
-        self.assertIn("getCommandLineArgs", pages[sample])
+        self.assertIn("main(args: Array<String>)", pages[sample])
 
     def test_search_content_omits_generated_parent_backlink(self) -> None:
         content = """<!-- cj-doc kind=example-leaf -->

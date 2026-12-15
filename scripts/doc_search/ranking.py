@@ -3,12 +3,13 @@ from __future__ import annotations
 import argparse
 import re
 
-from .backend import load_records
+from .hybrid import recall, fields_for, evidence, question_hits, lexical_hits, supported, qualified_member
+from .signals import Plan
 from .catalog import normalized_selector, normalized_title, selected_domains, selected_kinds
-from .constants import BROAD_ROUTING_ROOTS, GENERIC_ARGUMENT_TERMS, NON_ACTION_QUERY_TERMS
-from .content import matching_snippets, normalized_search_record
+from .constants import BROAD_ROUTING_ROOTS, NON_ACTION_QUERY_TERMS
+from .content import matching_snippets
 from .models import Hit
-from .query import domain_match, folded_term_present, routing_terms_for, with_identifier_aliases
+from .query import domain_match, folded_term_present, routing_terms_for, with_identifier_aliases, operator_term
 
 
 def manifest_hits(
@@ -23,22 +24,28 @@ def manifest_hits(
     kinds = selected_kinds(args)
     phrase = query.casefold()
     hits: list[Hit] = []
-    for record in records if records is not None else load_records():
+    operator = operator_term(query)
+    candidates, scores, plan = recall(query, terms, args, domains, kinds)
+    if records is not None:
+        allowed = {r["id"] for r in records}
+        candidates = [r for r in candidates if r["id"] in allowed]
+    actual_limit = args.max_results if limit == -1 else limit
+    if getattr(args, "strategy", "hybrid") == "baseline":
+        return lexical_hits(candidates, scores, plan, terms, args)[:actual_limit]
+    if plan.question:
+        return question_hits(candidates, scores, plan, query, terms, args)[:actual_limit]
+    for record in candidates:
         if not domain_match(record, domains) or (kinds and record.get("kind") not in kinds):
             continue
-        signatures = record.get("signatures") or ([record.get("signature", "")] if record.get("signature") else [])
-        # Examples often contain the only searchable combination of cooperating
-        # API names. Cache normalized fields so repeated --query values scan the
-        # in-memory index without reparsing every page for each query.
-        normalized, all_text = normalized_search_record(
-            str(record.get("id", "")), str(record.get("title", "")),
-            str(record.get("summary", "")), str(record.get("path", "")),
-            " ".join(signatures),
-        )
+        normalized, all_text = fields_for(record)
         present = [term for term in terms if folded_term_present(all_text, term)]
         if (args.all_terms and len(present) != len(terms)) or (not args.all_terms and not present):
             continue
         score = len(present) * 50
+        if qualified_member(query, record):
+            score += 1100
+        if operator and operator in normalized["title"] and record.get("domain") == "language":
+            score += 1300
         if len(present) == len(terms):
             score += 80
         # Multi-word coding queries conventionally put the subject first
@@ -157,13 +164,30 @@ def manifest_hits(
             # usually more useful than a neighboring specialized guide whose
             # project snippet happens to contain the same words.
             score += 260
-        hits.append(Hit(score, record, tuple(present)))
+        if len(terms) == 1 and (
+            record["kind"] in {"api-package", "guide-topic", "example-category", "api-type"}
+            and (record_id.split(".")[-1] == terms[0] or normalized_title(record) == terms[0])
+        ):
+            score += 1200
+        if len(terms) >= 4 and record["kind"] == "example-leaf":
+            anchors = set(present) - NON_ACTION_QUERY_TERMS - {"class", "type", "func"}
+            if len(anchors) >= 3 and terms[0] in present and not terms[0].startswith("cj"):
+                score += 190 * len(anchors)
+        if "standard" in terms and record.get("domain") == "std":
+            score += 500
+        rank = scores[record["id"]]
+        score += round(3 * rank)
+        hit = Hit(score, record, tuple(present))
+        if getattr(args, "explain", False):
+            evidence(hit, normalized, rank)
+        hits.append(hit)
     hits.sort(key=lambda hit: (-hit.score, hit.record.get("level", 99), hit.record.get("path", "")))
-    actual_limit = args.max_results if limit == -1 else limit
+    if not supported(terms, hits, query):
+        return []
     selected = hits if actual_limit is None else hits[:actual_limit]
     if actual_limit is not None:
         for hit in selected:
-            hit.matched_snippets = matching_snippets(hit.record, terms)
+            hit.matched_snippets = matching_snippets(hit.record, list(hit.matched_terms))
     return selected
 
 def compact_routing_hits(hits: list[Hit], query: str, limit: int) -> list[Hit]:
@@ -181,11 +205,12 @@ def compact_routing_hits(hits: list[Hit], query: str, limit: int) -> list[Hit]:
     selected: list[Hit] = []
     covered: set[str] = set()
     positions = {id(hit): index for index, hit in enumerate(candidates)}
+    gain = 8 if Plan.build(query, routing_terms_for(query), True).question else 160
     while candidates and len(selected) < limit:
         best = max(
             candidates,
             key=lambda hit: (
-                hit.score + 160 * len(set(hit.matched_terms) - covered),
+                hit.score + (gain * len(set(hit.matched_terms) - covered) if selected else 0),
                 1 if str(hit.record.get("kind", "")).endswith("leaf") else 0,
                 int(hit.record.get("level", 0)),
                 -positions[id(hit)],
@@ -194,7 +219,6 @@ def compact_routing_hits(hits: list[Hit], query: str, limit: int) -> list[Hit]:
         candidates.remove(best)
         selected.append(best)
         covered.update(best.matched_terms)
-    terms = routing_terms_for(query)
     for hit in selected:
-        hit.matched_snippets = matching_snippets(hit.record, terms)
+        hit.matched_snippets = matching_snippets(hit.record, list(hit.matched_terms))
     return selected

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Differential tests for the Markdown and SQLite query frontends."""
+"""Differential tests for the development and installed query frontends."""
 
 from __future__ import annotations
 
@@ -42,11 +42,11 @@ class BackendParityTests(unittest.TestCase):
         ]
         for arguments in cases:
             with self.subTest(arguments=arguments):
-                markdown = run(DEV_SEARCH, arguments)
+                development = run(DEV_SEARCH, arguments)
                 sqlite = run(RELEASE_SEARCH, arguments)
-                self.assertEqual(markdown.returncode, 0, markdown.stderr)
+                self.assertEqual(development.returncode, 0, development.stderr)
                 self.assertEqual(sqlite.returncode, 0, sqlite.stderr)
-                self.assertEqual(markdown.stdout, sqlite.stdout)
+                self.assertEqual(development.stdout, sqlite.stdout)
 
     def test_query_modules_remain_small_and_release_specific(self) -> None:
         source_root = DEV_ROOT / "scripts" / "doc_search"

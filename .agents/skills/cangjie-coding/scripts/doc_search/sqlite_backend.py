@@ -1,141 +1,156 @@
-"""Release backend for the immutable, single-file SQLite knowledge base."""
+"""Read structured documents from the same SQLite store used by the editor."""
 
 from __future__ import annotations
 
 import atexit
-import gzip
 import json
 import sqlite3
-import zlib
-from collections import defaultdict
 from functools import lru_cache
 from pathlib import Path
 
-from .constants import APPLICATION_ID, SCHEMA_VERSION
 from .models import Page
 
+_COLUMNS = (
+    "id,kind,level,parent_id,path,title,summary,domain,package,"
+    "signature,signatures,source,revision,availability"
+)
 
-def decode_body(value: bytes, label: str) -> str:
-    try:
-        return zlib.decompress(value).decode("utf-8")
-    except (zlib.error, UnicodeDecodeError) as exc:
-        raise ValueError(f"corrupt compressed document {label}: {exc}") from exc
+
+def as_record(row: sqlite3.Row) -> dict:
+    record = dict(row)
+    record["parent"] = record.pop("parent_id")
+    record["provenance"] = record.pop("source")
+    record["signatures"] = json.loads(record.get("signatures") or "[]")
+    return {key: value for key, value in record.items() if value}
 
 
 class SQLiteBackend:
-    def __init__(self, skill_root: Path):
+    def __init__(self, skill_root: Path, database: Path | None = None):
+        from knowledge import DEFAULT_DB
+
         self.skill_root = skill_root.resolve()
-        self.database = self.skill_root / "references" / "knowledge.sqlite3"
+        self.database = database or DEFAULT_DB
         self._connection: sqlite3.Connection | None = None
         atexit.register(self.close)
 
     def connection(self) -> sqlite3.Connection:
-        if self._connection is not None:
-            return self._connection
-        if not self.database.is_file():
-            raise ValueError(f"knowledge database is missing: {self.database}")
-        connection = sqlite3.connect(
-            self.database.resolve().as_uri() + "?mode=ro&immutable=1", uri=True
-        )
-        connection.execute("PRAGMA query_only=ON")
-        application_id = connection.execute("PRAGMA application_id").fetchone()[0]
-        metadata = dict(connection.execute("SELECT key,value FROM meta"))
-        if application_id != APPLICATION_ID:
-            connection.close()
-            raise ValueError(f"not a cangjie-coding knowledge database: {self.database}")
-        if metadata.get("schema_version") != SCHEMA_VERSION:
-            connection.close()
-            raise ValueError(
-                f"unsupported knowledge database schema {metadata.get('schema_version')!r}; "
-                f"expected {SCHEMA_VERSION}"
-            )
-        self._connection = connection
-        return connection
+        from knowledge import connect
+
+        if self._connection is None:
+            if not self.database.is_file():
+                raise ValueError(f"knowledge database is missing: {self.database}")
+            self._connection = connect(self.database)
+            # A batch must not mix the index from one revision with an updated
+            # body. Keep one read snapshot until the CLI invocation completes.
+            self._connection.execute("BEGIN")
+        return self._connection
 
     def close(self) -> None:
         if self._connection is not None:
             self._connection.close()
             self._connection = None
+            from .content import normalized_search_fields, normalized_search_record, searchable_page_content
+
+            normalized_search_fields.cache_clear()
+            normalized_search_record.cache_clear()
+            searchable_page_content.cache_clear()
+            self.load_records.cache_clear()
+            self.load_page_content.cache_clear()
 
     @lru_cache(maxsize=1)
     def load_records(self) -> list[dict]:
-        try:
-            signatures: dict[int, list[str]] = defaultdict(list)
-            for rowid, signature in self.connection().execute(
-                "SELECT document_rowid,signature FROM signatures ORDER BY document_rowid,ordinal"
-            ):
-                signatures[int(rowid)].append(str(signature))
-            records: list[dict] = []
-            query = (
-                "SELECT rowid,id,kind,level,parent_id,path,title,summary,"
-                "declared_domain,package,signature FROM documents ORDER BY rowid"
+        return [
+            as_record(row)
+            for row in self.connection().execute(f"SELECT {_COLUMNS} FROM documents ORDER BY rowid")
+        ]
+
+    def children(self, parent_id: str) -> list[dict]:
+        return [
+            as_record(row)
+            for row in self.connection().execute(
+                f"SELECT {_COLUMNS} FROM documents WHERE parent_id=? ORDER BY rowid", (parent_id,)
             )
-            for row in self.connection().execute(query):
-                rowid, record_id, kind, level, parent, path, title, summary, domain, package, signature = row
-                record = {
-                    "id": str(record_id), "kind": str(kind), "level": int(level),
-                    "parent": str(parent), "path": str(path), "title": str(title),
-                    "summary": str(summary),
-                }
-                if signature:
-                    record["signature"] = str(signature)
-                if signatures.get(int(rowid)):
-                    record["signatures"] = signatures[int(rowid)]
-                if domain:
-                    record["domain"] = str(domain)
-                if package:
-                    record["package"] = str(package)
-                records.append(record)
-            return records
-        except sqlite3.Error as exc:
-            raise ValueError(f"invalid document records in {self.database}: {exc}") from exc
+        ]
 
-    @lru_cache(maxsize=1)
+    def exact(self, selector: str) -> list[dict]:
+        return [
+            as_record(row)
+            for row in self.connection().execute(
+                f"SELECT {_COLUMNS} FROM documents WHERE id=? OR path=? ORDER BY rowid",
+                (selector, selector),
+            )
+        ]
+
+    def candidates(
+        self, expression: str, domains: set[str], kinds: set[str],
+        *, weighted: bool, limit: int,
+    ) -> list[tuple[dict, float]]:
+        """Rank only rowids before materializing candidate metadata."""
+        params: list = [expression]
+        filters = []
+        if domains and "all" not in domains:
+            clauses = ["d.domain IN (" + ",".join("?" * len(domains)) + ")"]
+            params.extend(sorted(domains))
+            if "api" in domains:
+                clauses.append("d.path LIKE 'api/%'")
+            if {"examples", "guides"} & domains:
+                clauses.append("d.path LIKE 'examples/%'")
+            filters.append("(" + " OR ".join(clauses) + ")")
+        if kinds:
+            filters.append("d.kind IN (" + ",".join("?" * len(kinds)) + ")")
+            params.extend(sorted(kinds))
+        join = "JOIN documents d ON d.rowid=search.rowid" if filters else ""
+        where = "".join(" AND " + clause for clause in filters)
+        rank = "bm25(search,5,8,3,1)" if weighted else "bm25(search)"
+        query = f"""
+            WITH candidates AS (
+                SELECT search.rowid AS doc, {rank} AS cost
+                FROM search {join} WHERE search MATCH ? {where}
+                ORDER BY cost, doc LIMIT ?
+            )
+            SELECT {_COLUMNS}, cost FROM candidates
+            JOIN documents ON documents.rowid=candidates.doc
+            ORDER BY cost, doc
+        """
+        records = []
+        for row in self.connection().execute(query, (*params, limit)):
+            record = as_record(row)
+            records.append((record, -float(record.pop("cost", 0))))
+        return records
+
     def load_search_content_index(self) -> dict[str, str]:
-        try:
-            row = self.connection().execute(
-                "SELECT content FROM assets WHERE name='routing-index.json.gz'"
-            ).fetchone()
-            if row is None:
-                raise ValueError("routing-index.json.gz asset is missing")
-            payload = json.loads(gzip.decompress(row[0]).decode("utf-8"))
-        except (sqlite3.Error, OSError, UnicodeDecodeError, json.JSONDecodeError) as exc:
-            raise ValueError(f"invalid routing index in {self.database}: {exc}") from exc
-        pages = payload.get("pages") if payload.get("format") == 1 else None
-        if not isinstance(pages, dict) or not all(
-            isinstance(key, str) and isinstance(value, str) for key, value in pages.items()
-        ):
-            raise ValueError(f"invalid routing index schema in {self.database}")
-        return pages
+        """Compatibility API for audits. Query execution is lazy and uses FTS."""
+        from .content import prepare_search_content
 
-    @lru_cache(maxsize=None)
+        return {
+            path: prepare_search_content(body)
+            for path, body in self.connection().execute("SELECT path,body FROM documents")
+        }
+
+    @lru_cache(maxsize=512)
     def load_page_content(self, relative_path: str) -> str:
         row = self.connection().execute(
-            "SELECT body_zlib FROM documents WHERE path=?", (relative_path,)
+            "SELECT body FROM documents WHERE path=?", (relative_path,)
         ).fetchone()
-        return "" if row is None else decode_body(row[0], relative_path)
+        return "" if row is None else row[0]
 
     def load_pages(
         self, selected: list[tuple[dict, int]], include_content: bool = True
     ) -> list[Page]:
         ids = [str(record["id"]) for record, _ in selected]
-        stored: dict[str, tuple[int, bytes | None]] = {}
+        stored: dict[str, tuple[int, str | None]] = {}
         for start in range(0, len(ids), 500):
             chunk = ids[start : start + 500]
             placeholders = ",".join("?" for _ in chunk)
-            columns = "id,body_chars,body_zlib" if include_content else "id,body_chars,NULL"
+            columns = "id,length(body),body" if include_content else "id,length(body),NULL"
             for record_id, characters, body in self.connection().execute(
                 f"SELECT {columns} FROM documents WHERE id IN ({placeholders})", chunk
             ):
-                stored[str(record_id)] = (int(characters), body)
+                stored[record_id] = (characters, body)
         pages: list[Page] = []
         for record, distance in selected:
-            record_id = str(record["id"])
-            if record_id not in stored:
-                raise ValueError(f"missing page for {record_id}: references/{record.get('path')}")
-            characters, compressed = stored[record_id]
-            content = decode_body(compressed, str(record.get("path", record_id))) if include_content else None
-            if content is not None and len(content) != characters:
-                raise ValueError(f"document length mismatch for {record_id}")
+            if record["id"] not in stored:
+                raise ValueError(f"missing page for {record['id']}")
+            characters, content = stored[record["id"]]
             pages.append(Page(record, content, distance, characters))
         return pages

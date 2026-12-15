@@ -1,0 +1,583 @@
+[
+  {
+    "doc_id": "std.unittest.common.class.prettyprinter.filllimitedspace",
+    "ordinal": 0,
+    "old": "public open func fillLimitedSpace(spaceSize: Int64, body: () -> Unit): c",
+    "new": "public open func fillLimitedSpace(spaceSize: Int64, body: () -> Unit): PrettyPrinter",
+    "reason": "原签名返回类型 c 未定义。编译器推断和文档返回值说明均为 PrettyPrinter。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-1aab655c9f",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: Int16, max: Int16): Generator<Int16>",
+    "new": "static func arbitraryRange(random: RandomSource, min: Int16, max: Int16): Generator<Int16>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-33c99ae264",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: UInt64, max: UInt64): Generator<UInt64>",
+    "new": "static func arbitraryRange(random: RandomSource, min: UInt64, max: UInt64): Generator<UInt64>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-56e41f5b62",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: UInt16, max: UInt16): Generator<UInt16>",
+    "new": "static func arbitraryRange(random: RandomSource, min: UInt16, max: UInt16): Generator<UInt16>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-724742f5a7",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: Int64, max: Int64): Generator<Int64>",
+    "new": "static func arbitraryRange(random: RandomSource, min: Int64, max: Int64): Generator<Int64>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-75e7932ef7",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: Float64, max: Float64): Generator<Float64>",
+    "new": "static func arbitraryRange(random: RandomSource, min: Float64, max: Float64): Generator<Float64>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-7bf3d1b546",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: Int32, max: Int32): Generator<Int32>",
+    "new": "static func arbitraryRange(random: RandomSource, min: Int32, max: Int32): Generator<Int32>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-7c80ddbbad",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: Int8, max: Int8): Generator<Int8>",
+    "new": "static func arbitraryRange(random: RandomSource, min: Int8, max: Int8): Generator<Int8>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-7d13b60f6c",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: Float32, max: Float32): c<Float32>",
+    "new": "static func arbitraryRange(random: RandomSource, min: Float32, max: Float32): Generator<Float32>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。返回类型按正文修正为 Generator<Float32>。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-973c019779",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: UIntNative, max: UIntNative): Generator<UIntNative>",
+    "new": "static func arbitraryRange(random: RandomSource, min: UIntNative, max: UIntNative): Generator<UIntNative>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-9ae374ad50",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: T, max: T): Generator<T>",
+    "new": "static func arbitraryRange(random: RandomSource, min: T, max: T): Generator<T>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-9bb633995f",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: IntNative, max: IntNative): Generator<IntNative>",
+    "new": "static func arbitraryRange(random: RandomSource, min: IntNative, max: IntNative): Generator<IntNative>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-d65ec41143",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: UInt8, max: UInt8): Generator<UInt8>",
+    "new": "static func arbitraryRange(random: RandomSource, min: UInt8, max: UInt8): Generator<UInt8>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-f5945157af",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: UInt32, max: UInt32): Generator<UInt32>",
+    "new": "static func arbitraryRange(random: RandomSource, min: UInt32, max: UInt32): Generator<UInt32>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-fb0debc4b4",
+    "ordinal": 0,
+    "old": "func arbitraryRange(random: RandomSource, min: Float16, max: Float16): Generator<Float16>",
+    "new": "static func arbitraryRange(random: RandomSource, min: Float16, max: Float16): Generator<Float16>",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-0d745af50e",
+    "ordinal": 0,
+    "old": "func max(): Int8",
+    "new": "static func max(): Int8",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-1e4ef47406",
+    "ordinal": 0,
+    "old": "func max(): Float16",
+    "new": "static func max(): Float16",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-35e07bc615",
+    "ordinal": 0,
+    "old": "func max(): UInt64",
+    "new": "static func max(): UInt64",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-4a2aaf3e2b",
+    "ordinal": 0,
+    "old": "func max(): UInt8",
+    "new": "static func max(): UInt8",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-7381615f69",
+    "ordinal": 0,
+    "old": "func max(): UInt32",
+    "new": "static func max(): UInt32",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-7573a731ef",
+    "ordinal": 0,
+    "old": "func max(): T",
+    "new": "static func max(): T",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-985f988e98",
+    "ordinal": 0,
+    "old": "func max(): Int32",
+    "new": "static func max(): Int32",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-988294aa13",
+    "ordinal": 0,
+    "old": "func max(): IntNative",
+    "new": "static func max(): IntNative",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-9bd091024b",
+    "ordinal": 0,
+    "old": "func max(): Float32",
+    "new": "static func max(): Float32",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-c23c4d159c",
+    "ordinal": 0,
+    "old": "func max(): UInt16",
+    "new": "static func max(): UInt16",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-d0b2b4c639",
+    "ordinal": 0,
+    "old": "func max(): UIntNative",
+    "new": "static func max(): UIntNative",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-ea280021d0",
+    "ordinal": 0,
+    "old": "func max(): Int64",
+    "new": "static func max(): Int64",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-ead39c9ddb",
+    "ordinal": 0,
+    "old": "func max(): Int16",
+    "new": "static func max(): Int16",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.max.max-f918e80e16",
+    "ordinal": 0,
+    "old": "func max(): Float64",
+    "new": "static func max(): Float64",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-041f0149a3",
+    "ordinal": 0,
+    "old": "func min(): IntNative",
+    "new": "static func min(): IntNative",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-07aa04dded",
+    "ordinal": 0,
+    "old": "func min(): Int64",
+    "new": "static func min(): Int64",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-688f3315e2",
+    "ordinal": 0,
+    "old": "func min(): UIntNative",
+    "new": "static func min(): UIntNative",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-85f9265711",
+    "ordinal": 0,
+    "old": "func min(): UInt16",
+    "new": "static func min(): UInt16",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-875dc95252",
+    "ordinal": 0,
+    "old": "func min(): Int32",
+    "new": "static func min(): Int32",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-9ce52f0076",
+    "ordinal": 0,
+    "old": "func min(): Float16",
+    "new": "static func min(): Float16",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-a4498de502",
+    "ordinal": 0,
+    "old": "func min(): UInt64",
+    "new": "static func min(): UInt64",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-bff8f42168",
+    "ordinal": 0,
+    "old": "func min(): UInt32",
+    "new": "static func min(): UInt32",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-c7b3d2ccef",
+    "ordinal": 0,
+    "old": "func min(): Float64",
+    "new": "static func min(): Float64",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-c7fcafcc38",
+    "ordinal": 0,
+    "old": "func min(): T",
+    "new": "static func min(): T",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-f18a7df296",
+    "ordinal": 0,
+    "old": "func min(): Float32",
+    "new": "static func min(): Float32",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-f3c4f0a563",
+    "ordinal": 0,
+    "old": "func min(): UInt8",
+    "new": "static func min(): UInt8",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-f487fc7559",
+    "ordinal": 0,
+    "old": "func min(): Int8",
+    "new": "static func min(): Int8",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.arbitraryrange.min.min-f70ad1a41c",
+    "ordinal": 0,
+    "old": "func min(): Int16",
+    "new": "static func min(): Int16",
+    "reason": "1.0.6 编译器拒绝通过实例调用该静态成员。具体类型及带 ArbitraryRange<T> 约束的泛型调用均通过。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.struct.tuplewrapper4.arbitrary",
+    "ordinal": 0,
+    "old": "public static func arbitrary(random: RandomSource): Generator<TupleWrapper2<T0, T1, T2, T3>>",
+    "new": "public static func arbitrary(random: RandomSource): Generator<TupleWrapper4<T0, T1, T2, T3>>",
+    "reason": "原签名的 TupleWrapper2 与类型参数个数冲突，按扩展目标类型和契约修正并经 1.0.6 编译验证。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.struct.tuplewrapper5.operator-ne",
+    "ordinal": 0,
+    "old": "public operator func !=(other: TupleWrapper2<T0, T1, T2, T3, T4>): Bool",
+    "new": "public operator func !=(other: TupleWrapper5<T0, T1, T2, T3, T4>): Bool",
+    "reason": "原签名的 TupleWrapper2 与类型参数个数冲突，按扩展目标类型和契约修正并经 1.0.6 编译验证。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keybaseline.prop-baseline",
+    "ordinal": 0,
+    "old": "public static prop baseline: Baseline",
+    "new": "public static prop baseline: KeyBaseline",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keybaselinepath.prop-baselinepath",
+    "ordinal": 0,
+    "old": "public static prop baselinePath: BaselinePath",
+    "new": "public static prop baselinePath: KeyBaselinePath",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keybatchsize.prop-batchsize",
+    "ordinal": 0,
+    "old": "public static prop batchSize: BatchSize",
+    "new": "public static prop batchSize: KeyBatchSize",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keybench.prop-bench",
+    "ordinal": 0,
+    "old": "public static prop bench: Bench",
+    "new": "public static prop bench: KeyBench",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keycaptureoutput.prop-captureoutput",
+    "ordinal": 0,
+    "old": "public static prop captureOutput: CaptureOutput",
+    "new": "public static prop captureOutput: KeyCaptureOutput",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keycoverageguided.prop-coverageguided",
+    "ordinal": 0,
+    "old": "public static prop coverageGuided: CoverageGuided",
+    "new": "public static prop coverageGuided: KeyCoverageGuided",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keycoverageguidedbaselinescore.prop-coverageguidedbaselinescore",
+    "ordinal": 0,
+    "old": "public static prop coverageGuidedBaselineScore: CoverageGuidedBaselineScore",
+    "new": "public static prop coverageGuidedBaselineScore: KeyCoverageGuidedBaselineScore",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keycoverageguidedinitialseeds.prop-coverageguidedinitialseeds",
+    "ordinal": 0,
+    "old": "public static prop coverageGuidedInitialSeeds: CoverageGuidedInitialSeeds",
+    "new": "public static prop coverageGuidedInitialSeeds: KeyCoverageGuidedInitialSeeds",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keycoverageguidedmaxcandidates.prop-coverageguidedmaxcandidates",
+    "ordinal": 0,
+    "old": "public static prop coverageGuidedMaxCandidates: CoverageGuidedMaxCandidates",
+    "new": "public static prop coverageGuidedMaxCandidates: KeyCoverageGuidedMaxCandidates",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keycoverageguidednewcoveragebonus.prop-coverageguidednewcoveragebonus",
+    "ordinal": 0,
+    "old": "public static prop coverageGuidedNewCoverageBonus: CoverageGuidedNewCoverageBonus",
+    "new": "public static prop coverageGuidedNewCoverageBonus: KeyCoverageGuidedNewCoverageBonus",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keycoverageguidednewcoveragescore.prop-coverageguidednewcoveragescore",
+    "ordinal": 0,
+    "old": "public static prop coverageGuidedNewCoverageScore: CoverageGuidedNewCoverageScore",
+    "new": "public static prop coverageGuidedNewCoverageScore: KeyCoverageGuidedNewCoverageScore",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keydeathaware.prop-deathaware",
+    "ordinal": 0,
+    "old": "public static prop deathAware: DeathAware",
+    "new": "public static prop deathAware: KeyDeathAware",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keydryrun.prop-dryrun",
+    "ordinal": 0,
+    "old": "public static prop dryRun: DryRun",
+    "new": "public static prop dryRun: KeyDryRun",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyexcludetags.prop-excludetags",
+    "ordinal": 0,
+    "old": "public static prop excludeTags: ExcludeTags",
+    "new": "public static prop excludeTags: KeyExcludeTags",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyexplicitgc.prop-explicitgc",
+    "ordinal": 0,
+    "old": "public static prop explicitGC: ExplicitGC",
+    "new": "public static prop explicitGC: KeyExplicitGC",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyfilter.prop-filter",
+    "ordinal": 0,
+    "old": "public static prop filter: Filter",
+    "new": "public static prop filter: KeyFilter",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyfromtoplevel.prop-fromtoplevel",
+    "ordinal": 0,
+    "old": "public static prop fromTopLevel: FromTopLevel",
+    "new": "public static prop fromTopLevel: KeyFromTopLevel",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keygenerationsteps.prop-generationsteps",
+    "ordinal": 0,
+    "old": "public static prop generationSteps: GenerationSteps",
+    "new": "public static prop generationSteps: KeyGenerationSteps",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyincludetags.prop-includetags",
+    "ordinal": 0,
+    "old": "public static prop includeTags: IncludeTags",
+    "new": "public static prop includeTags: KeyIncludeTags",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyinternaltestrunnerinputpath.prop-internaltestrunnerinputpath",
+    "ordinal": 0,
+    "old": "public static prop internalTestrunnerInputPath: InternalTestrunnerInputPath",
+    "new": "public static prop internalTestrunnerInputPath: KeyInternalTestrunnerInputPath",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keymeasurement.prop-measurement",
+    "ordinal": 0,
+    "old": "public static prop measurement: Measurement",
+    "new": "public static prop measurement: KeyMeasurement",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keymeasurementinfo.prop-measurementinfo",
+    "ordinal": 0,
+    "old": "public static prop measurementInfo: MeasurementInfo",
+    "new": "public static prop measurementInfo: KeyMeasurementInfo",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyminbatches.prop-minbatches",
+    "ordinal": 0,
+    "old": "public static prop minBatches: MinBatches",
+    "new": "public static prop minBatches: KeyMinBatches",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyminduration.prop-minduration",
+    "ordinal": 0,
+    "old": "public static prop minDuration: MinDuration",
+    "new": "public static prop minDuration: KeyMinDuration",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keynocaptureoutput.prop-nocaptureoutput",
+    "ordinal": 0,
+    "old": "public static prop noCaptureOutput: NoCaptureOutput",
+    "new": "public static prop noCaptureOutput: KeyNoCaptureOutput",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keynocolor.prop-nocolor",
+    "ordinal": 0,
+    "old": "public static prop noColor: NoColor",
+    "new": "public static prop noColor: KeyNoColor",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyparallel.prop-parallel",
+    "ordinal": 0,
+    "old": "public static prop parallel: Parallel",
+    "new": "public static prop parallel: KeyParallel",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyrandomseed.prop-randomseed",
+    "ordinal": 0,
+    "old": "public static prop randomSeed: RandomSeed",
+    "new": "public static prop randomSeed: KeyRandomSeed",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyreductionsteps.prop-reductionsteps",
+    "ordinal": 0,
+    "old": "public static prop reductionSteps: ReductionSteps",
+    "new": "public static prop reductionSteps: KeyReductionSteps",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyreportformat.prop-reportformat",
+    "ordinal": 0,
+    "old": "public static prop reportFormat: ReportFormat",
+    "new": "public static prop reportFormat: KeyReportFormat",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyreportpath.prop-reportpath",
+    "ordinal": 0,
+    "old": "public static prop reportPath: ReportPath",
+    "new": "public static prop reportPath: KeyReportPath",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyshowalloutput.prop-showalloutput",
+    "ordinal": 0,
+    "old": "public static prop showAllOutput: ShowAllOutput",
+    "new": "public static prop showAllOutput: KeyShowAllOutput",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyshowtags.prop-showtags",
+    "ordinal": 0,
+    "old": "public static prop showTags: ShowTags",
+    "new": "public static prop showTags: KeyShowTags",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyskip.prop-skip",
+    "ordinal": 0,
+    "old": "public static prop skip: Skip",
+    "new": "public static prop skip: KeySkip",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keytimeout.prop-timeout",
+    "ordinal": 0,
+    "old": "public static prop timeout: Timeout",
+    "new": "public static prop timeout: KeyTimeout",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keytimeouteach.prop-timeouteach",
+    "ordinal": 0,
+    "old": "public static prop timeoutEach: TimeoutEach",
+    "new": "public static prop timeoutEach: KeyTimeoutEach",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keyverbose.prop-verbose",
+    "ordinal": 0,
+    "old": "public static prop verbose: Verbose",
+    "new": "public static prop verbose: KeyVerbose",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.struct.keywarmup.prop-warmup",
+    "ordinal": 0,
+    "old": "public static prop warmup: Warmup",
+    "new": "public static prop warmup: KeyWarmup",
+    "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  }
+]

@@ -18,7 +18,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from semantic_router import Encoder, LOCK, sha256
-from build_knowledge_db import load_records, record_domain
+from corpus import DEFAULT_DB, load_records, record_domain
 
 
 def canonical(value):
@@ -32,10 +32,7 @@ def collect(source_root: Path):
     fingerprint = hashlib.sha256(b"bge-metadata-v2;summary600;signature200;guidebody1000;parent-title;max-tokens256\0")
     fingerprint.update(LOCK.read_bytes())
     for record in records:
-        path = source_root / record["path"]
-        if not path.resolve().is_relative_to(source_root.resolve()):
-            raise ValueError("document path escapes source root")
-        body = path.read_bytes()
+        body = record.pop("body").encode("utf-8")
         fingerprint.update(canonical(record)); fingerprint.update(b"\0"); fingerprint.update(body)
         parent = by_id.get(record.get("parent"), {})
         title = record["title"]
@@ -81,7 +78,7 @@ def download_model(model_dir: Path, lock: dict):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output-dir", type=Path, default=ROOT / "build/semantic-router")
-    parser.add_argument("--source-root", type=Path, default=ROOT / "references")
+    parser.add_argument("--source-root", type=Path, default=DEFAULT_DB)
     parser.add_argument("--download", action="store_true", help="Explicitly download checksum-pinned optional model files")
     parser.add_argument("--check", action="store_true", help="Check source/model/vector fingerprints without encoding or writing")
     parser.add_argument("--threads", type=int, default=4)
@@ -127,7 +124,7 @@ def main():
         os.replace(temporary, target)
     finally:
         temporary.unlink(missing_ok=True)
-    meta = {"format": 1, "knowledge_baseline": "cangjie-1.0.5", "corpus_hash": fingerprint, "model_lock_sha256": sha256(LOCK), "vectors_sha256": sha256(target), "vector_bytes": target.stat().st_size, "pooling": lock["pooling"], "max_tokens": lock["max_tokens"], "documents": documents}
+    meta = {"format": 1, "knowledge_baseline": "cangjie-1.0.6", "corpus_hash": fingerprint, "model_lock_sha256": sha256(LOCK), "vectors_sha256": sha256(target), "vector_bytes": target.stat().st_size, "pooling": lock["pooling"], "max_tokens": lock["max_tokens"], "documents": documents}
     meta_path.write_text(json.dumps(meta, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"built {len(documents)} x {lock['dimensions']} semantic vectors, {target.stat().st_size} bytes, {time.perf_counter()-start:.2f} sec")
     return 0

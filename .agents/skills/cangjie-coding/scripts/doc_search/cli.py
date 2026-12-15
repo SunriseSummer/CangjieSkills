@@ -3,21 +3,28 @@ from __future__ import annotations
 import argparse
 import json
 import sys
+import sqlite3
 import time
 from pathlib import Path
 
-from .backend import load_pages, load_records
+from .backend import load_pages, load_records, configure_backend, current_backend
+from .sqlite_backend import SQLiteBackend
 from .catalog import build_catalog
 from .constants import DEFAULT_MAX_CHARS, DEFAULT_MAX_PAGES
 from .expansion import enforce_expansion_limits, expand_records, expansion_payload, keep_bounded_roots
 from .output import append_trace, batch_match_payload, print_expansion, print_manifest, rendered
 from .query import routing_terms_for
 from .ranking import compact_routing_hits, manifest_hits
+from .signals import Plan, STOP
 from .resolve import resolve_query_batch_tolerant
 
 
 def parse_args() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(description="Search layered Cangjie 1.0.5 docs.")
+    parser = argparse.ArgumentParser(description="Search the Cangjie 1.0.6 SQLite knowledge base.")
+    parser.add_argument("--strategy", choices=("baseline", "hybrid"), default="hybrid",
+                        help="Plain BM25 or weighted FTS + symbol and intent reranking (default)")
+    parser.add_argument("--db", type=Path, help="Use an alternate 1.0.6 knowledge.sqlite3")
+    parser.add_argument("--explain", action="store_true", help="Show ranking evidence")
     parser.add_argument("query", nargs="*", help="Words, qualified symbol, or subtree name")
     parser.add_argument(
         "--query",
@@ -58,6 +65,8 @@ def parse_args() -> argparse.Namespace:
 def main() -> int:
     started = time.perf_counter()
     args = parse_args()
+    if args.db is not None:
+        configure_backend(SQLiteBackend(current_backend().skill_root, args.db))
     if not 1 <= args.max_results <= 30:
         raise SystemExit("--max-results must be between 1 and 30")
     if args.depth is not None and args.depth < 0:
@@ -68,9 +77,11 @@ def main() -> int:
         raise SystemExit("--max-chars must be at least 1")
     positional_query = " ".join(args.query).strip()
     queries = ([positional_query] if positional_query else []) + [item.strip() for item in args.batch_queries if item.strip()]
-    query = queries[0] if len(queries) == 1 else ""
-    terms = routing_terms_for(query)
+    if args.trace_file and args.trace_file.resolve() == current_backend().database.resolve():
+        raise SystemExit("--trace-file must not refer to the knowledge database")
     try:
+        if any(len(item) > 2000 or len(routing_terms_for(item)) > 80 for item in queries):
+            raise ValueError("query too long; repeat --query for independent intents")
         if args.view == "matches" and args.node:
             raise ValueError("--node requires --view indexes or --view leaves")
         if args.view == "matches" and (args.depth is not None or args.estimate or args.force):
@@ -103,13 +114,18 @@ def main() -> int:
             seen_documents: dict[str, str] | None = {} if len(queries) > 1 else None
             for item in queries:
                 item_terms = routing_terms_for(item)
-                if not item_terms:
-                    raise ValueError(f"query must contain at least one word: {item!r}")
-                item_hits = compact_routing_hits(
-                    manifest_hits(item, item_terms, args, limit=None), item, args.max_results
-                )
+                # Emoji-only and unsupported inputs are empty matches, never
+                # grounds for dropping valid sibling questions from a batch.
+                hits = manifest_hits(item, item_terms, args, limit=None) if item_terms else []
+                if args.strategy == "baseline":
+                    item_hits = hits[:args.max_results]
+                else:
+                    item_hits = compact_routing_hits(hits, item, args.max_results)
+                if Plan.build(item, item_terms, True).question:
+                    item_terms = [x for x in item_terms if x.isascii() and x not in STOP]
                 groups.append((item, item_terms, item_hits))
-                outputs.append(rendered(print_manifest, item_hits, item, item_terms, seen_documents))
+                if not args.json:
+                    outputs.append(rendered(print_manifest, item_hits, item, item_terms, seen_documents))
             if args.json:
                 result = batch_match_payload(groups)
                 output = json.dumps(result[0]["results"] if len(result) == 1 else {"queries": result}, ensure_ascii=False, indent=2)
@@ -122,7 +138,10 @@ def main() -> int:
                 "result_ids": [str(hit.record["id"]) for _, _, item_hits in groups for hit in item_hits],
                 "response_characters": len(output),
             }, started)
-    except ValueError as exc:
-        append_trace(args, {"mode": args.view, "queries": queries, "error": str(exc)}, started)
+    except (ValueError, sqlite3.Error, OSError) as exc:
+        if not isinstance(exc, OSError):
+            append_trace(args, {"mode": args.view, "queries": queries, "error": str(exc)}, started)
         raise SystemExit(str(exc)) from exc
+    finally:
+        current_backend().close()
     return 0

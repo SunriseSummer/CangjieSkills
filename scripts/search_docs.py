@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Query the authored Markdown knowledge tree during Skill development."""
+"""Query the SQLite knowledge base (development and installed Skill)."""
 
 from pathlib import Path
 import sys
@@ -15,11 +15,11 @@ if hasattr(sys.stderr, "reconfigure"):
 
 from doc_search import *  # noqa: F401,F403,E402
 from doc_search import configure_backend, main  # noqa: E402
-from doc_search.markdown_backend import MarkdownBackend  # noqa: E402
+from doc_search.sqlite_backend import SQLiteBackend  # noqa: E402
 
 
 SKILL_ROOT = SCRIPT_ROOT.parent
-configure_backend(MarkdownBackend(SKILL_ROOT))
+configure_backend(SQLiteBackend(SKILL_ROOT))
 
 
 if __name__ == "__main__":

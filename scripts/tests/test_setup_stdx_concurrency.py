@@ -115,7 +115,7 @@ class ConcurrencyTests(unittest.TestCase):
             root = Path(temporary); archive = root / "release.zip"; make_release(archive)
             project = root / "project"; make_project(project)
             outcomes = self._run_setup_group(
-                root, [project] * self.workers, ["1.0.5"] * self.workers, archive,
+                root, [project] * self.workers, ["1.0.6"] * self.workers, archive,
             )
             installs = {value["result"]["installation"] for value in outcomes}
             self.assertEqual(len(installs), 1)
@@ -130,7 +130,7 @@ class ConcurrencyTests(unittest.TestCase):
     def test_multiple_versions_coexist_under_one_global_root(self) -> None:
         with tempfile.TemporaryDirectory(prefix="stdx-parallel-versions-") as temporary:
             root = Path(temporary); archive = root / "release.zip"; make_release(archive)
-            versions = ["1.0.4", "1.0.5", "1.1.9", "1.2.3"] * 2
+            versions = ["1.0.4", "1.0.5", "1.0.6", "1.1.9", "1.2.3"] * 2
             projects = [root / f"project-{index}" for index in range(len(versions))]
             for project in projects:
                 make_project(project)
@@ -141,6 +141,7 @@ class ConcurrencyTests(unittest.TestCase):
                 {
                     "cangjie-stdx-windows-x64-1.0.4.1",
                     "cangjie-stdx-windows-x64-1.0.5.1",
+                    "cangjie-stdx-windows-x64-1.0.6.1",
                     "cangjie-stdx-windows-x64-1.1.3.1",
                     "cangjie-stdx-windows-x64-1.2.0-beta.02.1",
                 },

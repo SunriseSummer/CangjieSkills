@@ -23,6 +23,8 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / 'scripts/maintenance'))
+from corpus import known_paths
 DEFAULT_DATA = ROOT / 'scripts/tests/data/router-queries.json'
 
 
@@ -63,7 +65,7 @@ def load_labels(path: Path) -> tuple[dict, list[dict]]:
         if row['category'] != 'negative' and not row['relevant']:
             raise ValueError(f"positive query lacks labels: {row['id']}")
         for target in row['relevant']:
-            if not target.startswith('references/') or not (ROOT / target).is_file():
+            if not target.startswith('references/') or target not in known_paths():
                 raise ValueError(f'invalid relevance path: {target}')
     return payload, labels
 
@@ -142,7 +144,7 @@ def score(labels: list[dict], output: list[list[str]], k: int) -> dict:
         if len(set(paths)) != len(paths):
             raise ValueError(f"duplicate result paths: {label['id']}")
         for path in paths:
-            if not path.startswith('references/') or not (ROOT / path).is_file():
+            if not path.startswith('references/') or path not in known_paths():
                 invalid_paths.append({'id': label['id'], 'path': path})
         relevant = set(label['relevant'])
         ranks = [i for i, path in enumerate(paths[:k], 1) if path in relevant]

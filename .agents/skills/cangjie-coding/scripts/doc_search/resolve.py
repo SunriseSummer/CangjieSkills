@@ -8,6 +8,8 @@ from .content import normalized_search_record
 from .models import Catalog
 from .query import folded_term_present, routing_terms_for
 from .ranking import manifest_hits
+from .signals import Plan
+from .query import operator_term
 
 
 def resolve_query_node(query: str, terms: list[str], catalog: Catalog, args: argparse.Namespace) -> dict:
@@ -29,6 +31,11 @@ def resolve_query_node(query: str, terms: list[str], catalog: Catalog, args: arg
     # only non-leaves can otherwise promote a broad root whose index happens
     # to mention unrelated query terms distributed across several rows.
     best = hits[0].record
+    if (
+        args.view == "leaves" and not catalog.children.get(best["id"])
+        and (Plan.build(query, terms, True).question or operator_term(query))
+    ):
+        return best
     if args.view == "leaves" and best.get("kind") == "api-member" and len(terms) > 1:
         normalized, _ = normalized_search_record(
             str(best.get("id", "")), str(best.get("title", "")),

@@ -43,6 +43,7 @@ MODERN_PLATFORMS = frozenset(
 RELEASES = {
     "1.0.4.1": Release("1.0.4.1", EARLY_PLATFORMS),
     "1.0.5.1": Release("1.0.5.1", EARLY_PLATFORMS),
+    "1.0.6.1": Release("1.0.6.1", EARLY_PLATFORMS),
     "1.1.3.1": Release("1.1.3.1", MODERN_PLATFORMS),
     "1.2.0-beta.02.1": Release("1.2.0-beta.02.1", MODERN_PLATFORMS | {"android-arm32"}),
 }
@@ -73,13 +74,15 @@ def release_for_cjc(version: str) -> Release:
         return RELEASES["1.0.4.1"]
     if core == (1, 0, 5) and not suffix.startswith("-"):
         return RELEASES["1.0.5.1"]
+    if core == (1, 0, 6) and not suffix.startswith("-"):
+        return RELEASES["1.0.6.1"]
     if core[:2] == (1, 1):
         return RELEASES["1.1.3.1"]
     if core[:2] == (1, 2):
         return RELEASES["1.2.0-beta.02.1"]
     raise SetupError(
         f"no stdx compatibility policy for cjc {version}; supported ranges are "
-        "<1.0.5, 1.0.5, 1.1.x, and 1.2.x"
+        "<1.0.5, 1.0.5, 1.0.6, 1.1.x, and 1.2.x"
     )
 
 

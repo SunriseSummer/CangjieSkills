@@ -29,9 +29,9 @@ class NativeRouterTests(unittest.TestCase):
             raise RuntimeError(f'native test build failed:\n{built.stdout}\n{built.stderr}')
         cls.binary = cls.output / 'cj-doc-router'
         cls.index = cls.output / 'router.idx'
-        records = []
-        for manifest in (ROOT / 'references').rglob('*manifest*.json'):
-            records.extend(json.loads(manifest.read_text(encoding='utf-8')))
+        sys.path.insert(0, str(ROOT/'scripts/maintenance'))
+        from corpus import load_records
+        records = load_records()
         cls.records = {'references/' + row['path']: row for row in records}
 
     @classmethod
@@ -55,7 +55,7 @@ class NativeRouterTests(unittest.TestCase):
         self.assertEqual(len(group['paths']), len(set(group['paths'])))
         for path in group['paths']:
             self.assertTrue(path.startswith('references/'), path)
-            self.assertTrue((ROOT / path).is_file(), path)
+            self.assertIn(path, self.records)
 
     def test_batch_preserves_query_order_and_is_deterministic(self) -> None:
         command = ('--query', 'HashMap get', '--query', '闭包', '--query', 'SHA256 reset', '--top-k', '3')
@@ -72,7 +72,7 @@ class NativeRouterTests(unittest.TestCase):
         group = self.query('怎样使用闭包捕获变量', '--top-k', '5')
         self.assertTrue(group['paths'])
         for path in group['paths']:
-            self.assertTrue((ROOT / path).is_file(), path)
+            self.assertIn(path, self.records)
         self.assertTrue(any('闭包' in path or '/functions/' in path for path in group['paths']))
 
     def test_unknown_and_empty_queries_abstain(self) -> None:

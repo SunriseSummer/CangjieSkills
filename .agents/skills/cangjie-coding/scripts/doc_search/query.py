@@ -2,11 +2,40 @@ from __future__ import annotations
 
 import re
 
+from .tokenizer import words
 from .constants import (GENERIC_ARGUMENT_TERMS, GENERIC_SCOPE_TERMS, QUERY_SHAPE_NOISE, QUERY_TERM_ALIASES, SEARCHABLE_IDENTIFIER_PARTS)
 
 
+# Pure punctuation is invisible to unicode61. Resolve operator notation to
+# an existing topic name before candidate selection, keeping the query intact
+# for output and diagnostics. Short punctuation can also denote ordinary prose,
+# so symbols such as '+' and '!' are expanded only in isolation.
+OPERATORS = {
+    "??": "coalescing", "?.": "问号操作符", "|>": "管道运算符", "~>": "组合运算符",
+    "..=": "区间字面量", "..": "区间运算符", "<:": "子类型", "=>": "lambda",
+    "++": "自增", "--": "自减", "[]": "索引运算符",
+    **{op: "逻辑运算符" for op in ("!", "&&", "||")},
+    **{op: "算术运算符" for op in ("+", "-", "*", "/", "%", "**")},
+    **{op: "关系运算符" for op in ("==", "!=", "<", ">", "<=", ">=")},
+    **{op: "位运算符" for op in ("<<", ">>", "^", "&", "|")},
+}
+
+
+def operator_term(query: str) -> str:
+    clean = query.strip().strip("`")
+    if clean in OPERATORS:
+        return OPERATORS[clean]
+    if re.search(r"[A-Za-z0-9_\]]\+\+", clean):
+        return "自增"
+    if re.search(r"[A-Za-z0-9_\]]--(?![A-Za-z])", clean):
+        return "自减"
+    return next((OPERATORS[key] for key in ("??", "?.", "|>", "~>", "..=") if key in clean), "")
+
+
 def terms_for(query: str) -> list[str]:
-    raw = [item.casefold() for item in re.findall(r"\w+", query, flags=re.UNICODE)]
+    raw = [item.casefold() for item in words(query)]
+    if operator := operator_term(query):
+        raw.insert(0, operator)
     # Code-shaped examples such as b'.' or version text otherwise introduce
     # one-character terms (b, 0, 1) that match unrelated snippets and can
     # outrank the actual concept. Preserve them only when the whole query is
@@ -63,8 +92,8 @@ def ascii_identifier_present(text: str, term: str) -> bool:
     start = text.find(term)
     while start >= 0:
         end = start + len(term)
-        before_word = start > 0 and (text[start - 1].isalnum() or text[start - 1] == "_")
-        after_word = end < len(text) and (text[end].isalnum() or text[end] == "_")
+        before_word = start > 0 and (text[start - 1].isascii() and text[start - 1].isalnum() or text[start - 1] == "_")
+        after_word = end < len(text) and (text[end].isascii() and text[end].isalnum() or text[end] == "_")
         if not before_word and not after_word:
             return True
         start = text.find(term, start + 1)

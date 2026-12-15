@@ -3,26 +3,23 @@ from __future__ import annotations
 import re
 from functools import lru_cache
 
-from .backend import load_page_content, load_search_content_index
+from .backend import load_page_content
 from .query import folded_term_present, with_identifier_aliases
 
 
 def prepare_search_content(content: str) -> str:
-    """Strip generated routing-only text and bound the page body indexed for search."""
+    """Strip generated routing-only text from the page body."""
     content = re.sub(r"^<!--\s*cj-doc\b[^\n]*-->\s*", "", content, count=1)
     # Generated breadcrumb/back links describe the parent category, not this page.
     # Indexing them makes every sibling appear to contain the category keywords.
     content = re.sub(r"(?m)^\s*\[←[^\]]*\]\([^\n]*\)\s*$", "", content)
-    return content[:16000]
+    return content
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=512)
 def searchable_page_content(relative_path: str) -> str:
-    indexed = load_search_content_index().get(relative_path)
-    if indexed is not None:
-        return indexed
     return prepare_search_content(load_page_content(relative_path))
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=512)
 def normalized_search_fields(
     record_id: str, title: str, summary: str, path: str, signatures: str
 ) -> dict[str, str]:
@@ -42,7 +39,7 @@ def normalized_search_fields(
         for key, value in fields.items()
     }
 
-@lru_cache(maxsize=None)
+@lru_cache(maxsize=512)
 def normalized_search_record(
     record_id: str, title: str, summary: str, path: str, signatures: str
 ) -> tuple[dict[str, str], str]:

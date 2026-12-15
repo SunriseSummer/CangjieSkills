@@ -22,7 +22,7 @@ import tempfile
 sys.dont_write_bytecode = True
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from build_knowledge_db import load_records, record_domain
+from corpus import DEFAULT_DB, load_records, record_domain
 
 MODEL_ROOT = ROOT / "native" / "doc_router" / "model"
 OUTPUT_ROOT = ROOT / "build" / "doc_router"
@@ -95,13 +95,10 @@ def encode_index(source_root: Path, model_root: Path = MODEL_ROOT) -> tuple[byte
     total_metadata_length = 0
     for docid, record in enumerate(records):
         relative = record["path"]
-        path = source_root / relative
-        if Path(relative).is_absolute() or ".." in Path(relative).parts or not path.resolve().is_relative_to(source_root.resolve()):
-            raise ValueError(f"unsafe source path: {relative}")
         if record["id"] in seen_ids or relative in seen_paths:
             raise ValueError(f"duplicate manifest record: {record['id']} / {relative}")
         seen_ids.add(record["id"]); seen_paths.add(relative)
-        body = path.read_text(encoding="utf-8-sig")
+        body = record.pop("body")
         digest.update(canonical(record)); digest.update(b"\0"); digest.update(body.encode("utf-8")); digest.update(b"\0")
         # Headers describe exact API ownership; full body provides lower-weight recall.
         signature = " ".join(record.get("signatures") or [record.get("signature", "")])
@@ -159,7 +156,7 @@ def encode_index(source_root: Path, model_root: Path = MODEL_ROOT) -> tuple[byte
     for term, posting in sorted(metadata_postings.items()):
         string(term); u32(len(posting))
         for docid, tf in posting: u32(docid); f32(tf)
-    metadata = {"format": 2, "knowledge_baseline": "cangjie-1.0.5", "corpus_hash": digest.hexdigest(), "documents": len(documents), "terms": len(postings), "postings": sum(map(len, postings.values())), "index_bytes": len(output), "average_weighted_document_length": round(total_length / len(documents), 3), "feature_names": FEATURE_NAMES, "weights": weights, "body_character_limit": 12000, "metadata_terms": len(metadata_postings), "metadata_postings": sum(map(len, metadata_postings.values())), "metadata_bytes": len(output) - metadata_offset, "average_metadata_length": round(total_metadata_length / len(documents), 3)}
+    metadata = {"format": 2, "knowledge_baseline": "cangjie-1.0.6", "corpus_hash": digest.hexdigest(), "documents": len(documents), "terms": len(postings), "postings": sum(map(len, postings.values())), "index_bytes": len(output), "average_weighted_document_length": round(total_length / len(documents), 3), "feature_names": FEATURE_NAMES, "weights": weights, "body_character_limit": 12000, "metadata_terms": len(metadata_postings), "metadata_postings": sum(map(len, metadata_postings.values())), "metadata_bytes": len(output) - metadata_offset, "average_metadata_length": round(total_metadata_length / len(documents), 3)}
     return bytes(output), metadata
 
 
@@ -175,7 +172,7 @@ def atomic_write(path: Path, value: bytes) -> None:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--source-root", type=Path, default=ROOT / "references")
+    parser.add_argument("--source-root", type=Path, default=DEFAULT_DB)
     parser.add_argument("--output-dir", type=Path, default=OUTPUT_ROOT)
     parser.add_argument("--check", action="store_true", help="Verify deterministic index/metadata against current corpus/model; do not modify files")
     parser.add_argument("--no-compile", action="store_true", help="Only generate/check index and build metadata")

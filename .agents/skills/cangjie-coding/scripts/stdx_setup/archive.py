@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import shutil
@@ -108,12 +109,29 @@ def _payload_root(temporary: Path) -> Path:
     raise SetupError(f"cannot select one cjnative payload from release ZIP; top-level entries: {names}")
 
 
-def extract_archive(archive: Path, destination: Path, final_dir: Path, force: bool) -> Path:
+def _verify_payload_version(root: Path, expected: str | None) -> None:
+    """Check the build metadata when present, including on offline re-use."""
+    metadata = root / "package.json"
+    if expected is None or not metadata.is_file():
+        return  # Some legacy releases do not include the build manifest.
+    try:
+        version = json.loads(metadata.read_text(encoding="utf-8-sig"))["version"]
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        raise SetupError(f"invalid stdx package.json: {exc}") from exc
+    if version != expected:
+        raise SetupError(f"stdx package version {version!r} does not match expected {expected}")
+
+
+def extract_archive(
+    archive: Path, destination: Path, final_dir: Path, force: bool, *,
+    expected_version: str | None = None,
+) -> Path:
     validate_zip(archive)
     destination.mkdir(parents=True, exist_ok=True)
     if final_dir.resolve().parent != destination.resolve():
         raise SetupError(f"refusing to extract outside destination: {final_dir}")
     if final_dir.exists() and not force and installation_complete(final_dir):
+        _verify_payload_version(final_dir, expected_version)
         return final_dir
 
     with tempfile.TemporaryDirectory(prefix=".stdx-extract-", dir=destination) as temporary_name:
@@ -130,6 +148,7 @@ def extract_archive(archive: Path, destination: Path, final_dir: Path, force: bo
         selected = _payload_root(temporary)
         if not installation_complete(selected):
             raise SetupError(f"release ZIP does not contain a complete cjnative stdx payload: {archive}")
+        _verify_payload_version(selected, expected_version)
         previous = destination / f".{final_dir.name}.previous-{os.getpid()}"
         if previous.exists():
             shutil.rmtree(previous)
