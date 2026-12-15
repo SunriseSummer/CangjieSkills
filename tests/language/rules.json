@@ -1,0 +1,622 @@
+{
+  "run": {
+    "collections": {
+      "shared-storage": [
+        "language.basic_data_type.9-数组类型.9-1-array",
+        "language.collections.array.1-概述"
+      ],
+      "array-construction": [
+        "language.collections.array.2-构造.构造函数签名"
+      ],
+      "array-lookup": [
+        "language.collections.array.10-搜索与查找-需要-t.overview"
+      ],
+      "growing-storage": [
+        "language.collections.arraylist.2-构造.构造函数签名",
+        "language.collections.arraylist.7-容量管理.overview"
+      ],
+      "duplicate-key": [
+        "language.collections.hashmap.2-构造.构造函数签名"
+      ],
+      "missing-key": [
+        "language.collections.hashmap.14-注意事项",
+        "language.error_handle.4-内置运行时异常"
+      ],
+      "set-difference": [
+        "language.collections.hashset.2-构造.构造函数签名",
+        "language.collections.hashset.7-集合运算.overview"
+      ],
+      "order-independent": [
+        "language.for.6-最优实践.6-4-注意无序集合",
+        "language.for.3-iterable-与-iterator-接口.3-3-已实现-iterable-的内置类型"
+      ],
+      "closed-range": [
+        "language.basic_data_type.10-区间类型-range.overview",
+        "language.basic_data_type.11-基本运算符.11-9-区间运算符",
+        "language.for.2-range-区间类型.2-4-range-类型签名"
+      ],
+      "iterator-end": [
+        "language.for.1-for-in-基本语法.1-2-执行流程"
+      ],
+      "identical-endpoints": [
+        "language.for.2-range-区间类型.2-3-空区间"
+      ]
+    },
+    "expressions": {
+      "escaped-keyword": [
+        "language.basic_concepts.0-关键字",
+        "language.basic_concepts.1-标识符.1-1-普通标识符",
+        "language.basic_concepts.1-标识符.1-2-原始标识符"
+      ],
+      "shadowing": [
+        "language.basic_concepts.2-程序结构.2-1-顶层作用域",
+        "language.basic_concepts.2-程序结构.2-3-const-变量",
+        "language.basic_concepts.2-程序结构.2-5-作用域规则",
+        "language.basic_concepts.3-表达式.3-1-基本规则",
+        "language.basic_concepts.3-表达式.3-2-if-条件判断",
+        "language.basic_concepts.4-函数-基本概念",
+        "language.package.5-顶层访问修饰符.5-2-默认修饰符"
+      ],
+      "loop-entry": [
+        "language.basic_concepts.3-表达式.3-3-while-do-while-循环",
+        "language.basic_data_type.11-基本运算符.11-7-自增-自减运算符",
+        "language.basic_data_type.6-unit-类型"
+      ],
+      "filtered-pairs": [
+        "language.basic_concepts.3-表达式.3-4-for-in-循环",
+        "language.basic_concepts.3-表达式.3-5-break-continue",
+        "language.for.6-最优实践.6-3-where-替代-if"
+      ],
+      "first-match": [
+        "language.basic_concepts.3-表达式.3-6-match-模式匹配",
+        "language.pattern_match.1-match-表达式.1-4-match-表达式类型",
+        "language.pattern_match.2-模式类型.2-2-通配符模式"
+      ],
+      "parallel-assignment": [
+        "language.basic_data_type.11-基本运算符.11-1-赋值运算符"
+      ],
+      "integer-radix": [
+        "language.basic_data_type.1-整数类型.1-1-类型列表",
+        "language.basic_data_type.1-整数类型.1-2-整数字面量",
+        "language.basic_data_type.1-整数类型.1-3-整数字面量后缀"
+      ],
+      "ascii-escapes": [
+        "language.basic_data_type.1-整数类型.1-4-字节字面量"
+      ],
+      "integer-division": [
+        "language.basic_data_type.1-整数类型.1-5-整数支持的运算",
+        "language.basic_data_type.11-基本运算符.11-2-算术运算符"
+      ],
+      "precedence": [
+        "language.basic_data_type.11-基本运算符.11-10-运算符优先级表"
+      ],
+      "binary": [
+        "language.basic_data_type.11-基本运算符.11-3-复合赋值运算符",
+        "language.basic_data_type.11-基本运算符.11-6-位运算符-仅整数类型"
+      ],
+      "short-circuit": [
+        "language.basic_data_type.11-基本运算符.11-4-关系运算符",
+        "language.basic_data_type.11-基本运算符.11-5-逻辑运算符",
+        "language.basic_data_type.3-布尔类型"
+      ],
+      "floating-point": [
+        "language.basic_data_type.2-浮点类型.2-1-类型列表",
+        "language.basic_data_type.2-浮点类型.2-2-浮点字面量",
+        "language.basic_data_type.2-浮点类型.2-3-浮点字面量后缀-仅限十进制",
+        "language.basic_data_type.2-浮点类型.2-4-浮点支持的运算"
+      ],
+      "code-point": [
+        "language.basic_data_type.4-字符类型-rune.overview",
+        "language.basic_data_type.4-字符类型-rune.三种字面量形式"
+      ],
+      "string-literals": [
+        "language.basic_data_type.5-字符串类型.5-1-三类字面量"
+      ],
+      "literal-coercion": [
+        "language.basic_data_type.5-字符串类型.5-2-隐式转换"
+      ],
+      "interpolation": [
+        "language.basic_data_type.5-字符串类型.5-3-字符串插值",
+        "language.basic_data_type.5-字符串类型.5-4-支持的运算",
+        "language.basic_data_type.5-字符串类型.overview"
+      ],
+      "utf8-width": [
+        "language.string.1-概述"
+      ],
+      "basic-stringification": [
+        "language.basic_data_type.overview"
+      ],
+      "tuple-equality": [
+        "language.basic_data_type.8-元组类型.8-1-元素访问",
+        "language.basic_data_type.8-元组类型.8-2-具名类型参数",
+        "language.basic_data_type.8-元组类型.8-3-元组相等性",
+        "language.basic_data_type.8-元组类型.overview"
+      ]
+    },
+    "functions": {
+      "closure-state": [
+        "language.function.1-函数定义.1-3-返回类型",
+        "language.function.1-函数定义.1-4-函数体",
+        "language.function.3-函数类型-一等公民.3-1-函数类型语法",
+        "language.function.3-函数类型-一等公民.3-2-类型参数名",
+        "language.function.5-闭包.5-1-定义",
+        "language.function.5-闭包.5-2-什么算作变量捕获"
+      ],
+      "lambda-return": [
+        "language.function.4-lambda-表达式.4-2-返回类型推断",
+        "language.function.4-lambda-表达式.4-3-lambda-调用"
+      ],
+      "overload-choice": [
+        "language.function.7-函数重载.7-1-重载规则",
+        "language.function.7-函数重载.7-3-重载解析"
+      ],
+      "type-variance": [
+        "language.function.2-函数调用.2-1-基本调用语法",
+        "language.generic.8-泛型子类型关系.8-3-内置例外",
+        "language.type_system.2-子类型关系.2-1-子类型关系来源",
+        "language.type_system.3-型变规则-variance.3-1-定义",
+        "language.type_system.3-型变规则-variance.3-2-仓颉中的规则"
+      ],
+      "operator-synthesis": [
+        "language.function.8-运算符重载.8-2-可重载的运算符",
+        "language.function.8-运算符重载.8-4-函数调用运算符",
+        "language.function.8-运算符重载.8-5-复合赋值"
+      ]
+    },
+    "generics": {
+      "specialization": [
+        "language.generic.1-泛型概述.1-1-核心概念",
+        "language.generic.1-泛型概述.1-2-术语",
+        "language.generic.1-泛型概述.1-3-语法",
+        "language.generic.8-泛型子类型关系.8-1-实例化子类型关系",
+        "language.type_system.2-子类型关系.2-2-泛型类型的子类型关系"
+      ],
+      "static-sharing": [
+        "language.generic.3-泛型类.3-2-静态成员限制"
+      ],
+      "generic-function": [
+        "language.generic.2-泛型函数.2-1-声明",
+        "language.generic.9-完整特性矩阵"
+      ],
+      "bound-conjunction": [
+        "language.generic.7-泛型约束.7-1-目的",
+        "language.generic.7-泛型约束.7-2-语法",
+        "language.generic.7-泛型约束.7-5-规则"
+      ],
+      "extension-interface": [
+        "language.extend.1-扩展概述.1-1-目的",
+        "language.extend.1-扩展概述.1-2-可添加的内容",
+        "language.extend.1-扩展概述.1-4-两个类别",
+        "language.extend.4-访问规则.4-2-成员级修饰符",
+        "language.interface.2-接口实现.2-3-三种实现途径"
+      ]
+    },
+    "objects": {
+      "static-initializer": [
+        "language.class.1-类定义.1-3-成员变量",
+        "language.class.1-类定义.1-4-静态初始化器",
+        "language.class.1-类定义.1-5-构造函数",
+        "language.class.2-对象创建与使用.2-1-创建对象",
+        "language.class.3-继承.3-3-父类构造函数调用",
+        "language.class.4-属性-prop-在类中的使用.4-6-实例属性与静态属性"
+      ],
+      "setter-invariant": [
+        "language.class.1-类定义.1-1-基本语法",
+        "language.class.2-对象创建与使用.2-2-成员修改",
+        "language.class.4-属性-prop-在类中的使用.4-1-定义",
+        "language.class.4-属性-prop-在类中的使用.4-2-getter-与-setter",
+        "language.class.4-属性-prop-在类中的使用.4-4-修饰符",
+        "language.class.4-属性-prop-在类中的使用.4-5-抽象属性"
+      ],
+      "inherited-this": [
+        "language.class.1-类定义.1-9-this-类型"
+      ],
+      "virtual-method": [
+        "language.class.1-类定义.1-7-成员函数",
+        "language.class.3-继承.3-1-基本规则",
+        "language.class.3-继承.3-2-sealed-抽象类",
+        "language.class.3-继承.3-4-重写与重定义",
+        "language.type_system.1-类型系统概述"
+      ],
+      "struct-copy": [
+        "language.struct.1-结构体定义.1-2-成员变量",
+        "language.struct.1-结构体定义.1-3-静态初始化器",
+        "language.struct.1-结构体定义.1-5-成员函数",
+        "language.struct.2-创建结构体实例.2-1-创建",
+        "language.struct.2-创建结构体实例.2-3-值语义-赋值-传参时复制"
+      ],
+      "interface-copy": [
+        "language.interface.1-接口定义.1-1-基本语法",
+        "language.interface.2-接口实现.2-2-可实现接口的类型",
+        "language.interface.7-属性-prop-在接口中的使用.7-2-默认实现属性",
+        "language.struct.3-mut-函数.3-7-接口中的-mut"
+      ],
+      "property-override": [
+        "language.interface.7-属性-prop-在接口中的使用.7-3-实现规则",
+        "language.struct.1-结构体定义.1-6-成员属性-prop",
+        "language.struct.2-创建结构体实例.2-2-修改实例成员须满足两个条件"
+      ],
+      "interface-reference": [
+        "language.interface.2-接口实现.2-4-实现规则",
+        "language.struct.3-mut-函数.3-3-mut-允许使用的位置"
+      ],
+      "alias-factory": [
+        "language.type_system.5-类型别名.5-1-声明",
+        "language.type_system.5-类型别名.5-3-使用场景"
+      ]
+    },
+    "options": {
+      "constant-evaluation": [
+        "language.const.1-const-变量.1-2-与-let-var-的区别",
+        "language.const.2-const-表达式",
+        "language.const.3-const-函数.3-2-规则",
+        "language.const.4-const-init.overview"
+      ],
+      "global-state": [
+        "language.function.5-闭包.5-3-什么不算作捕获"
+      ],
+      "destructure": [
+        "language.enum.4-option-类型",
+        "language.error_handle.3-使用-option-处理错误.overview",
+        "language.option.6-if-let-条件解构.overview",
+        "language.pattern_match.3-模式可反驳性"
+      ],
+      "fallback": [
+        "language.option.8-常见用法总结"
+      ],
+      "typed-handler": [
+        "language.error_handle.1-异常层次与定义.1-1-两种基础异常类型",
+        "language.error_handle.1-异常层次与定义.1-3-exception-api",
+        "language.error_handle.2-抛出与处理异常.2-4-catchpattern"
+      ],
+      "reflect-write": [
+        "language.reflect_and_annotation.2-反射-动态特性.overview"
+      ],
+      "numeric-conversions": [
+        "language.type_system.4-类型转换.4-2-数值转换",
+        "language.type_system.4-类型转换.4-3-rune-整数转换"
+      ],
+      "atomic-update": [
+        "language.concurrency.1-并发概述.1-1-线程模型"
+      ],
+      "cooperative-stop": [
+        "language.concurrency.3-线程睡眠.3-1-sleep-函数",
+        "language.concurrency.5-终止线程.5-1-取消模型-协作式"
+      ]
+    },
+    "text_views": {
+      "clone-text": [
+        "language.string.15-clone"
+      ],
+      "render-text": [
+        "language.string.13-转换.13-4-tostring"
+      ],
+      "equal-hash": [
+        "language.string.13-转换.13-5-hashcode"
+      ],
+      "unchecked-known-valid": [
+        "language.string.4-静态方法.4-3-fromutf8unchecked-不校验构造-unsafe"
+      ],
+      "ascii-blank": [
+        "language.string.5-搜索与检查.5-6-isempty-isascii-isasciiblank"
+      ],
+      "empty-field": [
+        "language.string.7-分割.7-2-lazysplit-惰性分割-返回迭代器"
+      ],
+      "remove-empty": [
+        "language.package.4-包导入.4-1-语法",
+        "language.string.7-分割.7-2-lazysplit-惰性分割-返回迭代器"
+      ],
+      "whole-text": [
+        "language.string.7-分割.7-2-lazysplit-惰性分割-返回迭代器"
+      ],
+      "split-limit": [
+        "language.string.7-分割.7-2-lazysplit-惰性分割-返回迭代器"
+      ],
+      "map-alias": [
+        "language.package.4-包导入.4-1-语法",
+        "language.package.4-包导入.4-5-import-as-重命名导入"
+      ]
+    },
+    "thread_state": {
+      "thread-identity": [
+        "language.concurrency.6-访问线程.6-2-thread-类"
+      ],
+      "thread-local": [
+        "language.concurrency.4-同步机制.4-5-线程局部变量-threadlocal"
+      ],
+      "mutex-still-held": [
+        "language.concurrency.4-同步机制.4-2-可重入互斥锁-mutex"
+      ],
+      "mutex-released": [
+        "language.concurrency.4-同步机制.4-2-可重入互斥锁-mutex"
+      ],
+      "mutex-extra-unlock": [
+        "language.concurrency.4-同步机制.4-2-可重入互斥锁-mutex"
+      ]
+    },
+    "quote": {
+      "escaped-delimiters": [
+        "language.macro.overview.2-token-与-tokens-类型.2-4-quote-转义规则"
+      ],
+      "escaped-markers": [
+        "language.macro.overview.2-token-与-tokens-类型.2-4-quote-转义规则"
+      ]
+    }
+  },
+  "reject": {
+    "alias_conversion": {
+      "diagnostic": "no matching function for operator '()' function call",
+      "documents": [
+        "language.type_system.5-类型别名.5-4-限制"
+      ]
+    },
+    "alias_cycle": {
+      "diagnostic": "type cycle detected",
+      "documents": [
+        "language.type_system.5-类型别名.5-2-规则"
+      ]
+    },
+    "class_private": {
+      "diagnostic": "can not access field 'total'",
+      "documents": [
+        "language.class.1-类定义.1-8-访问修饰符-4-级"
+      ]
+    },
+    "const_class": {
+      "diagnostic": "cannot define 'const' constructor with 'var' members in class",
+      "documents": [
+        "language.const.4-const-init.4-2-规则"
+      ]
+    },
+    "duplicate_operator": {
+      "diagnostic": "built-in function and cannot be overridden",
+      "documents": [
+        "language.function.8-运算符重载.8-6-限制"
+      ]
+    },
+    "enum_equality": {
+      "diagnostic": "invalid binary operator '==' on type 'Enum-Signal'",
+      "documents": [
+        "language.enum.3-枚举与-equatable.overview"
+      ]
+    },
+    "enum_mut_prop": {
+      "diagnostic": "unexpected modifier 'mut' on property declaration in enum body",
+      "documents": [
+        "language.class.4-属性-prop-在类中的使用.4-3-mut-限制"
+      ]
+    },
+    "extension_storage": {
+      "diagnostic": "unexpected variable declaration in extend body",
+      "documents": [
+        "language.extend.1-扩展概述.1-3-不能做的事"
+      ]
+    },
+    "finalizer": {
+      "diagnostic": "finalizer is forbidden in class 'Scope' that is open",
+      "documents": [
+        "language.class.1-类定义.1-6-终结器-init"
+      ]
+    },
+    "implicit_number": {
+      "diagnostic": "expected 'Int64', found 'Int32'",
+      "documents": [
+        "language.type_system.4-类型转换.4-1-无隐式转换"
+      ]
+    },
+    "private_file": {
+      "diagnostic": "undeclared identifier 'localCounter'",
+      "documents": [
+        "language.package.5-顶层访问修饰符.5-1-四个级别"
+      ]
+    },
+    "set_index": {
+      "diagnostic": "invalid subscript operator [] on type 'Class-HashSet<Int64>'",
+      "documents": [
+        "language.collections.hashset.15-注意事项",
+        "language.collections.hashset.5-查询.5-3-无下标访问"
+      ]
+    },
+    "struct_mut_this": {
+      "diagnostic": "'this' cannot be used as an expression in the mutable function",
+      "documents": [
+        "language.struct.3-mut-函数.3-6-mut-函数中-this-的限制"
+      ]
+    },
+    "struct_private": {
+      "diagnostic": "can not access field 'total'",
+      "documents": [
+        "language.struct.1-结构体定义.1-7-访问修饰符"
+      ]
+    },
+    "struct_write": {
+      "diagnostic": "instance member variable 'total' cannot be modified in immutable function",
+      "documents": [
+        "language.struct.3-mut-函数.3-1-问题"
+      ]
+    },
+    "keyword": {
+      "diagnostic": "expected identifier or pattern after 'let', found keyword 'while'",
+      "documents": [
+        "language.basic_concepts.0-关键字",
+        "language.basic_concepts.1-标识符.1-1-普通标识符",
+        "language.basic_concepts.1-标识符.1-2-原始标识符"
+      ]
+    },
+    "broken_tuple": {
+      "diagnostic": "tuple index must be an integer literal",
+      "documents": [
+        "language.basic_data_type.8-元组类型.8-1-元素访问"
+      ]
+    },
+    "missing_const": {
+      "diagnostic": "const variable declaration must be initialized",
+      "documents": [
+        "language.basic_concepts.2-程序结构.2-3-const-变量"
+      ]
+    },
+    "closure_escape": {
+      "diagnostic": "function capturing mutable variables needs to be called directly",
+      "documents": [
+        "language.function.5-闭包.5-4-捕获规则"
+      ]
+    },
+    "unconstrained": {
+      "diagnostic": "invalid binary operator '==' on type 'Generics-T'",
+      "documents": [
+        "language.generic.7-泛型约束.7-1-目的"
+      ]
+    },
+    "private_macro": {
+      "diagnostic": "cannot use 'public' on func declarations in a macro package",
+      "documents": [
+        "language.macro.build.1-宏包编译规则.1-1-包规则",
+        "language.macro.build.6-常见问题.6-2-宏包中非宏符号导出"
+      ]
+    }
+  },
+  "workflows": {
+    "macro_build": [
+      "language.macro.build.1-宏包编译规则.1-1-包规则",
+      "language.macro.build.2-使用-cjc-编译.2-1-基本编译流程",
+      "language.macro.build.2-使用-cjc-编译.2-3-不同平台的注意事项",
+      "language.macro.build.2-使用-cjc-编译.overview",
+      "language.macro.build.3-使用-cjpm-构建-推荐.3-1-项目结构",
+      "language.macro.build.3-使用-cjpm-构建-推荐.3-2-宏模块-cjpm-toml",
+      "language.macro.build.3-使用-cjpm-构建-推荐.3-3-主项目-cjpm-toml",
+      "language.macro.build.4-并行宏展开",
+      "language.macro.build.5-调试模式",
+      "language.macro.build.6-常见问题.6-1-编译顺序错误",
+      "language.macro.overview.1-宏概述.1-1-核心概念",
+      "language.macro.overview.2-token-与-tokens-类型.2-1-token-类型",
+      "language.macro.overview.2-token-与-tokens-类型.2-2-tokens-类型",
+      "language.macro.overview.2-token-与-tokens-类型.2-3-quote-表达式与插值",
+      "language.macro.overview.3-宏实现.3-1-非属性宏",
+      "language.macro.overview.3-宏实现.3-2-属性宏",
+      "language.macro.overview.3-宏实现.3-3-嵌套宏",
+      "language.macro.overview.4-std-ast-包与语法节点.4-1-std-ast-包概述",
+      "language.macro.overview.4-std-ast-包与语法节点.4-2-ast-节点层次",
+      "language.macro.overview.4-std-ast-包与语法节点.4-3-解析函数",
+      "language.macro.overview.4-std-ast-包与语法节点.4-5-在-quote-中插值节点",
+      "language.macro.overview.5-宏包编译与构建.基本规则",
+      "language.macro.overview.7-最优实践指导.7-1-项目组织",
+      "language.macro.overview.7-最优实践指导.7-3-代码生成",
+      "language.macro.overview.7-最优实践指导.7-4-ast-操作",
+      "language.macro.overview.7-最优实践指导.7-5-调试与安全",
+      "language.package.4-包导入.4-2-规则",
+      "tools.cjc.2-核心选项速查.2-6-宏",
+      "tools.cjpm.3-常用命令选项表.3-4-依赖检查与锁文件",
+      "tools.cjpm.3-常用命令选项表.3-5-查看依赖树",
+      "tools.cjpm.4-依赖管理.4-1-源码依赖"
+    ],
+    "formatting": [
+      "tools.cjfmt.1-概述",
+      "tools.cjfmt.2-基本用法.2-1-单文件格式化",
+      "tools.cjfmt.2-基本用法.2-2-目录格式化",
+      "tools.cjfmt.2-基本用法.2-3-片段格式化",
+      "tools.cjfmt.3-命令选项",
+      "tools.cjfmt.4-配置文件",
+      "tools.cjfmt.5-格式化规则摘要.5-1-缩进",
+      "tools.cjfmt.5-格式化规则摘要.5-2-大括号",
+      "tools.cjfmt.5-格式化规则摘要.5-3-空格",
+      "tools.cjfmt.5-格式化规则摘要.5-4-空行与分号"
+    ],
+    "lint": [
+      "tools.cjlint.1-概述",
+      "tools.cjlint.2-基本用法",
+      "tools.cjlint.3-命令选项",
+      "tools.cjlint.5-常用规则分类.5-1-命名规范-g-nam",
+      "tools.cjlint.5-常用规则分类.5-3-声明与函数-g-dcl-g-fun",
+      "tools.cjlint.5-常用规则分类.5-4-类-接口-枚举-变量-g-cls-g-itf-g-enu-g-var"
+    ],
+    "coverage": [
+      "tools.cjc.2-核心选项速查.2-4-调试与诊断",
+      "tools.cjc.2-核心选项速查.2-9-覆盖率与性能分析",
+      "tools.cjcov.1-概述",
+      "tools.cjcov.2-基本流程.2-1-单文件场景",
+      "tools.cjcov.3-命令选项",
+      "tools.cjcov.4-典型使用示例.4-1-生成详细-html-报告",
+      "tools.cjcov.4-典型使用示例.4-2-生成-xml-报告",
+      "tools.cjcov.4-典型使用示例.4-4-含分支覆盖率"
+    ],
+    "ffi": [
+      "language.cffi.build.0-各平台库文件命名对照",
+      "language.cffi.build.1-cjc-编译器链接选项",
+      "language.cffi.build.2-使用-cjc-直接编译.2-1-linux",
+      "language.cffi.build.2-使用-cjc-直接编译.2-4-安全编译建议",
+      "language.cffi.build.3-基于-cjpm-项目编译-推荐.3-1-项目初始化",
+      "language.cffi.build.3-基于-cjpm-项目编译-推荐.3-2-cjpm-toml-配置",
+      "language.cffi.build.3-基于-cjpm-项目编译-推荐.3-3-构建与运行",
+      "language.cffi.build.4-完整示例.4-1-linux-完整编译流程",
+      "language.cffi.overview.2-类型映射.2-1-基本类型",
+      "language.cffi.overview.6-完整示例.6-4-编译运行",
+      "tools.cjc.2-核心选项速查.2-3-链接",
+      "tools.cjpm.6-高级配置.6-2-c-语言-ffi-集成"
+    ],
+    "project": [
+      "language.basic_concepts.5-创建-编译和运行仓颉项目",
+      "language.package.1-包概述.1-1-基本概念",
+      "language.package.2-包声明.2-1-语法",
+      "language.package.3-程序入口.3-1-main-函数",
+      "language.package.4-包导入.4-4-隐式-core-导入",
+      "tools.cjc.2-核心选项速查.2-5-测试",
+      "tools.cjc.diagnostics",
+      "tools.cjpm.2-项目结构与-cjpm-toml.2-1-目录结构",
+      "tools.cjpm.3-常用命令选项表.3-1-build-选项",
+      "tools.cjpm.3-常用命令选项表.3-2-run-选项",
+      "tools.cjpm.3-常用命令选项表.3-3-test-选项",
+      "tools.cjpm.8-关键规则速查"
+    ],
+    "compiler": [
+      "language.error_handle.1-异常层次与定义.1-4-error-api",
+      "tools.chir-dis.1-命令",
+      "tools.cjc.1-基本用法",
+      "tools.cjc.2-核心选项速查.2-1-输出控制",
+      "tools.cjc.2-核心选项速查.2-12-警告控制与零警告验收",
+      "tools.cjc.2-核心选项速查.2-2-包与模块",
+      "tools.cjc.2-核心选项速查.2-8-优化",
+      "tools.cjc.3-典型工作流",
+      "tools.cjc.experimental"
+    ],
+    "package_graph": [
+      "language.extend.4-访问规则.4-10-导出规则",
+      "tools.cjpm.7-包扫描-循环依赖与命令扩展.7-1-有效源码包",
+      "tools.cjpm.7-包扫描-循环依赖与命令扩展.7-2-循环依赖"
+    ],
+    "debugger": [
+      "tools.cjdb.1-概述.1-1-前提条件",
+      "tools.cjdb.1-概述.overview",
+      "tools.cjdb.2-启动调试.2-1-launch-方式",
+      "tools.cjdb.3-断点.3-1-源码断点",
+      "tools.cjdb.3-断点.3-2-函数断点",
+      "tools.cjdb.3-断点.3-3-条件断点"
+    ],
+    "lint_filters": [
+      "tools.cjlint.4-告警屏蔽.4-1-规则级屏蔽",
+      "tools.cjlint.4-告警屏蔽.4-3-文件级屏蔽",
+      "tools.cjlint.5-常用规则分类.5-2-格式规范-g-fmt",
+      "tools.cjlint.5-常用规则分类.5-5-表达式与类型-g-exp-g-typ-g-opr",
+      "tools.cjlint.5-常用规则分类.5-6-错误处理与包-g-err-g-pkg",
+      "tools.cjlint.5-常用规则分类.5-8-默认不启用规则",
+      "tools.cjlint.6-语法禁用检查"
+    ],
+    "format_diagnostics": [
+      "tools.cjfmt.5-格式化规则摘要.5-5-修饰符排序",
+      "tools.cjfmt.5-格式化规则摘要.5-6-注释",
+      "tools.cjfmt.6-注意事项"
+    ],
+    "workspace": [
+      "tools.cjpm.1-基本用法",
+      "tools.cjpm.2-项目结构与-cjpm-toml.2-3-工作空间-cjpm-toml",
+      "tools.cjpm.7-包扫描-循环依赖与命令扩展.7-3-扩展-cjpm-子命令"
+    ],
+    "project_coverage": [
+      "tools.cjcov.2-基本流程.2-2-多文件-项目场景-推荐使用-cjpm",
+      "tools.cjcov.4-典型使用示例.4-3-过滤源文件"
+    ],
+    "mock_annotation": [
+      "language.reflect_and_annotation.1-注解.1-2-测试框架注解"
+    ]
+  }
+}

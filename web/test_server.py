@@ -133,5 +133,92 @@ class WebTest(unittest.TestCase):
         self.assertEqual(doc, self.request("/api/document", query))
 
 
+    def test_review_filters_and_provenance(self):
+        context = self.request("/api/context")
+        self.assertEqual("1.0.6", context["version"])
+        self.assertRegex(context["workspace"], "^[a-f0-9]{64}$")
+        self.request("/api/list", {"review": "unknown"}, expected=400)
+        for selector in server.REVIEW_FILTERS:
+            items = self.request("/api/list", {"review": selector})["items"]
+            self.assertTrue(items, selector)
+            doc = self.request("/api/document", {"id": items[0]["id"]})
+            relations = {e["relation"] for e in doc["evidence"]}
+            if selector == "quarantined":
+                self.assertEqual("quarantined", doc["availability"])
+                for route in ("update", "diff"):
+                    self.request("/api/" + route, body=dict(doc, reason="保护", summary="修改"), expected=400)
+            elif selector == "topic-only":
+                self.assertEqual({"topic"}, relations)
+            elif selector == "without-evidence":
+                self.assertFalse(relations)
+            else:
+                self.assertIn("erratum", relations)
+            for ref in doc["evidence"]:
+                self.assertRegex(ref["excerpt_hash"], "^[0-9a-f]{64}$")
+
+    def test_references_are_bidirectional_and_refresh_after_save(self):
+        source, target = "examples.collections.hashmap-counting", "std.collection.class.arraylist.add"
+        doc = self.request("/api/document", {"id": source})
+        dest = self.request("/api/document", {"id": target})
+        self.request("/api/references", {"id": "missing"}, expected=404)
+
+        def links(key, direction):
+            result = self.request("/api/references", {"id": key})
+            self.assertFalse(result["unresolved"])
+            ids = [row["id"] for row in result[direction]]
+            self.assertEqual(len(ids), len(set(ids)))
+            return ids
+
+        self.assertIn(dest["parent_id"], links(target, "incoming"))
+        relative = "../../" + dest["path"]
+        previous = links(target, "incoming")
+        literal = "\n\n示例内的链接不参与导航。\n```text\n[说明](invalid.md)\n```\n"
+        new = dict(doc, body=doc["body"] + literal + f"\n[参考]({relative}) [重载]({relative}#one)\n", reason="补充引用")
+        rev = self.request("/api/update", body=new)["revision"]
+        try:
+            self.assertIn(source, links(target, "incoming"))
+            self.assertIn(target, links(source, "outgoing"))
+        finally:
+            self.request("/api/update", body=dict(doc, revision=rev, reason="恢复原文"))
+        self.assertEqual(previous, links(target, "incoming"))
+
+    def test_preview_checks_links_and_includes_automatic_title_change(self):
+        query = {"id": "std.collection.class.arraylist.reverse"}
+        doc = self.request("/api/document", query)
+        change = dict(doc, title=doc["title"] + "（校对）", reason="标题")
+        for route in ("update", "diff"):
+            self.request("/api/" + route, body=dict(change, base="stale"), expected=409)
+            for body in (doc["body"] + "\n[说明](missing.md)", doc["body"] + "\n~~~text",
+                         doc["body"].replace("<!-- cj-doc", "<!-- modified")):
+                self.request("/api/" + route, body=dict(change, body=body), expected=400)
+        delta = self.request("/api/diff", body=change)
+        self.assertIn("+# " + change["title"], delta["body"])
+        self.assertEqual(doc, self.request("/api/document", query))
+
+    def test_agent_trial_uses_selected_database_and_cannot_set_cli_flags(self):
+        for payload in ([], {"query": " "}, {"query": "a" * 241},
+                        {"query": "A", "domain": "unknown"}, {"query": "A", "strategy": "x"},
+                        {"query": "A", "db": "another.db"}):
+            self.request("/api/search", body=payload, expected=400)
+        self.request("/api/search", body={"query": "a"}, expected=403, extra={"Origin": "null"})
+        self.request("/api/search", expected=404)
+        marker = self.path.parent / "unwanted-trace"
+        self.request("/api/search", body={"query": "--trace-file=" + str(marker)})
+        self.assertFalse(marker.exists())
+        key = "std.collection.class.arraylist.add"
+        doc = self.request("/api/document", {"id": key})
+        changed = dict(doc, summary=doc["summary"] + " 核对标记", reason="试查")
+        rev = self.request("/api/update", body=changed)["revision"]
+        try:
+            for strategy in ("hybrid", "baseline"):
+                results = self.request("/api/search", body={"query": "ArrayList.add", "domain": "std",
+                                                           "strategy": strategy})
+                self.assertLessEqual(len(results), 5)
+                self.assertEqual(changed["summary"], next(r["summary"] for r in results if r["id"] == key))
+                self.assertTrue(all(r["domain"] == "std" for r in results))
+                self.assertTrue(results[0]["evidence"])
+        finally:
+            self.request("/api/update", body=dict(doc, revision=rev, reason="恢复原文"))
+
 if __name__ == "__main__":
     unittest.main()

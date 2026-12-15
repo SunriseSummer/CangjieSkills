@@ -1,7 +1,9 @@
+import { draftBook, showReferences, tryQuery } from './desk.js';
 import { el, inline, renderBody } from './reader.js';
 
 const $ = id => document.getElementById(id);
 const icons = {
+  terminal: 'M2 4h20v16H2zM6 9l3 3-3 3m6 0h5',
   menu: 'M3 6h18M3 12h18M3 18h18',
   grid: 'M3 3h7v7H3zM14 3h7v7h-7zM3 14h7v7H3zM14 14h7v7h-7z',
   star: 'm12 2 3.2 6.5 7.1 1-5.2 5 1.2 7-6.3-3.3-6.3 3.3 1.2-7-5.2-5 7.1-1z',
@@ -50,7 +52,7 @@ function button(label, cls, action) {
   return b;
 }
 
-const modes = { all: ['全部条目', 'grid'], modified: ['最近修改', 'history'], starred: ['我的收藏', 'star'] };
+const modes = { all: ['全部条目', 'grid'], modified: ['最近修改', 'history'], starred: ['我的收藏', 'star'], drafts: ['本页草稿', 'edit'] };
 const domains = {
   language: ['语言特性', 'code'], std: ['标准库', 'book'], stdx: ['扩展标准库', 'box'],
   tools: ['工具链', 'tool'], examples: ['应用示例', 'file'], index: ['综合索引', 'folder'],
@@ -62,16 +64,22 @@ const kinds = {
   'example-category': '示例分类', index: '索引',
 };
 const labels = { title: '标题', summary: '摘要', body: '正文' };
-const savedKey = 'cangjie-skills-favorites:1.0.6';
+let savedKey, drafts;
 const fmt = n => n.toLocaleString('zh-CN');
 const initialId = new URLSearchParams(location.search).get('id');
 let data = [], area = 'all', page = 1, doc = null, scope = null, editing = false;
 let listRequest = 0, detailRequest = 0, diffRequest = 0, timer, toastTimer;
 let favorites = new Set();
-try {
-  const saved = JSON.parse(localStorage.getItem(savedKey));
-  if (Array.isArray(saved)) favorites = new Set(saved.filter(x => typeof x === 'string'));
-} catch { /* Bookmarks remain available in memory when storage is disabled. */ }
+function prepareWorkspace({ workspace, version, stdx }) {
+  $('edition').textContent = version;
+  $('edition').title = 'stdx ' + stdx;
+  savedKey = 'cangjie-skills-favorites:' + version;
+  drafts = draftBook(workspace, version);
+  try {
+    const saved = JSON.parse(localStorage.getItem(savedKey));
+    if (Array.isArray(saved)) favorites = new Set(saved.filter(x => typeof x === 'string').slice(0, 100));
+  } catch { /* Bookmarks remain available in memory when storage is disabled. */ }
+}
 
 function notify(message) {
   clearTimeout(toastTimer);
@@ -90,7 +98,7 @@ async function api(route, params = {}, payload) {
 }
 function navigation() {
   $('status').textContent = '本地连接';
-  const counts = { all: 0, modified: 0, starred: favorites.size };
+  const counts = { all: 0, modified: 0, starred: favorites.size, drafts: drafts.ids().length };
   for (const row of data) {
     counts[row.domain] = (counts[row.domain] || 0) + row.amount;
     counts.all += row.amount;
@@ -105,7 +113,7 @@ function navigation() {
       const item = button('', 'nav-link', () => {
         area = key;
         scope = null;
-        $('search').value = $('kind').value = $('sort').value = '';
+        $('search').value = $('kind').value = $('sort').value = $('review').value = '';
         filterPanel(false);
         drawer(false);
         navigation();
@@ -134,6 +142,8 @@ function rowFor(item) {
   b.dataset.id = item.id;
   const top = el('span', 'row-top');
   top.append(el('span', 'domain ' + item.domain, domains[item.domain]?.[0] || item.domain));
+  if (item.availability === 'quarantined') top.append(el('span', 'isolated', '已隔离'));
+  if (drafts.get(item.id)) top.append(el('span', 'pending', '草稿'));
   if (favorites.has(item.id)) top.append(icon('star'));
   if (item.revision > 1) top.append(el('small', '', 'r' + item.revision));
   const name = el('strong', '', item.title);
@@ -145,6 +155,9 @@ async function loadList(p = 1, select = true) {
   const request = ++listRequest;
   clearTimeout(timer);
   const args = { page: p, q: $('search').value.trim(), kind: $('kind').value, sort: $('sort').value };
+  args.review = $('review').value;
+  $('filters').classList.toggle('applied', Boolean(args.review || args.kind || args.sort));
+  if (area === 'drafts') args.ids = JSON.stringify(drafts.ids());
   if (area === 'modified') args.modified = '1';
   if (area === 'starred') args.ids = JSON.stringify([...favorites]);
   if (domains[area]) args.domain = area;
@@ -172,7 +185,8 @@ async function loadList(p = 1, select = true) {
     fillIcons(list);
     list.scrollTop = offset;
     if (!items.length) {
-      const note = area === 'starred' && !favorites.size ? '点击星标收藏常用条目。' :
+      const note = area === 'drafts' && !drafts.ids().length ? '尚无草稿。草稿仅保存在当前标签页中。' :
+        area === 'starred' && !favorites.size ? '点击星标收藏常用条目。' :
         area === 'modified' && !args.q ? '没有符合条件的修订。' : '没有匹配项，请缩短查询或调整筛选。';
       list.append(el('p', 'empty', note));
     }
@@ -193,11 +207,42 @@ function showEmpty() {
   $('crumb').replaceChildren();
   $('article').replaceChildren(el('p', 'empty', '选择一条知识以查看详情'));
 }
+function dirty() {
+  return editing && (Object.keys(labels).some(k => $(k).value !== doc[k]) || Boolean($('reason').value));
+}
+function remember() {
+  const existed = Boolean(drafts.get(doc.id));
+  const changed = dirty();
+  const persisted = !changed || drafts.put(draft());
+  if (!changed) drafts.remove(doc.id);
+  if (existed !== changed) navigation();
+  $('draftState').textContent = !changed ? '修改内容将暂存在此标签页中。' : persisted
+    ? '草稿已暂存。关闭此标签页前请保存或另行备份。' : '暂存空间不可用，刷新或关闭页面前请复制草稿。';
+  $('draftState').classList.toggle('warn', !persisted);
+  return persisted;
+}
 function canLeave() {
-  if (editing && (Object.keys(labels).some(k => $(k).value !== doc[k]) || $('reason').value)) {
-    if (!confirm('放弃尚未保存的修改？')) return false;
-  }
-  return true;
+  return !dirty() || remember() || confirm('浏览器无法暂存草稿。仍要离开当前条目？');
+}
+function forget(id) {
+  drafts.remove(id);
+  navigation();
+}
+function resumeDraft(item, saved) {
+  const box = el('div', 'draft-note');
+  const stale = item.revision !== saved.revision || item.index_hash !== saved.base || item.availability === 'quarantined';
+  const label = stale ? '草稿所依据的内容已变化。请先复制草稿并核对最新内容。' :
+    '此标签页留有基于修订 ' + saved.revision + ' 的草稿。';
+  box.append(el('span', '', label));
+  if (!stale) box.append(button('继续编辑', 'flat', () => setEditing(true, saved, saved.reason)));
+  box.append(button('复制草稿', 'flat', () => clipboard(JSON.stringify(saved, null, 2))),
+    button('删除', 'flat', () => {
+      if (!confirm('确定删除本页草稿？')) return;
+      forget(item.id);
+      paint(item);
+      loadList(page, area === 'drafts');
+    }));
+  return box;
 }
 async function openDoc(params, focus = true) {
   if (editing && !canLeave()) return;
@@ -240,10 +285,19 @@ function paint(item) {
   meta.append(el('span', 'tag ' + category, domain));
   if (type && type !== domain) meta.append(el('span', '', type));
   meta.append(el('span', 'version', '修订 ' + item.revision));
+  const isolated = item.availability === 'quarantined';
+  if (isolated) meta.append(el('span', 'isolated', '已隔离 · 仅供核对'));
+  if (item.evidence.length) {
+    const anchor = button('依据 ' + item.evidence.length, 'jump', () => {
+      article.querySelector('.provenance').scrollIntoView({ block: 'start' });
+    });
+    anchor.title = '查看资料来源和关联类型';
+    meta.append(anchor);
+  }
   if (item.children && !editing) meta.append(button(item.children + ' 个子条目 ›', 'children', () => {
     area = 'all';
     scope = item;
-    $('search').value = $('kind').value = $('sort').value = '';
+    $('search').value = $('kind').value = $('sort').value = $('review').value = '';
     navigation();
     loadList();
   }));
@@ -254,13 +308,29 @@ function paint(item) {
   inline(summary, item.summary);
   const body = el('div', 'prose');
   renderBody(body, item);
+  const headings = [...body.querySelectorAll('h2')];
+  if (headings.length >= 3) {
+    const outline = el('select', 'outline');
+    outline.setAttribute('aria-label', '跳转到章节');
+    outline.append(new Option('本页目录', ''));
+    headings.forEach((heading, i) => outline.append(new Option(heading.textContent, i)));
+    outline.onchange = () => {
+      if (!outline.value) return;
+      headings[Number(outline.value)].scrollIntoView({ block: 'start' });
+      outline.value = '';
+    };
+    meta.append(outline);
+  }
   article.replaceChildren(meta, el('h1', '', item.title), copy, summary, body);
 
+  const saved = drafts.get(item.id);
+  if (!editing && saved) article.prepend(resumeDraft(item, saved));
+  $('edit').disabled = isolated || Boolean(saved);
+  $('edit').title = isolated ? '此声明须经工具链重新核实' : saved ? '请继续编辑或删除本页草稿' : '编辑当前条目';
+
   const probes = new Map();
-  for (const block of item.body.matchAll(/^\x60{3}([^\n]+)\n/gm)) {
-    const mode = block[1].match(/\bcjtest=(syntax|compile|run|project)\b/);
-    const id = block[1].match(/\bid=([\w.-]+)/);
-    if (mode && id) probes.set(id[1], mode[1]);
+  for (const { dataset } of body.querySelectorAll('[data-test-id]')) {
+    probes.set(dataset.testId, dataset.testMode);
   }
   if (probes.size) {
     const tests = el('div', 'sources');
@@ -273,19 +343,27 @@ function paint(item) {
     fillIcons(tests);
     article.append(tests);
   }
-  const sources = el('div', 'sources');
+  const sources = el('div', 'sources provenance');
   sources.append(el('strong', '', '资料来源'));
   const evidenceUrl = ref => ref.url + (ref.anchor ? '#' + ref.anchor : '');
-  if (item.source && !item.evidence.some(ref => evidenceUrl(ref) === item.source)) {
+  if (item.source && !item.evidence.some(ref => evidenceUrl(ref) === item.source || item.source === ref.url)) {
     sources.append(sourceLink(item.source));
   }
-  const relations = { erratum: '勘误', heading: '章节', package: '包', declaration: '声明' };
+  const relations = { topic: '主题关联', rule: '规则原文', erratum: '勘误', heading: '章节', package: '包', declaration: '声明' };
   for (const ref of item.evidence) {
     const row = el('div', 'evidence');
-    const context = [ref.version, relations[ref.relation] || ref.relation, ref.anchor];
-    row.append(sourceLink(evidenceUrl(ref), ref.title), el('small', '', context.filter(Boolean).join(' · ')));
-    row.title = 'SHA-256 · ' + ref.sha256;
+    const label = [item.package, ref.title, ref.anchor].filter(Boolean).join(' · ');
+    const context = [ref.version, relations[ref.relation] || ref.relation];
+    row.append(sourceLink(evidenceUrl(ref), label), el('small', '', context.filter(Boolean).join(' · ')));
+    const details = el('details');
+    details.append(el('summary', '', '校验指纹'),
+      el('span', 'ref-id', '文件 SHA-256　' + ref.sha256),
+      el('span', 'ref-id', '片段 SHA-256　' + ref.excerpt_hash));
+    row.append(details);
     sources.append(row);
+  }
+  if (item.evidence.some(ref => ref.relation === 'topic')) {
+    sources.append(el('p', 'hint', '主题关联只用于定位相关章节，具体规则请结合原文和工具链核实。'));
   }
   if (item.source || item.evidence.length) article.append(sources);
   if (item.parent_title && !editing) {
@@ -308,7 +386,7 @@ function paint(item) {
   $('star').setAttribute('aria-label', $('star').title);
 }
 function draft() {
-  const form = { id: doc.id, revision: doc.revision, reason: $('reason').value };
+  const form = { id: doc.id, revision: doc.revision, base: doc.index_hash, reason: $('reason').value };
   for (const key of Object.keys(labels)) form[key] = $(key).value;
   return form;
 }
@@ -328,6 +406,7 @@ function setEditing(value, candidate = doc, reason = '') {
     document.body.classList.add('reading');
     for (const k of Object.keys(labels)) $(k).value = candidate[k];
     $('reason').value = reason;
+    remember();
     $('title').focus();
   }
 }
@@ -395,18 +474,21 @@ async function review(revision) {
     if (restoring) {
       const old = await api('history', { id: doc.id, revision });
       if (request !== diffRequest) return;
-      candidate = { ...old, id: doc.id, revision: doc.revision, reason: '恢复至 r' + revision };
+      candidate = { ...old, id: doc.id, revision: doc.revision, base: doc.index_hash, reason: '恢复至 r' + revision };
     }
     const changes = await api('diff', {}, candidate);
     if (request !== diffRequest) return;
     panel.append(el('p', '', restoring ? '下方显示恢复旧内容将产生的变化。载入后需再次确认保存。' :
       '本次修改将写入本地数据库。保存后请重新验证相关规则和示例。'));
     showDiff(changes);
+    if (restoring && drafts.get(doc.id)) panel.append(el('p', 'hint', '请先处理本页草稿，再载入历史版本。'));
     const buttons = $('dialogActions');
     buttons.append(button(restoring ? '返回历史' : '继续编辑', 'flat', () => restoring ? viewHistory() : $('dialog').close()));
-    if (Object.keys(changes).length) buttons.append(button(restoring ? '载入旧版' : '确认保存', 'primary', async () => {
+    if (!Object.keys(changes).length || (restoring && drafts.get(doc.id))) return;
+    buttons.append(button(restoring ? '载入旧版' : '确认保存', 'primary', async () => {
       if (restoring) {
         $('dialog').close();
+        if (drafts.ids().length >= 100) return notify('请先保存或删除部分草稿。');
         setEditing(true, candidate, candidate.reason);
         return;
       }
@@ -416,6 +498,7 @@ async function review(revision) {
         const result = await api('update', {}, candidate);
         $('dialog').close();
         // Mark the submitted draft saved even if the following refresh fails.
+        forget(candidate.id);
         doc = { ...doc, ...candidate, revision: result.revision };
         setEditing(false);
         await openDoc({ id: candidate.id });
@@ -457,12 +540,12 @@ function wire() {
   };
   $('filters').onclick = () => filterPanel($('options').hidden);
   $('resetFilters').onclick = () => {
-    $('sort').value = $('kind').value = '';
+    $('sort').value = $('kind').value = $('review').value = '';
     $('search').value = '';
     scope = null;
     loadList();
   };
-  $('kind').onchange = $('sort').onchange = () => loadList();
+  $('review').onchange = $('kind').onchange = $('sort').onchange = () => loadList();
   $('search').oninput = () => {
     clearTimeout(timer);
     ++listRequest;
@@ -492,13 +575,50 @@ function wire() {
       } catch { notify('引用路径格式错误。'); }
     }
   };
-  $('edit').onclick = () => setEditing(true);
-  $('cancel').onclick = () => { if (canLeave()) setEditing(false); };
+  $('edit').onclick = () => {
+    if (drafts.ids().length >= 100) return notify('已有 100 条草稿，请先保存或删除部分草稿。');
+    setEditing(true);
+  };
+  $('editor').oninput = remember;
+  $('cancel').onclick = () => {
+    if (dirty() && !confirm('取消编辑会删除当前草稿，确定取消？')) return;
+    forget(doc.id);
+    setEditing(false);
+    loadList(page, area === 'drafts');
+  };
+  $('shelve').onclick = () => {
+    if (!remember()) return;
+    setEditing(false);
+    loadList(page, false);
+  };
+  const follow = id => {
+    $('dialog').close();
+    openDoc({ id });
+  };
+  $('trial').onclick = () => {
+    const box = modal('Agent 试查');
+    const panel = el('section');
+    box.append(panel);
+    const scope = domains[area] && area !== 'index' ? area : '';
+    tryQuery(panel, api, follow, $('search').value.trim() || doc?.title || '', scope, domains);
+  };
+  $('references').onclick = () => {
+    const box = modal('双向引用');
+    const panel = el('section');
+    box.append(panel);
+    showReferences(panel, api, follow, doc, kinds);
+  };
   $('preview').onclick = () => {
     const preview = $('article').hidden;
     $('editor').hidden = preview;
     $('article').hidden = !preview;
-    if (preview) paint({ ...doc, ...draft() });
+    if (preview) {
+      const item = { ...doc, ...draft() };
+      item.title = item.title.trim();
+      item.summary = item.summary.trim();
+      item.body = item.body.replace(/^(.*\n# )[^\n]*/, (_, meta) => meta + item.title);
+      paint(item);
+    }
     $('preview').textContent = preview ? '返回编辑' : '预览';
     $('scroll').scrollTop = 0;
   };
@@ -515,6 +635,9 @@ function wire() {
     const box = modal('维护指南');
     for (const [title, text] of [
       ['检索知识', '按 / 聚焦搜索。空格分隔的关键词需同时出现，标题和符号优先。分类与类型可叠加筛选。收藏仅保存在本浏览器。'],
+      ['Agent 试查', '在已保存的数据库中试查单个问题。切换混合检索和 BM25 可比较排名、签名与匹配线索。'],
+      ['双向引用', '点击“引用”核对当前条目的链接与反向链接，修订后请检查其他条目中引用的标题和说明。'],
+      ['本页草稿', '修改时在当前标签页暂存，刷新后可继续编辑。若基础修订发生变化，请先复制草稿再手工合并。关闭标签页前请保存或另行备份。'],
       ['核实来源', '点击上级目录浏览相关条目。点击条目 ID 或代码块右上角复制。资料链接指向原始来源，正文预览只支持常用格式。'],
       ['修订与验证', '编辑正文时保留测试元数据，不要改写受保护的签名块。首行标题会随标题栏同步。填写说明后按 Ctrl / ⌘ + S 对比并确认保存。保存后请按仓库说明执行相关测试。'],
       ['恢复历史', '修订记录显示替换旧版时的时间和原因。选择记录可比较当前内容并将旧版载入编辑器，再保存即可创建新的修订。'],
@@ -533,13 +656,14 @@ function wire() {
     }
   });
   window.addEventListener('beforeunload', e => {
-    if (editing) { e.preventDefault(); e.returnValue = ''; }
+    if (dirty() || drafts?.ids().length) { e.preventDefault(); e.returnValue = ''; }
   });
 }
 fillIcons();
 wire();
 $('actions').hidden = true;
 try {
+  prepareWorkspace(await api('context'));
   data = await api('stats');
   navigation();
   await loadList(1, !initialId);

@@ -1,39 +1,100 @@
 {
   "language.lambda.syntax": {},
-  "syntax-0074dee565-2": {},
-  "syntax-00bd671b6a-1": {},
+  "syntax-0074dee565-1": {
+    "declarations": "String"
+  },
+  "syntax-0074dee565-2": {
+    "values": [
+      "\"World\"",
+      "\"Hello\"",
+      "\"HelloWorld\""
+    ]
+  },
+  "syntax-00bd671b6a-1": {
+    "checks": [
+      "u == 65 && f == 42.0 && r == r'A'"
+    ]
+  },
   "syntax-00bd671b6a-2": {
     "entry": true
   },
+  "syntax-027b4d921a-1": {
+    "declarations": "String"
+  },
   "syntax-02bcbd80d7-1": {},
   "syntax-0354f6e19a-1": {},
+  "syntax-03d5d6cf10-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-03d5d6cf10-2": {
-    "import": "collection"
+    "checks": [
+      "arr == [5, 4, 3, 2, 1]"
+    ]
+  },
+  "syntax-04389c167f-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-04389c167f-2": {
-    "context": "hashmap",
+    "checks": [
+      "map.size == 1 && map.contains(\"c\")"
+    ],
+    "context": "hashmap-seeded",
     "import": "collection"
   },
   "syntax-04999a2f86-1": {
     "as_unit": true,
     "static": true
   },
+  "syntax-04d78feb8d-1": {
+    "declarations": "String"
+  },
+  "syntax-055a08e1b4-1": {
+    "declarations": "String"
+  },
+  "syntax-069c9f6521-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-069c9f6521-2": {
+    "checks": [
+      "!set.contains(\"apple\") && set.size == 2"
+    ],
     "import": "collection"
   },
-  "syntax-070a620862-2": {},
+  "syntax-070a620862-1": {
+    "declarations": "String"
+  },
+  "syntax-070a620862-2": {
+    "values": [
+      "\"    42\"",
+      "\"000042\"",
+      "\"42    \"",
+      "\"42....\""
+    ]
+  },
   "syntax-08f3313d02-1": {
-    "import": "collection"
+    "checks": [
+      "arr.size == 3 && arr.first == Some(10) && arr.last == Some(30) && empty.first.isNone()"
+    ]
   },
   "syntax-0a40ac0787-1": {},
-  "syntax-0a6200755e-1": {},
+  "syntax-0a6200755e-1": {
+    "checks": [
+      "a == Some(100) && b.isNone()"
+    ]
+  },
   "syntax-0bff624189-1": {},
   "syntax-0bff624189-2": {},
   "syntax-0bff624189-4": {},
   "syntax-0ce4ae129b-1": {
     "entry": true
   },
+  "syntax-0e0716f15d-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-0e0716f15d-2": {
+    "checks": [
+      "list.toArray() == [1, 2, 3, 4, 5, 6, 7]"
+    ],
     "import": "collection"
   },
   "syntax-0e37dfc352-1": {
@@ -42,27 +103,66 @@
   "syntax-0e7c08ad3d-1": {
     "entry": true
   },
+  "syntax-0e7c08ad3d-2": {
+    "packages": [
+      "syntax-0e7c08ad3d-1"
+    ],
+    "static": true
+  },
+  "syntax-0e7c08ad3d-3": {
+    "packages": [
+      "syntax-0e7c08ad3d-1",
+      "syntax-0e7c08ad3d-2"
+    ],
+    "static": true
+  },
   "syntax-0e9178549e-1": {},
   "syntax-0f8a46b23e-1": {},
-  "syntax-0f9148dda7-1": {},
+  "syntax-0f9148dda7-1": {
+    "checks": [
+      "s1.isEmpty() && s1 == s2 && s2 == s3",
+      "s4 == \"Hello, 仓颉!\" && s5.contains(\"第一行\") && s5.contains(\"第二行\")",
+      "s6 == \"Hi\" && s6 == s7 && s8 == \"Hello\""
+    ]
+  },
   "syntax-1323223bda-1": {},
+  "syntax-137812dd77-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-137812dd77-2": {
-    "import": "collection"
+    "import": "collection",
+    "values": [
+      "true"
+    ]
   },
   "syntax-13e9c46cd0-1": {},
   "syntax-13e9c46cd0-2": {
     "as_unit": true,
     "static": true
   },
+  "syntax-1439868cd5-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-1439868cd5-2": {
+    "checks": [
+      "list.toArray() == [3, 2, 1]"
+    ],
     "import": "collection"
   },
   "syntax-148eacf457-1": {
     "entry": true
   },
   "syntax-151c7fed4b-1": {},
-  "syntax-16db245e46-1": {},
-  "syntax-1877ed7090-1": {},
+  "syntax-16db245e46-1": {
+    "checks": [
+      "s.size == 5 && s2.size == 6"
+    ]
+  },
+  "syntax-1877ed7090-1": {
+    "checks": [
+      "s == \"Hello, World!\""
+    ]
+  },
   "syntax-1950838926-1": {
     "entry": true
   },
@@ -73,8 +173,17 @@
   "syntax-1c7ad722d5-1": {
     "entry": true
   },
+  "syntax-1cc691389a-1": {
+    "declarations": "String"
+  },
   "syntax-1d0a1d3067-1": {},
+  "syntax-1d37923f2d-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-1d37923f2d-2": {
+    "checks": [
+      "list.capacity >= list.size + 500"
+    ],
     "context": "arraylist",
     "import": "collection"
   },
@@ -100,35 +209,108 @@
     "as_unit": true,
     "entry": true
   },
+  "syntax-2105e09692-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-2105e09692-2": {
-    "import": "collection"
+    "values": [
+      "Some(1)",
+      "Some(3)",
+      "Some(1)",
+      "None"
+    ]
   },
   "syntax-21116107c8-1": {},
-  "syntax-212221da66-2": {},
+  "syntax-212221da66-1": {
+    "declarations": "String"
+  },
+  "syntax-212221da66-2": {
+    "values": [
+      "\"hello world\"",
+      "\"HELLO WORLD\"",
+      "\"Hello World\""
+    ]
+  },
   "syntax-243cd2d5de-1": {},
-  "syntax-24bad700fb-1": {},
+  "syntax-24bad700fb-1": {
+    "checks": [
+      "b == 72 && opt.isNone()"
+    ]
+  },
+  "syntax-273ac11136-1": {
+    "declarations": "String"
+  },
   "syntax-273ac11136-2": {},
   "syntax-292e57d536-1": {},
   "syntax-292e57d536-2": {},
-  "syntax-2a19c4f0ad-1": {},
+  "syntax-2a19c4f0ad-1": {
+    "checks": [
+      "date == \"2024-06-15\""
+    ]
+  },
+  "syntax-2b84fd7856-1": {
+    "packages": [
+      "p1",
+      "p2"
+    ],
+    "static": true
+  },
+  "syntax-2b84fd7856-2": {
+    "packages": [
+      "p1",
+      "p2"
+    ],
+    "static": true
+  },
+  "syntax-2c1bd0dfd5-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-2c1bd0dfd5-2": {
-    "import": "collection"
+    "checks": [
+      "dst == [1, 2, 3, 1, 2]"
+    ]
+  },
+  "syntax-2c8f1fbf1d-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-2c8f1fbf1d-2": {
-    "context": "hashmap",
+    "checks": [
+      "map.capacity >= map.size + 100"
+    ],
+    "context": "hashmap-seeded",
     "import": "collection"
   },
   "syntax-2e37ad2739-1": {
     "entry": true
   },
   "syntax-2e7c4b3cd1-1": {
-    "import": "collection"
+    "checks": [
+      "arr.size == 5 && empty.isEmpty()",
+      "zeros == [0, 0, 0, 0, 0]",
+      "arr2 == [0, 2, 4, 6, 8]"
+    ]
   },
   "syntax-2e9ebae185-1": {},
-  "syntax-2f9058fa1d-2": {
-    "import": "collection"
+  "syntax-2f9058fa1d-1": {
+    "declarations": "Array<Int64>"
   },
-  "syntax-300a81e7b2-2": {},
+  "syntax-2f9058fa1d-2": {
+    "values": [
+      "[3, 4]",
+      "[1, 2]",
+      "[1, 2, 3]"
+    ]
+  },
+  "syntax-300a81e7b2-1": {
+    "declarations": "String"
+  },
+  "syntax-300a81e7b2-2": {
+    "values": [
+      "\"hello\"",
+      "\"hello  \"",
+      "\"  hello\""
+    ]
+  },
   "syntax-30b76f14e6-1": {
     "entry": true
   },
@@ -138,57 +320,144 @@
   "syntax-3111c6699a-2": {
     "entry": true
   },
+  "syntax-318b3bcac6-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-318b3bcac6-2": {
-    "import": "collection"
+    "import": "collection",
+    "values": [
+      "true"
+    ]
+  },
+  "syntax-3297168570-1": {
+    "declarations": "HashSet<Int64>"
   },
   "syntax-3297168570-2": {
+    "checks": [
+      "union.size == 5 && union.contains(all: [1, 2, 3, 4, 5])"
+    ],
     "import": "collection"
   },
   "syntax-32d1c3662e-1": {
-    "import": "collection"
+    "checks": [
+      "a == b && a != c"
+    ]
   },
-  "syntax-333c09c603-2": {},
+  "syntax-333c09c603-1": {
+    "declarations": "String"
+  },
+  "syntax-333c09c603-2": {
+    "checks": [
+      "valid && !invalid"
+    ]
+  },
   "syntax-33b98f7420-1": {
     "entry": true
   },
-  "syntax-34ad50a5ce-2": {},
-  "syntax-34ff8edb55-2": {},
-  "syntax-3567db4b55-2": {},
-  "syntax-36e74e882b-1": {
-    "import": "sync"
+  "syntax-34ad50a5ce-1": {
+    "declarations": "String"
   },
+  "syntax-34ad50a5ce-2": {
+    "values": [
+      "true",
+      "false"
+    ]
+  },
+  "syntax-34ff8edb55-1": {
+    "declarations": "String"
+  },
+  "syntax-34ff8edb55-2": {
+    "values": [
+      "Ordering.LT",
+      "true"
+    ]
+  },
+  "syntax-3567db4b55-1": {
+    "declarations": "String"
+  },
+  "syntax-3567db4b55-2": {
+    "checks": [
+      "s == \"Hello\""
+    ]
+  },
+  "syntax-361ae94fe6-1": {
+    "declarations": "HashMap<Int64, Int64>"
+  },
+  "syntax-36e74e882b-1": {},
   "syntax-38fb5387b4-1": {},
   "syntax-39c3a341c5-1": {
+    "checks": [
+      "a == b && a != c"
+    ],
     "import": "collection"
   },
   "syntax-39ef203b23-1": {
+    "checks": [
+      "v == 10 && list[1] == 99"
+    ],
     "import": "collection"
   },
   "syntax-3a492ce7e8-1": {
     "entry": true
   },
-  "syntax-3c50a15554-2": {},
+  "syntax-3c50a15554-1": {
+    "declarations": "String"
+  },
+  "syntax-3c50a15554-2": {
+    "checks": [
+      "s == \"I like Cangjie\" && csv == \"a,b,c\""
+    ]
+  },
   "syntax-3c66f6b17a-1": {},
   "syntax-3d1b7c2dd4-1": {
     "entry": true
   },
-  "syntax-3d93557f4d-1": {},
+  "syntax-3d93557f4d-1": {
+    "checks": [
+      "result == \"Hello, World!\""
+    ]
+  },
+  "syntax-3f6c40461d-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-3f6c40461d-2": {
-    "import": "collection"
+    "import": "collection",
+    "values": [
+      "\"[1, 2, 3]\""
+    ]
   },
   "syntax-40ac535660-1": {},
   "syntax-40ac535660-2": {},
   "syntax-40ac535660-3": {},
+  "syntax-4115070983-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-4115070983-2": {
     "context": "arraylist",
-    "import": "collection"
+    "import": "collection",
+    "values": [
+      "Some(99)",
+      "None"
+    ]
+  },
+  "syntax-415990b34f-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-415990b34f-2": {
     "import": "collection"
   },
   "syntax-4161cad3b3-1": {
+    "additional_errors": [
+      "value type recursive detected: 'R2->R3->R2'",
+      "the uninitialized member variable 'other' is not initialized in the constructor of class or struct",
+      "the uninitialized member variable 'other' is not initialized in the constructor of class or struct",
+      "the uninitialized member variable 'other' is not initialized in the constructor of class or struct"
+    ],
     "entry": true,
     "error": "value type recursive detected: 'R1->R1'"
+  },
+  "syntax-418ecb4979-1": {
+    "declarations": "Array<Int64>"
   },
   "syntax-42d5419be4-1": {
     "entry": true
@@ -197,7 +466,16 @@
     "entry": true
   },
   "syntax-457a97b5ad-1": {
+    "checks": [
+      "set.size == 3 && set.capacity >= 3"
+    ],
     "import": "collection"
+  },
+  "syntax-49c58575c0-1": {
+    "declarations": "String"
+  },
+  "syntax-4c127c5ea7-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-4c127c5ea7-2": {
     "import": "collection"
@@ -208,32 +486,85 @@
   },
   "syntax-4d8d8db99a-1": {},
   "syntax-4d8d8db99a-2": {},
+  "syntax-4de6993455-1": {
+    "packages": [
+      "syntax-4de6993455-2"
+    ],
+    "static": true
+  },
   "syntax-4de6993455-2": {
     "entry": true
   },
-  "syntax-4e2d30c462-1": {},
+  "syntax-4de6993455-3": {
+    "packages": [
+      "syntax-4de6993455-2",
+      "syntax-4de6993455-1"
+    ],
+    "static": true
+  },
+  "syntax-4de6993455-4": {
+    "context": "package-a",
+    "error": "imported package name 'a.b' cannot be modified by 'public'",
+    "packages": [
+      "syntax-4de6993455-2"
+    ],
+    "static": true
+  },
+  "syntax-4e2d30c462-1": {
+    "checks": [
+      "sub == \"Hello\" && sub2 == \"World\""
+    ]
+  },
   "syntax-4f53730b0a-1": {
     "entry": true
   },
-  "syntax-4fecc6ba0c-2": {},
+  "syntax-4fecc6ba0c-1": {
+    "declarations": "String"
+  },
+  "syntax-4fecc6ba0c-2": {
+    "checks": [
+      "bytes.size == 2 && bytes[0] == 72 && bytes[1] == 105"
+    ]
+  },
   "syntax-5160944b97-1": {},
   "syntax-5160944b97-2": {},
   "syntax-51cba7ddf8-1": {
-    "context": "hashmap",
+    "checks": [
+      "map[\"key\"] == value"
+    ],
+    "context": "hashmap-value",
     "import": "collection"
   },
   "syntax-51cba7ddf8-2": {
+    "checks": [
+      "map.size == 1 && map[\"x\"] == 20"
+    ],
     "import": "collection"
+  },
+  "syntax-52698c2f15-1": {
+    "declarations": "HashSet<Int64>"
   },
   "syntax-52698c2f15-2": {
-    "context": "hashset",
+    "checks": [
+      "set.isEmpty()"
+    ],
+    "context": "hashset-seeded",
     "import": "collection"
   },
+  "syntax-5296868ded-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-5296868ded-2": {
+    "checks": [
+      "arr == [1, 2, 3]"
+    ],
     "import": "collection"
   },
   "syntax-529e880769-1": {
     "entry": true
+  },
+  "syntax-5566e07fe7-1": {
+    "declarations": "Mutex"
   },
   "syntax-55cd569420-1": {
     "entry": true
@@ -243,12 +574,29 @@
     "static": true
   },
   "syntax-563ab27be1-1": {},
-  "syntax-5a1e9f2d99-2": {
-    "import": "collection"
+  "syntax-5a1e9f2d99-1": {
+    "declarations": "Array<Int64>"
   },
-  "syntax-5cd191e547-2": {},
+  "syntax-5a1e9f2d99-2": {
+    "checks": [
+      "arr == [3, 2, 1]"
+    ]
+  },
+  "syntax-5cd191e547-1": {
+    "declarations": "String"
+  },
+  "syntax-5cd191e547-2": {
+    "checks": [
+      "s.indexOf(\"World\") == Some(6) && s.indexOf(\"xyz\").isNone() && s.indexOf(\"l\", 3) == Some(3)"
+    ]
+  },
   "syntax-5f200bfdef-1": {
     "entry": true
+  },
+  "syntax-5f200bfdef-2": {
+    "packages": [
+      "syntax-5f200bfdef-1"
+    ]
   },
   "syntax-5ff7a4d56f-1": {
     "entry": true
@@ -259,14 +607,26 @@
   "syntax-613b422145-1": {
     "entry": true
   },
+  "syntax-618008d282-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-618008d282-2": {
-    "context": "hashset",
+    "checks": [
+      "set.size == 1 && set.contains(\"apple\")"
+    ],
+    "context": "hashset-seeded",
     "import": "collection"
   },
   "syntax-620ca03c29-1": {},
   "syntax-628dacc204-1": {},
   "syntax-62ed8e4088-1": {},
+  "syntax-664e00a9d1-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-664e00a9d1-2": {
+    "checks": [
+      "set.size == 2 && set.contains(all: [\"apple\", \"banana\"])"
+    ],
     "import": "collection"
   },
   "syntax-671fc45bd1-1": {
@@ -279,10 +639,22 @@
     "as_unit": true,
     "static": true
   },
+  "syntax-69488056eb-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-69488056eb-2": {
+    "checks": [
+      "a.subsetOf(b) && !b.subsetOf(a)"
+    ],
     "import": "collection"
   },
+  "syntax-69744be787-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-69744be787-2": {
+    "checks": [
+      "set.contains(all: [\"orange\", \"peach\"])"
+    ],
     "context": "hashset",
     "import": "collection"
   },
@@ -290,38 +662,91 @@
   "syntax-6b0915b9bf-1": {},
   "syntax-6b0915b9bf-2": {},
   "syntax-6ba7a119d1-1": {
-    "import": "collection"
+    "checks": [
+      "v == 10 && arr[2] == 99"
+    ]
+  },
+  "syntax-6bb653d92d-1": {
+    "declarations": "Array<Int64>"
   },
   "syntax-6bb653d92d-2": {
-    "import": "collection"
+    "values": [
+      "[1, 2, 0]",
+      "[0, 0, 1, 2]",
+      "[2, 3]"
+    ]
+  },
+  "syntax-6c439abe12-1": {
+    "declarations": "ArrayList<Int64>"
   },
   "syntax-6c439abe12-2": {
+    "checks": [
+      "list[0] == 1 && copy[0] == 999"
+    ],
     "import": "collection"
   },
   "syntax-6cb0d4954d-1": {
     "entry": true
   },
+  "syntax-6d6801d991-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-6d6801d991-2": {
+    "checks": [
+      "list.toArray() == [77, 88, 1, 99, 2, 3]"
+    ],
     "import": "collection"
   },
   "syntax-6e408d34de-1": {
+    "checks": [
+      "sub.toArray() == [1, 2, 3]"
+    ],
     "import": "collection"
   },
-  "syntax-737809d495-1": {},
+  "syntax-737809d495-1": {
+    "checks": [
+      "G > 6.67e-11 && G < 6.68e-11"
+    ]
+  },
   "syntax-74567e0df1-1": {
     "entry": true
   },
+  "syntax-74567e0df1-2": {
+    "packages": [
+      "syntax-74567e0df1-1"
+    ],
+    "static": true
+  },
   "syntax-76825d04fb-1": {},
+  "syntax-775d1acced-1": {
+    "declarations": "HashMap<Int64, Int64>"
+  },
   "syntax-775d1acced-2": {
-    "context": "hashmap",
+    "checks": [
+      "map.isEmpty()"
+    ],
+    "context": "hashmap-seeded",
     "import": "collection"
   },
   "syntax-784d0a9420-1": {},
   "syntax-794401a963-1": {
     "entry": true
   },
-  "syntax-79a4711336-2": {},
+  "syntax-79a4711336-1": {
+    "declarations": "String"
+  },
+  "syntax-79a4711336-2": {
+    "values": [
+      "4"
+    ]
+  },
+  "syntax-79f3b894eb-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-79f3b894eb-2": {
+    "checks": [
+      "diff.size == 2 && diff.contains(all: [1, 2])"
+    ],
     "import": "collection"
   },
   "syntax-7a51a3b4f4-1": {
@@ -342,8 +767,14 @@
     "static": true
   },
   "syntax-80e0d1fd4b-1": {},
+  "syntax-822e0a4e71-1": {
+    "declarations": "HashMap<Int64, Int64>"
+  },
   "syntax-822e0a4e71-2": {
-    "context": "hashmap",
+    "checks": [
+      "map.size == 2 && map[\"b\"] == 2 && map[\"c\"] == 3"
+    ],
+    "context": "hashmap-pair",
     "import": "collection"
   },
   "syntax-83cc05919c-1": {
@@ -351,24 +782,45 @@
   },
   "syntax-842fb65b2d-1": {},
   "syntax-8563ca3db6-1": {},
+  "syntax-85fc0eb2e4-1": {
+    "declarations": "global"
+  },
   "syntax-85fc0eb2e4-2": {
     "as_unit": true,
     "static": true
   },
   "syntax-86367838ad-1": {
+    "checks": [
+      "map.size == 2 && map.capacity >= 2"
+    ],
     "import": "collection"
   },
+  "syntax-87357ad3fe-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-87357ad3fe-2": {
+    "checks": [
+      "list.toArray() == [0, 3, 4]"
+    ],
     "import": "collection"
   },
   "syntax-87b26195dd-1": {},
   "syntax-87e481cbbf-1": {
     "as_unit": true
   },
+  "syntax-89af3704e3-1": {
+    "declarations": "Future<Int64>"
+  },
   "syntax-89b6fd9941-1": {},
   "syntax-8c23ded023-1": {},
   "syntax-8c23ded023-2": {},
+  "syntax-8cc3a0ae88-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-8cc3a0ae88-2": {
+    "checks": [
+      "list.contains(2) && !list.contains(5)"
+    ],
     "import": "collection"
   },
   "syntax-8cce03e9c4-1": {},
@@ -387,20 +839,48 @@
   "syntax-8e175b73f6-1": {
     "entry": true
   },
+  "syntax-8ec0d38113-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-8ec0d38113-2": {
-    "import": "collection"
+    "checks": [
+      "arr == [0, 0, 0]"
+    ]
+  },
+  "syntax-8f05b73d1f-1": {
+    "declarations": "Array<Array<Int64>>"
   },
   "syntax-8f05b73d1f-2": {
-    "import": "collection"
+    "checks": [
+      "flat == [1, 2, 3, 4, 5]"
+    ]
+  },
+  "syntax-8f895a81b9-1": {
+    "declarations": "ArrayList<Int64>"
   },
   "syntax-8f895a81b9-2": {
+    "checks": [
+      "list.toArray() == [1, 3, 5]"
+    ],
     "import": "collection"
   },
+  "syntax-8fdb5b6e78-1": {
+    "declarations": "Thread"
+  },
   "syntax-9051da15e4-1": {
+    "checks": [
+      "v == 42"
+    ],
     "import": "collection"
   },
   "syntax-90be6c287d-1": {},
+  "syntax-90d6bbc1ea-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-90d6bbc1ea-2": {
+    "checks": [
+      "arr.size == 3 && arr.contains(1) && arr.contains(2) && arr.contains(3)"
+    ],
     "import": "collection"
   },
   "syntax-9253da6d6c-1": {
@@ -416,6 +896,9 @@
   },
   "syntax-965de0a0a4-2": {},
   "syntax-9696e3d1a7-1": {},
+  "syntax-96d47fd9f5-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-96d47fd9f5-2": {
     "import": "collection"
   },
@@ -424,14 +907,25 @@
     "entry": true
   },
   "syntax-989dc20b17-1": {},
+  "syntax-98f2819048-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-98f2819048-2": {
-    "import": "collection"
+    "checks": [
+      "copy == [1, 2, 3] && partial == [2, 3]"
+    ]
   },
   "syntax-9aa13e86bc-1": {},
   "syntax-9bd60cd207-1": {
     "entry": true
   },
+  "syntax-9d11213541-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-9d11213541-2": {
+    "checks": [
+      "set.contains(all: [\"apple\", \"banana\"]) && !set.contains(\"grape\")"
+    ],
     "import": "collection"
   },
   "syntax-9d2ffc68b8-1": {},
@@ -439,18 +933,42 @@
     "entry": true
   },
   "syntax-a25df8ccd4-1": {
+    "checks": [
+      "a == b && a != c"
+    ],
     "import": "collection"
   },
   "syntax-a35ca662e9-1": {
     "entry": true
   },
-  "syntax-a36e66c414-1": {
-    "import": "collection"
+  "syntax-a35ca662e9-2": {
+    "context": "callback",
+    "static": true
   },
-  "syntax-a3f31f649c-1": {},
+  "syntax-a36e66c414-1": {
+    "checks": [
+      "sub == [1, 2, 3] && sub2 == [2, 3, 4]"
+    ]
+  },
+  "syntax-a3f31f649c-1": {
+    "values": [
+      "true",
+      "true",
+      "true",
+      "true",
+      "true",
+      "true"
+    ]
+  },
   "syntax-a45a713bc1-1": {},
   "syntax-a45a713bc1-2": {},
+  "syntax-a4ca5945cc-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-a4ca5945cc-2": {
+    "checks": [
+      "set.size == 3 && set.contains(all: [1, 3, 5])"
+    ],
     "import": "collection"
   },
   "syntax-a588a17233-1": {
@@ -465,28 +983,50 @@
   "syntax-a7d05b1e7d-1": {
     "entry": true
   },
+  "syntax-aa8de87c70-1": {
+    "declarations": "HashMap<Int64, Int64>"
+  },
   "syntax-aa8de87c70-2": {
+    "checks": [
+      "map.size == 2 && !map.contains(\"b\")"
+    ],
     "import": "collection"
   },
   "syntax-aac3063ac4-1": {},
-  "syntax-ab45fd98ed-2": {},
+  "syntax-ab45fd98ed-1": {
+    "declarations": "String"
+  },
+  "syntax-ab45fd98ed-2": {
+    "values": [
+      "\"aaXXcc\"",
+      "\"bbbbbb\""
+    ]
+  },
   "syntax-ab4fdfd4a9-1": {
     "as_unit": true,
     "static": true
   },
   "syntax-ab665ee285-1": {},
+  "syntax-abf8c2217b-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-abf8c2217b-2": {
-    "import": "collection"
+    "checks": [
+      "arr == [1, 2, 1, 2, 1, 2]"
+    ]
   },
   "syntax-ac71f6823e-1": {
     "as_unit": true,
     "entry": true,
-    "error": "expected no modifier before extend declaration"
+    "error": "expected no modifier before extend declaration, found 'public'"
   },
   "syntax-ad84c95251-1": {
     "entry": true
   },
   "syntax-ae41340e13-1": {
+    "checks": [
+      "list.isEmpty() && list.capacity >= 1000"
+    ],
     "import": "collection"
   },
   "syntax-ae7c2149e6-1": {},
@@ -504,132 +1044,321 @@
   "syntax-af08059966-2": {
     "entry": true
   },
+  "syntax-b14129fdb5-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-b14129fdb5-2": {
-    "import": "collection"
+    "checks": [
+      "strs == [\"1\", \"2\", \"3\"] && doubled == [2, 4, 6]"
+    ]
+  },
+  "syntax-b20ab2a3dd-1": {
+    "declarations": "Array<Int64>"
   },
   "syntax-b20ab2a3dd-2": {
-    "import": "collection"
+    "checks": [
+      "left == [0, 1] && right == [2, 3, 4]"
+    ]
   },
-  "syntax-b372b38523-2": {},
+  "syntax-b372b38523-1": {
+    "declarations": "String"
+  },
+  "syntax-b372b38523-2": {
+    "values": [
+      "\"Helloxxx\"",
+      "\"xxxHello\"",
+      "\"abc456\""
+    ]
+  },
+  "syntax-b539b056e5-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-b539b056e5-2": {
-    "import": "collection"
+    "checks": [
+      "s == [1, 2, 3]"
+    ]
   },
   "syntax-b58cb8ee6e-1": {
     "entry": true
   },
   "syntax-b60c05876c-1": {},
+  "syntax-b644d1e7f9-1": {
+    "declarations": "HashMap<Int64, Int64>"
+  },
   "syntax-b644d1e7f9-2": {
+    "checks": [
+      "map[\"a\"] == 1 && copy[\"a\"] == 999"
+    ],
     "import": "collection"
   },
-  "syntax-b81c51490d-1": {},
+  "syntax-b81c51490d-1": {
+    "checks": [
+      "a.isNone() && b.isNone()"
+    ]
+  },
+  "syntax-b962816f2a-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-b962816f2a-2": {
+    "checks": [
+      "a.size == 2 && a.contains(all: [2, 4])"
+    ],
     "import": "collection"
   },
   "syntax-b98d6b9774-1": {
     "entry": true
   },
-  "syntax-bb413487a4-1": {},
+  "syntax-bb413487a4-1": {
+    "checks": [
+      "a == Some(100) && b == a && c == Some(\"hi\")"
+    ]
+  },
   "syntax-bc9cddb41d-1": {
     "context": "struct",
     "entry": true,
     "error": "'static' and 'mut' modifiers conflict on function declaration"
   },
+  "syntax-bd4d27eb84-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-bd4d27eb84-2": {
-    "import": "collection"
+    "values": [
+      "true",
+      "false"
+    ]
   },
   "syntax-bd4e924457-1": {
     "entry": true
   },
   "syntax-bed964ca2b-1": {},
+  "syntax-c05f270060-1": {
+    "declarations": "String"
+  },
   "syntax-c05f270060-2": {},
   "syntax-c211bd5d4e-1": {
     "entry": true
   },
+  "syntax-c2ee8f08ed-1": {
+    "declarations": "HashMap<Int64, Int64>"
+  },
   "syntax-c2ee8f08ed-2": {
+    "checks": [
+      "removed == Some(1) && nothing.isNone() && !map.contains(\"a\")"
+    ],
     "import": "collection"
+  },
+  "syntax-c2fe3e4e8a-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-c2fe3e4e8a-2": {
+    "checks": [
+      "map.size == 1 && map[\"a\"] == 99"
+    ],
     "import": "collection"
   },
+  "syntax-c3c8852f0b-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-c3c8852f0b-2": {
+    "checks": [
+      "sub.toArray() == [1, 2, 3]"
+    ],
     "import": "collection"
   },
   "syntax-c4ddcabc95-1": {},
+  "syntax-c50597c81a-1": {
+    "declarations": "ThreadLocal<Int64>"
+  },
   "syntax-c50dd17b84-1": {
     "entry": true
   },
-  "syntax-c6942c1f86-1": {},
+  "syntax-c6942c1f86-1": {
+    "checks": [
+      "x == 100 && y == 200"
+    ]
+  },
+  "syntax-c755b157ae-1": {
+    "declarations": "Array<Int64>"
+  },
   "syntax-c755b157ae-2": {
-    "import": "collection"
+    "values": [
+      "Some(3)"
+    ]
   },
   "syntax-c96b6a41ee-1": {},
   "syntax-cb0a8a7967-1": {
-    "entry": true,
-    "import": "sync"
+    "entry": true
   },
   "syntax-cb9d200439-1": {
     "as_unit": true,
     "static": true
   },
   "syntax-cc7e838a4d-1": {
-    "import": "collection"
+    "checks": [
+      "arr == [0, 10, 11, 3, 4, 5]"
+    ]
+  },
+  "syntax-cdbaebc14b-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-cdbaebc14b-2": {
-    "import": "collection"
+    "import": "collection",
+    "values": [
+      "true"
+    ]
+  },
+  "syntax-d122ffad71-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-d122ffad71-2": {
+    "checks": [
+      "map.get(\"a\") == Some(1) && map.get(\"xyz\").isNone()"
+    ],
     "import": "collection"
+  },
+  "syntax-d1868bb945-1": {
+    "declarations": "HashMap<Int64, Int64>"
   },
   "syntax-d1868bb945-2": {
+    "checks": [
+      "allKeys.size == 2 && allValues.size == 2 && pairs.size == 2"
+    ],
     "import": "collection"
   },
-  "syntax-d1a1153f43-1": {},
+  "syntax-d1a1153f43-1": {
+    "checks": [
+      "s == \"Name: Cangjie, Age: 3\""
+    ]
+  },
   "syntax-d1aa1b8cb5-1": {},
   "syntax-d1aa1b8cb5-2": {},
   "syntax-d1aa1b8cb5-3": {
     "entry": true
   },
+  "syntax-d1fbc7990a-1": {
+    "declarations": "ArrayList<Int64>"
+  },
   "syntax-d1fbc7990a-2": {
+    "checks": [
+      "removed == 20 && list.toArray() == [10, 30, 40]"
+    ],
     "import": "collection"
   },
   "syntax-d22813b2f7-1": {
+    "checks": [
+      "list.size == 3 && list.capacity >= 3 && list.first == Some(10) && list.last == Some(30)"
+    ],
     "import": "collection"
+  },
+  "syntax-d32f2e7108-1": {
+    "declarations": "HashSet<Int64>"
   },
   "syntax-d32f2e7108-2": {
+    "checks": [
+      "intersection.size == 2 && intersection.contains(all: [3, 4])"
+    ],
     "import": "collection"
   },
-  "syntax-d52e5644cc-2": {},
+  "syntax-d52e5644cc-1": {
+    "declarations": "String"
+  },
+  "syntax-d52e5644cc-2": {
+    "values": [
+      "[\"a\", \"b\", \"\", \"c\"]",
+      "[\"a\", \"b\", \"c\"]",
+      "[\"a\", \"b,c,d\"]"
+    ]
+  },
   "syntax-d7108b1450-1": {},
   "syntax-d7203e66f8-1": {
-    "context": "array",
-    "import": "collection"
+    "checks": [
+      "buffer.size == 1024 && buffer[0] == 0",
+      "upper == [\"ALICE\", \"BOB\"]",
+      "combined == [1, 2] && flat == [1, 2, 3, 4]",
+      "copy[0] == 999 && arr[0] == 1",
+      "head == [1, 2, 3] && tail == [4]"
+    ],
+    "context": "array"
+  },
+  "syntax-d72533c27b-1": {
+    "declarations": "Array<Int64>"
   },
   "syntax-d72533c27b-2": {
-    "import": "collection"
+    "checks": [
+      "c == [1, 2, 3, 4]"
+    ]
   },
-  "syntax-d90eab9987-2": {},
-  "syntax-d91f6bac3e-2": {},
+  "syntax-d90eab9987-1": {
+    "declarations": "String"
+  },
+  "syntax-d90eab9987-2": {
+    "checks": [
+      "runes == [r'H', r'i', r'你']"
+    ]
+  },
+  "syntax-d91f6bac3e-1": {
+    "declarations": "String"
+  },
+  "syntax-d91f6bac3e-2": {
+    "values": [
+      "Some(3)"
+    ]
+  },
   "syntax-da5078a327-1": {},
+  "syntax-da5848b706-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-da5848b706-2": {
-    "context": "hashset",
+    "checks": [
+      "set.capacity >= set.size + 100"
+    ],
+    "context": "hashset-seeded",
     "import": "collection"
   },
   "syntax-dd84a6c731-1": {
+    "additional_errors": [
+      "extend member 'g' is not allowed to shadow members of 'extend A'",
+      "extend member 'g' is not allowed to shadow members of 'extend A'"
+    ],
     "entry": true,
     "error": "extend member 'f' is not allowed to shadow members of 'Class-A'"
   },
   "syntax-ddf64dca7c-1": {},
+  "syntax-de6e5c82ec-1": {
+    "declarations": "String"
+  },
   "syntax-e0f581a399-1": {},
   "syntax-e34867eac7-1": {
     "entry": true
   },
-  "syntax-e447e4a928-1": {},
+  "syntax-e447e4a928-1": {
+    "checks": [
+      "joined == \"a-b-c\" && input == \"user@example.com\""
+    ]
+  },
   "syntax-e473da5726-1": {},
+  "syntax-e59eaf4d33-1": {
+    "declarations": "HashMap<Int64, Int64>"
+  },
   "syntax-e59eaf4d33-2": {
+    "checks": [
+      "map.contains(all: [\"a\", \"b\"]) && !map.contains(\"xyz\")"
+    ],
     "import": "collection"
   },
   "syntax-e628214019-1": {},
-  "syntax-e775d51a20-2": {},
+  "syntax-e775d51a20-1": {
+    "declarations": "String"
+  },
+  "syntax-e775d51a20-2": {
+    "values": [
+      "true",
+      "true"
+    ]
+  },
+  "syntax-e7ccceee6c-1": {
+    "declarations": "HashSet<Int64>"
+  },
   "syntax-e7ccceee6c-2": {
     "import": "collection"
   },
@@ -639,18 +1368,36 @@
   "syntax-e8769ae694-1": {
     "as_unit": true
   },
-  "syntax-e8df665ca2-1": {},
+  "syntax-e8df665ca2-1": {
+    "checks": [
+      "s == \"ababab\" && line.size == 20"
+    ]
+  },
   "syntax-ea18b2fea5-1": {},
   "syntax-ed08b15d2a-1": {},
   "syntax-ed08b15d2a-2": {},
   "syntax-eedf22a7cb-1": {},
   "syntax-efd1f9a1b2-1": {
+    "checks": [
+      "a == b && a != c"
+    ],
     "import": "collection"
+  },
+  "syntax-f4379d3f57-1": {
+    "declarations": "Array<Int64>"
   },
   "syntax-f4379d3f57-2": {
-    "import": "collection"
+    "values": [
+      "\"[1, 2, 3]\""
+    ]
+  },
+  "syntax-f501f07e91-1": {
+    "declarations": "ArrayList<Int64>"
   },
   "syntax-f501f07e91-2": {
+    "checks": [
+      "list.isEmpty()"
+    ],
     "context": "arraylist",
     "import": "collection"
   },
@@ -659,6 +1406,9 @@
     "entry": true
   },
   "syntax-f600988ffc-2": {
+    "additional_errors": [
+      "'public' declaration uses 'internal' types"
+    ],
     "entry": true,
     "error": "'public' declaration uses 'internal' types"
   },
@@ -667,6 +1417,23 @@
   },
   "syntax-f6e258f236-2": {
     "entry": true
+  },
+  "syntax-f6e258f236-3": {
+    "error": "imported type 'Foo' cannot extend imported interface",
+    "packages": [
+      "a:syntax-f6e258f236-1",
+      "b:syntax-f6e258f236-2"
+    ],
+    "static": true
+  },
+  "syntax-f6fd04cdae-1": {
+    "context": "imports",
+    "packages": [
+      "fullPkg",
+      "pkg1",
+      "pkg2"
+    ],
+    "static": true
   },
   "syntax-f864b428df-1": {},
   "syntax-f8d49ddafc-1": {
@@ -679,6 +1446,9 @@
     "entry": true
   },
   "syntax-fa5e9dc233-3": {
+    "additional_errors": [
+      "generic type should be used with type argument"
+    ],
     "context": "generic",
     "entry": true,
     "error": "type parameter 'R' must be used in extended type"
@@ -686,11 +1456,21 @@
   "syntax-fa729e16ed-1": {
     "entry": true
   },
-  "syntax-fb14bd3423-2": {
+  "syntax-fb14bd3423-1": {
+    "declarations": "Array<Int64>"
+  },
+  "syntax-fb14bd3423-2": {},
+  "syntax-fcf65712bc-1": {},
+  "syntax-fe5938b5ba-1": {
+    "declarations": "HashSet<Int64>"
+  },
+  "syntax-fe5938b5ba-2": {
+    "checks": [
+      "set.size == 3 && copy.size == 4 && !set.contains(4)"
+    ],
     "import": "collection"
   },
-  "syntax-fcf65712bc-1": {},
-  "syntax-fe5938b5ba-2": {
-    "import": "collection"
+  "tools.cjpm.init-name": {
+    "cjpm_init": true
   }
 }

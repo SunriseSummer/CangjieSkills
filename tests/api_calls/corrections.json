@@ -579,5 +579,82 @@
     "old": "public static prop warmup: Warmup",
     "new": "public static prop warmup: KeyWarmup",
     "reason": "1.0.6 编译器将此配置键的静态属性解析为所属 Key 结构体，原返回类型无法通过赋值检查。"
+  },
+  {
+    "doc_id": "std.unittest.mock.class.typedmatcher.value",
+    "ordinal": 0,
+    "old": "public func value<T>(): T",
+    "new": "public func value(): T",
+    "reason": "TypedMatcher<T> 的类型参数由接收者决定。1.0.6 在测试模式下接受 value()，显式传入方法类型实参会报非泛型函数错误。"
+  },
+  {
+    "doc_id": "std.unittest.interface.measurement.prop-info",
+    "ordinal": 0,
+    "old": "prop info",
+    "new": "prop info: MeasurementInfo",
+    "reason": "属性类型由原文类型说明和 1.0.6 编译器的读取结果共同确认。"
+  },
+  {
+    "doc_id": "std.unittest.common.class.configurationkey.create",
+    "ordinal": 0,
+    "old": "static func create<T>(String)",
+    "new": "static func create<T>(name: String): ConfigurationKey",
+    "reason": "按原文参数说明补全名称。1.0.6 编译器确认返回 ConfigurationKey，不能将结果直接赋给 KeyFor<T>。"
+  },
+  {
+    "doc_id": "std.unittest.mock.class.argumentmatcher.matchesany",
+    "ordinal": 0,
+    "old": "public func matchesAny(arg: Any)",
+    "new": "public func matchesAny(arg: Any): Bool",
+    "reason": "按返回值说明补全 Bool，在 1.0.6 测试模式中用编译器验证。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.struct.tuplewrapper2.tostring",
+    "ordinal": 0,
+    "old": "public func toString()",
+    "new": "public func toString(): String",
+    "reason": "补全 ToString 接口的返回类型。1.0.6 编译器已验证该元组包装类型的返回值可赋给 String。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.struct.tuplewrapper3.tostring",
+    "ordinal": 0,
+    "old": "public func toString()",
+    "new": "public func toString(): String",
+    "reason": "补全 ToString 接口的返回类型。1.0.6 编译器已验证该元组包装类型的返回值可赋给 String。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.struct.tuplewrapper4.tostring",
+    "ordinal": 0,
+    "old": "public func toString()",
+    "new": "public func toString(): String",
+    "reason": "补全 ToString 接口的返回类型。1.0.6 编译器已验证该元组包装类型的返回值可赋给 String。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.struct.tuplewrapper5.tostring",
+    "ordinal": 0,
+    "old": "public func toString()",
+    "new": "public func toString(): String",
+    "reason": "补全 ToString 接口的返回类型。1.0.6 编译器已验证该元组包装类型的返回值可赋给 String。"
+  },
+  {
+    "doc_id": "stdx.net.tls.struct.tlsserverconfig.prop-servercertificate",
+    "ordinal": 0,
+    "old": "public mut prop serverCertificate(Array<X509Certificate>, PrivateKey)",
+    "new": "public mut prop serverCertificate: (Array<X509Certificate>, PrivateKey)",
+    "reason": "该属性的值是证书数组与私钥组成的二元组。按 stdx 1.0.6.1 的实际取值形式补全类型分隔符。"
+  },
+  {
+    "doc_id": "std.unittest.mock.class.methodactionselector.returns",
+    "ordinal": 2,
+    "old": "public func returns(): CardinalitySelector<MethodActionSelector<TRet>>",
+    "new": "public func returns(): CardinalitySelector<MethodActionSelector<Unit>>",
+    "reason": "无参重载属于 MethodActionSelector<Unit> 扩展，返回值中的类型参数也是 Unit。1.0.6 测试模式已验证接收者和返回类型。"
+  },
+  {
+    "doc_id": "std.unittest.prop_test.interface.randomsource.nextgaussianfloat64",
+    "ordinal": 0,
+    "old": "public func nextGaussianFloat64(mean!: Float64 = 0.0, sigma!: Float64 = 1.0): Float64",
+    "new": "public func nextGaussianFloat64(mean!: Float64, sigma!: Float64): Float64",
+    "reason": "1.0.6 在 RandomSource 上要求显式提供两个具名参数。省略任一参数均会触发缺参诊断。Random 的扩展保留默认值。"
   }
 ]

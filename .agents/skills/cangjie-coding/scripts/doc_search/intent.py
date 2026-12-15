@@ -6,11 +6,13 @@ import re
 from functools import lru_cache
 
 from .backend import current_backend
+from .context import related_concepts
+from .content import searchable_page_content
 from .tokenizer import words
 
 FOREIGN = re.compile(
-    r"^(?:python|rust|kotlin|typescript|javascript|java|swift|go|scala|ruby|php|"
-    r"react|node\.js|pytorch|numpy|vue|spring|postgresql|kubernetes|c\+\+|c#)(?:\s|::|$)",
+    r"(?<![A-Za-z_0-9])(?:python|rust|kotlin|typescript|javascript|java|swift(?:ui)?|scala|ruby|php|"
+    r"react|node\.js|pytorch|numpy|vue|spring|postgresql|kubernetes|c\+\+|c#|^go)(?![A-Za-z0-9_])",
     re.I,
 )
 PACKAGE_REF = re.compile(r"(?<![a-zA-Z0-9_])stdx?(?:\.@?[a-zA-Z_][a-zA-Z_0-9]*){2,}")
@@ -38,6 +40,14 @@ def unsupported_request(query: str) -> bool:
 
 def supports_packages(query, records):
     """Do not use an unrelated member as evidence of a qualified API."""
+    for tool in re.findall(r"\bcj(?:pm|c|cov|lint|db|fmt|prof)\b", query, re.ASCII):
+        if not any(
+            tool in rec["id"].split(".")
+            or tool in rec["summary"]
+            or tool in searchable_page_content(rec["path"])
+            for rec in records
+        ):
+            return False
     for name in PACKAGE_REF.findall(query):
         parts = name.replace("@", "").casefold().split(".")
         valid = False
@@ -108,6 +118,9 @@ def corrections(query: str) -> list[str]:
             continue
         if not (len(word) >= 5 and any(c.isupper() for c in word) or word.startswith("cj")):
             continue
+        if word.istitle() and len(query.split()) > 4 and query.isascii():
+            # English proper nouns are weak typo evidence without code syntax.
+            continue
         vocabulary_set = vocabulary(current_backend())
         term = word.casefold()
         if term in vocabulary_set:
@@ -121,6 +134,16 @@ def corrections(query: str) -> list[str]:
 # Common semantic operations expressed as the vocabulary used in declarations
 # and titles. Multiple independent signals can reinforce the same candidate.
 CLUES = {
+    "inside (?:a )?function|local scope": "函数内",
+    "function pointer|函数指针": "cfunc",
+    "default (?:parameter|argument)|named default": "默认参数",
+    "macro package|宏包": "宏包",
+    "do.while": "do-while",
+    "左移|右移|bitwise|(?:bit|left|right) shift": "位运算符",
+    "compound assignment|复合赋值": "复合赋值",
+    "可反驳|refutability": "可反驳性",
+    "位置参数|非选项|positional arguments": "nonoptions",
+    "读完|读到末尾|read to (?:the )?end": "readtoend",
     "optional type|nullable type|optional value|可选值类型": "option",
     "generic type|type parameter|generic argument": "泛型",
     "named arguments?|named parameters?": "命名参数",
@@ -178,6 +201,7 @@ CLUES = {
 
 def concept_terms(query):
     clues = [hint for regex, hint in CLUES.items() if re.search(regex, query, re.I)]
+    clues.extend(related_concepts(query))
     plain = query.casefold()
     if len(NUMBER.findall(query)) >= 2 and re.search("转|convert|cast|\\bto", plain):
         clues.extend(["数值转换", "数值类型转换"])

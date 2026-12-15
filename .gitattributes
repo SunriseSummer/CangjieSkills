@@ -1,0 +1,8 @@
+# Preserve the bytes of fixtures, query labels and the bundled Skill across checkouts.
+/tests/** text eol=lf
+/scripts/**/*.py text eol=lf
+/scripts/**/*.json text eol=lf
+/.agents/skills/cangjie-coding/** text eol=lf
+SKILL text eol=lf
+*.sqlite3 binary
+*.png binary

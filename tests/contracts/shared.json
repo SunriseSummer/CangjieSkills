@@ -1,0 +1,217 @@
+{
+  "schema": 1,
+  "pairs": [
+    {
+      "primary": "api.argopt.state-holder.run",
+      "example": "examples.cli-process.argopt-options.api.argopt.state-holder.run"
+    },
+    {
+      "primary": "api.atomic.fetchadd.run",
+      "example": "examples.concurrency.atomic-counter.api.atomic.fetchadd.run"
+    },
+    {
+      "primary": "api.byte.literal-conversion.run",
+      "example": "examples.binary.byte-literal-conversion.api.byte.literal-conversion.run"
+    },
+    {
+      "primary": "api.bytebuffer.write.run",
+      "example": "examples.binary.bytebuffer.api.bytebuffer.write.run"
+    },
+    {
+      "primary": "api.concurrent-map.add-if-absent.run",
+      "example": "examples.concurrency.concurrent-map-insert.api.concurrent-map.add-if-absent.run"
+    },
+    {
+      "primary": "api.datetime.parse.run",
+      "example": "examples.time.datetime-parse.api.datetime.parse.run"
+    },
+    {
+      "primary": "api.digest.array.run",
+      "example": "examples.digests.digest-array.api.digest.array.run"
+    },
+    {
+      "primary": "api.directory.recursive-walk.run",
+      "example": "examples.files.recursive-directory-walk.api.directory.recursive-walk.run"
+    },
+    {
+      "primary": "api.file-readfrom.run",
+      "example": "examples.files.file-read.api.file-readfrom.run"
+    },
+    {
+      "primary": "api.file.writeto.run",
+      "example": "examples.files.file-write.api.file.writeto.run"
+    },
+    {
+      "primary": "api.floatingpoint.getpi.run",
+      "example": "examples.numeric.angle-conversion.api.floatingpoint.getpi.run"
+    },
+    {
+      "primary": "api.hashmap.get.run",
+      "example": "examples.collections.hashmap-safe-get.api.hashmap.get.run"
+    },
+    {
+      "primary": "api.int64.parse.run",
+      "example": "examples.text.int64-parse.api.int64.parse.run"
+    },
+    {
+      "primary": "api.int64.read-big-endian.run",
+      "example": "examples.binary.big-endian.api.int64.read-big-endian.run"
+    },
+    {
+      "primary": "api.process.execute-with-output.run",
+      "example": "examples.cli-process.process-output.api.process.execute-with-output.run"
+    },
+    {
+      "primary": "api.random.next-int64.run",
+      "example": "examples.random.seeded-range.api.random.next-int64.run"
+    },
+    {
+      "primary": "api.regex.findall.run",
+      "example": "examples.text.regex-find-all.api.regex.findall.run"
+    },
+    {
+      "primary": "api.sort.key.run",
+      "example": "examples.collections.sort-by-key.api.sort.key.run"
+    },
+    {
+      "primary": "api.stdx.array-serialization-workaround.run",
+      "example": "examples.json.array-workaround.api.stdx.array-serialization-workaround.run"
+    },
+    {
+      "primary": "api.stdx.base64.run",
+      "example": "examples.encoding.base64.api.stdx.base64.run"
+    },
+    {
+      "primary": "api.stdx.http.request-build.run",
+      "example": "examples.network.http-request.api.stdx.http.request-build.run"
+    },
+    {
+      "primary": "api.stdx.json-array.indexed-iteration",
+      "example": "examples.json.json-array-iteration.api.stdx.json-array.indexed-iteration"
+    },
+    {
+      "primary": "api.stdx.json.fromstr.run",
+      "example": "examples.json.json-parse.api.stdx.json.fromstr.run"
+    },
+    {
+      "primary": "api.stdx.json.kind.validation.run",
+      "example": "examples.json.json-kind-validation.api.stdx.json.kind.validation.run"
+    },
+    {
+      "primary": "api.stdx.logger.info.run",
+      "example": "examples.logging.global-logger.api.stdx.logger.info.run"
+    },
+    {
+      "primary": "api.stdx.serializable.run",
+      "example": "examples.json.serializable.api.stdx.serializable.run"
+    },
+    {
+      "primary": "api.stdx.sha256.run",
+      "example": "examples.digests.sha256.api.stdx.sha256.run"
+    },
+    {
+      "primary": "api.stdx.tls.custom-ca.run",
+      "example": "examples.security.tls-custom-ca.api.stdx.tls.custom-ca.run"
+    },
+    {
+      "primary": "api.stdx.url.parse.run",
+      "example": "examples.network.url-parse.api.stdx.url.parse.run"
+    },
+    {
+      "primary": "api.stdx.zlib.roundtrip.run",
+      "example": "examples.compression.zlib-roundtrip.api.stdx.zlib.roundtrip.run"
+    },
+    {
+      "primary": "api.time.monotime.elapsed.run",
+      "example": "examples.time.monotime-elapsed.api.time.monotime.elapsed.run"
+    },
+    {
+      "primary": "language.ast-call-visitor.run",
+      "example": "examples.macros.ast-call-visitor.language.ast-call-visitor.run"
+    },
+    {
+      "primary": "language.closure-state.run",
+      "example": "examples.functions.closure-state.language.closure-state.run"
+    },
+    {
+      "primary": "language.custom-exception.run",
+      "example": "examples.failure.custom-exception.language.custom-exception.run"
+    },
+    {
+      "primary": "language.custom-iterable.run",
+      "example": "examples.abstractions.custom-iterator.language.custom-iterable.run"
+    },
+    {
+      "primary": "language.default-parameters.run",
+      "example": "examples.functions.default-parameters.language.default-parameters.run"
+    },
+    {
+      "primary": "language.direct-extension.run",
+      "example": "examples.abstractions.direct-extension.language.direct-extension.run"
+    },
+    {
+      "primary": "language.enum-equatable.run",
+      "example": "examples.data-model.enum-equatable.language.enum-equatable.run"
+    },
+    {
+      "primary": "language.generic-constraint.run",
+      "example": "examples.abstractions.generic-constraint.language.generic-constraint.run"
+    },
+    {
+      "primary": "language.generic-extension.run",
+      "example": "examples.abstractions.generic-extension.language.generic-extension.run"
+    },
+    {
+      "primary": "language.index-operator.run",
+      "example": "examples.functions.index-operator.language.index-operator.run"
+    },
+    {
+      "primary": "language.interface-extension.run",
+      "example": "examples.abstractions.interface-extension.language.interface-extension.run"
+    },
+    {
+      "primary": "language.interface-polymorphism.run",
+      "example": "examples.abstractions.interface-polymorphism.language.interface-polymorphism.run"
+    },
+    {
+      "primary": "language.nested-function.run",
+      "example": "examples.functions.nested-function.language.nested-function.run"
+    },
+    {
+      "primary": "language.nothing-branch.run",
+      "example": "examples.failure.nothing-branch.language.nothing-branch.run"
+    },
+    {
+      "primary": "language.option-safe-navigation.run",
+      "example": "examples.failure.option-navigation.language.option-safe-navigation.run"
+    },
+    {
+      "primary": "language.recursive-enum.run",
+      "example": "examples.data-model.recursive-enum.language.recursive-enum.run"
+    },
+    {
+      "primary": "language.reflection-field-lookup.run",
+      "example": "examples.reflection.field-annotation.language.reflection-field-lookup.run"
+    },
+    {
+      "primary": "language.rune-code-point.run",
+      "example": "examples.text.rune-code-point.language.rune-code-point.run"
+    },
+    {
+      "primary": "language.spawn-future.run",
+      "example": "examples.concurrency.spawn-future.language.spawn-future.run"
+    },
+    {
+      "primary": "language.string-split-limit.run",
+      "example": "examples.text.split-limit.language.string-split-limit.run"
+    },
+    {
+      "primary": "language.struct-mut.run",
+      "example": "examples.data-model.struct-mut.language.struct-mut.run"
+    },
+    {
+      "primary": "language.try-resource.run",
+      "example": "examples.failure.try-resource.language.try-resource.run"
+    }
+  ]
+}

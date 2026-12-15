@@ -106,8 +106,8 @@ using this have use does will can do would you please my own show work cangjie �
 GENERIC = set("""
 类型 参数 方法 成员 函数 程序 语言 代码 使用 返回 获取 处理 定义 变量 文件 运行 项目
 作用 场景 应用 修改 影响 实现 保存 一样 规则 选项 方式 配置 工具 数据 相关 数值
-推荐 附近 解释 什么 共同 提供 设置 多少 语法 对应 文件 关于 year standard find
-使用方法
+分别 适合 控制 时间 推荐 附近 解释 什么 共同 提供 设置 多少 语法 对应 文件 关于 year standard find
+使用方法 发生 生时 看起 起来 发现 感觉 看到 结果
 string sort find read write array get int int64 bool class function method file code
 """.split())
 
@@ -137,9 +137,19 @@ class Plan:
         concepts = concept_terms(query)
         question = question or (
             sum(len(x) for x in terms if not x.isascii()) >= 6
-            or bool(re.match(r"^(how|what|when|why|can|does|is|which)\b", query, re.I))
-            or bool(concepts) and any(not x.isascii() for x in pieces)
+            or bool(re.match(r"^(how|what|when|why|can|does|is|which|show|where|could|should)\b", query, re.I))
+            or len(terms) >= 4 and query.rstrip().endswith("?")
+            or bool(concepts) and (
+                len(terms) >= 5 or any(not x.isascii() for x in pieces)
+                or query.isascii() and any(not x.isascii() for x in concepts)
+            )
         )
+        # Short keyword lists headed by a declaration are subject lookups.
+        # Translating their trailing terms must not discard the subject index.
+        if (2 <= len(terms) <= 4 and query.isascii() and not query.rstrip().endswith("?")
+                and terms[0] in {"enum", "class", "struct", "interface", "extend", "func", "macro"}
+                and all(t.isalpha() for t in query.split())):
+            question = False
         if question:
             # Avoid cross-boundary bigrams such as 用线 in “如何使用线程”.
             clean = re.sub(r"怎么|如何|仓颉|使用|怎样|一个|是否|什么|为什么|可以", " ", query)

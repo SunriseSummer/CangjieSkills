@@ -25,6 +25,8 @@ def operator_term(query: str) -> str:
     clean = query.strip().strip("`")
     if clean in OPERATORS:
         return OPERATORS[clean]
+    if re.search(r"(?:[+*/%&|^-]|<<|>>)=", clean):
+        return "复合赋值"
     if re.search(r"[A-Za-z0-9_\]]\+\+", clean):
         return "自增"
     if re.search(r"[A-Za-z0-9_\]]--(?![A-Za-z])", clean):
@@ -152,7 +154,12 @@ def with_identifier_aliases(value: str) -> str:
         )
         for start in range(len(parts)):
             for end in range(start + 2, len(parts) + 1):
-                aliases.add("".join(parts[start:end]))
+                alias = "".join(parts[start:end])
+                # UInt32 is a complete type. Generating Int32 from its suffix
+                # makes signed and unsigned overloads indistinguishable.
+                if start and alias.casefold() in GENERIC_ARGUMENT_TERMS:
+                    continue
+                aliases.add(alias)
     return value + (" " + " ".join(sorted(aliases)) if aliases else "")
 
 def record_domain(record: dict) -> str:

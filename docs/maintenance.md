@@ -59,3 +59,38 @@ python scripts/validation/validate_structure.py --db build/initial.sqlite3
 浅克隆如果没有历史提交，先获取该分支完整历史。已有原始资料缓存时，省略 `--download` 可完全离线导入。请求被拒、页面内容变化、签名漂移、异常名缺失或来源数不符时会中止。需核查上游变更并复核差异，不要直接跳过哈希检查。字节级复现还依赖 SQLite 版本和建库过程，本次环境使用 SQLite 3.55.0。
 
 [导入器](../scripts/maintenance/import106.py) 保留已有的逻辑 ID、实践经验和测试附件，用 [API 提取器](../scripts/maintenance/api106.py) 重新解析签名和来源，再用[指南提取器](../scripts/maintenance/guide106.py)补充规则和工具链行为。[勘误流程](../scripts/maintenance/errata106.py) 校正经过复现的差异，隔离当前环境无法解析的声明。更新版本时应对新旧数据做独立比较，逐项复核本地历史后再合入活动库。
+
+## 多人勘误与版本迁移
+
+把三个状态分开保存。基线是开始编辑时的原库，修订库保存维护者的本地修改，目标库是另一位维护者的最新副本或新版初始库。升级时先按[官方资料差异检查](source-delta.md)对比两份原始资料，确认新增、删除、弃用和重载变化。根据新版 SDK、stdx 和文档结构调整提取器及测试，另建目标库。不能靠修改版本字符串完成升级。
+
+[修订比较工具](../scripts/maintenance/revisions.py)按稳定 ID 对齐条目。下例先列出本地变化，再预审一项改动。输入数据库均以只读方式打开。
+
+```sh
+python scripts/maintenance/revisions.py build/base.sqlite3 build/edited.sqlite3
+python scripts/maintenance/revisions.py build/base.sqlite3 build/edited.sqlite3 \
+  --target build/incoming.sqlite3 --id std.collection.class.arraylist.reverse --diff
+```
+
+| 状态 | 含义与处理 |
+| --- | --- |
+| `ready` | 目标库未修改相同字段，且拟写入文本通过维护台同款检查。仍需审查语义与测试 |
+| `already_applied` | 目标已包含相同改动，无需重复写入 |
+| `conflict` | 结构、标识、签名、可用性、来源片段或相同字段发生冲突，或目标条目已隔离。跨版本还会拦截缺乏来源或带具体版本号的变更 |
+
+出现冲突时，命令返回 2，整批不写入。可用多次 `--id` 指定已经人工复核的条目。省略 `--id` 时检查全部本地变更。以下命令将结果写入一个新文件，要求所在文件系统支持硬链接，拒绝覆盖已有文件。
+
+```sh
+python scripts/maintenance/revisions.py build/base.sqlite3 build/edited.sqlite3 \
+  --target build/incoming.sqlite3 --output build/staged.sqlite3 \
+  --reason "沿用经复核的说明和边界示例"
+python scripts/maintenance/revisions.py build/incoming.sqlite3 build/staged.sqlite3 --diff
+```
+
+迁移只合入标题、摘要和正文，保留目标库自身的历史，写入修订原因并同步全文索引。两个源版本必须相同，三份库须使用架构 3。来源指纹相同也可能存在工具链行为变化。应再检查父页摘要、反向引用、[共用示例](../tests/contracts/shared.md)和[规则断言](../tests/language/README.md)，在目标版本执行验收。仅比较工具允许打开其他版本的同架构数据库，当前发布的 Agent 运行时仍限定仓颉 1.0.6。
+
+### 本版如何记录勘误
+
+- 官方声明与工具链行为不符时，先构造能重现差异的调用，记录接收者、包名、平台及版本。签名修订保存在[按声明序号定位的清单](../tests/api_calls/corrections.json)，导入时核对原始签名，防止套用到其他重载。
+- [文字勘误](../scripts/maintenance/polish106.py)用于复现本版初次导入。日常修订直接写入 SQLite。涉及测试的改动，先审阅差异再刷新对应的指纹，不能以刷新指纹代替修正失败用例。
+- 例如 `RandomSource.nextGaussianFloat64` 在接口和具体接收者上有不同的参数要求。[交叉检查](../tests/api_calls/coverage.md)既验证完整调用，也验证省略参数的正反例。遇到新版本全部通过或出现新错误时，先核对工具链和声明，再决定是否撤销勘误。

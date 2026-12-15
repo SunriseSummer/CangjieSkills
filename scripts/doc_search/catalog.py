@@ -10,14 +10,18 @@ from .query import domain_match
 
 
 def selected_domains(args: argparse.Namespace) -> set[str]:
-    domains = {item.strip().casefold() for value in args.domain for item in value.split(",") if item.strip()}
+    domains = {
+        item.strip().casefold() for value in args.domain for item in value.split(",") if item.strip()
+    }
     unknown = domains - VALID_DOMAINS
     if unknown:
         raise ValueError(f"unknown domain(s): {', '.join(sorted(unknown))}")
     return domains
 
+
 def selected_kinds(args: argparse.Namespace) -> set[str]:
     return {item.strip() for value in args.kind for item in value.split(",") if item.strip()}
+
 
 def build_catalog(records: list[dict]) -> Catalog:
     by_id: dict[str, dict] = {}
@@ -37,28 +41,33 @@ def build_catalog(records: list[dict]) -> Catalog:
         values.sort(key=record_sort_key)
     return Catalog(records, by_id, dict(children))
 
+
 def record_sort_key(record: dict) -> tuple[int, str, str]:
     return (int(record.get("level", 99)), str(record.get("path", "")), str(record.get("id", "")))
+
 
 def normalized_title(record: dict) -> str:
     return re.sub(r"^\d+(?:\.\d+)*[.、]?\s*", "", str(record.get("title", ""))).strip().casefold()
 
+
 def normalized_selector(value: str) -> str:
     normalized = value.strip().replace("\\", "/")
     if normalized.casefold().startswith("references/"):
-        normalized = normalized[len("references/"):]
+        normalized = normalized[len("references/") :]
     return normalized.rstrip("/").casefold()
+
 
 def path_aliases(record: dict) -> set[str]:
     path = str(record.get("path", "")).replace("\\", "/").strip("/").casefold()
     aliases = {path}
     if path.endswith("/index.md"):
-        aliases.add(path[:-len("/index.md")])
+        aliases.add(path[: -len("/index.md")])
     elif path == "index.md":
         aliases.add("")
     if path.endswith(".md"):
         aliases.add(path[:-3])
     return aliases
+
 
 def filtered_records(catalog: Catalog, args: argparse.Namespace) -> list[dict]:
     domains = selected_domains(args)
@@ -69,7 +78,10 @@ def filtered_records(catalog: Catalog, args: argparse.Namespace) -> list[dict]:
         if domain_match(record, domains) and (not kinds or record.get("kind") in kinds)
     ]
 
+
 def choose_shallowest_exact(candidates: list[dict], selector: str) -> dict:
+    verbatim = [item for item in candidates if item.get("title") == selector.strip()]
+    candidates = verbatim or candidates
     minimum_level = min(int(item.get("level", 99)) for item in candidates)
     shallowest = sorted(
         (item for item in candidates if int(item.get("level", 99)) == minimum_level),
@@ -79,6 +91,7 @@ def choose_shallowest_exact(candidates: list[dict], selector: str) -> dict:
         return shallowest[0]
     ids = ", ".join(str(item["id"]) for item in shallowest[:8])
     raise ValueError(f"ambiguous node {selector!r}; use --node with one of: {ids}")
+
 
 def resolve_exact_selector(selector: str, catalog: Catalog, args: argparse.Namespace) -> dict:
     normalized = normalized_selector(selector)
@@ -90,9 +103,13 @@ def resolve_exact_selector(selector: str, catalog: Catalog, args: argparse.Names
     if path_matches:
         return choose_shallowest_exact(path_matches, selector)
     title_matches = [
-        record for record in records
-        if str(record.get("title", "")).strip().casefold() == normalized or normalized_title(record) == normalized
+        record
+        for record in records
+        if str(record.get("title", "")).strip().casefold() == normalized
+        or normalized_title(record) == normalized
     ]
     if title_matches:
         return choose_shallowest_exact(title_matches, selector)
-    raise ValueError(f"unknown node {selector!r}; run a normal search first or use an exact manifest id/path")
+    raise ValueError(
+        f"unknown node {selector!r}; run a normal search first or use an exact manifest id/path"
+    )

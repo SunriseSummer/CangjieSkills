@@ -1,0 +1,6 @@
+[package]
+  name = "ops"
+  version = "1.0.0"
+  cjc-version = "1.0.6"
+  output-type = "static"
+  compile-option = "--compile-macro"

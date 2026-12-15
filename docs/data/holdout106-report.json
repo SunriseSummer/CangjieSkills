@@ -7,29 +7,31 @@
   "repeats": 2,
   "sha256": {
     "scripts/tests/data/holdout106.json": "12e044949a606981f4c6e723c9cfcdec5243465eb834462c3e5d389cb3960381",
-    ".agents/skills/cangjie-coding/references/knowledge.sqlite3": "6c7237357db78c99379b645490af3d7463397cb6a3497fe49447558a3a94e3f2",
+    ".agents/skills/cangjie-coding/references/knowledge.sqlite3": "8f06367043d12daa10d0d438da1eed657f8201777a33318502f0422408e32742",
     "scripts/evaluation/benchmark106.py": "2afa940446e208c127b2bc67a3420af99d9ddb3ffd4291bc4e334833b6c384e4",
     "scripts/search_docs.py": "91f8c7c3c5042fb83e21955a7e2b86d0b0464157c055bd8382ac85bcbbbfe174",
-    "scripts/knowledge.py": "4e2767748a829e62a8b043868fd07cc2864d39e62ee63e14ebb57ee73d403b85",
+    "scripts/knowledge.py": "f56c738be5130f51c3b53ddb6b71f64c5ac59c14f862bfe8731b7d39e14636eb",
     "scripts/doc_search/__init__.py": "8a8337a609ca4ef7c8cabaa9b10ce48e6b34de8f002a07ae302068f811610a46",
     "scripts/doc_search/backend.py": "76acab68bd6b1f189b6a30005784fe1a691f189720deb0ca22d69faf3826338c",
-    "scripts/doc_search/catalog.py": "94e190a6bbc8297677eca588e25d416b4962effeeb743aecb25b40f740623fe6",
+    "scripts/doc_search/catalog.py": "6342c022a2acd45aca2c2a887d6751ba34d3aab159efd2b69a8c642213cbae1c",
     "scripts/doc_search/cli.py": "55f1c5f9901063f3739749867e40330ba7daaf66d828bd47f166c0cde257a581",
-    "scripts/doc_search/constants.py": "6792aaa9abec37154668df3a937bd5bf4795277d0270d0802dbd47babbdf50c5",
+    "scripts/doc_search/constants.py": "93877b5134697979071ab2b144f8445aadb0d079137bef28914468c12c39203a",
     "scripts/doc_search/content.py": "5223f9170ab6e9227a0b3c1dd65ea2240fecc4e1009abd1ddfb9c4eaaabcf75a",
+    "scripts/doc_search/context.py": "d5e345d66a0c92ec87d4d46faa628a330ff111822a641a679d595d57c9c03b5a",
     "scripts/doc_search/expansion.py": "8725ac61c6d418b6d306be71e54eac8717d6b3b96d15fc97fb6b634860aa598d",
-    "scripts/doc_search/hybrid.py": "751906ca5f6f37d107125dc942e1c6d5ac282d8b193ad34c09da63c353a65f66",
-    "scripts/doc_search/intent.py": "1b763735cdefa754a358efff6c3ea69349468b6619d3cf0b2563035cc8f92bbb",
-    "scripts/doc_search/models.py": "23476cadf4b27c93d7d945c9ef191cf77e2bcac335701625caa3c558dfc0dcad",
-    "scripts/doc_search/output.py": "d4a290c186da19e7e8b16bf069e2789146d026972a41b8d518c3ed34a456d001",
-    "scripts/doc_search/query.py": "082b58eb0a682f46cde2b952dadc9330e1ae2cfe99ff519e0dacca82b2498d68",
-    "scripts/doc_search/ranking.py": "3005e3dfce22002a6692681bb4f4ee3d3ee049b5321ccacd049a38c1bd978299",
-    "scripts/doc_search/resolve.py": "96640e98d70e118a47b64d3ffc8d368d566315ad1fc7e1e2947a68a811068e4a",
-    "scripts/doc_search/signals.py": "8993e233efa932972b6592c55776880f233a27d72a553de12a4fc560016cd99d",
+    "scripts/doc_search/hybrid.py": "a3a4c8b151e4d41180f46c26c8580745873cba9e17ff522235f221d922c18f2a",
+    "scripts/doc_search/intent.py": "5e09122a5c46c327b1a1771bd20658af38a0d9d4318cac4369668d113f461d96",
+    "scripts/doc_search/models.py": "de298d60c64296efc44a0ad819c3831a4bad691719f0366d4c6b21e9b33121c3",
+    "scripts/doc_search/output.py": "0e8d32b569a1a4fb9f1072a9e61a3c0ec6feb07a1b1771d2f138f0b848a786de",
+    "scripts/doc_search/query.py": "f458d441920f964a6d118d4f37af128d59c419dd192a320b1019ad3742fea5c2",
+    "scripts/doc_search/ranking.py": "cdc62e7b249f8e577dbcf5e077de122ba9ca65167eabecd83294b963d9b42388",
+    "scripts/doc_search/resolve.py": "866012e8a7ba74abdc382ea61fcf0e49ee2e687f71f4d7a025e5679c9a022e40",
+    "scripts/doc_search/signals.py": "5626a3f7b953cf1c4424656e09a9c03aee1c414d120b161ce26c5672a3dffbe9",
     "scripts/doc_search/sqlite_backend.py": "4face43ccc731e9bafc2c7075cbac93c78e54baa554bb34ee9696d2824d9627b",
+    "scripts/doc_search/symbols.py": "07c1143e1dd80d03bc28a4a877e325063661e5c8e7d01da914da76adfdfbc4b9",
     "scripts/doc_search/tokenizer.py": "c8ed246816cd0fb3972ff880bd17c38dea42ad4f70a053d275b456ca6a4f8756",
     "build/doc_router/cj-doc-router": "7f1f351c958d5a308f545ec891d210ece11bf81167ed1335ac25b7ddde274bc5",
-    "build/doc_router/router.idx": "6429dd32afc55bde15414a15d0bd08c8c972627edae20d64b5648ce7d707d1ad"
+    "build/doc_router/router.idx": "0b1ef8f54cb227f5a5028c5197eec055fed5f7dd7596df3265323c61d5715e93"
   },
   "environment": {
     "system": "Linux",
@@ -41,11 +43,11 @@
     "python_baseline": {
       "overall": {
         "positive": 113,
-        "hits_at_1": 73,
-        "hits_at_5": 105,
-        "hit_at_1": 0.646018,
-        "hit_at_5": 0.929204,
-        "mrr_at_5": 0.760914,
+        "hits_at_1": 75,
+        "hits_at_5": 108,
+        "hit_at_1": 0.663717,
+        "hit_at_5": 0.955752,
+        "mrr_at_5": 0.783038,
         "negative": 27,
         "correct_abstentions": 0,
         "abstention_accuracy": 0.0
@@ -64,11 +66,11 @@
         },
         "language": {
           "positive": 35,
-          "hits_at_1": 20,
-          "hits_at_5": 30,
-          "hit_at_1": 0.571429,
-          "hit_at_5": 0.857143,
-          "mrr_at_5": 0.680476,
+          "hits_at_1": 22,
+          "hits_at_5": 33,
+          "hit_at_1": 0.628571,
+          "hit_at_5": 0.942857,
+          "mrr_at_5": 0.751905,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -132,11 +134,11 @@
         },
         "constraint": {
           "positive": 18,
-          "hits_at_1": 11,
-          "hits_at_5": 14,
-          "hit_at_1": 0.611111,
-          "hit_at_5": 0.777778,
-          "mrr_at_5": 0.675926,
+          "hits_at_1": 12,
+          "hits_at_5": 16,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 0.888889,
+          "mrr_at_5": 0.759259,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -242,11 +244,11 @@
         },
         "syntax": {
           "positive": 6,
-          "hits_at_1": 2,
-          "hits_at_5": 5,
-          "hit_at_1": 0.333333,
-          "hit_at_5": 0.833333,
-          "mrr_at_5": 0.555556,
+          "hits_at_1": 3,
+          "hits_at_5": 6,
+          "hit_at_1": 0.5,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.722222,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -310,11 +312,11 @@
       "by_filter": {
         "all": {
           "positive": 92,
-          "hits_at_1": 60,
-          "hits_at_5": 86,
-          "hit_at_1": 0.652174,
-          "hit_at_5": 0.934783,
-          "mrr_at_5": 0.771196,
+          "hits_at_1": 61,
+          "hits_at_5": 88,
+          "hit_at_1": 0.663043,
+          "hit_at_5": 0.956522,
+          "mrr_at_5": 0.7875,
           "negative": 22,
           "correct_abstentions": 0,
           "abstention_accuracy": 0.0
@@ -332,11 +334,11 @@
         },
         "language": {
           "positive": 7,
-          "hits_at_1": 3,
-          "hits_at_5": 5,
-          "hit_at_1": 0.428571,
-          "hit_at_5": 0.714286,
-          "mrr_at_5": 0.528571,
+          "hits_at_1": 4,
+          "hits_at_5": 6,
+          "hit_at_1": 0.571429,
+          "hit_at_5": 0.857143,
+          "mrr_at_5": 0.671429,
           "negative": 1,
           "correct_abstentions": 0,
           "abstention_accuracy": 0.0
@@ -385,7 +387,7 @@
             "api/std/io/interfaces/outputstream/flush.md",
             "language/macro/builtin.md",
             "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md",
-            "api/std/reflect/classes/globalfunctioninfo/apply.md"
+            "api/stdx/net/http/interfaces/cookiejar/getcookies.md"
           ]
         },
         {
@@ -478,10 +480,10 @@
           "rank": 1,
           "paths": [
             "tools/cjc/symbols.md",
-            "tools/cjtrace-recover/2-还原并保存结果.md",
             "tools/cjtrace-recover/index.md",
-            "tools/cjtrace-recover/overview.md",
-            "tools/cjtrace-recover/1-命令选项.md"
+            "tools/cjtrace-recover/2-还原并保存结果.md",
+            "tools/cjtrace-recover/1-命令选项.md",
+            "tools/cjtrace-recover/overview.md"
           ]
         },
         {
@@ -564,8 +566,8 @@
             "tools/runtime/migration.md",
             "tools/runtime/index.md",
             "tools/cjc/2-核心选项速查/2-7-条件编译.md",
-            "language/cffi/overview/index.md",
-            "language/cffi/build/0-各平台库文件命名对照.md"
+            "language/cffi/build/0-各平台库文件命名对照.md",
+            "language/cffi/overview/index.md"
           ]
         },
         {
@@ -577,7 +579,7 @@
             "api/std/core/classes/stackoverflowerror/index.md",
             "api/std/core/classes/stackoverflowerror/printstacktrace.md",
             "language/macro/overview/3-宏实现/3-3-嵌套宏.md",
-            "language/macro/build/index.md"
+            "tools/cjtrace-recover/1-命令选项.md"
           ]
         },
         {
@@ -625,7 +627,7 @@
             "tools/cjfmt/5-格式化规则摘要/5-4-空行与分号.md",
             "language/string/12-拼接与重复/12-3-字符串插值-expr.md",
             "tools/cjfmt/5-格式化规则摘要/index.md",
-            "language/string/12-拼接与重复/index.md"
+            "tools/cjfmt/5-格式化规则摘要/5-2-大括号.md"
           ]
         },
         {
@@ -655,13 +657,13 @@
         {
           "row": 24,
           "negative": false,
-          "rank": null,
+          "rank": 2,
           "paths": [
-            "language/basic_data_type/11-基本运算符/11-9-区间运算符.md",
-            "language/for/2-range-区间类型/2-1-区间字面量.md",
+            "language/for/2-range-区间类型/2-3-空区间.md",
+            "language/basic_data_type/10-区间类型-range/10-2-空区间.md",
             "language/for/2-range-区间类型/index.md",
-            "language/basic_data_type/10-区间类型-range/10-1-区间字面量.md",
-            "examples/random/index.md"
+            "language/basic_data_type/10-区间类型-range/index.md",
+            "language/basic_data_type/11-基本运算符/11-9-区间运算符.md"
           ]
         },
         {
@@ -671,9 +673,9 @@
           "paths": [
             "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md",
             "language/cffi/overview/1-从仓颉调用-c/1-2-cfunc-类型.md",
+            "language/cffi/overview/6-完整示例/6-1-结构体-inout.md",
             "language/cffi/overview/1-从仓颉调用-c/index.md",
-            "api/std/binary/index.md",
-            "api/std/database-sql/interfaces/columninfo/prop-typename.md"
+            "language/cffi/overview/6-完整示例/6-3-c-回调仓颉函数.md"
           ]
         },
         {
@@ -731,9 +733,9 @@
           "paths": [
             "api/stdx/net/http/structs/httpstatuscode/field-status_loop_detected.md",
             "language/class/4-属性-prop-在类中的使用/4-2-getter-与-setter.md",
-            "api/std/unittest-mock/classes/getteractionselector/returns.md",
             "api/std/ast/classes/propdecl/prop-getter.md",
-            "language/class/4-属性-prop-在类中的使用/index.md"
+            "language/class/4-属性-prop-在类中的使用/index.md",
+            "api/stdx/encoding/json-stream/interfaces/jsondeserializable/fromjson/fromjson-0fbba982a4.md"
           ]
         },
         {
@@ -743,9 +745,9 @@
           "paths": [
             "language/collections/array/15-常见用法总结.md",
             "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
+            "language/collections/array/4-元素访问与修改/4-3-交换元素-swap.md",
             "language/collections/array/5-切片与分割/index.md",
-            "examples/data-model/struct-mut.md",
-            "language/collections/array/7-拷贝/7-1-clone-深拷贝.md"
+            "examples/data-model/struct-mut.md"
           ]
         },
         {
@@ -757,19 +759,19 @@
             "language/collections/hashset/6-删除/6-3-条件删除.md",
             "language/collections/hashmap/6-删除/6-3-条件删除.md",
             "language/collections/arraylist/6-删除元素/index.md",
-            "language/collections/hashset/6-删除/index.md"
+            "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md"
           ]
         },
         {
           "row": 33,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/collections/hashset/7-集合运算/7-3-差集.md",
             "language/collections/hashset/7-集合运算/index.md",
-            "language/collections/hashset/7-集合运算/overview.md",
-            "language/collections/hashset/index.md",
-            "language/collections/index.md",
-            "language/collections/hashset/5-查询/index.md"
+            "language/collections/hashset/7-集合运算/7-2-并集.md",
+            "language/collections/hashset/7-集合运算/7-1-交集.md",
+            "language/collections/hashset/index.md"
           ]
         },
         {
@@ -865,7 +867,7 @@
             "language/function/9-函数调用语法糖/index.md",
             "language/function/8-运算符重载/8-3-索引运算符.md",
             "language/function/9-函数调用语法糖/9-4-变长参数.md",
-            "language/function/1-函数定义/1-2-参数列表.md"
+            "language/function/8-运算符重载/index.md"
           ]
         },
         {
@@ -931,13 +933,13 @@
         {
           "row": 47,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/package/5-顶层访问修饰符/5-3-访问级别约束.md",
             "language/function/5-闭包/5-3-什么不算作捕获.md",
             "api/stdx/net/http/structs/httpstatuscode/field-status_variant_also_negotiates.md",
             "language/function/5-闭包/index.md",
-            "examples/functions/nested-function.md",
-            "language/function/5-闭包/5-2-什么算作变量捕获.md"
+            "examples/functions/nested-function.md"
           ]
         },
         {
@@ -973,7 +975,7 @@
             "examples/cli-process/command-line-arguments.md",
             "tools/cjpm/3-常用命令选项表/3-2-run-选项.md",
             "examples/cli-process/index.md",
-            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md"
+            "tools/cjprof/2-cpu-热点函数分析/index.md"
           ]
         },
         {
@@ -1042,10 +1044,10 @@
           "rank": 1,
           "paths": [
             "examples/collections/hashmap-tuple-iteration.md",
+            "language/collections/hashmap/5-查询/5-4-keys-values-toarray.md",
             "language/basic_concepts/3-表达式/3-4-for-in-循环.md",
             "language/collections/hashmap/7-遍历.md",
-            "language/for/6-最优实践/index.md",
-            "language/for/4-迭代进阶/index.md"
+            "language/for/6-最优实践/index.md"
           ]
         },
         {
@@ -1116,8 +1118,8 @@
             "examples/network/http-request.md",
             "examples/network/index.md",
             "examples/network/compressed-json-http-roundtrip.md",
-            "examples/network/url-parse.md",
-            "examples/network/http-local-roundtrip.md"
+            "examples/network/http-local-roundtrip.md",
+            "examples/network/url-parse.md"
           ]
         },
         {
@@ -1270,10 +1272,10 @@
           "rank": 1,
           "paths": [
             "api/std/collection-concurrent/classes/arrayblockingqueue/remove.md",
+            "api/std/unittest-mock/classes/getteractionselector/extensions/extend-methodactionselector-unit.md",
             "api/std/collection-concurrent/classes/arrayblockingqueue/index.md",
             "api/std/collection-concurrent/classes/arrayblockingqueue/tryremove.md",
-            "api/std/ast/classes/propdecl/prop-decltype.md",
-            "api/std/reflect/classes/globalfunctioninfo/prop-returntype.md"
+            "api/std/ast/classes/propdecl/prop-decltype.md"
           ]
         },
         {
@@ -1356,8 +1358,8 @@
             "language/string/5-搜索与检查/5-5-count-统计子串出现次数.md",
             "language/string/5-搜索与检查/index.md",
             "language/string/13-转换/index.md",
-            "language/string/13-转换/13-3-迭代.md",
-            "language/string/index.md"
+            "language/string/index.md",
+            "language/string/13-转换/13-3-迭代.md"
           ]
         },
         {
@@ -1559,9 +1561,9 @@
           "paths": [
             "api/std/ast/classes/decl/hasattr.md",
             "api/stdx/encoding/json/classes/jsonobject/containskey.md",
-            "api/stdx/net/http/structs/httpstatuscode/field-status_not_found.md",
+            "api/std/core/intrinsics/float64/isinf.md",
             "examples/json/json-kind-validation.md",
-            "api/std/core/intrinsics/float64/isinf.md"
+            "api/stdx/net/http/structs/httpstatuscode/field-status_not_found.md"
           ]
         },
         {
@@ -1764,8 +1766,8 @@
             "language/function/5-闭包/5-2-什么算作变量捕获.md",
             "language/function/5-闭包/index.md",
             "language/function/5-闭包/5-3-什么不算作捕获.md",
-            "api/std/io/classes/multioutputstream/flush.md",
-            "api/stdx/log/classes/logwriter/writenone.md"
+            "api/stdx/log/classes/logwriter/writenone.md",
+            "api/std/io/classes/multioutputstream/flush.md"
           ]
         },
         {
@@ -1800,8 +1802,8 @@
             "language/function/5-闭包/5-2-什么算作变量捕获.md",
             "language/function/5-闭包/index.md",
             "language/function/5-闭包/5-3-什么不算作捕获.md",
-            "api/stdx/net/http/structs/httpstatuscode/field-status_request_uri_too_long.md",
-            "api/stdx/log/classes/logwriter/writenone.md"
+            "api/stdx/log/classes/logwriter/writenone.md",
+            "api/stdx/net/http/structs/httpstatuscode/field-status_request_uri_too_long.md"
           ]
         },
         {
@@ -1848,8 +1850,8 @@
             "tools/runtime/stack.md",
             "api/std/database-sql/enums/transactionisolevel/value-serializable.md",
             "language/function/5-闭包/index.md",
-            "api/std/core/classes/thread/handleuncaughtexceptionby.md",
-            "language/function/5-闭包/5-2-什么算作变量捕获.md"
+            "tools/cjtrace-recover/1-命令选项.md",
+            "api/std/core/classes/thread/handleuncaughtexceptionby.md"
           ]
         },
         {
@@ -1871,9 +1873,9 @@
           "paths": [
             "api/stdx/net/http/structs/httpstatuscode/field-status_failed_dependency.md",
             "language/macro/overview/6-典型示例代码/6-7-ast-操作-遍历并修改节点.md",
-            "tools/cjc/diagnostics.md",
             "language/for/4-迭代进阶/4-1-元组解构.md",
-            "language/collections/hashmap/7-遍历.md"
+            "language/collections/hashmap/7-遍历.md",
+            "language/collections/hashmap/12-转为字符串-需要-k-tostring-v-tostring.md"
           ]
         },
         {
@@ -1884,8 +1886,8 @@
             "api/std/unittest/functions/fail-string.md",
             "api/std/unittest/functions/failexpect-string.md",
             "api/std/collection/interfaces/map/entryview.md",
-            "api/std/collection/classes/treemap/entryview.md",
-            "api/std/collection/classes/hashmap/entryview.md"
+            "api/std/collection/classes/hashmap/entryview.md",
+            "api/std/collection/classes/treemap/entryview.md"
           ]
         },
         {
@@ -2001,11 +2003,11 @@
           "negative": true,
           "rank": null,
           "paths": [
-            "language/function/9-函数调用语法糖/9-3-组合运算符.md",
             "language/function/4-lambda-表达式/4-2-返回类型推断.md",
+            "language/function/4-lambda-表达式/index.md",
+            "language/function/9-函数调用语法糖/9-3-组合运算符.md",
             "language/class/1-类定义/1-9-this-类型.md",
-            "language/basic_data_type/6-unit-类型.md",
-            "language/streams/index.md"
+            "language/function/1-函数定义/1-3-返回类型.md"
           ]
         },
         {
@@ -2068,127 +2070,95 @@
           1
         ],
         "full_pass_wall_ms": [
-          1933.53,
-          1848.197
+          1011.673,
+          948.662
         ],
-        "median_amortized_ms_per_query": 13.506,
+        "median_amortized_ms_per_query": 7.001,
         "single_process_samples": [
           {
-            "row": 4,
-            "wall_ms": 77.85
-          },
-          {
-            "row": 11,
-            "wall_ms": 121.462
+            "row": 6,
+            "wall_ms": 101.608
           },
           {
             "row": 18,
-            "wall_ms": 153.023
+            "wall_ms": 83.317
           },
           {
-            "row": 25,
-            "wall_ms": 137.24
+            "row": 30,
+            "wall_ms": 53.046
           },
           {
-            "row": 32,
-            "wall_ms": 66.464
-          },
-          {
-            "row": 39,
-            "wall_ms": 56.619
-          },
-          {
-            "row": 46,
-            "wall_ms": 111.423
+            "row": 41,
+            "wall_ms": 67.425
           },
           {
             "row": 53,
-            "wall_ms": 236.367
+            "wall_ms": 57.632
           },
           {
-            "row": 60,
-            "wall_ms": 250.735
+            "row": 65,
+            "wall_ms": 64.071
           },
           {
-            "row": 67,
-            "wall_ms": 199.074
-          },
-          {
-            "row": 74,
-            "wall_ms": 96.44
-          },
-          {
-            "row": 81,
-            "wall_ms": 140.286
+            "row": 76,
+            "wall_ms": 67.433
           },
           {
             "row": 88,
-            "wall_ms": 74.252
+            "wall_ms": 51.894
           },
           {
-            "row": 95,
-            "wall_ms": 80.16
+            "row": 100,
+            "wall_ms": 50.034
           },
           {
-            "row": 102,
-            "wall_ms": 75.253
-          },
-          {
-            "row": 109,
-            "wall_ms": 69.841
-          },
-          {
-            "row": 116,
-            "wall_ms": 59.387
+            "row": 111,
+            "wall_ms": 49.984
           },
           {
             "row": 123,
-            "wall_ms": 65.599
+            "wall_ms": 68.604
           },
           {
-            "row": 130,
-            "wall_ms": 91.915
-          },
-          {
-            "row": 137,
-            "wall_ms": 107.241
+            "row": 135,
+            "wall_ms": 66.89
           }
         ],
-        "single_p50_ms": 94.17750000000001,
-        "single_p95_ms": 236.367
+        "single_p50_ms": 65.4805,
+        "single_p95_ms": 101.608
       }
     },
     "python_hybrid": {
       "overall": {
         "positive": 113,
-        "hits_at_1": 87,
-        "hits_at_5": 104,
-        "hit_at_1": 0.769912,
-        "hit_at_5": 0.920354,
-        "mrr_at_5": 0.836283,
+        "hits_at_1": 110,
+        "hits_at_5": 113,
+        "hit_at_1": 0.973451,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.986726,
         "negative": 27,
-        "correct_abstentions": 26,
-        "abstention_accuracy": 0.962963
+        "correct_abstentions": 27,
+        "abstention_accuracy": 1.0
       },
       "by_domain": {
         "examples": {
           "positive": 15,
-          "hits_at_1": 12,
+          "hits_at_1": 14,
           "hits_at_5": 15,
-          "hit_at_1": 0.8,
+          "hit_at_1": 0.933333,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.877778,
+          "mrr_at_5": 0.966667,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "language": {
           "positive": 35,
-          "hits_at_1": 24,
-          "hits_at_5": 28,
-          "hit_at_1": 0.685714,
-          "hit_at_5": 0.8,
-          "mrr_at_5": 0.742857,
+          "hits_at_1": 34,
+          "hits_at_5": 35,
+          "hit_at_1": 0.971429,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.985714,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -2201,38 +2171,38 @@
           "hit_at_5": null,
           "mrr_at_5": null,
           "negative": 27,
-          "correct_abstentions": 26,
-          "abstention_accuracy": 0.962963
+          "correct_abstentions": 27,
+          "abstention_accuracy": 1.0
         },
         "std": {
           "positive": 25,
-          "hits_at_1": 18,
-          "hits_at_5": 24,
-          "hit_at_1": 0.72,
-          "hit_at_5": 0.96,
-          "mrr_at_5": 0.826667,
+          "hits_at_1": 25,
+          "hits_at_5": 25,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "stdx": {
           "positive": 19,
-          "hits_at_1": 16,
-          "hits_at_5": 18,
-          "hit_at_1": 0.842105,
-          "hit_at_5": 0.947368,
-          "mrr_at_5": 0.894737,
+          "hits_at_1": 19,
+          "hits_at_5": 19,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "tools": {
           "positive": 19,
-          "hits_at_1": 17,
+          "hits_at_1": 18,
           "hits_at_5": 19,
-          "hit_at_1": 0.894737,
+          "hit_at_1": 0.947368,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.929825,
+          "mrr_at_5": 0.973684,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -2241,44 +2211,44 @@
       "by_category": {
         "concept": {
           "positive": 3,
-          "hits_at_1": 1,
-          "hits_at_5": 2,
-          "hit_at_1": 0.333333,
-          "hit_at_5": 0.666667,
-          "mrr_at_5": 0.5,
+          "hits_at_1": 3,
+          "hits_at_5": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "constraint": {
           "positive": 18,
-          "hits_at_1": 15,
-          "hits_at_5": 16,
-          "hit_at_1": 0.833333,
-          "hit_at_5": 0.888889,
-          "mrr_at_5": 0.851852,
+          "hits_at_1": 16,
+          "hits_at_5": 18,
+          "hit_at_1": 0.888889,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.944444,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "diagnosis": {
           "positive": 21,
-          "hits_at_1": 19,
-          "hits_at_5": 20,
-          "hit_at_1": 0.904762,
-          "hit_at_5": 0.952381,
-          "mrr_at_5": 0.928571,
+          "hits_at_1": 21,
+          "hits_at_5": 21,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "disambiguation": {
           "positive": 11,
-          "hits_at_1": 5,
-          "hits_at_5": 9,
-          "hit_at_1": 0.454545,
-          "hit_at_5": 0.818182,
-          "mrr_at_5": 0.636364,
+          "hits_at_1": 11,
+          "hits_at_5": 11,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -2291,27 +2261,27 @@
           "hit_at_5": null,
           "mrr_at_5": null,
           "negative": 8,
-          "correct_abstentions": 7,
-          "abstention_accuracy": 0.875
+          "correct_abstentions": 8,
+          "abstention_accuracy": 1.0
         },
         "interop": {
           "positive": 4,
-          "hits_at_1": 3,
+          "hits_at_1": 4,
           "hits_at_5": 4,
-          "hit_at_1": 0.75,
+          "hit_at_1": 1.0,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.875,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "migration": {
           "positive": 1,
-          "hits_at_1": 0,
+          "hits_at_1": 1,
           "hits_at_5": 1,
-          "hit_at_1": 0.0,
+          "hit_at_1": 1.0,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.333333,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -2329,22 +2299,22 @@
         },
         "paraphrase": {
           "positive": 11,
-          "hits_at_1": 6,
-          "hits_at_5": 10,
-          "hit_at_1": 0.545455,
-          "hit_at_5": 0.909091,
-          "mrr_at_5": 0.69697,
+          "hits_at_1": 11,
+          "hits_at_5": 11,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "scenario": {
           "positive": 14,
-          "hits_at_1": 11,
-          "hits_at_5": 13,
-          "hit_at_1": 0.785714,
-          "hit_at_5": 0.928571,
-          "mrr_at_5": 0.833333,
+          "hits_at_1": 13,
+          "hits_at_5": 14,
+          "hit_at_1": 0.928571,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.964286,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -2362,11 +2332,11 @@
         },
         "syntax": {
           "positive": 6,
-          "hits_at_1": 3,
-          "hits_at_5": 5,
-          "hit_at_1": 0.5,
-          "hit_at_5": 0.833333,
-          "mrr_at_5": 0.666667,
+          "hits_at_1": 6,
+          "hits_at_5": 6,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -2430,44 +2400,44 @@
       "by_filter": {
         "all": {
           "positive": 92,
-          "hits_at_1": 74,
-          "hits_at_5": 87,
-          "hit_at_1": 0.804348,
-          "hit_at_5": 0.945652,
-          "mrr_at_5": 0.867754,
+          "hits_at_1": 89,
+          "hits_at_5": 92,
+          "hit_at_1": 0.967391,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.983696,
           "negative": 22,
-          "correct_abstentions": 21,
-          "abstention_accuracy": 0.954545
+          "correct_abstentions": 22,
+          "abstention_accuracy": 1.0
         },
         "examples": {
           "positive": 7,
-          "hits_at_1": 5,
+          "hits_at_1": 7,
           "hits_at_5": 7,
-          "hit_at_1": 0.714286,
+          "hit_at_1": 1.0,
           "hit_at_5": 1.0,
-          "mrr_at_5": 0.833333,
+          "mrr_at_5": 1.0,
           "negative": 1,
           "correct_abstentions": 1,
           "abstention_accuracy": 1.0
         },
         "language": {
           "positive": 7,
-          "hits_at_1": 3,
-          "hits_at_5": 4,
-          "hit_at_1": 0.428571,
-          "hit_at_5": 0.571429,
-          "mrr_at_5": 0.5,
+          "hits_at_1": 7,
+          "hits_at_5": 7,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 1,
           "correct_abstentions": 1,
           "abstention_accuracy": 1.0
         },
         "std": {
           "positive": 4,
-          "hits_at_1": 2,
-          "hits_at_5": 3,
-          "hit_at_1": 0.5,
-          "hit_at_5": 0.75,
-          "mrr_at_5": 0.583333,
+          "hits_at_1": 4,
+          "hits_at_5": 4,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 1,
           "correct_abstentions": 1,
           "abstention_accuracy": 1.0
@@ -2505,7 +2475,7 @@
             "language/interface/3-接口继承/3-2-子接口覆盖父接口成员.md",
             "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md",
             "language/interface/4-默认实现/4-3-在泛型约束中使用静态成员.md",
-            "language/interface/4-默认实现/4-4-菱形继承解决.md"
+            "examples/functions/index-operator.md"
           ]
         },
         {
@@ -2523,8 +2493,14 @@
         {
           "row": 3,
           "negative": false,
-          "rank": null,
-          "paths": []
+          "rank": 1,
+          "paths": [
+            "language/streams/io.md",
+            "api/std/io/interfaces/inputstream/read.md",
+            "api/stdx/compress/zlib/classes/compressinputstream/read.md",
+            "api/stdx/compress/zlib/classes/decompressinputstream/read.md",
+            "api/std/io/classes/bufferedinputstream/read.md"
+          ]
         },
         {
           "row": 4,
@@ -2532,10 +2508,10 @@
           "rank": 1,
           "paths": [
             "language/streams/socket.md",
-            "language/const/1-const-变量/1-2-与-let-var-的区别.md",
             "api/std/net/enums/socketnet/value-udp.md",
             "api/std/net/structs/protocoltype/field-udp.md",
-            "api/std/net/structs/optionlevel/field-udp.md"
+            "api/std/net/structs/optionlevel/field-udp.md",
+            "language/const/1-const-变量/1-2-与-let-var-的区别.md"
           ]
         },
         {
@@ -2556,10 +2532,10 @@
           "rank": 1,
           "paths": [
             "tools/cjc/experimental.md",
-            "language/option/3-自动包装.md",
             "tools/cjc/index.md",
-            "language/option/index.md",
-            "tools/cjpm/6-高级配置/6-3-交叉编译-target.md"
+            "language/option/3-自动包装.md",
+            "tools/cjpm/6-高级配置/6-3-交叉编译-target.md",
+            "language/option/index.md"
           ]
         },
         {
@@ -2580,10 +2556,10 @@
           "rank": 1,
           "paths": [
             "tools/cjc/optimizer.md",
-            "tools/chir-dis/overview.md",
             "tools/chir-dis/1-命令.md",
             "tools/chir-dis/2-转换文件.md",
-            "tools/chir-dis/index.md"
+            "tools/chir-dis/overview.md",
+            "tools/cjc/index.md"
           ]
         },
         {
@@ -2593,9 +2569,9 @@
           "paths": [
             "tools/cjc/symbols.md",
             "tools/cjtrace-recover/2-还原并保存结果.md",
-            "tools/cjc/diagnostics.md",
             "tools/cjc/index.md",
-            "tools/cjtrace-recover/overview.md"
+            "tools/cjtrace-recover/index.md",
+            "tools/cjc/diagnostics.md"
           ]
         },
         {
@@ -2604,10 +2580,10 @@
           "rank": 1,
           "paths": [
             "tools/runtime/compatibility.md",
-            "tools/runtime/index.md",
             "examples/json/array-workaround.md",
+            "tools/runtime/index.md",
             "tools/runtime/deployment.md",
-            "api/std/core/classes/incompatiblepackageexception/index.md"
+            "api/std/core/classes/incompatiblepackageexception/init.md"
           ]
         },
         {
@@ -2641,9 +2617,9 @@
           "paths": [
             "tools/runtime/installation.md",
             "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-3-扩展-cjpm-子命令.md",
-            "tools/cjcov/6-常见问题.md",
             "tools/stdx-setup/3-选项边界与故障定位.md",
-            "tools/cjpm/6-高级配置/6-1-profile-配置.md"
+            "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md",
+            "tools/cjpm/3-常用命令选项表/3-2-run-选项.md"
           ]
         },
         {
@@ -2652,34 +2628,34 @@
           "rank": 1,
           "paths": [
             "tools/runtime/logging.md",
-            "examples/files/file-write.md",
+            "api/std/runtime/index.md",
             "tools/runtime/index.md",
-            "tools/runtime/memory.md",
-            "api/std/runtime/index.md"
+            "examples/files/file-write.md",
+            "tools/runtime/memory.md"
           ]
         },
         {
           "row": 15,
           "negative": false,
-          "rank": 3,
+          "rank": 2,
           "paths": [
             "tools/cjcov/6-常见问题.md",
-            "api/std/runtime/functions/getusedheapsize.md",
             "tools/runtime/memory.md",
-            "tools/runtime/gwp-asan.md",
-            "tools/runtime/logging.md"
+            "api/std/runtime/functions/getusedheapsize.md",
+            "tools/runtime/logging.md",
+            "tools/runtime/gwp-asan.md"
           ]
         },
         {
           "row": 16,
           "negative": false,
-          "rank": 3,
+          "rank": 1,
           "paths": [
-            "api/std/math/functions/acos.md",
-            "language/cffi/build/2-使用-cjc-直接编译/2-2-macos.md",
             "tools/runtime/migration.md",
+            "language/cffi/build/2-使用-cjc-直接编译/2-2-macos.md",
+            "api/std/math/functions/acos.md",
             "language/macro/build/2-使用-cjc-编译/2-3-不同平台的注意事项.md",
-            "tools/runtime/deployment.md"
+            "language/streams/http.md"
           ]
         },
         {
@@ -2690,8 +2666,8 @@
             "tools/runtime/stack.md",
             "api/std/core/classes/stackoverflowerror/printstacktrace.md",
             "api/std/core/classes/stackoverflowerror/index.md",
-            "language/macro/overview/3-宏实现/3-3-嵌套宏.md",
-            "examples/files/file-read.md"
+            "tools/cjtrace-recover/1-命令选项.md",
+            "language/macro/overview/3-宏实现/3-3-嵌套宏.md"
           ]
         },
         {
@@ -2700,8 +2676,8 @@
           "rank": 1,
           "paths": [
             "language/basic_concepts/1-标识符/1-1-普通标识符.md",
-            "language/basic_concepts/1-标识符/index.md",
             "language/basic_concepts/1-标识符/1-2-原始标识符.md",
+            "language/basic_concepts/1-标识符/index.md",
             "tools/cjlint/5-常用规则分类/5-1-命名规范-g-nam.md",
             "language/basic_concepts/index.md"
           ]
@@ -2726,8 +2702,8 @@
             "language/basic_data_type/2-浮点类型/2-2-浮点字面量.md",
             "language/basic_data_type/2-浮点类型/2-3-浮点字面量后缀-仅限十进制.md",
             "language/basic_data_type/1-整数类型/1-2-整数字面量.md",
-            "language/basic_data_type/2-浮点类型/index.md",
-            "language/basic_data_type/1-整数类型/1-4-字节字面量.md"
+            "language/basic_data_type/1-整数类型/1-4-字节字面量.md",
+            "language/basic_data_type/4-字符类型-rune/三种字面量形式.md"
           ]
         },
         {
@@ -2748,8 +2724,8 @@
           "rank": 1,
           "paths": [
             "language/basic_data_type/8-元组类型/8-2-具名类型参数.md",
-            "language/basic_data_type/8-元组类型/index.md",
             "language/basic_data_type/8-元组类型/8-1-元素访问.md",
+            "language/basic_data_type/8-元组类型/index.md",
             "language/function/3-函数类型-一等公民/3-2-类型参数名.md",
             "language/basic_data_type/8-元组类型/8-3-元组相等性.md"
           ]
@@ -2757,25 +2733,25 @@
         {
           "row": 23,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/basic_data_type/8-元组类型/8-4-多元赋值.md",
             "language/concurrency/4-同步机制/4-5-线程局部变量-threadlocal.md",
             "language/function/5-闭包/5-3-什么不算作捕获.md",
             "language/function/5-闭包/5-2-什么算作变量捕获.md",
-            "language/basic_concepts/2-程序结构/2-1-顶层作用域.md",
-            "language/cffi/overview/7-使用约束.md"
+            "language/basic_concepts/2-程序结构/2-1-顶层作用域.md"
           ]
         },
         {
           "row": 24,
           "negative": false,
-          "rank": null,
+          "rank": 2,
           "paths": [
-            "language/for/2-range-区间类型/2-2-逆向与步长.md",
-            "language/for/2-range-区间类型/2-1-区间字面量.md",
-            "language/basic_data_type/10-区间类型-range/10-1-区间字面量.md",
+            "language/for/2-range-区间类型/2-3-空区间.md",
+            "language/basic_data_type/10-区间类型-range/10-2-空区间.md",
             "language/for/2-range-区间类型/index.md",
-            "language/basic_data_type/11-基本运算符/11-9-区间运算符.md"
+            "language/basic_data_type/10-区间类型-range/index.md",
+            "language/for/2-range-区间类型/2-2-逆向与步长.md"
           ]
         },
         {
@@ -2796,10 +2772,10 @@
           "rank": 1,
           "paths": [
             "language/cffi/overview/1-从仓颉调用-c/1-5-调用约定.md",
+            "api/std/ast/classes/macroexpanddecl/index.md",
+            "api/std/ast/classes/decl/traverse.md",
             "api/std/ast/classes/decl/field-node.md",
-            "api/std/ast/classes/decl/prop-annotations.md",
-            "api/std/ast/classes/decl/prop-constraintcommas.md",
-            "api/std/ast/classes/decl/traverse.md"
+            "api/std/ast/classes/decl/prop-annotations.md"
           ]
         },
         {
@@ -2810,8 +2786,8 @@
             "language/cffi/overview/3-内存管理/3-2-cpointerresource-与-cstringresource.md",
             "examples/failure/try-resource.md",
             "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md",
-            "language/error_handle/2-抛出与处理异常/2-3-try-with-resources-表达式.md",
-            "api/std/core/intrinsics/cstring/asresource.md"
+            "api/std/core/intrinsics/cstring/asresource.md",
+            "language/error_handle/2-抛出与处理异常/2-3-try-with-resources-表达式.md"
           ]
         },
         {
@@ -2834,8 +2810,8 @@
             "language/class/3-继承/3-3-父类构造函数调用.md",
             "language/const/4-const-init/4-2-规则.md",
             "language/struct/1-结构体定义/1-3-静态初始化器.md",
-            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-1-项目初始化.md",
-            "language/class/1-类定义/1-4-静态初始化器.md"
+            "language/enum/2-枚举的使用/2-1-创建枚举值.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-1-项目初始化.md"
           ]
         },
         {
@@ -2846,20 +2822,20 @@
             "language/class/4-属性-prop-在类中的使用/4-2-getter-与-setter.md",
             "api/std/ast/classes/propdecl/prop-getter.md",
             "api/stdx/net/http/structs/httpstatuscode/field-status_loop_detected.md",
-            "api/std/io/interfaces/inputstream/read.md",
-            "api/std/env/classes/consolereader/read.md"
+            "api/stdx/net/http/classes/server/prop-readtimeout.md",
+            "api/stdx/net/http/classes/server/prop-readheadertimeout.md"
           ]
         },
         {
           "row": 31,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "language/collections/array/7-拷贝/7-1-clone-深拷贝.md",
             "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
-            "language/collections/array/15-常见用法总结.md",
-            "language/basic_concepts/2-程序结构/2-4-值类型与引用类型.md",
-            "language/collections/array/5-切片与分割/index.md"
+            "language/collections/array/5-切片与分割/index.md",
+            "language/collections/array/5-切片与分割/5-2-范围赋值.md",
+            "language/collections/array/5-切片与分割/5-3-slice-获取切片.md",
+            "language/collections/array/7-拷贝/7-1-clone-深拷贝.md"
           ]
         },
         {
@@ -2868,22 +2844,22 @@
           "rank": 1,
           "paths": [
             "language/collections/arraylist/6-删除元素/6-3-按条件删除.md",
-            "language/collections/hashset/6-删除/6-3-条件删除.md",
-            "language/collections/hashmap/6-删除/6-3-条件删除.md",
-            "language/collections/arraylist/16-常见用法总结.md",
-            "language/collections/arraylist/6-删除元素/index.md"
+            "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md",
+            "language/collections/arraylist/7-容量管理/7-1-构造时预分配.md",
+            "language/collections/arraylist/3-属性.md",
+            "language/collections/hashset/6-删除/6-3-条件删除.md"
           ]
         },
         {
           "row": 33,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
-            "language/collections/hashset/7-集合运算/overview.md",
+            "language/collections/hashset/7-集合运算/7-3-差集.md",
             "language/collections/hashset/7-集合运算/index.md",
+            "language/collections/hashset/7-集合运算/overview.md",
             "language/collections/hashset/7-集合运算/7-5-保留交集元素-retain.md",
-            "language/collections/hashset/4-添加元素/4-2-add-批量添加.md",
-            "language/collections/hashset/2-构造/构造函数签名.md"
+            "language/collections/hashset/7-集合运算/7-2-并集.md"
           ]
         },
         {
@@ -2901,13 +2877,13 @@
         {
           "row": 35,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/concurrency/5-终止线程/5-2-synccounter.md",
             "language/concurrency/2-创建线程/2-2-示例.md",
             "language/for/6-最优实践/6-2-range-计数循环.md",
             "examples/concurrency/spawn-future.md",
-            "language/concurrency/index.md",
-            "examples/abstractions/generic-extension.md"
+            "language/concurrency/index.md"
           ]
         },
         {
@@ -2925,12 +2901,12 @@
         {
           "row": 37,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md",
             "language/error_handle/2-抛出与处理异常/2-4-catchpattern.md",
-            "language/pattern_match/2-模式类型/2-3-绑定模式-id.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md",
             "language/error_handle/2-抛出与处理异常/2-2-普通-try-表达式.md",
+            "language/pattern_match/2-模式类型/2-3-绑定模式-id.md",
             "api/std/reflect/classes/structtypeinfo/getinstancevariable.md"
           ]
         },
@@ -2940,10 +2916,10 @@
           "rank": 1,
           "paths": [
             "language/extend/2-直接扩展/2-3-扩展泛型类型-两种形式.md",
+            "api/std/core/classes/box/hashcode.md",
             "api/std/core/classes/box/extensions/extend-t-box-t-tostring-where-t-tostring.md",
             "api/std/core/classes/box/extensions/extend-t-box-t-hashable-where-t-hashable.md",
-            "api/std/core/classes/box/extensions/extend-t-box-t-comparable-box-t-where-t-comparable-t.md",
-            "language/extend/4-访问规则/4-8-跨扩展可见性-同一包.md"
+            "api/std/core/classes/box/extensions/extend-t-box-t-comparable-box-t-where-t-comparable-t.md"
           ]
         },
         {
@@ -2961,13 +2937,13 @@
         {
           "row": 40,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
-            "language/string/4-静态方法/4-1-join-拼接字符串数组.md",
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-4-unsafe-上下文.md",
             "examples/cffi/unsafe-lambda.md",
-            "api/std/core/intrinsics/cstring/isempty.md",
-            "api/std/core/intrinsics/cstring/isnotempty.md",
-            "api/std/core/structs/string/isempty.md"
+            "language/function/4-lambda-表达式/4-1-lambda-语法.md",
+            "language/function/4-lambda-表达式/index.md"
           ]
         },
         {
@@ -2979,7 +2955,7 @@
             "language/function/2-函数调用/2-2-非命名参数调用.md",
             "language/function/2-函数调用/2-3-命名参数调用.md",
             "language/function/9-函数调用语法糖/9-4-变长参数.md",
-            "language/function/9-函数调用语法糖/index.md"
+            "language/function/8-运算符重载/8-3-索引运算符.md"
           ]
         },
         {
@@ -2989,9 +2965,9 @@
           "paths": [
             "language/interface/4-默认实现/4-2-静态成员默认实现.md",
             "language/interface/4-默认实现/4-3-在泛型约束中使用静态成员.md",
-            "language/interface/4-默认实现/index.md",
             "language/struct/3-mut-函数/3-7-接口中的-mut.md",
-            "language/struct/2-创建结构体实例/2-1-创建.md"
+            "language/struct/2-创建结构体实例/2-1-创建.md",
+            "language/interface/4-默认实现/index.md"
           ]
         },
         {
@@ -3012,19 +2988,19 @@
           "rank": 1,
           "paths": [
             "language/option/4-显式-none.md",
-            "examples/numeric/exact-decimal-value.md",
             "language/pattern_match/1-match-表达式/1-1-有匹配值的-match.md",
-            "language/option/5-解构方式/5-4-getorthrow.md",
-            "api/std/io/enums/seekposition/value-begin-int64.md"
+            "examples/numeric/exact-decimal-value.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
+            "language/extend/2-直接扩展/2-3-扩展泛型类型-两种形式.md"
           ]
         },
         {
           "row": 45,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
             "language/option/7-while-let-循环解构.md",
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
             "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
             "examples/abstractions/custom-iterator.md",
             "api/std/core/classes/rangeiterator/next.md"
@@ -3033,25 +3009,25 @@
         {
           "row": 46,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "api/std/ast/classes/importcontent/prop-identifier.md",
             "language/package/2-包声明/2-3-子包与顶层声明不能同名.md",
+            "api/std/ast/classes/importcontent/prop-identifier.md",
+            "api/std/ast/classes/importcontent/index.md",
             "language/class/1-类定义/1-1-基本语法.md",
-            "api/std/reflect/classes/packageinfo/prop-parentpackage.md",
-            "api/std/reflect/classes/packageinfo/getsubpackage.md"
+            "api/std/reflect/classes/packageinfo/prop-parentpackage.md"
           ]
         },
         {
           "row": 47,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/package/5-顶层访问修饰符/5-3-访问级别约束.md",
+            "language/package/5-顶层访问修饰符/index.md",
+            "language/extend/4-访问规则/4-10-导出规则.md",
             "examples/functions/nested-function.md",
-            "examples/abstractions/direct-extension.md",
-            "api/stdx/net/http/structs/httpstatuscode/field-status_variant_also_negotiates.md",
-            "language/function/1-函数定义/1-1-基本语法.md",
-            "language/type_system/3-型变规则-variance/3-2-仓颉中的规则.md"
+            "language/function/6-嵌套函数.md"
           ]
         },
         {
@@ -3060,9 +3036,9 @@
           "rank": 1,
           "paths": [
             "language/struct/3-mut-函数/3-6-mut-函数中-this-的限制.md",
-            "language/struct/3-mut-函数/index.md",
+            "language/function/6-嵌套函数.md",
             "examples/functions/nested-function.md",
-            "examples/data-model/struct-mut.md",
+            "language/struct/3-mut-函数/index.md",
             "language/extend/4-访问规则/4-3-扩展-struct-的-mut-函数.md"
           ]
         },
@@ -3073,9 +3049,9 @@
           "paths": [
             "examples/project-build/unit-test.md",
             "api/std/unittest/functions/assertequal.md",
-            "examples/project-build/index.md",
             "api/std/unittest-testmacro/macros/test.md",
-            "api/std/unittest-testmacro/index.md"
+            "examples/project-build/index.md",
+            "api/std/unittest/index.md"
           ]
         },
         {
@@ -3087,7 +3063,7 @@
             "examples/cli-process/command-line-arguments.md",
             "tools/cjpm/3-常用命令选项表/3-2-run-选项.md",
             "examples/cli-process/index.md",
-            "language/package/3-程序入口/3-2-main-函数示例.md"
+            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md"
           ]
         },
         {
@@ -3097,33 +3073,33 @@
           "paths": [
             "examples/functions/nested-function.md",
             "examples/functions/index.md",
+            "examples/json/json-kind-validation.md",
             "examples/json/json-roundtrip.md",
-            "examples/binary/byte-literal-conversion.md",
-            "examples/logging/global-logger.md"
+            "examples/binary/byte-literal-conversion.md"
           ]
         },
         {
           "row": 52,
           "negative": false,
-          "rank": 3,
+          "rank": 1,
           "paths": [
+            "examples/abstractions/interface-polymorphism.md",
             "examples/digests/digest-array.md",
             "examples/concurrency/bounded-channel-lifecycle.md",
-            "examples/abstractions/interface-polymorphism.md",
             "examples/cli-process/argopt-options.md",
-            "examples/failure/nothing-branch.md"
+            "examples/json/streaming-json-record.md"
           ]
         },
         {
           "row": 53,
           "negative": false,
-          "rank": 3,
+          "rank": 2,
           "paths": [
             "language/error_handle/1-异常层次与定义/1-2-自定义异常规则.md",
-            "language/error_handle/1-异常层次与定义/index.md",
             "examples/failure/custom-exception.md",
+            "language/error_handle/1-异常层次与定义/index.md",
             "language/error_handle/1-异常层次与定义/1-3-exception-api.md",
-            "language/error_handle/1-异常层次与定义/1-1-两种基础异常类型.md"
+            "language/error_handle/2-抛出与处理异常/2-1-throw-关键字.md"
           ]
         },
         {
@@ -3134,20 +3110,20 @@
             "examples/macros/auto-to-string.md",
             "examples/macros/multi-statement-codegen.md",
             "examples/reflection/field-annotation.md",
-            "examples/failure/try-resource.md",
+            "examples/numeric/exact-decimal-value.md",
             "examples/cli-process/cli-exit-status.md"
           ]
         },
         {
           "row": 55,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "examples/project-build/cjpm-minimal.md",
             "examples/cffi/native-array.md",
-            "examples/cli-process/cli-exit-status.md",
             "examples/cffi/index.md",
-            "examples/project-build/index.md"
+            "examples/cffi/unsafe-lambda.md",
+            "examples/project-build/cjpm-minimal.md",
+            "examples/cli-process/cli-exit-status.md"
           ]
         },
         {
@@ -3156,10 +3132,10 @@
           "rank": 1,
           "paths": [
             "examples/collections/hashmap-tuple-iteration.md",
-            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
             "language/collections/hashmap/7-遍历.md",
-            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
-            "language/for/3-iterable-与-iterator-接口/3-3-已实现-iterable-的内置类型.md"
+            "language/basic_concepts/3-表达式/3-4-for-in-循环.md",
+            "language/for/3-iterable-与-iterator-接口/3-3-已实现-iterable-的内置类型.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md"
           ]
         },
         {
@@ -3169,8 +3145,8 @@
           "paths": [
             "examples/text/rune-code-point.md",
             "examples/text/regex-find-all.md",
-            "examples/text/index.md",
             "examples/numeric/checked-narrowing.md",
+            "examples/text/index.md",
             "examples/json/json-array-iteration.md"
           ]
         },
@@ -3192,8 +3168,8 @@
           "rank": 1,
           "paths": [
             "examples/numeric/angle-conversion.md",
-            "examples/numeric/index.md",
             "api/std/math/interfaces/floatingpoint/getpi.md",
+            "examples/numeric/index.md",
             "api/std/math/functions/sin.md",
             "examples/numeric/exact-decimal-value.md"
           ]
@@ -3207,7 +3183,7 @@
             "language/concurrency/4-同步机制/4-4-synchronized-关键字.md",
             "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md",
             "tools/cjdb/6-表达式计算.md",
-            "examples/concurrency/index.md"
+            "language/error_handle/2-抛出与处理异常/2-3-try-with-resources-表达式.md"
           ]
         },
         {
@@ -3217,8 +3193,8 @@
           "paths": [
             "examples/compression/zlib-roundtrip.md",
             "examples/network/compressed-json-http-roundtrip.md",
-            "examples/compression/index.md",
             "api/stdx/compress/zlib/classes/decompressoutputstream/close.md",
+            "examples/compression/index.md",
             "api/stdx/compress/zlib/classes/decompressoutputstream/init.md"
           ]
         },
@@ -3228,8 +3204,8 @@
           "rank": 1,
           "paths": [
             "examples/network/http-request.md",
-            "examples/network/index.md",
             "examples/network/compressed-json-http-roundtrip.md",
+            "examples/network/index.md",
             "examples/network/http-local-roundtrip.md",
             "examples/network/url-parse.md"
           ]
@@ -3242,8 +3218,8 @@
             "examples/security/x509-verify-option.md",
             "api/stdx/crypto/x509/structs/verifyoption/field-dnsname.md",
             "api/stdx/crypto/x509/structs/verifyoption/field-roots.md",
-            "api/stdx/crypto/x509/structs/verifyoption/index.md",
-            "api/stdx/crypto/x509/structs/verifyoption/field-time.md"
+            "api/stdx/crypto/x509/structs/verifyoption/field-time.md",
+            "api/stdx/crypto/x509/structs/verifyoption/index.md"
           ]
         },
         {
@@ -3276,10 +3252,10 @@
           "rank": 1,
           "paths": [
             "tools/cjpm/3-常用命令选项表/3-1-build-选项.md",
+            "tools/cjpm/3-常用命令选项表/3-3-test-选项.md",
             "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md",
             "tools/cjpm/3-常用命令选项表/index.md",
-            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-3-构建与运行.md",
-            "tools/cjpm/3-常用命令选项表/3-3-test-选项.md"
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-3-构建与运行.md"
           ]
         },
         {
@@ -3301,9 +3277,9 @@
           "paths": [
             "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-1-有效源码包.md",
             "tools/cjc/2-核心选项速查/2-1-输出控制.md",
-            "tools/cjc/3-典型工作流.md",
             "tools/cjc/index.md",
-            "tools/cjc/2-核心选项速查/2-2-包与模块.md"
+            "tools/cjc/3-典型工作流.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md"
           ]
         },
         {
@@ -3315,19 +3291,19 @@
             "tools/cjprof/index.md",
             "tools/cjprof/3-堆内存分析/3-5-堆分析选项.md",
             "tools/cjprof/2-cpu-热点函数分析/2-1-采样-record.md",
-            "tools/cjprof/1-概述.md"
+            "tools/cjprof/3-堆内存分析/3-1-导出堆内存-dump.md"
           ]
         },
         {
           "row": 70,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "api/std/ast/functions/parsetypefragment-tokens-int64.md",
             "api/std/ast/functions/parseexprfragment-tokens-int64.md",
+            "api/std/ast/functions/parsetypefragment-tokens-int64.md",
             "api/std/ast/functions/parsepatternfragment-tokens-int64.md",
             "api/std/ast/functions/parsedeclfragment-tokens-int64.md",
-            "language/macro/overview/4-std-ast-包与语法节点/4-1-std-ast-包概述.md"
+            "api/std/ast/functions/parseexpr-tokens.md"
           ]
         },
         {
@@ -3336,10 +3312,10 @@
           "rank": 1,
           "paths": [
             "api/std/collection/classes/arraylist/remove.md",
-            "api/std/collection/interfaces/list/remove.md",
             "api/std/collection/classes/arraylist/operator-indexer.md",
-            "api/std/collection/classes/arraylist/index.md",
-            "api/std/ast/classes/tokens/remove.md"
+            "api/std/collection/interfaces/list/remove.md",
+            "api/std/collection/classes/arraylist/slice.md",
+            "api/std/collection/classes/arraylist/get.md"
           ]
         },
         {
@@ -3349,19 +3325,19 @@
           "paths": [
             "api/std/collection/classes/linkedlist/prop-first.md",
             "api/std/collection/classes/linkedlist/prop-last.md",
-            "api/std/collection/classes/linkedlist/index.md",
             "api/std/collection/classes/linkedlist/removefirst.md",
-            "api/std/collection/classes/linkedlist/removelast.md"
+            "api/std/collection/classes/linkedlist/removelast.md",
+            "api/std/collection/classes/linkedlist/iterator.md"
           ]
         },
         {
           "row": 73,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "api/std/collection/classes/linkedlist/nodeat.md",
             "api/std/collection/classes/linkedlist/prop-firstnode.md",
             "api/std/collection/classes/linkedlist/prop-lastnode.md",
+            "api/std/collection/classes/linkedlist/nodeat.md",
             "api/std/collection/classes/linkedlistnode/prop-next.md",
             "api/std/collection/classes/linkedlistnode/prop-prev.md"
           ]
@@ -3371,11 +3347,7 @@
           "negative": false,
           "rank": 1,
           "paths": [
-            "api/std/collection/classes/linkedlist/addfirst.md",
-            "api/std/collection/index.md",
-            "api/std/collection-concurrent/index.md",
-            "api/std/collection/classes/linkedlist/index.md",
-            "api/std/collection/classes/arraydeque/addfirst.md"
+            "api/std/collection/classes/linkedlist/addfirst.md"
           ]
         },
         {
@@ -3384,33 +3356,33 @@
           "rank": 1,
           "paths": [
             "api/std/collection-concurrent/classes/arrayblockingqueue/remove.md",
-            "api/std/collection-concurrent/classes/arrayblockingqueue/index.md",
-            "api/std/collection-concurrent/classes/arrayblockingqueue/tryremove.md",
             "api/std/collection-concurrent/classes/arrayblockingqueue/add.md",
-            "api/std/collection-concurrent/classes/linkedblockingqueue/remove.md"
+            "api/std/collection-concurrent/classes/arrayblockingqueue/tryremove.md",
+            "api/std/collection-concurrent/classes/arrayblockingqueue/prop-size.md",
+            "api/std/collection-concurrent/classes/arrayblockingqueue/tryadd.md"
           ]
         },
         {
           "row": 76,
           "negative": false,
-          "rank": 3,
+          "rank": 1,
           "paths": [
+            "api/std/collection-concurrent/classes/arrayblockingqueue/tryadd.md",
+            "api/std/collection-concurrent/classes/linkedblockingqueue/tryadd.md",
             "api/std/collection-concurrent/classes/arrayblockingqueue/add.md",
             "api/std/collection-concurrent/classes/arrayblockingqueue/index.md",
-            "api/std/collection-concurrent/classes/arrayblockingqueue/tryadd.md",
-            "api/std/collection-concurrent/classes/arrayblockingqueue/remove.md",
-            "api/std/collection-concurrent/classes/arrayblockingqueue/prop-size.md"
+            "api/std/collection-concurrent/classes/arrayblockingqueue/peek.md"
           ]
         },
         {
           "row": 77,
           "negative": false,
-          "rank": 3,
+          "rank": 1,
           "paths": [
-            "api/std/collection-concurrent/classes/arrayblockingqueue/peek.md",
-            "api/std/collection-concurrent/classes/arrayblockingqueue/index.md",
             "api/std/collection-concurrent/classes/arrayblockingqueue/tryremove.md",
             "api/std/collection-concurrent/classes/linkedblockingqueue/tryremove.md",
+            "api/std/collection-concurrent/classes/arrayblockingqueue/index.md",
+            "api/std/collection-concurrent/classes/arrayblockingqueue/peek.md",
             "api/std/collection-concurrent/classes/linkedblockingqueue/peek.md"
           ]
         },
@@ -3433,9 +3405,9 @@
           "paths": [
             "api/std/core/intrinsics/rune/isasciihex.md",
             "api/std/core/interfaces/any/isasciihex.md",
-            "api/std/core/intrinsics/rune/extensions/extend-rune.md",
             "api/std/core/intrinsics/rune/isasciinumber.md",
-            "api/std/core/intrinsics/rune/isasciioct.md"
+            "api/std/core/intrinsics/rune/isasciioct.md",
+            "api/std/core/intrinsics/rune/isasciinumberorletter.md"
           ]
         },
         {
@@ -3445,9 +3417,9 @@
           "paths": [
             "api/std/core/structs/array/copyto.md",
             "api/std/core/structs/array/index.md",
-            "api/std/io/classes/bytebuffer/read.md",
-            "api/std/core/structs/array/init.md",
-            "api/std/core/structs/array/lastindexof.md"
+            "api/std/core/structs/array/operator-indexer.md",
+            "api/std/core/structs/array/lastindexof.md",
+            "api/std/io/classes/bytebuffer/read.md"
           ]
         },
         {
@@ -3458,8 +3430,8 @@
             "api/std/core/structs/duration/tomilliseconds.md",
             "api/std/core/structs/duration/tomicroseconds.md",
             "api/std/core/structs/duration/tonanoseconds.md",
-            "api/std/core/structs/duration/field-millisecond.md",
-            "api/std/core/structs/duration/operator-mul.md"
+            "api/std/core/structs/duration/operator-mul.md",
+            "api/std/core/structs/duration/operator-div.md"
           ]
         },
         {
@@ -3469,9 +3441,9 @@
           "paths": [
             "api/std/core/structs/string/count.md",
             "language/string/5-搜索与检查/5-5-count-统计子串出现次数.md",
+            "language/string/3-属性.md",
             "language/string/index.md",
-            "language/string/8-裁剪-trim/8-2-自定义裁剪.md",
-            "language/string/5-搜索与检查/index.md"
+            "language/string/2-构造.md"
           ]
         },
         {
@@ -3494,8 +3466,8 @@
             "api/std/fs/classes/directory/createtemp.md",
             "api/std/fs/classes/file/createtemp.md",
             "examples/files/recursive-directory-walk.md",
-            "api/std/fs/classes/directory/create.md",
-            "api/std/fs/classes/directory/index.md"
+            "api/std/fs/classes/directory/readfrom.md",
+            "api/std/fs/classes/directory/create.md"
           ]
         },
         {
@@ -3504,10 +3476,10 @@
           "rank": 1,
           "paths": [
             "api/std/fs/structs/fileinfo/issymboliclink.md",
-            "api/std/fs/structs/fileinfo/index.md",
             "api/std/fs/structs/fileinfo/operator-eq.md",
             "api/std/fs/structs/fileinfo/ishidden.md",
-            "api/std/fs/structs/fileinfo/isdirectory.md"
+            "api/std/fs/structs/fileinfo/isdirectory.md",
+            "api/std/fs/structs/fileinfo/isregular.md"
           ]
         },
         {
@@ -3517,9 +3489,9 @@
           "paths": [
             "api/std/math-numeric/structs/bigint/tostring.md",
             "api/std/convert/interfaces/radixconvertible/tostring.md",
-            "api/std/math-numeric/structs/bigint/extensions/extend-bigint-radixconvertible-bigint.md",
             "api/std/math-numeric/structs/bigint/tryparse.md",
-            "api/std/math-numeric/structs/bigint/parse.md"
+            "api/std/math-numeric/structs/bigint/parse.md",
+            "api/std/math-numeric/structs/bigint/extensions/extend-bigint-radixconvertible-bigint.md"
           ]
         },
         {
@@ -3552,22 +3524,22 @@
           "rank": 1,
           "paths": [
             "api/std/process/classes/subprocess/waitoutput.md",
-            "api/std/process/classes/subprocess/index.md",
             "api/std/process/classes/subprocess/prop-stdinpipe.md",
             "api/std/process/classes/subprocess/prop-stdoutpipe.md",
+            "api/std/process/classes/subprocess/index.md",
             "examples/cli-process/process-output.md"
           ]
         },
         {
           "row": 90,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
-            "api/std/collection/interfaces/orderedset/prop-first.md",
-            "api/std/collection/interfaces/orderedmap/prop-first.md",
-            "api/std/collection/classes/arraydeque/prop-first.md",
-            "api/std/collection/classes/arraylist/prop-first.md",
-            "api/std/collection/classes/linkedlist/prop-first.md"
+            "api/std/regex/classes/regex/replace.md",
+            "api/std/regex/classes/regex/replaceall.md",
+            "api/std/core/structs/string/replace.md",
+            "api/std/collection-concurrent/interfaces/concurrentmap/replace.md",
+            "api/std/collection-concurrent/classes/concurrenthashmap/replace.md"
           ]
         },
         {
@@ -3576,19 +3548,19 @@
           "rank": 1,
           "paths": [
             "api/std/regex/structs/matchdata/matchposition.md",
-            "api/std/regex/structs/matchdata/index.md",
             "api/std/regex/structs/matchdata/matchstring.md",
             "api/std/regex/structs/matchdata/groupcount.md",
+            "api/std/regex/structs/matchdata/index.md",
             "api/std/regex/classes/regex/lazyfindall.md"
           ]
         },
         {
           "row": 92,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "api/std/sync/classes/timer/repeat.md",
             "api/std/sync/classes/timer/repeatduring.md",
+            "api/std/sync/classes/timer/repeat.md",
             "api/std/sync/classes/timer/repeattimes.md",
             "api/std/sync/classes/timer/index.md",
             "api/std/sync/classes/timer/once.md"
@@ -3597,10 +3569,10 @@
         {
           "row": 93,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "api/std/sync/classes/timer/repeatduring.md",
             "api/std/sync/classes/timer/repeattimes.md",
+            "api/std/sync/classes/timer/repeatduring.md",
             "api/std/sync/classes/timer/repeat.md",
             "api/std/sync/classes/timer/once.md",
             "api/std/sync/classes/timer/index.md"
@@ -3611,11 +3583,7 @@
           "negative": false,
           "rank": 1,
           "paths": [
-            "api/std/time/structs/datetime/nowutc.md",
-            "api/std/time/structs/datetime/prop-time.md",
-            "api/std/time/index.md",
-            "api/std/time/structs/datetime/index.md",
-            "api/std/time/structs/datetime/adddays.md"
+            "api/std/time/structs/datetime/nowutc.md"
           ]
         },
         {
@@ -3626,8 +3594,8 @@
             "api/stdx/crypto/x509/classes/x509certificate/systemrootcerts.md",
             "examples/security/x509-verify-option.md",
             "api/stdx/crypto/x509/structs/verifyoption/field-roots.md",
-            "api/stdx/crypto/x509/structs/verifyoption/index.md",
-            "api/stdx/crypto/x509/classes/x509certificate/index.md"
+            "api/stdx/crypto/x509/classes/x509certificate/index.md",
+            "api/stdx/crypto/x509/structs/verifyoption/index.md"
           ]
         },
         {
@@ -3637,9 +3605,9 @@
           "paths": [
             "api/stdx/crypto/x509/classes/x509certificate/verify.md",
             "examples/security/x509-verify-option.md",
-            "api/stdx/crypto/x509/structs/x509certificateinfo/index.md",
             "api/stdx/crypto/x509/classes/x509certificate/prop-notafter.md",
-            "api/stdx/crypto/x509/classes/x509certificate/prop-notbefore.md"
+            "api/stdx/crypto/x509/classes/x509certificate/prop-notbefore.md",
+            "api/stdx/crypto/x509/classes/x509certificate/tostring.md"
           ]
         },
         {
@@ -3647,11 +3615,7 @@
           "negative": false,
           "rank": 1,
           "paths": [
-            "api/stdx/encoding/json/classes/jsonarray/getitems.md",
-            "api/stdx/encoding/json/index.md",
-            "api/stdx/encoding/json-stream/index.md",
-            "api/stdx/encoding/json/classes/jsonarray/operator-indexer.md",
-            "api/stdx/encoding/json/classes/jsonarray/index.md"
+            "api/stdx/encoding/json/classes/jsonarray/getitems.md"
           ]
         },
         {
@@ -3660,22 +3624,22 @@
           "rank": 1,
           "paths": [
             "api/stdx/encoding/json/classes/jsonarray/operator-indexer.md",
-            "examples/json/json-array-iteration.md",
             "api/stdx/encoding/json/classes/jsonarray/get.md",
-            "api/stdx/encoding/json/classes/jsonarray/index.md",
-            "api/stdx/encoding/json/classes/jsonarray/tojsonstring.md"
+            "api/stdx/encoding/json/classes/jsonarray/tojsonstring.md",
+            "examples/json/json-array-iteration.md",
+            "api/stdx/encoding/json/classes/jsonarray/init.md"
           ]
         },
         {
           "row": 99,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "examples/json/json-kind-validation.md",
             "api/stdx/encoding/json/classes/jsonobject/containskey.md",
+            "examples/json/json-kind-validation.md",
+            "api/stdx/encoding/json/classes/jsonobject/tojsonstring.md",
             "api/std/ast/classes/decl/hasattr.md",
-            "api/stdx/encoding/json/classes/jsonobject/index.md",
-            "api/stdx/encoding/json/classes/jsonobject/tojsonstring.md"
+            "api/stdx/encoding/json/classes/jsonobject/getfields.md"
           ]
         },
         {
@@ -3685,9 +3649,9 @@
           "paths": [
             "api/stdx/encoding/json/classes/jsonobject/tojsonstring.md",
             "api/stdx/encoding/json/classes/jsonarray/tojsonstring.md",
-            "api/stdx/encoding/json/classes/jsonobject/index.md",
-            "tools/cjfmt/5-格式化规则摘要/5-2-大括号.md",
-            "api/stdx/encoding/json/classes/jsonobject/containskey.md"
+            "api/stdx/encoding/json/classes/jsonbool/tojsonstring.md",
+            "api/stdx/encoding/json/classes/jsonfloat/tojsonstring.md",
+            "api/stdx/encoding/json/classes/jsonint/tojsonstring.md"
           ]
         },
         {
@@ -3710,8 +3674,8 @@
             "api/stdx/encoding/url/classes/url/prop-port.md",
             "api/stdx/encoding/url/classes/url/replace.md",
             "examples/network/url-parse.md",
-            "api/stdx/encoding/url/classes/url/index.md",
-            "api/stdx/net/http/classes/serverbuilder/port.md"
+            "api/stdx/encoding/url/classes/url/prop-host.md",
+            "api/stdx/encoding/url/classes/url/index.md"
           ]
         },
         {
@@ -3720,21 +3684,21 @@
           "rank": 1,
           "paths": [
             "api/stdx/encoding/url/classes/url/prop-queryform.md",
-            "examples/network/url-parse.md",
-            "api/stdx/encoding/url/classes/url/index.md",
             "api/stdx/encoding/url/classes/url/replace.md",
-            "api/stdx/encoding/url/classes/url/isabsoluteurl.md"
+            "api/stdx/encoding/url/classes/url/isabsoluteurl.md",
+            "api/stdx/encoding/url/classes/url/resolveurl.md",
+            "api/stdx/encoding/url/classes/url/tostring.md"
           ]
         },
         {
           "row": 104,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "api/stdx/net/http/classes/client/prop-maxconcurrentstreams.md",
             "api/stdx/net/http/classes/clientbuilder/maxconcurrentstreams.md",
+            "api/stdx/net/http/classes/client/prop-maxconcurrentstreams.md",
             "api/stdx/net/http/classes/clientbuilder/index.md",
-            "api/stdx/net/http/classes/client/prop-maxframesize.md",
+            "api/stdx/net/http/classes/serverbuilder/index.md",
             "api/stdx/net/http/classes/clientbuilder/maxframesize.md"
           ]
         },
@@ -3759,7 +3723,7 @@
             "api/stdx/net/http/classes/httprequestbuilder/trailer.md",
             "api/stdx/net/http/classes/httprequestbuilder/addheaders.md",
             "api/stdx/net/http/classes/httprequestbuilder/addtrailers.md",
-            "api/stdx/net/http/classes/httprequestbuilder/index.md"
+            "api/stdx/net/http/classes/httprequestbuilder/method.md"
           ]
         },
         {
@@ -3768,8 +3732,8 @@
           "rank": 1,
           "paths": [
             "api/stdx/net/http/classes/serverbuilder/port.md",
-            "api/stdx/net/http/classes/serverbuilder/listener.md",
             "api/stdx/net/http/classes/serverbuilder/index.md",
+            "api/stdx/net/http/classes/serverbuilder/listener.md",
             "api/stdx/net/http/classes/serverbuilder/addr.md",
             "api/stdx/net/http/classes/serverbuilder/maxrequestbodysize.md"
           ]
@@ -3804,10 +3768,10 @@
           "rank": 1,
           "paths": [
             "api/stdx/net/tls/classes/tlssocket/handshake.md",
-            "api/stdx/net/tls/classes/tlssocket/prop-readtimeout.md",
-            "api/stdx/net/tls/classes/tlssocket/prop-writetimeout.md",
+            "examples/functions/default-parameters.md",
             "api/stdx/net/tls/classes/tlssocket/tostring.md",
-            "api/stdx/net/tls/classes/tlssocket/index.md"
+            "api/stdx/net/tls/classes/tlssocket/prop-readtimeout.md",
+            "api/stdx/net/tls/classes/tlssocket/prop-writetimeout.md"
           ]
         },
         {
@@ -3818,8 +3782,8 @@
             "api/stdx/net/tls/structs/tlsclientconfig/prop-alpnprotocolslist.md",
             "api/stdx/net/tls/structs/tlsclientconfig/prop-ciphersuitesv1_2.md",
             "api/stdx/net/tls/structs/tlsclientconfig/prop-ciphersuitesv1_3.md",
-            "api/stdx/net/tls/structs/tlsserverconfig/prop-supportedalpnprotocols.md",
-            "api/stdx/net/tls/classes/tlssocket/prop-alpnprotocolname.md"
+            "api/stdx/net/tls/structs/tlsclientconfig/prop-signaturealgorithms.md",
+            "api/stdx/net/tls/structs/tlsserverconfig/prop-supportedalpnprotocols.md"
           ]
         },
         {
@@ -3828,8 +3792,8 @@
           "rank": 1,
           "paths": [
             "api/stdx/serialization/classes/datamodelseq/getitems.md",
-            "api/stdx/serialization/classes/datamodelseq/index.md",
             "api/stdx/serialization/classes/datamodelseq/init.md",
+            "api/stdx/serialization/classes/datamodelseq/index.md",
             "api/stdx/serialization/classes/datamodelseq/add.md",
             "examples/json/array-workaround.md"
           ]
@@ -3837,13 +3801,13 @@
         {
           "row": 113,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "api/stdx/serialization/classes/datamodelstruct/getfields.md",
+            "api/stdx/serialization/classes/datamodelstruct/init.md",
             "examples/reflection/field-annotation.md",
             "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md",
-            "language/collections/arraylist/6-删除元素/6-3-按条件删除.md",
-            "language/collections/arraylist/6-删除元素/6-4-清空.md",
-            "language/collections/arraylist/4-元素访问/4-1-下标访问.md"
+            "examples/collections/sort-by-comparator.md"
           ]
         },
         {
@@ -3916,13 +3880,7 @@
           "row": 125,
           "negative": true,
           "rank": null,
-          "paths": [
-            "language/class/3-继承/3-4-重写与重定义.md",
-            "language/for/6-最优实践/6-1-优先使用-for-in.md",
-            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
-            "language/for/4-迭代进阶/4-1-元组解构.md",
-            "language/for/5-自定义可迭代类型.md"
-          ]
+          "paths": []
         },
         {
           "row": 126,
@@ -4026,104 +3984,72 @@
           1
         ],
         "full_pass_wall_ms": [
-          2548.165,
-          2460.755
+          2011.904,
+          1644.466
         ],
-        "median_amortized_ms_per_query": 17.889,
+        "median_amortized_ms_per_query": 13.058,
         "single_process_samples": [
           {
-            "row": 4,
-            "wall_ms": 75.247
-          },
-          {
-            "row": 11,
-            "wall_ms": 93.348
+            "row": 6,
+            "wall_ms": 85.358
           },
           {
             "row": 18,
-            "wall_ms": 121.347
+            "wall_ms": 69.298
           },
           {
-            "row": 25,
-            "wall_ms": 105.988
+            "row": 30,
+            "wall_ms": 60.822
           },
           {
-            "row": 32,
-            "wall_ms": 89.128
-          },
-          {
-            "row": 39,
-            "wall_ms": 82.713
-          },
-          {
-            "row": 46,
-            "wall_ms": 65.44
+            "row": 41,
+            "wall_ms": 63.594
           },
           {
             "row": 53,
-            "wall_ms": 79.473
+            "wall_ms": 98.315
           },
           {
-            "row": 60,
-            "wall_ms": 68.207
+            "row": 65,
+            "wall_ms": 65.987
           },
           {
-            "row": 67,
-            "wall_ms": 81.631
-          },
-          {
-            "row": 74,
-            "wall_ms": 67.923
-          },
-          {
-            "row": 81,
-            "wall_ms": 90.327
+            "row": 76,
+            "wall_ms": 103.471
           },
           {
             "row": 88,
-            "wall_ms": 79.169
+            "wall_ms": 86.91
           },
           {
-            "row": 95,
-            "wall_ms": 75.04
+            "row": 100,
+            "wall_ms": 73.518
           },
           {
-            "row": 102,
-            "wall_ms": 73.373
-          },
-          {
-            "row": 109,
-            "wall_ms": 101.23
-          },
-          {
-            "row": 116,
-            "wall_ms": 71.378
+            "row": 111,
+            "wall_ms": 94.833
           },
           {
             "row": 123,
-            "wall_ms": 49.542
+            "wall_ms": 54.378
           },
           {
-            "row": 130,
-            "wall_ms": 56.186
-          },
-          {
-            "row": 137,
-            "wall_ms": 70.09
+            "row": 135,
+            "wall_ms": 64.905
           }
         ],
-        "single_p50_ms": 77.208,
-        "single_p95_ms": 105.988
+        "single_p50_ms": 71.408,
+        "single_p95_ms": 103.471
       }
     },
     "native_hybrid": {
       "overall": {
         "positive": 113,
-        "hits_at_1": 84,
-        "hits_at_5": 105,
-        "hit_at_1": 0.743363,
-        "hit_at_5": 0.929204,
-        "mrr_at_5": 0.825516,
+        "hits_at_1": 87,
+        "hits_at_5": 108,
+        "hit_at_1": 0.769912,
+        "hit_at_5": 0.955752,
+        "mrr_at_5": 0.852065,
         "negative": 27,
         "correct_abstentions": 6,
         "abstention_accuracy": 0.222222
@@ -4142,11 +4068,11 @@
         },
         "language": {
           "positive": 35,
-          "hits_at_1": 23,
-          "hits_at_5": 28,
-          "hit_at_1": 0.657143,
-          "hit_at_5": 0.8,
-          "mrr_at_5": 0.728571,
+          "hits_at_1": 25,
+          "hits_at_5": 31,
+          "hit_at_1": 0.714286,
+          "hit_at_5": 0.885714,
+          "mrr_at_5": 0.8,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -4186,11 +4112,11 @@
         },
         "tools": {
           "positive": 19,
-          "hits_at_1": 13,
+          "hits_at_1": 14,
           "hits_at_5": 18,
-          "hit_at_1": 0.684211,
+          "hit_at_1": 0.736842,
           "hit_at_5": 0.947368,
-          "mrr_at_5": 0.798246,
+          "mrr_at_5": 0.824561,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -4210,22 +4136,22 @@
         },
         "constraint": {
           "positive": 18,
-          "hits_at_1": 15,
-          "hits_at_5": 15,
-          "hit_at_1": 0.833333,
-          "hit_at_5": 0.833333,
-          "mrr_at_5": 0.833333,
+          "hits_at_1": 16,
+          "hits_at_5": 17,
+          "hit_at_1": 0.888889,
+          "hit_at_5": 0.944444,
+          "mrr_at_5": 0.916667,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
         },
         "diagnosis": {
           "positive": 21,
-          "hits_at_1": 15,
+          "hits_at_1": 16,
           "hits_at_5": 20,
-          "hit_at_1": 0.714286,
+          "hit_at_1": 0.761905,
           "hit_at_5": 0.952381,
-          "mrr_at_5": 0.825397,
+          "mrr_at_5": 0.849206,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -4320,11 +4246,11 @@
         },
         "syntax": {
           "positive": 6,
-          "hits_at_1": 4,
-          "hits_at_5": 5,
-          "hit_at_1": 0.666667,
-          "hit_at_5": 0.833333,
-          "mrr_at_5": 0.75,
+          "hits_at_1": 5,
+          "hits_at_5": 6,
+          "hit_at_1": 0.833333,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.916667,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -4388,11 +4314,11 @@
       "by_filter": {
         "all": {
           "positive": 92,
-          "hits_at_1": 68,
-          "hits_at_5": 87,
-          "hit_at_1": 0.73913,
-          "hit_at_5": 0.945652,
-          "mrr_at_5": 0.833696,
+          "hits_at_1": 70,
+          "hits_at_5": 89,
+          "hit_at_1": 0.76087,
+          "hit_at_5": 0.967391,
+          "mrr_at_5": 0.855435,
           "negative": 22,
           "correct_abstentions": 6,
           "abstention_accuracy": 0.272727
@@ -4410,11 +4336,11 @@
         },
         "language": {
           "positive": 7,
-          "hits_at_1": 4,
-          "hits_at_5": 4,
-          "hit_at_1": 0.571429,
-          "hit_at_5": 0.571429,
-          "mrr_at_5": 0.571429,
+          "hits_at_1": 5,
+          "hits_at_5": 5,
+          "hit_at_1": 0.714286,
+          "hit_at_5": 0.714286,
+          "mrr_at_5": 0.714286,
           "negative": 1,
           "correct_abstentions": 0,
           "abstention_accuracy": 0.0
@@ -4558,8 +4484,8 @@
             "tools/cjc/symbols.md",
             "tools/cjtrace-recover/2-还原并保存结果.md",
             "tools/cjtrace-recover/index.md",
-            "language/cffi/build/index.md",
-            "tools/cjtrace-recover/overview.md"
+            "tools/cjtrace-recover/1-命令选项.md",
+            "language/cffi/build/index.md"
           ]
         },
         {
@@ -4679,7 +4605,7 @@
             "language/basic_concepts/3-表达式/index.md",
             "api/std/ast/classes/ifexpr/index.md",
             "language/const/2-const-表达式.md",
-            "language/basic_concepts/3-表达式/3-1-基本规则.md"
+            "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md"
           ]
         },
         {
@@ -4733,13 +4659,13 @@
         {
           "row": 24,
           "negative": false,
-          "rank": null,
+          "rank": 2,
           "paths": [
-            "language/basic_data_type/11-基本运算符/11-9-区间运算符.md",
-            "language/for/2-range-区间类型/2-1-区间字面量.md",
+            "language/for/2-range-区间类型/2-3-空区间.md",
+            "language/basic_data_type/10-区间类型-range/10-2-空区间.md",
             "language/for/2-range-区间类型/index.md",
-            "language/basic_data_type/10-区间类型-range/10-1-区间字面量.md",
-            "examples/random/index.md"
+            "language/basic_data_type/11-基本运算符/11-9-区间运算符.md",
+            "language/for/2-range-区间类型/2-1-区间字面量.md"
           ]
         },
         {
@@ -4748,10 +4674,10 @@
           "rank": 1,
           "paths": [
             "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md",
+            "language/cffi/overview/6-完整示例/6-3-c-回调仓颉函数.md",
             "language/cffi/overview/1-从仓颉调用-c/index.md",
             "api/std/core/classes/stringbuilder/append/append-fe89b3c60d.md",
-            "language/generic/5-泛型结构体/5-1-声明.md",
-            "language/cffi/overview/1-从仓颉调用-c/1-3-inout-参数.md"
+            "language/cffi/overview/6-完整示例/6-1-结构体-inout.md"
           ]
         },
         {
@@ -4821,9 +4747,9 @@
           "paths": [
             "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
             "language/collections/array/5-切片与分割/index.md",
-            "language/collections/array/15-常见用法总结.md",
-            "language/string/4-静态方法/4-1-join-拼接字符串数组.md",
-            "language/collections/array/5-切片与分割/5-2-范围赋值.md"
+            "language/collections/array/4-元素访问与修改/4-3-交换元素-swap.md",
+            "language/collections/array/6-拼接与重复/6-1-concat-拼接.md",
+            "language/collections/array/15-常见用法总结.md"
           ]
         },
         {
@@ -4835,19 +4761,19 @@
             "language/collections/hashmap/6-删除/6-3-条件删除.md",
             "language/collections/hashset/6-删除/6-3-条件删除.md",
             "language/collections/arraylist/16-常见用法总结.md",
-            "language/collections/arraylist/6-删除元素/index.md"
+            "language/collections/arraylist/3-属性.md"
           ]
         },
         {
           "row": 33,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/collections/hashset/7-集合运算/7-3-差集.md",
             "language/collections/hashset/7-集合运算/index.md",
             "language/collections/hashset/index.md",
             "language/collections/hashset/5-查询/index.md",
-            "language/collections/hashset/7-集合运算/overview.md",
-            "language/collections/hashset/15-注意事项.md"
+            "language/collections/hashset/7-集合运算/7-2-并集.md"
           ]
         },
         {
@@ -4858,8 +4784,8 @@
             "language/concurrency/4-同步机制/4-5-线程局部变量-threadlocal.md",
             "language/pattern_match/1-match-表达式/1-4-match-表达式类型.md",
             "language/cffi/overview/1-从仓颉调用-c/1-4-unsafe-上下文.md",
-            "language/option/4-显式-none.md",
-            "language/option/3-自动包装.md"
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
+            "language/option/4-显式-none.md"
           ]
         },
         {
@@ -4978,8 +4904,8 @@
             "language/pattern_match/1-match-表达式/1-1-有匹配值的-match.md",
             "language/option/4-显式-none.md",
             "language/class/1-类定义/1-2-抽象类.md",
-            "language/collections/arraylist/3-属性.md",
-            "api/std/convert/interfaces/radixconvertible/tryparse.md"
+            "api/std/convert/interfaces/radixconvertible/tryparse.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md"
           ]
         },
         {
@@ -5009,13 +4935,13 @@
         {
           "row": 47,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/package/5-顶层访问修饰符/5-3-访问级别约束.md",
             "api/stdx/net/http/structs/httpstatuscode/field-status_variant_also_negotiates.md",
             "api/std/collection/classes/hashmapiterator/remove.md",
             "examples/abstractions/direct-extension.md",
-            "api/std/database-sql/classes/drivermanager/getdriver.md",
-            "api/std/net/classes/ipaddress/isprivate.md"
+            "api/std/database-sql/classes/drivermanager/getdriver.md"
           ]
         },
         {
@@ -5122,8 +5048,8 @@
             "api/std/collection/classes/hashmap/iterator.md",
             "examples/collections/hashmap-tuple-iteration.md",
             "language/collections/hashmap/7-遍历.md",
-            "language/collections/hashmap/index.md",
-            "api/std/collection/classes/hashmap/clone.md"
+            "language/collections/hashmap/5-查询/5-4-keys-values-toarray.md",
+            "language/collections/hashmap/index.md"
           ]
         },
         {
@@ -5261,13 +5187,13 @@
         {
           "row": 68,
           "negative": false,
-          "rank": 2,
+          "rank": 1,
           "paths": [
-            "tools/cjpm/7-包扫描-循环依赖与命令扩展/index.md",
             "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-1-有效源码包.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/index.md",
             "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md",
             "tools/cjpm/3-常用命令选项表/3-3-test-选项.md",
-            "tools/cjpm/5-测试与基准/index.md"
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md"
           ]
         },
         {
@@ -5894,10 +5820,10 @@
           "rank": null,
           "paths": [
             "tools/runtime/stack.md",
+            "tools/cjtrace-recover/1-命令选项.md",
             "tools/cjc/symbols.md",
             "language/for/1-for-in-基本语法/1-2-执行流程.md",
-            "language/collections/hashmap/7-遍历.md",
-            "examples/cli-process/process-output.md"
+            "language/collections/hashmap/7-遍历.md"
           ]
         },
         {
@@ -5974,8 +5900,8 @@
             "api/std/fs/classes/file/prop-filedescriptor.md",
             "api/std/fs/classes/file/close.md",
             "api/std/fs/classes/file/prop-info.md",
-            "api/std/fs/classes/file/create.md",
-            "api/std/fs/classes/file/flush.md"
+            "api/std/fs/classes/file/flush.md",
+            "api/std/fs/classes/file/create.md"
           ]
         },
         {
@@ -6010,8 +5936,8 @@
             "api/std/collection/index.md",
             "api/std/collection/classes/arraylist/prop-last.md",
             "api/std/collection/classes/arraylist/index.md",
-            "api/std/collection/classes/arraylist/clone.md",
-            "api/std/collection/classes/arraylist/add.md"
+            "api/std/collection/classes/arraylist/add.md",
+            "api/std/collection/classes/arraylist/clone.md"
           ]
         },
         {
@@ -6045,8 +5971,8 @@
           "paths": [
             "language/streams/socket.md",
             "language/streams/index.md",
-            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
             "language/function/1-函数定义/1-3-返回类型.md",
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
             "language/interface/2-接口实现/2-5-返回子类型示例.md"
           ]
         },
@@ -6110,104 +6036,72 @@
           1
         ],
         "full_pass_wall_ms": [
-          1024.241,
-          872.355
+          860.059,
+          975.644
         ],
-        "median_amortized_ms_per_query": 6.774,
+        "median_amortized_ms_per_query": 6.556,
         "single_process_samples": [
           {
-            "row": 4,
-            "wall_ms": 121.22
-          },
-          {
-            "row": 11,
-            "wall_ms": 108.832
+            "row": 6,
+            "wall_ms": 80.941
           },
           {
             "row": 18,
-            "wall_ms": 96.968
+            "wall_ms": 93.411
           },
           {
-            "row": 25,
-            "wall_ms": 83.731
+            "row": 30,
+            "wall_ms": 74.147
           },
           {
-            "row": 32,
-            "wall_ms": 82.618
-          },
-          {
-            "row": 39,
-            "wall_ms": 78.091
-          },
-          {
-            "row": 46,
-            "wall_ms": 77.677
+            "row": 41,
+            "wall_ms": 85.778
           },
           {
             "row": 53,
-            "wall_ms": 77.442
+            "wall_ms": 100.499
           },
           {
-            "row": 60,
-            "wall_ms": 74.852
+            "row": 65,
+            "wall_ms": 64.914
           },
           {
-            "row": 67,
-            "wall_ms": 58.704
-          },
-          {
-            "row": 74,
-            "wall_ms": 82.978
-          },
-          {
-            "row": 81,
-            "wall_ms": 73.438
+            "row": 76,
+            "wall_ms": 94.207
           },
           {
             "row": 88,
-            "wall_ms": 69.876
+            "wall_ms": 72.968
           },
           {
-            "row": 95,
-            "wall_ms": 109.529
+            "row": 100,
+            "wall_ms": 69.009
           },
           {
-            "row": 102,
-            "wall_ms": 337.698
-          },
-          {
-            "row": 109,
-            "wall_ms": 64.706
-          },
-          {
-            "row": 116,
-            "wall_ms": 102.125
+            "row": 111,
+            "wall_ms": 71.588
           },
           {
             "row": 123,
-            "wall_ms": 69.839
+            "wall_ms": 74.021
           },
           {
-            "row": 130,
-            "wall_ms": 94.135
-          },
-          {
-            "row": 137,
-            "wall_ms": 84.976
+            "row": 135,
+            "wall_ms": 75.827
           }
         ],
-        "single_p50_ms": 82.798,
-        "single_p95_ms": 121.22
+        "single_p50_ms": 74.987,
+        "single_p95_ms": 100.499
       }
     },
     "native_tree": {
       "overall": {
         "positive": 113,
-        "hits_at_1": 92,
-        "hits_at_5": 105,
-        "hit_at_1": 0.814159,
-        "hit_at_5": 0.929204,
-        "mrr_at_5": 0.866519,
+        "hits_at_1": 94,
+        "hits_at_5": 108,
+        "hit_at_1": 0.831858,
+        "hit_at_5": 0.955752,
+        "mrr_at_5": 0.888643,
         "negative": 27,
         "correct_abstentions": 6,
         "abstention_accuracy": 0.222222
@@ -6226,11 +6120,11 @@
         },
         "language": {
           "positive": 35,
-          "hits_at_1": 26,
-          "hits_at_5": 28,
-          "hit_at_1": 0.742857,
-          "hit_at_5": 0.8,
-          "mrr_at_5": 0.771429,
+          "hits_at_1": 28,
+          "hits_at_5": 31,
+          "hit_at_1": 0.8,
+          "hit_at_5": 0.885714,
+          "mrr_at_5": 0.842857,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -6294,11 +6188,11 @@
         },
         "constraint": {
           "positive": 18,
-          "hits_at_1": 15,
-          "hits_at_5": 15,
-          "hit_at_1": 0.833333,
-          "hit_at_5": 0.833333,
-          "mrr_at_5": 0.833333,
+          "hits_at_1": 16,
+          "hits_at_5": 17,
+          "hit_at_1": 0.888889,
+          "hit_at_5": 0.944444,
+          "mrr_at_5": 0.916667,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -6404,11 +6298,11 @@
         },
         "syntax": {
           "positive": 6,
-          "hits_at_1": 5,
-          "hits_at_5": 5,
-          "hit_at_1": 0.833333,
-          "hit_at_5": 0.833333,
-          "mrr_at_5": 0.833333,
+          "hits_at_1": 6,
+          "hits_at_5": 6,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
           "negative": 0,
           "correct_abstentions": 0,
           "abstention_accuracy": null
@@ -6472,11 +6366,11 @@
       "by_filter": {
         "all": {
           "positive": 92,
-          "hits_at_1": 76,
-          "hits_at_5": 87,
-          "hit_at_1": 0.826087,
-          "hit_at_5": 0.945652,
-          "mrr_at_5": 0.882246,
+          "hits_at_1": 77,
+          "hits_at_5": 89,
+          "hit_at_1": 0.836957,
+          "hit_at_5": 0.967391,
+          "mrr_at_5": 0.898551,
           "negative": 22,
           "correct_abstentions": 6,
           "abstention_accuracy": 0.272727
@@ -6494,11 +6388,11 @@
         },
         "language": {
           "positive": 7,
-          "hits_at_1": 4,
-          "hits_at_5": 4,
-          "hit_at_1": 0.571429,
-          "hit_at_5": 0.571429,
-          "mrr_at_5": 0.571429,
+          "hits_at_1": 5,
+          "hits_at_5": 5,
+          "hit_at_1": 0.714286,
+          "hit_at_5": 0.714286,
+          "mrr_at_5": 0.714286,
           "negative": 1,
           "correct_abstentions": 0,
           "abstention_accuracy": 0.0
@@ -6619,7 +6513,7 @@
             "tools/cjc/index.md",
             "tools/runtime/installation.md",
             "tools/index.md",
-            "tools/stdx-setup/1-安装版本与平台.md"
+            "tools/runtime/index.md"
           ]
         },
         {
@@ -6641,9 +6535,9 @@
           "paths": [
             "tools/cjc/symbols.md",
             "tools/cjtrace-recover/2-还原并保存结果.md",
+            "tools/cjtrace-recover/1-命令选项.md",
             "tools/cjtrace-recover/overview.md",
-            "tools/cjtrace-recover/index.md",
-            "language/cffi/build/index.md"
+            "tools/cjtrace-recover/index.md"
           ]
         },
         {
@@ -6688,9 +6582,9 @@
           "rank": 1,
           "paths": [
             "tools/runtime/installation.md",
+            "api/stdx/compress/zlib/classes/decompressinputstream/close.md",
             "api/stdx/compress/zlib/classes/decompressinputstream/index.md",
             "tools/cjcov/6-常见问题.md",
-            "api/stdx/compress/zlib/classes/decompressinputstream/close.md",
             "api/stdx/compress/zlib/classes/decompressinputstream/read.md"
           ]
         },
@@ -6798,8 +6692,8 @@
             "language/basic_data_type/8-元组类型/8-2-具名类型参数.md",
             "language/basic_data_type/8-元组类型/index.md",
             "language/function/3-函数类型-一等公民/3-2-类型参数名.md",
-            "examples/reflection/field-annotation.md",
-            "language/extend/1-扩展概述/1-3-不能做的事.md"
+            "language/extend/1-扩展概述/1-3-不能做的事.md",
+            "examples/reflection/field-annotation.md"
           ]
         },
         {
@@ -6817,13 +6711,13 @@
         {
           "row": 24,
           "negative": false,
-          "rank": null,
+          "rank": 2,
           "paths": [
-            "language/basic_data_type/11-基本运算符/11-9-区间运算符.md",
-            "language/for/2-range-区间类型/2-1-区间字面量.md",
-            "language/basic_data_type/10-区间类型-range/10-1-区间字面量.md",
+            "language/for/2-range-区间类型/2-3-空区间.md",
+            "language/basic_data_type/10-区间类型-range/10-2-空区间.md",
             "language/for/2-range-区间类型/index.md",
-            "examples/random/index.md"
+            "language/basic_data_type/11-基本运算符/11-9-区间运算符.md",
+            "language/for/2-range-区间类型/2-1-区间字面量.md"
           ]
         },
         {
@@ -6832,10 +6726,10 @@
           "rank": 1,
           "paths": [
             "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md",
+            "language/cffi/overview/6-完整示例/6-3-c-回调仓颉函数.md",
             "language/cffi/overview/1-从仓颉调用-c/index.md",
-            "api/std/core/classes/stringbuilder/append/append-fe89b3c60d.md",
-            "language/generic/5-泛型结构体/5-1-声明.md",
-            "language/cffi/overview/1-从仓颉调用-c/1-3-inout-参数.md"
+            "language/cffi/overview/6-完整示例/6-1-结构体-inout.md",
+            "api/std/core/classes/stringbuilder/append/append-fe89b3c60d.md"
           ]
         },
         {
@@ -6904,10 +6798,10 @@
           "rank": 1,
           "paths": [
             "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
+            "language/collections/array/4-元素访问与修改/4-3-交换元素-swap.md",
             "language/collections/array/5-切片与分割/index.md",
-            "language/collections/array/15-常见用法总结.md",
-            "language/string/4-静态方法/4-1-join-拼接字符串数组.md",
-            "examples/data-model/struct-mut.md"
+            "language/collections/array/6-拼接与重复/6-1-concat-拼接.md",
+            "language/collections/array/15-常见用法总结.md"
           ]
         },
         {
@@ -6925,13 +6819,13 @@
         {
           "row": 33,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
-            "language/collections/hashset/7-集合运算/overview.md",
+            "language/collections/hashset/7-集合运算/7-3-差集.md",
             "language/collections/hashset/7-集合运算/index.md",
-            "language/collections/hashset/15-注意事项.md",
-            "language/collections/hashset/index.md",
-            "language/collections/hashset/2-构造/构造函数签名.md"
+            "language/collections/hashset/7-集合运算/7-2-并集.md",
+            "language/collections/hashset/7-集合运算/overview.md",
+            "language/collections/hashset/index.md"
           ]
         },
         {
@@ -7003,7 +6897,7 @@
             "language/extend/2-直接扩展/2-1-基本语法与示例.md",
             "language/extend/2-直接扩展/index.md",
             "api/std/ast/enums/tokenkind/value-private.md",
-            "api/stdx/crypto/x509/interfaces/privatekey/index.md"
+            "language/extend/index.md"
           ]
         },
         {
@@ -7062,8 +6956,8 @@
             "language/pattern_match/1-match-表达式/1-1-有匹配值的-match.md",
             "language/option/4-显式-none.md",
             "language/class/1-类定义/1-2-抽象类.md",
-            "language/collections/arraylist/3-属性.md",
-            "api/std/convert/interfaces/radixconvertible/tryparse.md"
+            "api/std/convert/interfaces/radixconvertible/tryparse.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md"
           ]
         },
         {
@@ -7093,13 +6987,13 @@
         {
           "row": 47,
           "negative": false,
-          "rank": null,
+          "rank": 1,
           "paths": [
+            "language/package/5-顶层访问修饰符/5-3-访问级别约束.md",
             "api/stdx/net/http/structs/httpstatuscode/field-status_variant_also_negotiates.md",
             "api/std/collection/classes/hashmapiterator/remove.md",
-            "examples/abstractions/direct-extension.md",
             "api/std/database-sql/classes/drivermanager/getdriver.md",
-            "api/std/net/classes/ipaddress/isprivate.md"
+            "examples/abstractions/direct-extension.md"
           ]
         },
         {
@@ -7135,7 +7029,7 @@
             "examples/cli-process/command-line-arguments.md",
             "tools/cjpm/3-常用命令选项表/3-2-run-选项.md",
             "examples/cli-process/index.md",
-            "tools/cjprof/2-cpu-热点函数分析/2-1-采样-record.md"
+            "tools/cjprof/2-cpu-热点函数分析/index.md"
           ]
         },
         {
@@ -7159,7 +7053,7 @@
             "examples/cli-process/argopt-options.md",
             "examples/concurrency/bounded-channel-lifecycle.md",
             "examples/abstractions/interface-polymorphism.md",
-            "examples/cli-process/command-line-arguments.md"
+            "examples/concurrency/index.md"
           ]
         },
         {
@@ -7206,8 +7100,8 @@
             "examples/collections/hashmap-tuple-iteration.md",
             "api/std/collection/classes/hashmap/iterator.md",
             "language/collections/hashmap/7-遍历.md",
-            "api/std/collection/classes/hashmap/clone.md",
-            "language/collections/hashmap/index.md"
+            "language/collections/hashmap/5-查询/5-4-keys-values-toarray.md",
+            "api/std/collection/classes/hashmap/clone.md"
           ]
         },
         {
@@ -7351,7 +7245,7 @@
             "tools/cjpm/7-包扫描-循环依赖与命令扩展/index.md",
             "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md",
             "tools/cjpm/3-常用命令选项表/3-3-test-选项.md",
-            "api/std/fs/functions/rename.md"
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-1-目录结构.md"
           ]
         },
         {
@@ -7978,10 +7872,10 @@
           "rank": null,
           "paths": [
             "tools/runtime/stack.md",
+            "tools/cjtrace-recover/1-命令选项.md",
             "tools/cjc/symbols.md",
             "language/for/1-for-in-基本语法/1-2-执行流程.md",
-            "examples/cli-process/process-output.md",
-            "language/collections/hashmap/7-遍历.md"
+            "examples/cli-process/process-output.md"
           ]
         },
         {
@@ -7990,8 +7884,8 @@
           "rank": null,
           "paths": [
             "language/reflect_and_annotation/1-注解/1-3-自定义注解.md",
-            "language/collections/hashmap/1-概述.md",
             "api/std/sync/interfaces/uniquelock/index.md",
+            "language/collections/hashmap/1-概述.md",
             "tools/cjfmt/4-配置文件.md",
             "api/std/sync/interfaces/uniquelock/condition.md"
           ]
@@ -8055,11 +7949,11 @@
           "negative": true,
           "rank": null,
           "paths": [
-            "api/std/fs/classes/file/prop-info.md",
             "api/std/fs/classes/file/prop-filedescriptor.md",
             "api/std/fs/classes/file/close.md",
-            "api/std/fs/classes/file/create.md",
-            "api/std/fs/classes/file/flush.md"
+            "api/std/fs/classes/file/prop-info.md",
+            "api/std/fs/classes/file/flush.md",
+            "api/std/fs/classes/file/create.md"
           ]
         },
         {
@@ -8093,8 +7987,8 @@
           "paths": [
             "api/std/collection/classes/arraylist/prop-last.md",
             "api/std/collection/index.md",
-            "api/std/collection/classes/arraylist/clone.md",
             "api/std/collection/classes/arraylist/add.md",
+            "api/std/collection/classes/arraylist/clone.md",
             "api/std/collection/classes/arraylist/index.md"
           ]
         },
@@ -8129,8 +8023,8 @@
           "paths": [
             "language/streams/socket.md",
             "language/streams/index.md",
-            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
             "language/function/1-函数定义/1-3-返回类型.md",
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
             "language/interface/2-接口实现/2-5-返回子类型示例.md"
           ]
         },
@@ -8194,94 +8088,62 @@
           1
         ],
         "full_pass_wall_ms": [
-          1293.312,
-          1365.739
+          1122.13,
+          807.103
         ],
-        "median_amortized_ms_per_query": 9.497,
+        "median_amortized_ms_per_query": 6.89,
         "single_process_samples": [
           {
-            "row": 4,
-            "wall_ms": 68.841
-          },
-          {
-            "row": 11,
-            "wall_ms": 72.923
+            "row": 6,
+            "wall_ms": 71.405
           },
           {
             "row": 18,
-            "wall_ms": 67.387
+            "wall_ms": 72.16
           },
           {
-            "row": 25,
-            "wall_ms": 70.054
+            "row": 30,
+            "wall_ms": 75.609
           },
           {
-            "row": 32,
-            "wall_ms": 81.322
-          },
-          {
-            "row": 39,
-            "wall_ms": 103.443
-          },
-          {
-            "row": 46,
-            "wall_ms": 99.055
+            "row": 41,
+            "wall_ms": 67.03
           },
           {
             "row": 53,
-            "wall_ms": 114.584
+            "wall_ms": 67.57
           },
           {
-            "row": 60,
-            "wall_ms": 74.46
+            "row": 65,
+            "wall_ms": 69.188
           },
           {
-            "row": 67,
-            "wall_ms": 94.804
-          },
-          {
-            "row": 74,
-            "wall_ms": 97.688
-          },
-          {
-            "row": 81,
-            "wall_ms": 86.386
+            "row": 76,
+            "wall_ms": 67.034
           },
           {
             "row": 88,
-            "wall_ms": 77.964
+            "wall_ms": 135.816
           },
           {
-            "row": 95,
-            "wall_ms": 71.069
+            "row": 100,
+            "wall_ms": 79.222
           },
           {
-            "row": 102,
-            "wall_ms": 91.055
-          },
-          {
-            "row": 109,
-            "wall_ms": 125.539
-          },
-          {
-            "row": 116,
-            "wall_ms": 304.589
+            "row": 111,
+            "wall_ms": 57.793
           },
           {
             "row": 123,
-            "wall_ms": 129.622
+            "wall_ms": 64.471
           },
           {
-            "row": 130,
-            "wall_ms": 95.359
-          },
-          {
-            "row": 137,
-            "wall_ms": 98.33
+            "row": 135,
+            "wall_ms": 83.686
           }
         ],
-        "single_p50_ms": 92.9295,
-        "single_p95_ms": 129.622
+        "single_p50_ms": 70.29650000000001,
+        "single_p95_ms": 135.816
       }
     }
   }

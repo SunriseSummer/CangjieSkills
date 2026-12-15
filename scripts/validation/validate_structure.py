@@ -7,14 +7,12 @@ import argparse
 from contextlib import closing
 import html
 import json
-import posixpath
 import sqlite3
 import re
 import shlex
 import sys
 from collections import Counter, defaultdict
 from pathlib import Path, PurePosixPath
-from urllib.parse import unquote
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from markdown_rules import escape_inline_code_pipes_in_tables
@@ -32,7 +30,6 @@ import check_fragments
 
 META_RE = re.compile(r"^<!--\s+cj-doc\s+(.+?)\s+-->$")
 FENCE_RE = re.compile(r"^```([^`]*)$", re.MULTILINE)
-LINK_TARGET_RE = re.compile(r"(?<!\\)\[(?:`[^`\n]*`|[^\]\n])*?(?<!\\)\]\(([^)\n]+)\)")
 NON_LEAF_KINDS = {"index", "api-package", "api-type", "api-member-index", "guide-index", "guide-topic", "example-category"}
 LOW_INFORMATION_SUMMARY_RE = re.compile(
     r"^(?:进入子页查看|说明.+的语法与约束|涵盖.+|列出相关 API 签名与用途|给出.+|.+（(?:命令或配置说明|规则正文|用法正文|示例正文)）)[。.]?$"
@@ -65,23 +62,7 @@ def parse_meta(text: str) -> dict[str, str]:
     return attrs
 
 
-def local_targets(page: PurePosixPath, text: str) -> list[PurePosixPath]:
-    targets: list[PurePosixPath] = []
-    visible: list[str] = []
-    in_fence = False
-    for line in text.splitlines():
-        if re.match(r"^\s*```", line):
-            in_fence = not in_fence
-            continue
-        if not in_fence:
-            visible.append(re.sub(r"`[^`]*`", "", line))
-    for match in LINK_TARGET_RE.finditer("\n".join(visible)):
-        target = match.group(1).strip().strip("<>")
-        if not target or target.startswith(("#", "http://", "https://", "mailto:")):
-            continue
-        file_part = unquote(target.split("#", 1)[0])
-        targets.append(PurePosixPath(posixpath.normpath(str(page.parent / file_part))))
-    return targets
+local_targets = knowledge.local_targets
 
 
 def visible_lines(text: str) -> list[str]:
@@ -288,7 +269,11 @@ def main() -> int:
         if "/macros/" in normalized_path and record["kind"] == "api-type":
             errors.append(f"{record['path']}: macro page is classified as api-type")
 
-        targets = local_targets(page, text)
+        try:
+            targets = local_targets(page, text)
+        except ValueError as exc:
+            errors.append(f"{page}: {exc}")
+            targets = []
         link_count += len(targets)
         page_children: set[str] = set()
         for target in targets:

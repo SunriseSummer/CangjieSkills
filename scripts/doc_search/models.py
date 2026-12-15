@@ -8,6 +8,7 @@ class Hit:
     matched_terms: tuple[str, ...]
     matched_snippets: tuple[str, ...] = ()
     evidence: tuple[str, ...] = ()
+    approximate: bool = False
 
 
 @dataclass

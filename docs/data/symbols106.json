@@ -1,87 +1,8 @@
 {
   "summary": {
     "queries": 4166,
-    "hit1": 4160,
+    "hit1": 4166,
     "hit5": 4166
   },
-  "top1_misses": [
-    {
-      "query": "Float16.Max",
-      "expected": [
-        "std.core.intrinsic.float16.prop-max"
-      ],
-      "returned": [
-        "std.core.intrinsic.float16.max",
-        "std.core.intrinsic.float16.prop-max",
-        "std.core.intrinsic.float16.extension.extend-float16",
-        "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-fb0debc4b4",
-        "std.unittest.prop_test.interface.arbitraryrange.max.max-1e4ef47406"
-      ]
-    },
-    {
-      "query": "Float16.Min",
-      "expected": [
-        "std.core.intrinsic.float16.prop-min"
-      ],
-      "returned": [
-        "std.core.intrinsic.float16.min",
-        "std.core.intrinsic.float16.prop-min",
-        "std.core.intrinsic.float16.extension.extend-float16",
-        "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-fb0debc4b4",
-        "std.unittest.prop_test.interface.arbitraryrange.min.min-9ce52f0076"
-      ]
-    },
-    {
-      "query": "Float32.Max",
-      "expected": [
-        "std.core.intrinsic.float32.prop-max"
-      ],
-      "returned": [
-        "std.core.intrinsic.float32.max",
-        "std.core.intrinsic.float32.prop-max",
-        "std.core.intrinsic.float32.extension.extend-float32",
-        "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-7d13b60f6c",
-        "std.unittest.prop_test.interface.arbitraryrange.max.max-9bd091024b"
-      ]
-    },
-    {
-      "query": "Float32.Min",
-      "expected": [
-        "std.core.intrinsic.float32.prop-min"
-      ],
-      "returned": [
-        "std.core.intrinsic.float32.min",
-        "std.core.intrinsic.float32.prop-min",
-        "std.core.intrinsic.float32.extension.extend-float32",
-        "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-7d13b60f6c",
-        "std.unittest.prop_test.interface.arbitraryrange.min.min-f18a7df296"
-      ]
-    },
-    {
-      "query": "Float64.Max",
-      "expected": [
-        "std.core.intrinsic.float64.prop-max"
-      ],
-      "returned": [
-        "std.core.intrinsic.float64.max",
-        "std.core.intrinsic.float64.prop-max",
-        "std.core.intrinsic.float64.extension.extend-float64",
-        "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-75e7932ef7",
-        "std.unittest.prop_test.interface.arbitraryrange.max.max-f918e80e16"
-      ]
-    },
-    {
-      "query": "Float64.Min",
-      "expected": [
-        "std.core.intrinsic.float64.prop-min"
-      ],
-      "returned": [
-        "std.core.intrinsic.float64.min",
-        "std.core.intrinsic.float64.prop-min",
-        "std.core.intrinsic.float64.extension.extend-float64",
-        "std.unittest.prop_test.interface.arbitraryrange.arbitraryrange.arbitraryrange-75e7932ef7",
-        "std.unittest.prop_test.interface.arbitraryrange.min.min-c7b3d2ccef"
-      ]
-    }
-  ]
+  "top1_misses": []
 }

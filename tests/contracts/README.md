@@ -10,12 +10,13 @@
 python scripts/validation/validate_structure.py --json reports/structure.json
 python scripts/validation/test_examples.py --list --strict --json reports/inventory.json
 python scripts/validation/check_fragments.py
+python scripts/validation/shared_examples.py
 python -m unittest discover -s scripts/tests -p 'test_example*.py'
 ```
 
 - 结构报告检查数据库完整性、索引、父子关系、内部链接、签名、摘要、过时内容和示例元数据。可从 `leaves_without_tests` 与 `leaves_with_only_syntax` 定位尚待补测的叶节点。
 - `lock.json` 对每个测试 ID 记录 SHA-256，覆盖所关联条目的 ID、标题、摘要、正文及测试代码、预期结果和工程附件。新增、移除、移动或修改测试及关联知识时，严格清单检查会失败。检查失败时不会启动编译器或运行示例。
-- `fragments.json` 为一部分语法片段明确指定额外的编译上下文和预期诊断。它引用原测试 ID，不存放第二份知识正文。
+- `fragments.json` 为全部语法片段明确指定额外的编译上下文和预期诊断。它引用原测试 ID，不存放第二份知识正文。
 - `LISTED` 只表示能找到测试。`SKIP` 表示缺少授权的能力、平台、环境或该测试明确跳过。`PASS` 只对报告中的验证层级负责。某页关联一个测试，也可能还有其他参数、重载或边界条件未经验证。
 
 ## 在受信任的隔离环境中执行
@@ -26,7 +27,7 @@ python -m unittest discover -s scripts/tests -p 'test_example*.py'
 python -m pip install tree-sitter==0.25.2 tree-sitter-cangjie==1.0.5.post1
 python scripts/validation/test_examples.py --execute --mode syntax --strict --json reports/syntax.json
 python scripts/validation/test_examples.py --execute --id probe.slices --id probe.constant_bounds --min-pass 2
-python scripts/validation/check_fragments.py --execute --jobs 3 --json reports/compiled-fragments.json
+python scripts/validation/check_fragments.py --execute --run-assertions --jobs 3 --json reports/compiled-fragments.json
 ```
 
 以下命令执行全套示例和独立规则探针。将 `STDX_ZIP` 设为与当前平台匹配的 stdx 1.0.6.1 压缩包路径。Linux 需要 Bash 和 Clang 或 GCC。原生 C 示例使用固定编译参数。网络示例包括回环 HTTP 服务。提供本地压缩包时，安装器使用离线模式。省略 `--stdx-archive` 且显式允许网络时，安装器可按配置下载依赖。
@@ -35,16 +36,18 @@ python scripts/validation/check_fragments.py --execute --jobs 3 --json reports/c
 python scripts/validation/test_examples.py --execute --strict --jobs 3 \
   --allow stdx --stdx-archive "$STDX_ZIP" --allow network \
   --allow native-c --allow build-script --max-compiler-warnings 0 \
-  --min-pass 616 --json reports/examples.json
+  --min-pass 619 --json reports/examples.json
 ```
 
 代码会以当前用户权限运行。请先审阅数据库差异和测试文件，在无敏感凭据的隔离构建环境中执行。`--allow` 按声明和部分可识别的依赖筛选测试，不能限制任意程序的系统调用。每项测试使用单独的临时目录和超时。失败后可加 `--keep-failed` 检查临时工程。日志可能包含本机路径或示例输出，分享前请审阅。
 
 ### 计数口径
 
-此版本清单中，416 个测试使用语法检查，154 个运行单文件程序，28 个检查编译结果，18 个验证完整工程。工程测试包括 `tools-cjpm-build-script-main`，它保留了禁止直接运行的 `skip` 标记，仅在显式允许 `build-script` 时将原文写为临时工程的 `build.cj`，验证 `cjpm build` 后的日志依次包含且仅包含 `PRE-BUILD` 与 `POST-BUILD`。
+此版本清单中，415 个测试使用语法检查，158 个运行单文件程序，28 个检查编译结果，18 个验证完整工程。工程测试包括 `tools-cjpm-build-script-main`，它保留了禁止直接运行的 `skip` 标记，仅在显式允许 `build-script` 时将原文写为临时工程的 `build.cj`，验证 `cjpm build` 后的日志依次包含且仅包含 `PRE-BUILD` 与 `POST-BUILD`。
 
-304 个语法测试另有编译检查，其中 8 个要求特定编译诊断，10 个涉及外部 C 符号的片段只构建静态库。片段会加上明确指定的上下文，例如入口函数、集合导入或局部绑定。编译检查不会启动片段生成的程序。片段中的未使用变量、分支可达性等警告单独保存在 `compiled-fragments.json`。统计独立测试数时，请勿将这 304 个测试再次加到 616 上。签名摘录不计入测试数量。
+全部 415 个语法测试另有[工具链验证](fixtures/README.md)，包括 10 个预期报错。使用 `--run-assertions` 时还会运行带有 153 条值断言的 114 个片段。片段编译时出现的未用变量等警告单独保存在 `compiled-fragments.json`。同一个测试不会因多次检查而多计，签名摘录的调用检查不会计为函数运行。
+
+158 个运行测试包含 19 个独立探针和 139 个库内示例入口。后者共有 86 份不同源码。[共享示例工具](shared.md)核对 53 对双入口程序的代码、预期输出与能力要求。边界用例见 [数组视图](array_views.cj)、[空区间](empty_ranges.cj)、[异常行为](boundary_errors.cj)和[映射条目视图](map_entry_views.cj)。
 
 ## 添加规则与示例
 

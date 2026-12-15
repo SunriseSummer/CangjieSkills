@@ -5,12 +5,14 @@ from __future__ import annotations
 import re
 
 from .backend import current_backend
-from .intent import unsupported_request, supports_packages, corrections, APPLICATION
+from .context import Context
+from .intent import unsupported_request, supports_packages, corrections, APPLICATION, NUMBER
 from .tokenizer import tokens
 from .catalog import normalized_selector
 from .content import normalized_search_record
 from .models import Hit
 from .query import domain_match, folded_term_present, operator_term
+from .symbols import exact_declarations, reference
 from .signals import Plan, field_evidence, STOP, GENERIC, fts_expression
 
 
@@ -20,7 +22,12 @@ def recall(query, terms, args, domains, kinds):
     plan = Plan.build(query, terms, hybrid)
     if hybrid and unsupported_request(query):
         return [], {}, plan
-    if hybrid and plan.question:
+    ref = reference(query) if hybrid else None
+    if ref and ref.standalone:
+        direct = exact_declarations(ref, domains, kinds)
+        if direct:
+            return [r for r, _ in direct], {r["id"]: score for r, score in direct}, plan
+    if hybrid and (plan.question or ref):
         plan.concepts += tuple(corrections(query))
     expression = plan.expression()
     if not expression:
@@ -31,7 +38,7 @@ def recall(query, terms, args, domains, kinds):
     scores = {record["id"]: score for record, score in candidates}
     records = [record for record, _ in candidates]
     if hybrid:
-        extra = []
+        extra = [ref.expression()] if ref else []
         # Restore narrow symbol hits when short names such as init, String
         # etc. occur in so many rows that the OR channel is saturated.
         for owner, member in re.findall(r"([A-Z][A-Za-z0-9_]*)\.([A-Za-z_][A-Za-z0-9_]*)", query)[:5]:
@@ -42,7 +49,7 @@ def recall(query, terms, args, domains, kinds):
                 extra.append("{title symbols} : (" + expanded + ")")
         if extra:
             for record, score in backend.candidates(
-                " OR ".join(extra), domains, kinds, weighted=True, limit=48
+                " OR ".join(dict.fromkeys(extra)), domains, kinds, weighted=True, limit=48
             ):
                 if record["id"] not in scores:
                     records.append(record)
@@ -89,7 +96,8 @@ def fields_for(record):
 
 def evidence(hit, fields, bm25):
     signal = "direct-selector" if bm25 == 1000 else f"bm25={bm25:.3f}"
-    hit.evidence = (signal, *field_evidence(hit.matched_terms, fields)[:12])
+    spelling = ("approximate-identifier",) if hit.approximate else ()
+    hit.evidence = (signal, *spelling, *field_evidence(hit.matched_terms, fields)[:12])
 
 
 def qualified_member(query, record):
@@ -119,11 +127,12 @@ def lexical_hits(records, scores, plan, terms, args):
     return hits
 
 
-def question_hits(records, scores, plan, query, terms, args):
+def question_hits(records, scores, plan, query, terms, args, matches):
     """Reward exact code anchors, distinct Han concepts and actionable examples."""
     hits = []
     anchors = [x for x in plan.primary if x.isascii()]
     operator = operator_term(query)
+    context = Context.parse(query)
     for record in records:
         fields, blob = fields_for(record)
         if args.all_terms and not all(folded_term_present(blob, x) for x in terms):
@@ -133,12 +142,13 @@ def question_hits(records, scores, plan, query, terms, args):
         concept_matches = [
             x for x in plan.concepts if x in label
             and (not x.isascii() or folded_term_present(label, x)
-                 or fields["id"].rsplit(".", 1)[-1].endswith(x))
+                 or (not NUMBER.fullmatch(x) and fields["id"].rsplit(".", 1)[-1].endswith(x)))
         ]
         if not present and not concept_matches:
             continue
         rank = scores[record["id"]]
         score = rank * 20 + 525 * len(concept_matches)
+        score += context.score(query, record, fields, present)
         if any(
             x in fields["id"].split(".")[:-1] for x in concept_matches if x.isascii()
         ):
@@ -150,7 +160,7 @@ def question_hits(records, scores, plan, query, terms, args):
         if any(x in fields["title"] for x in concept_matches):
             score += 190
         if record.get("kind") in {"guide-leaf", "example-leaf"}:
-            score += 110 * sum(x in fields["summary"] for x in anchors)
+            score += 110 * sum(folded_term_present(fields["summary"], x) for x in anchors)
         if any(x in fields["summary"] for x in plan.concepts):
             score += 80
         score += sum(65 if x in label else 34 if x in fields["summary"] else 16 for x in present)
@@ -176,7 +186,10 @@ def question_hits(records, scores, plan, query, terms, args):
         if record["kind"] == "guide-leaf" and len(plan.primary) <= 4:
             if any(hint in fields["title"] for hint in plan.hints):
                 score += 120
-        if qualified_member(query, record):
+        quality = matches.get(record["id"], 0)
+        if quality and record["kind"] != "api-type":
+            score += 900 + 250 * quality
+        elif qualified_member(query, record):
             score += 520
         if record["kind"] == "example-leaf":
             score += 180
@@ -185,14 +198,17 @@ def question_hits(records, scores, plan, query, terms, args):
         if record["kind"] == "api-member" and len(anchors) >= 2:
             if all(folded_term_present(label, x) for x in anchors[:2]):
                 score += 200
-        hit = Hit(round(score), record, present)
+        hit = Hit(round(score), record, present, approximate=quality in (1, 2))
         if getattr(args, "explain", False):
             evidence(hit, fields, rank)
+            hit.evidence += tuple(f"concept={term}" for term in concept_matches)
         hits.append(hit)
     hits.sort(key=lambda hit: (-hit.score, hit.record["path"]))
     if not hits:
         return []
     top = hits[0]
+    if matches.get(top.record["id"]):
+        return hits
     if any(
         clue in (top.record["id"] + " " + top.record["title"]).casefold()
         for clue in plan.concepts

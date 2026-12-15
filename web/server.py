@@ -3,23 +3,28 @@ from __future__ import annotations
 
 import argparse
 import difflib
+import hashlib
 import json
 import sqlite3
+import subprocess
 import sys
+import threading
 from contextlib import closing
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
-from pathlib import Path
+from pathlib import Path, PurePosixPath
 from urllib.parse import parse_qs, urlsplit
 
 HERE = Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE.parent / "scripts"))
+import knowledge  # noqa: E402
 from knowledge import DEFAULT_DB, connect, update_document  # noqa: E402
 
 ASSETS = {
     "/": ("index.html", "text/html"),
     "/style.css": ("style.css", "text/css"),
     "/app.js": ("app.js", "text/javascript"),
+    "/desk.js": ("desk.js", "text/javascript"),
     "/reader.js": ("reader.js", "text/javascript"),
     "/landscape.svg": ("landscape.svg", "image/svg+xml"),
 }
@@ -43,6 +48,75 @@ CATEGORY = """CASE WHEN id LIKE 'examples.%' THEN 'examples'
 PAGE_SIZE = 30
 MAX_PAYLOAD = 1024 * 1024
 FIELDS = ("title", "summary", "body")
+QUERY_SLOTS = threading.BoundedSemaphore(3)
+DOMAINS = ("", "language", "std", "stdx", "tools", "examples")
+REVIEW_FILTERS = {
+    "quarantined": "availability = 'quarantined'",
+    "without-evidence": "NOT EXISTS (SELECT 1 FROM evidence WHERE doc_id=documents.id)",
+    "topic-only": """EXISTS (SELECT 1 FROM evidence WHERE doc_id=documents.id)
+                      AND NOT EXISTS (SELECT 1 FROM evidence
+                                      WHERE doc_id=documents.id AND relation!='topic')""",
+    "corrected": "EXISTS (SELECT 1 FROM evidence WHERE doc_id=documents.id AND relation='erratum')",
+}
+
+
+def context(db, _params):
+    """Namespace local drafts by database file without exposing the filesystem path."""
+    path = db.execute("PRAGMA database_list").fetchone()["file"]
+    meta = dict(db.execute("SELECT * FROM meta"))
+    return {"version": meta["cangjie_version"], "stdx": meta["stdx_version"],
+            "workspace": hashlib.sha256(path.encode()).hexdigest()}
+
+
+def references(db, params):
+    """Resolve references against the saved bodies in one read snapshot."""
+    row = db.execute("SELECT path,revision FROM documents WHERE id=?", (params.get("id"),)).fetchone()
+    if row is None:
+        raise KeyError("条目不存在。")
+    target = PurePosixPath(row["path"])
+    outgoing, incoming, catalogue = [], [], {}
+    for item in db.execute("SELECT id,path,title,kind,availability,body FROM documents ORDER BY id"):
+        path = PurePosixPath(item["path"])
+        info = {key: item[key] for key in ("id", "title", "kind", "availability")}
+        catalogue[path] = info
+        if path != target and target.name not in item["body"] and "%" not in item["body"]:
+            continue
+        links = knowledge.local_targets(path, item["body"])
+        if path == target:
+            outgoing = list(dict.fromkeys(links))
+        if target in links:
+            incoming.append(info)
+    return {"incoming": incoming, "outgoing": [catalogue[p] for p in outgoing if p in catalogue],
+            "unresolved": [str(p) for p in outgoing if p not in catalogue], "revision": row["revision"]}
+
+
+def agent_search(database, payload):
+    """Isolate the CLI's process-global backend. Never run code from an article."""
+    if not isinstance(payload, dict) or set(payload) - {"query", "domain", "strategy"}:
+        raise ValueError("试查参数无效。")
+    query = payload.get("query")
+    domain, strategy = payload.get("domain", ""), payload.get("strategy", "hybrid")
+    if not isinstance(query, str) or not query.strip() or len(query) > 240 or "\0" in query:
+        raise ValueError("请输入 1 至 240 个字符的查询。")
+    if domain not in DOMAINS or strategy not in ("baseline", "hybrid"):
+        raise ValueError("未知的检索范围或策略。")
+    command = [sys.executable, "-I", "-B", str(HERE.parent / "scripts/search_docs.py"),
+               "--json", "--explain", "--db", str(database), "--max-results", "5",
+               "--strategy", strategy, "--query=" + query.strip()]
+    if domain:
+        command.extend(["--domain", domain])
+    if not QUERY_SLOTS.acquire(blocking=False):
+        raise ConnectionError("当前试查较多，请稍后再试。")
+    try:
+        result = subprocess.run(command, capture_output=True, timeout=8, encoding="utf-8",
+                                stdin=subprocess.DEVNULL)
+        if result.returncode:
+            raise ValueError("试查失败，请缩短查询或检查本地检索器。")
+        return json.loads(result.stdout)
+    except (OSError, subprocess.TimeoutExpired) as error:
+        raise ConnectionError("检索器暂时不可用，请稍后再试。") from error
+    finally:
+        QUERY_SLOTS.release()
 
 
 def catalogue(db, params):
@@ -60,12 +134,16 @@ def catalogue(db, params):
             column = CATEGORY if name == "domain" else name
             filters.append(f"{column} = ?")
             values.append(params[name])
+    if review := params.get("review"):
+        if review not in REVIEW_FILTERS:
+            raise ValueError("未知的校对筛选项。")
+        filters.append(REVIEW_FILTERS[review])
     if params.get("modified") == "1":
         filters.append("revision > 1")
     if params.get("ids") is not None:
         ids = json.loads(params["ids"])
         if not isinstance(ids, list) or len(ids) > 100 or not all(isinstance(i, str) for i in ids):
-            raise ValueError("收藏列表无效。")
+            raise ValueError("条目列表无效。")
         filters.append(f"id IN ({','.join('?' for _ in ids)})")
         values.extend(ids)
 
@@ -96,7 +174,7 @@ def catalogue(db, params):
         ordering += f" ELSE {len(PICKS)} END"
         values.extend(PICKS)
     # One pass over matching rows, no second scan of the full text for the count.
-    sql = f"""SELECT id, {CATEGORY} AS domain, title, summary, kind, revision, count(*) OVER() AS total
+    sql = f"""SELECT id, {CATEGORY} AS domain, title, summary, kind, revision, availability, count(*) OVER() AS total
               FROM documents {where}
               ORDER BY {ordering}, id LIMIT ? OFFSET ?"""
     rows = db.execute(sql, [*values, PAGE_SIZE, (page - 1) * PAGE_SIZE]).fetchall()
@@ -113,7 +191,7 @@ def details(db, params):
     key = "path" if "path" in params else "id"
     row = db.execute(
         f"""SELECT d.id, d.title, d.summary, d.body, d.path, d.kind, d.domain,
-                   d.source, d.package, d.revision, d.parent_id, p.title AS parent_title,
+                   d.source, d.package, d.availability, d.index_hash, d.revision, d.parent_id, p.title AS parent_title,
                    (SELECT count(*) FROM documents c WHERE c.parent_id=d.id) AS children
             FROM documents d LEFT JOIN documents p ON d.parent_id = p.id
             WHERE d.{key} = ?""", (params.get(key),)
@@ -122,7 +200,7 @@ def details(db, params):
         raise KeyError("条目不存在。")
     record = dict(row)
     record["evidence"] = [dict(r) for r in db.execute(
-        """SELECT s.url, s.title, s.version, s.sha256, e.anchor, e.relation FROM evidence e
+        """SELECT s.url, s.title, s.version, s.sha256, e.anchor, e.relation, e.excerpt_hash FROM evidence e
            JOIN sources s ON s.url = e.url WHERE doc_id = ? ORDER BY s.url, e.anchor""",
         (record["id"],)
     )]
@@ -172,13 +250,20 @@ def write(db, payload, *, preview=False):
         raise ValueError("请填写标题、摘要和正文。")
     if len(payload["reason"]) > 240 or (not preview and not payload["reason"].strip()):
         raise ValueError("修改说明应在 1 至 240 字之间。")
-    doc = details(db, {"id": payload["id"]})
-    if payload["revision"] != doc["revision"]:
-        raise RuntimeError("此条目已被其他窗口修改。草稿仍保留，请复制后重新载入。")
+    if preview:
+        db.execute("BEGIN")
+    doc = db.execute("SELECT * FROM documents WHERE id=?", (payload["id"],)).fetchone()
+    if doc is None:
+        raise KeyError("条目不存在。")
+    if (payload["revision"] != doc["revision"]
+            or ("base" in payload and payload["base"] != doc["index_hash"])):
+        raise RuntimeError("此条目已有变化。草稿仍保留，请复制后重新载入。")
     if any(len(payload[field]) > limit for field, limit in zip(FIELDS, (512, 4096, 250000))):
         raise ValueError("字段过长。")
     if preview:
-        return diff(doc, payload)
+        values = knowledge.prepare_edit(db, doc, reason=payload["reason"] or "预览",
+                                        **{key: payload[key] for key in FIELDS})
+        return diff(doc, dict(zip(FIELDS, values[:3], strict=True)))
     if all(payload[f] == doc[f] for f in FIELDS):
         raise ValueError("内容没有变化。")
     revision = update_document(
@@ -196,7 +281,8 @@ def stats(db, _params):
     return [dict(r) for r in rows]
 
 
-GET_ROUTES = {"/api/stats": stats, "/api/list": catalogue,
+GET_ROUTES = {"/api/context": context, "/api/references": references,
+              "/api/stats": stats, "/api/list": catalogue,
               "/api/document": details, "/api/history": history}
 
 
@@ -244,12 +330,14 @@ class Handler(BaseHTTPRequestHandler):
                         or self.headers.get_content_type() != "application/json"
                         or "Transfer-Encoding" in self.headers):
                     return self.send(403, {"error": "请从本地维护页面提交。"})
-                if url.path not in {"/api/update", "/api/diff"}:
+                if url.path not in {"/api/update", "/api/diff", "/api/search"}:
                     raise KeyError("unknown route")
                 size = int(self.headers.get("Content-Length", "-1"))
                 if not 0 < size <= MAX_PAYLOAD:
                     return self.send(413, {"error": "一次提交请控制在 1 MiB 以内。"})
                 incoming = json.loads(self.rfile.read(size).decode("utf-8"))
+                if url.path == "/api/search":
+                    return self.send(200, agent_search(self.server.database, incoming))
                 preview = url.path == "/api/diff"
                 with closing(connect(self.server.database, writable=not preview)) as db:
                     data = write(db, incoming, preview=preview)
@@ -271,6 +359,8 @@ class Handler(BaseHTTPRequestHandler):
             self.log_error("SQLite: %s", error)
         except (BrokenPipeError, ConnectionResetError):
             pass
+        except ConnectionError as error:
+            self.send(503, {"error": str(error)})
 
 
 def make_server(database: Path, port=8765):

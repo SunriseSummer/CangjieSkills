@@ -1,4 +1,5 @@
 """Check distinct Type.member retrieval. A colliding package is an alternate match."""
+
 import argparse
 import json
 import re
@@ -14,7 +15,9 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=Path("reports/symbols106.json"))
     out = parser.parse_args().output
-    opts = argparse.Namespace(domain=[], kind=[], all_terms=False, strategy="hybrid", max_results=5, explain=False)
+    opts = argparse.Namespace(
+        domain=[], kind=[], all_terms=False, strategy="hybrid", max_results=5, explain=False
+    )
     catalog = defaultdict(set)
     db = search.current_backend().connection()
     for doc, title in db.execute("""SELECT id,title FROM documents
@@ -34,8 +37,11 @@ def main():
     summary = dict(queries=len(catalog), hit1=hit1, hit5=hit5)
     print(summary)
     out.parent.mkdir(parents=True, exist_ok=True)
-    out.write_text(json.dumps(dict(summary=summary, top1_misses=misses), ensure_ascii=False, indent=2)+"\n",encoding="utf-8")
-    return int(not catalog or hit5!=len(catalog))
+    out.write_text(
+        json.dumps(dict(summary=summary, top1_misses=misses), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    return int(not catalog or hit1 != len(catalog) or hit5 != len(catalog))
 
 
 if __name__ == "__main__":

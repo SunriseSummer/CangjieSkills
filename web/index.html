@@ -16,7 +16,7 @@
         <path d="M3 8 19 3l17 5v24l-17 5-16-5z" fill="#95dec3" fill-opacity=".09"/>
         <path d="m3 8 16-5 17 5m-30 5 13-4 13 4m-13 1v20M4 14v14l11 4m19-18v14l-11 4M9 17v8l6 2m14-10v8l-6 2" stroke="currentColor" stroke-width="2.1" stroke-linejoin="round" fill="none"/>
       </svg>
-      <div><strong>仓颉知识库</strong><small>CANGJIE &nbsp; / &nbsp; 1.0.6</small></div>
+      <div><strong>仓颉知识库</strong><small>CANGJIE &nbsp; / &nbsp; <span id="edition"></span></small></div>
       <button id="closeNav" class="icon-only" aria-label="关闭导航" data-i="x"></button>
     </div>
     <nav id="navigation">
@@ -38,7 +38,8 @@
              placeholder="搜索标题、符号、正文或条目 ID">
       <kbd>/</kbd>
     </label>
-    <button id="help" class="flat" title="维护指南"><i data-i="help"></i><span>维护指南</span></button>
+    <button id="trial" class="flat" title="Agent 试查" aria-label="Agent 试查"><i data-i="terminal"></i><span>Agent 试查</span></button>
+    <button id="help" aria-label="维护指南" class="flat" title="维护指南"><i data-i="help"></i><span>维护指南</span></button>
   </header>
 
   <section id="catalogue" aria-label="条目列表">
@@ -52,6 +53,13 @@
         <option value="">默认排序</option>
         <option value="title">按标题</option>
         <option value="recent">最近修改</option>
+      </select></label>
+      <label>校对<select id="review" aria-label="校对筛选">
+        <option value="">全部状态</option>
+        <option value="quarantined">已隔离</option>
+        <option value="without-evidence">无资料关联</option>
+        <option value="topic-only">仅有主题关联</option>
+        <option value="corrected">有实现勘误</option>
       </select></label>
       <button id="resetFilters" class="flat">重置筛选</button>
     </div>
@@ -71,10 +79,12 @@
       <div id="crumb"></div>
       <div id="actions">
         <button id="star" class="icon-only" title="收藏" aria-label="收藏" data-i="star"></button>
-        <button id="history" class="flat" title="修订历史"><i data-i="history"></i><span>历史</span></button>
+        <button id="references" class="flat" title="查看双向引用" aria-label="查看双向引用"><i data-i="link"></i><span>引用</span></button>
+        <button id="history" aria-label="修订历史" class="flat" title="修订历史"><i data-i="history"></i><span>历史</span></button>
         <button id="edit" class="primary"><i data-i="edit"></i>编辑</button>
       </div>
       <div id="editing" hidden>
+        <button id="shelve" class="flat">暂存</button>
         <button id="cancel" class="flat">取消</button>
         <button id="preview" class="flat">预览</button>
         <button id="save" class="primary"><i data-i="check"></i>保存</button>
@@ -83,9 +93,10 @@
     <div id="scroll">
       <article id="article"></article>
       <form id="editor" hidden>
+        <div id="draftState" role="status" class="hint"></div>
         <label>标题<input id="title" maxlength="512" required></label>
         <label>摘要<textarea id="summary" maxlength="4096" rows="3" required></textarea></label>
-        <label>正文<span class="tip">保留示例标记与签名块，修改后请重新验证</span>
+        <label>正文<span class="tip">保留首行元数据、示例标记与签名块，修改后请重新验证</span>
           <textarea id="body" maxlength="250000" rows="16" spellcheck="false" required></textarea></label>
         <label>修改说明<input id="reason" required maxlength="240" placeholder="说明此次修订的原因，便于后续核查"></label>
         <div id="conflict" role="alert" hidden></div>

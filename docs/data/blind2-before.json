@@ -1,0 +1,4366 @@
+{
+  "dataset": "blind2.json",
+  "queries": 160,
+  "documents": 7624,
+  "top_k": 5,
+  "batch_size": 64,
+  "repeats": 2,
+  "sha256": {
+    "blind2.json": "e1e94a1c91a8ceb437d1f8f982e60f36bb4095c700a4b897d1113d43621f0ec6",
+    ".agents/skills/cangjie-coding/references/knowledge.sqlite3": "6c7237357db78c99379b645490af3d7463397cb6a3497fe49447558a3a94e3f2",
+    "scripts/evaluation/benchmark106.py": "2afa940446e208c127b2bc67a3420af99d9ddb3ffd4291bc4e334833b6c384e4",
+    "scripts/search_docs.py": "91f8c7c3c5042fb83e21955a7e2b86d0b0464157c055bd8382ac85bcbbbfe174",
+    "scripts/knowledge.py": "4e2767748a829e62a8b043868fd07cc2864d39e62ee63e14ebb57ee73d403b85",
+    "scripts/doc_search/__init__.py": "8a8337a609ca4ef7c8cabaa9b10ce48e6b34de8f002a07ae302068f811610a46",
+    "scripts/doc_search/backend.py": "76acab68bd6b1f189b6a30005784fe1a691f189720deb0ca22d69faf3826338c",
+    "scripts/doc_search/catalog.py": "94e190a6bbc8297677eca588e25d416b4962effeeb743aecb25b40f740623fe6",
+    "scripts/doc_search/cli.py": "55f1c5f9901063f3739749867e40330ba7daaf66d828bd47f166c0cde257a581",
+    "scripts/doc_search/constants.py": "6792aaa9abec37154668df3a937bd5bf4795277d0270d0802dbd47babbdf50c5",
+    "scripts/doc_search/content.py": "5223f9170ab6e9227a0b3c1dd65ea2240fecc4e1009abd1ddfb9c4eaaabcf75a",
+    "scripts/doc_search/expansion.py": "8725ac61c6d418b6d306be71e54eac8717d6b3b96d15fc97fb6b634860aa598d",
+    "scripts/doc_search/hybrid.py": "751906ca5f6f37d107125dc942e1c6d5ac282d8b193ad34c09da63c353a65f66",
+    "scripts/doc_search/intent.py": "1b763735cdefa754a358efff6c3ea69349468b6619d3cf0b2563035cc8f92bbb",
+    "scripts/doc_search/models.py": "23476cadf4b27c93d7d945c9ef191cf77e2bcac335701625caa3c558dfc0dcad",
+    "scripts/doc_search/output.py": "d4a290c186da19e7e8b16bf069e2789146d026972a41b8d518c3ed34a456d001",
+    "scripts/doc_search/query.py": "082b58eb0a682f46cde2b952dadc9330e1ae2cfe99ff519e0dacca82b2498d68",
+    "scripts/doc_search/ranking.py": "3005e3dfce22002a6692681bb4f4ee3d3ee049b5321ccacd049a38c1bd978299",
+    "scripts/doc_search/resolve.py": "96640e98d70e118a47b64d3ffc8d368d566315ad1fc7e1e2947a68a811068e4a",
+    "scripts/doc_search/signals.py": "8993e233efa932972b6592c55776880f233a27d72a553de12a4fc560016cd99d",
+    "scripts/doc_search/sqlite_backend.py": "4face43ccc731e9bafc2c7075cbac93c78e54baa554bb34ee9696d2824d9627b",
+    "scripts/doc_search/tokenizer.py": "c8ed246816cd0fb3972ff880bd17c38dea42ad4f70a053d275b456ca6a4f8756"
+  },
+  "environment": {
+    "system": "Linux",
+    "machine": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0"
+  },
+  "variants": {
+    "python_baseline": {
+      "overall": {
+        "positive": 128,
+        "hits_at_1": 90,
+        "hits_at_5": 111,
+        "hit_at_1": 0.703125,
+        "hit_at_5": 0.867188,
+        "mrr_at_5": 0.774089,
+        "negative": 32,
+        "correct_abstentions": 0,
+        "abstention_accuracy": 0.0
+      },
+      "by_domain": {
+        "examples": {
+          "positive": 20,
+          "hits_at_1": 13,
+          "hits_at_5": 17,
+          "hit_at_1": 0.65,
+          "hit_at_5": 0.85,
+          "mrr_at_5": 0.75,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "language": {
+          "positive": 32,
+          "hits_at_1": 15,
+          "hits_at_5": 25,
+          "hit_at_1": 0.46875,
+          "hit_at_5": 0.78125,
+          "mrr_at_5": 0.604167,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 32,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "std": {
+          "positive": 38,
+          "hits_at_1": 31,
+          "hits_at_5": 35,
+          "hit_at_1": 0.815789,
+          "hit_at_5": 0.921053,
+          "mrr_at_5": 0.857456,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 20,
+          "hits_at_1": 16,
+          "hits_at_5": 18,
+          "hit_at_1": 0.8,
+          "hit_at_5": 0.9,
+          "mrr_at_5": 0.833333,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 18,
+          "hits_at_1": 15,
+          "hits_at_5": 16,
+          "hit_at_1": 0.833333,
+          "hit_at_5": 0.888889,
+          "mrr_at_5": 0.861111,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_category": {
+        "concept": {
+          "positive": 5,
+          "hits_at_1": 4,
+          "hits_at_5": 5,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.9,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "constraint": {
+          "positive": 22,
+          "hits_at_1": 13,
+          "hits_at_5": 17,
+          "hit_at_1": 0.590909,
+          "hit_at_5": 0.772727,
+          "mrr_at_5": 0.655303,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "diagnosis": {
+          "positive": 20,
+          "hits_at_1": 18,
+          "hits_at_5": 20,
+          "hit_at_1": 0.9,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.95,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "disambiguation": {
+          "positive": 13,
+          "hits_at_1": 9,
+          "hits_at_5": 10,
+          "hit_at_1": 0.692308,
+          "hit_at_5": 0.769231,
+          "mrr_at_5": 0.717949,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "foreign": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 9,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "interop": {
+          "positive": 3,
+          "hits_at_1": 2,
+          "hits_at_5": 3,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.777778,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "overload": {
+          "positive": 10,
+          "hits_at_1": 7,
+          "hits_at_5": 8,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.8,
+          "mrr_at_5": 0.75,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "paraphrase": {
+          "positive": 6,
+          "hits_at_1": 2,
+          "hits_at_5": 4,
+          "hit_at_1": 0.333333,
+          "hit_at_5": 0.666667,
+          "mrr_at_5": 0.444444,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "scenario": {
+          "positive": 18,
+          "hits_at_1": 11,
+          "hits_at_5": 15,
+          "hit_at_1": 0.611111,
+          "hit_at_5": 0.833333,
+          "mrr_at_5": 0.722222,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "symbol": {
+          "positive": 13,
+          "hits_at_1": 12,
+          "hits_at_5": 13,
+          "hit_at_1": 0.923077,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.961538,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "syntax": {
+          "positive": 4,
+          "hits_at_1": 0,
+          "hits_at_5": 3,
+          "hit_at_1": 0.0,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.333333,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tool": {
+          "positive": 12,
+          "hits_at_1": 10,
+          "hits_at_5": 11,
+          "hit_at_1": 0.833333,
+          "hit_at_5": 0.916667,
+          "mrr_at_5": 0.875,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "typo": {
+          "positive": 2,
+          "hits_at_1": 2,
+          "hits_at_5": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "unrelated": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 8,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "unsupported": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 9,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "wrong_domain": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 6,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        }
+      },
+      "by_filter": {
+        "all": {
+          "positive": 88,
+          "hits_at_1": 63,
+          "hits_at_5": 73,
+          "hit_at_1": 0.715909,
+          "hit_at_5": 0.829545,
+          "mrr_at_5": 0.764205,
+          "negative": 26,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "examples": {
+          "positive": 14,
+          "hits_at_1": 9,
+          "hits_at_5": 13,
+          "hit_at_1": 0.642857,
+          "hit_at_5": 0.928571,
+          "mrr_at_5": 0.785714,
+          "negative": 1,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "language": {
+          "positive": 9,
+          "hits_at_1": 4,
+          "hits_at_5": 9,
+          "hit_at_1": 0.444444,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.666667,
+          "negative": 1,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "std": {
+          "positive": 8,
+          "hits_at_1": 7,
+          "hits_at_5": 7,
+          "hit_at_1": 0.875,
+          "hit_at_5": 0.875,
+          "mrr_at_5": 0.875,
+          "negative": 2,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "stdx": {
+          "positive": 6,
+          "hits_at_1": 5,
+          "hits_at_5": 6,
+          "hit_at_1": 0.833333,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.888889,
+          "negative": 1,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "tools": {
+          "positive": 3,
+          "hits_at_1": 2,
+          "hits_at_5": 3,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.833333,
+          "negative": 1,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        }
+      },
+      "details": [
+        {
+          "row": 1,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/basic_concepts/2-程序结构/index.md",
+            "language/const/1-const-变量/index.md",
+            "language/const/3-const-函数/3-2-规则.md",
+            "language/const/index.md",
+            "language/const/4-const-init/4-2-规则.md"
+          ]
+        },
+        {
+          "row": 2,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_concepts/2-程序结构/2-5-作用域规则.md",
+            "language/basic_concepts/2-程序结构/index.md",
+            "language/package/2-包声明/2-1-语法.md",
+            "language/const/index.md",
+            "language/macro/overview/3-宏实现/3-1-非属性宏.md"
+          ]
+        },
+        {
+          "row": 3,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "language/basic_concepts/3-表达式/index.md",
+            "language/basic_concepts/3-表达式/3-3-while-do-while-循环.md",
+            "language/interface/4-默认实现/4-3-在泛型约束中使用静态成员.md",
+            "language/string/4-静态方法/4-1-join-拼接字符串数组.md"
+          ]
+        },
+        {
+          "row": 4,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/2-浮点类型/2-3-浮点字面量后缀-仅限十进制.md",
+            "language/basic_data_type/2-浮点类型/index.md",
+            "language/basic_data_type/1-整数类型/1-3-整数字面量后缀.md",
+            "language/basic_data_type/2-浮点类型/2-2-浮点字面量.md",
+            "language/basic_data_type/1-整数类型/index.md"
+          ]
+        },
+        {
+          "row": 5,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/error_handle/2-抛出与处理异常/2-3-try-with-resources-表达式.md",
+            "api/std/unittest-prop-test/structs/tuplewrapper2/extensions/extend-t0-t1-tuplewrapper2-t0-t1-equatable-tuplewrapper2-t0-t1.md",
+            "api/std/unittest-prop-test/structs/tuplewrapper3/extensions/extend-t0-t1-t2-tuplewrapper3-t0-t1-t2-equatable-tuplewrapper3-t0-t1-t2.md",
+            "language/collections/arraylist/12-判空与包含/12-1-contains-需要-t.md",
+            "api/std/unittest-prop-test/structs/tuplewrapper4/extensions/extend-t0-t1-t2-t3-tuplewrapper4-t0-t1-t2-t3-equatable-tuplewra-1dcd6196.md"
+          ]
+        },
+        {
+          "row": 6,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "api/std/math/functions/leadingzeros.md",
+            "api/std/overflow/interfaces/wrappingop/index.md",
+            "api/std/overflow/interfaces/wrappingop/wrappingshr.md",
+            "api/std/overflow/interfaces/wrappingop/extensions/extend-int8-wrappingop-int8.md"
+          ]
+        },
+        {
+          "row": 7,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/11-基本运算符/11-8-合并运算符.md",
+            "api/std/reflect/classes/illegaltypeexception/index.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md",
+            "language/option/5-解构方式/5-2-coalescing-操作符.md",
+            "language/function/9-函数调用语法糖/9-4-变长参数.md"
+          ]
+        },
+        {
+          "row": 8,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/string/4-静态方法/4-1-join-拼接字符串数组.md",
+            "language/cffi/overview/2-类型映射/2-7-ctype-接口.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-2-cfunc-类型.md",
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "language/type_system/2-子类型关系/2-1-子类型关系来源.md"
+          ]
+        },
+        {
+          "row": 9,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-6-sizeof-alignof.md",
+            "language/cffi/overview/2-类型映射/index.md",
+            "api/std/math-numeric/structs/bigint/tobytes.md",
+            "api/std/regex/index.md",
+            "api/std/io/classes/bytebuffer/reserve.md"
+          ]
+        },
+        {
+          "row": 10,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/6-完整示例/6-3-c-回调仓颉函数.md",
+            "language/cffi/overview/6-完整示例/index.md",
+            "language/cffi/overview/1-从仓颉调用-c/index.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md",
+            "language/cffi/index.md"
+          ]
+        },
+        {
+          "row": 11,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/class/1-类定义/1-4-静态初始化器.md",
+            "language/struct/1-结构体定义/1-3-静态初始化器.md",
+            "api/std/core/classes/stringbuilder/init.md",
+            "api/std/sync/classes/timer/after.md",
+            "language/class/1-类定义/index.md"
+          ]
+        },
+        {
+          "row": 12,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/array/5-切片与分割/index.md",
+            "language/collections/array/5-切片与分割/5-2-范围赋值.md",
+            "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
+            "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md",
+            "language/collections/arraylist/4-元素访问/index.md"
+          ]
+        },
+        {
+          "row": 13,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/collections/hashmap/6-删除/index.md",
+            "examples/collections/hashmap-tuple-iteration.md",
+            "language/collections/hashmap/6-删除/6-3-条件删除.md",
+            "language/collections/hashset/6-删除/6-3-条件删除.md",
+            "language/collections/arraylist/6-删除元素/6-3-按条件删除.md"
+          ]
+        },
+        {
+          "row": 14,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/collections/arraylist/2-构造/构造函数签名.md",
+            "language/collections/hashset/1-概述.md",
+            "language/collections/hashset/7-集合运算/index.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/basic_data_type/8-元组类型/8-3-元组相等性.md"
+          ]
+        },
+        {
+          "row": 15,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/1-并发概述/1-2-跨语言注意事项.md",
+            "language/concurrency/1-并发概述/index.md",
+            "language/cffi/overview/7-使用约束.md",
+            "language/concurrency/1-并发概述/1-1-线程模型.md",
+            "api/std/runtime/functions/getblockingthreadcount.md"
+          ]
+        },
+        {
+          "row": 16,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/const/3-const-函数/3-3-接口中的-const-函数.md",
+            "language/const/3-const-函数/index.md",
+            "language/interface/7-属性-prop-在接口中的使用/7-3-实现规则.md",
+            "language/interface/4-默认实现/4-1-实例成员默认实现.md",
+            "api/std/unittest-prop-test/interfaces/arbitrary/index.md"
+          ]
+        },
+        {
+          "row": 17,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/error_handle/1-异常层次与定义/1-2-自定义异常规则.md",
+            "language/error_handle/1-异常层次与定义/index.md",
+            "language/error_handle/1-异常层次与定义/1-1-两种基础异常类型.md",
+            "examples/failure/custom-exception.md",
+            "language/error_handle/2-抛出与处理异常/2-1-throw-关键字.md"
+          ]
+        },
+        {
+          "row": 18,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/abstractions/direct-extension.md",
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "language/extend/1-扩展概述/1-2-可添加的内容.md",
+            "api/std/unittest-common/classes/prettyprinter/index.md",
+            "language/extend/2-直接扩展/index.md"
+          ]
+        },
+        {
+          "row": 19,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/extend/index.md",
+            "language/extend/4-访问规则/4-11-导入规则.md",
+            "language/package/4-包导入/4-1-语法.md",
+            "language/package/index.md",
+            "language/extend/4-访问规则/index.md"
+          ]
+        },
+        {
+          "row": 20,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
+            "language/collections/array/13-迭代.md",
+            "examples/abstractions/custom-iterator.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
+            "language/for/3-iterable-与-iterator-接口/index.md"
+          ]
+        },
+        {
+          "row": 21,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/5-闭包/5-3-什么不算作捕获.md",
+            "language/function/5-闭包/5-4-捕获规则.md",
+            "language/function/5-闭包/index.md",
+            "language/basic_concepts/2-程序结构/2-3-const-变量.md",
+            "language/generic/3-泛型类/3-2-静态成员限制.md"
+          ]
+        },
+        {
+          "row": 22,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/function/7-函数重载/7-1-重载规则.md",
+            "language/class/3-继承/index.md",
+            "language/const/4-const-init/index.md",
+            "api/std/unittest/interfaces/measurement/prop-conversiontable.md",
+            "api/std/unittest/structs/measurementinfo/prop-conversiontable.md"
+          ]
+        },
+        {
+          "row": 23,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/unittest-mock/classes/setteractionselector/doesnothing.md",
+            "api/std/ast/classes/annotation/prop-condition.md",
+            "tools/cjc/2-核心选项速查/2-7-条件编译.md",
+            "api/stdx/net/http/classes/clientbuilder/enablepush.md",
+            "tools/cjdb/9-日志.md"
+          ]
+        },
+        {
+          "row": 24,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/interface/1-接口定义/1-3-sealed-interface.md",
+            "language/class/3-继承/3-2-sealed-抽象类.md",
+            "language/interface/1-接口定义/index.md",
+            "language/interface/3-接口继承/3-2-子接口覆盖父接口成员.md",
+            "language/extend/3-接口扩展/3-4-接口继承与检查顺序.md"
+          ]
+        },
+        {
+          "row": 25,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-1-快速幂-编译时代码生成.md",
+            "language/macro/overview/3-宏实现/3-3-嵌套宏.md",
+            "language/macro/overview/6-典型示例代码/index.md",
+            "language/macro/build/index.md",
+            "tools/cjc/optimizer.md"
+          ]
+        },
+        {
+          "row": 26,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/build/4-并行宏展开.md",
+            "language/macro/build/index.md",
+            "language/macro/overview/5-宏包编译与构建/overview.md",
+            "language/macro/overview/7-最优实践指导/7-5-调试与安全.md",
+            "language/macro/overview/5-宏包编译与构建/index.md"
+          ]
+        },
+        {
+          "row": 27,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/for/4-迭代进阶/4-2-where-子句过滤.md",
+            "language/for/5-自定义可迭代类型.md",
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
+            "language/for/4-迭代进阶/4-3-break-continue.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/index.md"
+          ]
+        },
+        {
+          "row": 28,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/4-包导入/4-3-遮蔽与重载.md",
+            "language/package/4-包导入/index.md",
+            "language/function/5-闭包/5-3-什么不算作捕获.md",
+            "language/function/5-闭包/index.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-3-主项目-cjpm-toml.md"
+          ]
+        },
+        {
+          "row": 29,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/pattern_match/1-match-表达式/1-1-有匹配值的-match.md",
+            "language/pattern_match/1-match-表达式/index.md",
+            "language/pattern_match/1-match-表达式/1-2-无匹配值的-match.md",
+            "language/basic_concepts/3-表达式/3-6-match-模式匹配.md",
+            "language/option/6-if-let-条件解构/6-2-多条件组合.md"
+          ]
+        },
+        {
+          "row": 30,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/pattern_match/3-模式可反驳性.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/index.md",
+            "language/pattern_match/index.md",
+            "language/pattern_match/2-模式类型/index.md"
+          ]
+        },
+        {
+          "row": 31,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/collections/arraylist/4-元素访问/index.md",
+            "language/string/14-下标访问与切片/index.md",
+            "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md",
+            "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
+            "language/collections/array/5-切片与分割/index.md"
+          ]
+        },
+        {
+          "row": 32,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/ast/enums/importkind/value-alias.md",
+            "api/std/ast/enums/importkind/index.md",
+            "language/interface/2-接口实现/2-1-基本实现.md",
+            "api/std/ast/classes/typealiasdecl/prop-aliastype.md",
+            "language/type_system/5-类型别名/5-1-声明.md"
+          ]
+        },
+        {
+          "row": 33,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjdb/1-概述/1-1-前提条件.md",
+            "tools/cjdb/1-概述/index.md",
+            "language/macro/overview/5-宏包编译与构建/overview.md",
+            "tools/cjc/2-核心选项速查/2-4-调试与诊断.md",
+            "tools/cjdb/1-概述/overview.md"
+          ]
+        },
+        {
+          "row": 34,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-3-链接.md",
+            "tools/cjc/2-核心选项速查/index.md",
+            "tools/cjc/index.md",
+            "language/cffi/build/4-完整示例/4-1-linux-完整编译流程.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md"
+          ]
+        },
+        {
+          "row": 35,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-5-测试.md",
+            "language/macro/build/2-使用-cjc-编译/overview.md",
+            "tools/cjpm/8-关键规则速查.md",
+            "language/macro/build/2-使用-cjc-编译/index.md",
+            "language/macro/build/2-使用-cjc-编译/2-1-基本编译流程.md"
+          ]
+        },
+        {
+          "row": 36,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjc/3-典型工作流.md",
+            "tools/cjc/2-核心选项速查/2-11-其他常用选项.md",
+            "tools/cjc/linker.md",
+            "tools/cjc/2-核心选项速查/2-4-调试与诊断.md",
+            "tools/cjc/2-核心选项速查/index.md"
+          ]
+        },
+        {
+          "row": 37,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjcov/4-典型使用示例/4-3-过滤源文件.md",
+            "tools/cjcov/4-典型使用示例/index.md",
+            "tools/cjcov/3-命令选项.md",
+            "tools/cjcov/4-典型使用示例/4-4-含分支覆盖率.md",
+            "tools/cjcov/4-典型使用示例/4-1-生成详细-html-报告.md"
+          ]
+        },
+        {
+          "row": 38,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjcov/5-注意事项.md",
+            "tools/cjcov/index.md",
+            "language/function/5-闭包/5-3-什么不算作捕获.md",
+            "tools/cjcov/1-概述.md",
+            "language/function/5-闭包/index.md"
+          ]
+        },
+        {
+          "row": 39,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjdb/3-断点/3-2-函数断点.md",
+            "tools/cjdb/3-断点/index.md",
+            "api/std/unittest/interfaces/benchmarkinputmarker.md",
+            "tools/cjdb/index.md",
+            "tools/cjdb/3-断点/3-1-源码断点.md"
+          ]
+        },
+        {
+          "row": 40,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjdb/4-单步执行.md",
+            "tools/cjdb/index.md",
+            "tools/cjdb/2-启动调试/index.md",
+            "tools/cjdb/2-启动调试/2-2-attach-方式.md",
+            "tools/cjdb/2-启动调试/2-1-launch-方式.md"
+          ]
+        },
+        {
+          "row": 41,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjfmt/4-配置文件.md",
+            "tools/cjfmt/index.md",
+            "api/std/unittest-mock/classes/prettyexception/pprint.md",
+            "api/stdx/encoding/json/classes/jsonobject/tojsonstring.md",
+            "api/stdx/encoding/json/classes/jsonarray/tojsonstring.md"
+          ]
+        },
+        {
+          "row": 42,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjlint/4-告警屏蔽/4-3-文件级屏蔽.md",
+            "tools/cjlint/3-命令选项.md",
+            "tools/cjlint/2-基本用法.md",
+            "language/package/2-包声明/2-1-语法.md",
+            "tools/cjlint/4-告警屏蔽/index.md"
+          ]
+        },
+        {
+          "row": 43,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjlint/5-常用规则分类/5-3-声明与函数-g-dcl-g-fun.md",
+            "tools/cjlint/4-告警屏蔽/4-2-源代码注释屏蔽.md",
+            "tools/cjlint/5-常用规则分类/index.md",
+            "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md",
+            "tools/cjlint/5-常用规则分类/5-1-命名规范-g-nam.md"
+          ]
+        },
+        {
+          "row": 44,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/3-常用命令选项表/3-6-安装与卸载.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-4-示例主程序.md",
+            "tools/cjpm/3-常用命令选项表/index.md",
+            "tools/cjpm/1-基本用法.md",
+            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md"
+          ]
+        },
+        {
+          "row": 45,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/4-依赖管理/4-1-源码依赖.md",
+            "tools/cjpm/index.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-1-有效源码包.md",
+            "tools/cjpm/4-依赖管理/index.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/index.md"
+          ]
+        },
+        {
+          "row": 46,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/macro/build/2-使用-cjc-编译/2-2-多模块场景.md",
+            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md",
+            "tools/cjpm/index.md",
+            "tools/cjpm/1-基本用法.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-5-多宏模块项目结构.md"
+          ]
+        },
+        {
+          "row": 47,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-5-不同平台的-cjpm-toml-配置.md",
+            "tools/runtime/migration.md",
+            "tools/runtime/installation.md",
+            "tools/cjpm/3-常用命令选项表/3-5-查看依赖树.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/index.md"
+          ]
+        },
+        {
+          "row": 48,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-2-循环依赖.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/index.md",
+            "tools/cjpm/3-常用命令选项表/3-5-查看依赖树.md",
+            "tools/cjprof/3-堆内存分析/3-4-查看对象引用关系.md",
+            "tools/cjprof/4-术语说明.md"
+          ]
+        },
+        {
+          "row": 49,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjprof/3-堆内存分析/3-2-分析对象信息.md",
+            "tools/cjprof/3-堆内存分析/index.md",
+            "tools/cjprof/3-堆内存分析/3-3-查看仓颉线程栈.md",
+            "tools/cjprof/3-堆内存分析/3-4-查看对象引用关系.md",
+            "tools/cjprof/4-术语说明.md"
+          ]
+        },
+        {
+          "row": 50,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjtrace-recover/1-命令选项.md",
+            "tools/cjtrace-recover/index.md",
+            "tools/cjtrace-recover/overview.md",
+            "tools/cjtrace-recover/2-还原并保存结果.md",
+            "tools/index.md"
+          ]
+        },
+        {
+          "row": 51,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/project-build/cjpm-minimal.md",
+            "examples/project-build/index.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/project-build/unit-test.md"
+          ]
+        },
+        {
+          "row": 52,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/index.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/project-build/unit-test.md",
+            "examples/text/split-limit.md"
+          ]
+        },
+        {
+          "row": 53,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/abstractions/generic-constraint.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/network/url-parse.md",
+            "examples/network/http-request.md",
+            "examples/abstractions/custom-iterator.md"
+          ]
+        },
+        {
+          "row": 54,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/struct-mut.md",
+            "language/struct/3-mut-函数/3-2-解决方案.md",
+            "language/struct/2-创建结构体实例/2-3-值语义-赋值-传参时复制.md",
+            "language/struct/2-创建结构体实例/index.md",
+            "language/struct/3-mut-函数/3-7-接口中的-mut.md"
+          ]
+        },
+        {
+          "row": 55,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/abstractions/index.md",
+            "examples/abstractions/direct-extension.md",
+            "examples/macros/ast-call-visitor.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/data-model/enum-equatable.md"
+          ]
+        },
+        {
+          "row": 56,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/abstractions/interface-extension.md",
+            "examples/abstractions/index.md",
+            "examples/failure/custom-exception.md",
+            "examples/json/index.md",
+            "examples/json/json-array-iteration.md"
+          ]
+        },
+        {
+          "row": 57,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/nothing-branch.md",
+            "language/basic_data_type/7-nothing-类型.md",
+            "api/std/convert/index.md",
+            "language/type_system/3-型变规则-variance/3-2-仓颉中的规则.md",
+            "language/pattern_match/1-match-表达式/1-4-match-表达式类型.md"
+          ]
+        },
+        {
+          "row": 58,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/try-resource.md",
+            "examples/failure/custom-exception.md",
+            "examples/abstractions/custom-iterator.md",
+            "examples/json/json-kind-validation.md",
+            "examples/failure/index.md"
+          ]
+        },
+        {
+          "row": 59,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/project-build/cjpm-minimal.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-1-项目结构.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-2-宏模块-cjpm-toml.md",
+            "tools/cjc/2-核心选项速查/2-2-包与模块.md"
+          ]
+        },
+        {
+          "row": 60,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/json-parse.md",
+            "examples/json/json-kind-validation.md",
+            "examples/json/json-array-iteration.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/index.md"
+          ]
+        },
+        {
+          "row": 61,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/collections/sort-by-key.md",
+            "examples/files/recursive-directory-walk.md",
+            "examples/collections/index.md",
+            "examples/text/index.md",
+            "examples/files/index.md"
+          ]
+        },
+        {
+          "row": 62,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/int64-parse.md",
+            "examples/functions/closure-state.md",
+            "examples/text/index.md",
+            "examples/concurrency/concurrent-map-insert.md",
+            "examples/time/datetime-parse.md"
+          ]
+        },
+        {
+          "row": 63,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/ast/classes/funcparam/dump.md",
+            "api/std/ast/classes/typenode/dump.md",
+            "api/std/core/classes/thread/handleuncaughtexceptionby.md",
+            "tools/cjc/diagnostics.md",
+            "api/std/ast/classes/expr/dump.md"
+          ]
+        },
+        {
+          "row": 64,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/files/file-read.md",
+            "examples/files/index.md",
+            "examples/files/file-write.md",
+            "examples/network/url-parse.md",
+            "examples/binary/bytebuffer.md"
+          ]
+        },
+        {
+          "row": 65,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/numeric/checked-narrowing.md",
+            "api/std/core/intrinsics/uint32/position.md",
+            "api/std/net/classes/unixsocket/prop-readtimeout.md",
+            "api/std/net/interfaces/datagramsocket/prop-sendtimeout.md",
+            "api/std/net/interfaces/datagramsocket/prop-receivetimeout.md"
+          ]
+        },
+        {
+          "row": 66,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/concurrency/index.md",
+            "examples/concurrency/spawn-future.md",
+            "examples/concurrency/concurrent-map-insert.md",
+            "examples/cli-process/process-output.md",
+            "examples/project-build/cjpm-minimal.md"
+          ]
+        },
+        {
+          "row": 67,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/binary/big-endian.md",
+            "examples/failure/try-resource.md",
+            "examples/text/int64-parse.md",
+            "examples/json/json-kind-validation.md",
+            "examples/failure/nothing-branch.md"
+          ]
+        },
+        {
+          "row": 68,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/encoding/index.md",
+            "examples/encoding/base64.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/files/file-write.md",
+            "examples/files/file-read.md"
+          ]
+        },
+        {
+          "row": 69,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/digests/digest-array.md",
+            "examples/digests/sha256.md",
+            "examples/digests/index.md",
+            "api/stdx/crypto/digest/classes/sha256/finish.md",
+            "api/std/crypto/digest/functions/digest.md"
+          ]
+        },
+        {
+          "row": 70,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/json/index.md",
+            "examples/json/streaming-json-record.md",
+            "examples/index.md",
+            "examples/json/json-kind-validation.md",
+            "examples/json/array-workaround.md"
+          ]
+        },
+        {
+          "row": 71,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/cli-process/argopt-options.md",
+            "api/std/argopt/functions/parsearguments-array-string-array-argumentspec.md",
+            "api/std/argopt/index.md",
+            "examples/cli-process/index.md",
+            "api/std/argopt/enums/argumentmode/value-requiredvalue.md"
+          ]
+        },
+        {
+          "row": 72,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/ast/classes/matchcase/prop-patterns.md",
+            "api/std/regex/classes/regex/init.md",
+            "api/std/ast/classes/enumpattern/prop-patterns.md",
+            "api/std/ast/classes/matchcase/index.md",
+            "api/std/ast/classes/matchcase/init.md"
+          ]
+        },
+        {
+          "row": 73,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/core/intrinsics/float16/extensions/extend-float16.md",
+            "api/std/math/interfaces/floatingpoint/extensions/extend-float16-floatingpoint-float16.md",
+            "api/std/math/functions/erf.md",
+            "api/std/math-numeric/structs/bigint/init/init-2bdac5ff6c.md",
+            "api/std/core/intrinsics/float16/prop-mindenormal.md"
+          ]
+        },
+        {
+          "row": 74,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/collection/classes/hashset/reserve.md",
+            "language/collections/hashset/9-容量管理.md",
+            "api/std/collection/classes/arraylist/reserve.md",
+            "api/std/collection/classes/arrayqueue/reserve.md",
+            "api/std/core/classes/stringbuilder/reserve.md"
+          ]
+        },
+        {
+          "row": 75,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/collection/classes/arraylist/slice.md",
+            "api/std/collection/classes/arraylist/remove.md",
+            "api/std/collection/classes/arraylist/index.md",
+            "api/std/core/structs/range/field-step.md",
+            "api/std/core/structs/array/operator-indexer.md"
+          ]
+        },
+        {
+          "row": 76,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/collection-concurrent/classes/concurrentlinkedqueue/toarray.md",
+            "api/std/collection-concurrent/classes/concurrentlinkedqueue/iterator.md",
+            "api/std/collection-concurrent/classes/concurrentlinkedqueue/index.md",
+            "api/std/io/classes/multioutputstream/write.md",
+            "api/std/io/classes/multioutputstream/index.md"
+          ]
+        },
+        {
+          "row": 77,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/convert/interfaces/parsable/tryparse/tryparse-d49bfe1625.md",
+            "api/std/convert/interfaces/parsable/tryparse/index.md",
+            "api/std/convert/interfaces/radixconvertible/tryparse.md",
+            "api/std/convert/interfaces/parsable/extensions/extend-uint64-parsable-uint64.md",
+            "api/std/convert/interfaces/radixconvertible/extensions/extend-uint64-radixconvertible-uint64.md"
+          ]
+        },
+        {
+          "row": 78,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/class/4-属性-prop-在类中的使用/4-6-实例属性与静态属性.md",
+            "api/std/core/intrinsics/float32/prop-inf.md",
+            "language/class/4-属性-prop-在类中的使用/index.md",
+            "language/type_system/1-类型系统概述.md",
+            "api/std/math/functions/log.md"
+          ]
+        },
+        {
+          "row": 79,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/crypto/cipher/interfaces/blockcipher/prop-algorithm.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/index.md",
+            "api/std/reflect/classes/instancepropertyinfo/prop-name.md",
+            "api/std/reflect/classes/staticpropertyinfo/prop-name.md",
+            "api/std/reflect/classes/typeinfo/getinstanceproperty.md"
+          ]
+        },
+        {
+          "row": 80,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/crypto/digest/interfaces/digest/finish.md",
+            "api/stdx/crypto/digest/classes/md5/index.md",
+            "api/stdx/crypto/digest/classes/sha1/index.md",
+            "api/stdx/crypto/digest/classes/sm3/index.md",
+            "api/stdx/crypto/digest/classes/sha224/index.md"
+          ]
+        },
+        {
+          "row": 81,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/database-sql/interfaces/columninfo/index.md",
+            "api/std/database-sql/interfaces/columninfo/prop-scale.md",
+            "api/std/core/functions/print/print-float16-bool.md",
+            "api/std/core/functions/print/print-float32-bool.md",
+            "api/std/core/functions/print/print-float64-bool.md"
+          ]
+        },
+        {
+          "row": 82,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/deriving/index.md",
+            "api/std/deriving/macros/deriveorder.md",
+            "api/std/deriving/macros/deriveinclude.md",
+            "examples/logging/index.md",
+            "api/std/unittest-testmacro/macros/skip.md"
+          ]
+        },
+        {
+          "row": 83,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/env/functions/getcommand.md",
+            "api/std/env/index.md",
+            "api/std/reflect/classes/packageinfo/prop-rootpackage.md",
+            "api/std/core/structs/string/toasciititle.md",
+            "api/std/env/functions/getcommandline.md"
+          ]
+        },
+        {
+          "row": 84,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/fs/classes/file/prop-filedescriptor.md",
+            "api/std/fs/classes/file/index.md",
+            "api/std/fs/structs/filedescriptor/index.md",
+            "api/std/fs/classes/file/prop-info.md",
+            "api/std/fs/classes/file/prop-length.md"
+          ]
+        },
+        {
+          "row": 85,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "api/std/io/functions/readstringunchecked-t-t-where-t-inputstream-seekable.md",
+            "api/std/io/functions/readstring-t-t-where-t-inputstream-seekable.md",
+            "api/std/io/classes/stringreader/readtoend.md",
+            "language/string/7-分割/7-2-lazysplit-惰性分割-返回迭代器.md",
+            "api/std/io/index.md"
+          ]
+        },
+        {
+          "row": 86,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/math/functions/gcd/gcd-uint64-uint64.md",
+            "api/std/math/functions/gcd/gcd-int64-int64.md",
+            "api/std/math/functions/gcd/index.md",
+            "api/std/math-numeric/structs/bigint/prop-bitlen.md",
+            "api/std/math-numeric/structs/bigint/testbit.md"
+          ]
+        },
+        {
+          "row": 87,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/bigint/isprobableprime.md",
+            "api/std/math-numeric/structs/bigint/randomprobableprime.md",
+            "api/std/math-numeric/structs/bigint/index.md",
+            "api/std/math-numeric/structs/bigint/modpow.md",
+            "api/std/math-numeric/functions/trailingzeros-bigint.md"
+          ]
+        },
+        {
+          "row": 88,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/net/classes/ipaddress/isloopback.md",
+            "api/std/net/classes/ipv4address/isloopback.md",
+            "api/std/net/classes/ipv6address/isloopback.md",
+            "api/std/net/classes/ipaddress/index.md",
+            "api/std/net/classes/ipv6address/index.md"
+          ]
+        },
+        {
+          "row": 89,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/std/overflow/interfaces/carryingop/carryingsub.md",
+            "api/std/overflow/interfaces/throwingop/throwingsub.md",
+            "api/std/overflow/interfaces/checkedop/checkedsub.md",
+            "language/reflect_and_annotation/1-注解/1-1-整数溢出注解.md",
+            "api/std/overflow/interfaces/wrappingop/wrappingsub.md"
+          ]
+        },
+        {
+          "row": 90,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/process/classes/subprocess/prop-stdoutpipe.md",
+            "api/std/process/classes/subprocess/prop-stderrpipe.md",
+            "api/std/process/classes/subprocess/index.md",
+            "api/std/process/classes/subprocess/prop-stdinpipe.md",
+            "tools/cjdb/10-常见问题.md"
+          ]
+        },
+        {
+          "row": 91,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/random/classes/random/nextbytes.md",
+            "api/stdx/crypto/crypto/classes/securerandom/nextbytes.md",
+            "api/std/random/classes/random/index.md",
+            "api/std/io/classes/bytebuffer/read.md",
+            "api/stdx/crypto/crypto/classes/securerandom/index.md"
+          ]
+        },
+        {
+          "row": 92,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "api/std/ref/enums/cleanuppolicy/value-eager.md",
+            "api/std/ref/enums/cleanuppolicy/value-deferred.md",
+            "api/std/ref/enums/cleanuppolicy/index.md",
+            "api/std/ref/classes/weakref/index.md",
+            "api/std/ref/classes/weakref/clear.md"
+          ]
+        },
+        {
+          "row": 93,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/reflect/classes/interfacetypeinfo/prop-sealedsubtypes.md",
+            "api/std/reflect/classes/interfacetypeinfo/index.md",
+            "api/std/reflect/classes/interfacetypeinfo/issealed.md",
+            "api/std/net/classes/ipaddress/index.md",
+            "api/std/database-sql/interfaces/queryresult/getornull.md"
+          ]
+        },
+        {
+          "row": 94,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/regex/structs/matchdata/groupcount.md",
+            "api/std/regex/structs/matchdata/index.md",
+            "language/basic_data_type/11-基本运算符/11-8-合并运算符.md",
+            "language/macro/overview/7-最优实践指导/7-3-代码生成.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-5-在-quote-中插值节点.md"
+          ]
+        },
+        {
+          "row": 95,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/runtime/functions/getgccount.md",
+            "api/std/runtime/index.md",
+            "api/std/unittest/interfaces/measurement/measure.md",
+            "api/std/runtime/functions/setgcthreshold-uint64.md",
+            "api/std/runtime/functions/getgctime.md"
+          ]
+        },
+        {
+          "row": 96,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/sort/functions/sort/sort-t-arraylist-t-t-t-ordering-bool-bool.md",
+            "api/std/sort/functions/sort/index.md",
+            "api/std/sort/index.md",
+            "api/std/sort/functions/sort/sort-t-list-t-t-t-ordering-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-array-t-t-t-ordering-bool-bool.md"
+          ]
+        },
+        {
+          "row": 97,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/sort/functions/sort/sort-t-arraylist-t-t-t-bool-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-list-t-t-t-bool-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-array-t-t-t-bool-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-arraylist-t-bool-bool-where-t-comparable-t.md",
+            "api/std/sort/functions/sort/sort-t-k-arraylist-t-t-k-bool-bool-where-k-comparable-k.md"
+          ]
+        },
+        {
+          "row": 98,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/sync/classes/atomicoptionreference/swap.md",
+            "api/std/sync/classes/atomicoptionreference/index.md",
+            "api/std/sync/classes/atomicoptionreference/compareandswap.md",
+            "examples/concurrency/atomic-counter.md",
+            "language/concurrency/4-同步机制/4-1-原子操作.md"
+          ]
+        },
+        {
+          "row": 99,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/sync/classes/atomicint64/swap.md",
+            "api/std/unittest-mock/classes/getteractionselector/returns.md",
+            "api/std/sync/classes/atomicint64/compareandswap.md",
+            "api/std/sync/classes/atomicint64/fetchor.md",
+            "api/std/unittest-mock/classes/methodactionselector/returns.md"
+          ]
+        },
+        {
+          "row": 100,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/time/structs/datetime/ofutc.md",
+            "api/std/time/structs/datetime/addhours.md",
+            "api/std/time/structs/datetime/addnanoseconds.md",
+            "api/std/time/structs/datetime/index.md",
+            "api/std/time/structs/datetime/prop-hour.md"
+          ]
+        },
+        {
+          "row": 101,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unicode/interfaces/unicoderuneextension/iswhitespace.md",
+            "api/std/unicode/interfaces/unicoderuneextension/extensions/extend-rune-unicoderuneextension.md",
+            "api/std/unicode/interfaces/unicoderuneextension/index.md",
+            "api/std/core/structs/string/trimascii.md",
+            "api/std/unicode/interfaces/unicodestringextension/isblank.md"
+          ]
+        },
+        {
+          "row": 102,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest/classes/testsuitebuilder/build.md",
+            "api/std/ast/classes/propdecl/prop-decltype.md",
+            "api/std/unittest/classes/testsuitebuilder/index.md",
+            "api/std/reflect/classes/globalfunctioninfo/prop-returntype.md",
+            "api/std/unittest/classes/testsuitebuilder/setname.md"
+          ]
+        },
+        {
+          "row": 103,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-common/interfaces/datashrinker/shrink.md",
+            "api/std/unittest-common/interfaces/datashrinker/index.md",
+            "api/std/unittest-prop-test/classes/randomdatashrinker/index.md",
+            "api/std/collection/interfaces/readonlyset/subsetof.md",
+            "api/std/core/interfaces/collection/isempty.md"
+          ]
+        },
+        {
+          "row": 104,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-diff/interfaces/assertprintable/prop-hasnesteddiff.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-string-assertprintable-string.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-float16-assertprintable-float16.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-float32-assertprintable-float32.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-float64-assertprintable-float64.md"
+          ]
+        },
+        {
+          "row": 105,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-mock/classes/verify/that.md",
+            "api/std/unittest-mock/classes/orderedverifier/checkthat.md",
+            "api/std/unittest-mock/classes/unorderedverifier/checkthat.md",
+            "api/std/unittest-mock/classes/verify/index.md",
+            "api/std/unittest-mock/classes/verify/ordered.md"
+          ]
+        },
+        {
+          "row": 106,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-mock-mockmacro/index.md",
+            "api/std/unittest-mock-mockmacro/macros/called.md",
+            "api/std/unittest-mock-mockmacro/macros/on.md",
+            "api/std/unittest-mock/classes/getteractionselector/extensions/extend-methodactionselector-unit.md",
+            "api/std/unittest-mock/classes/matchers/capture.md"
+          ]
+        },
+        {
+          "row": 107,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-prop-test/functions/emptyiterable-t.md",
+            "api/std/unittest-prop-test/index.md",
+            "api/std/core/enums/option/flatten.md",
+            "language/basic_data_type/11-基本运算符/11-7-自增-自减运算符.md",
+            "api/std/core/enums/option/map.md"
+          ]
+        },
+        {
+          "row": 108,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/afterall.md",
+            "api/std/unittest-testmacro/macros/aftereach.md",
+            "api/std/unittest-testmacro/macros/beforeall.md",
+            "api/std/unittest-testmacro/macros/beforeeach.md",
+            "api/std/unittest-testmacro/index.md"
+          ]
+        },
+        {
+          "row": 109,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "api/std/reflect/classes/globalfunctioninfo/operator-ne.md",
+            "api/std/reflect/classes/globalfunctioninfo/operator-eq.md",
+            "api/stdx/aspectCJ/classes/insertatexit/field-init-packagename.md",
+            "api/stdx/aspectCJ/classes/insertatexit/index.md",
+            "api/std/reflect/classes/globalfunctioninfo/index.md"
+          ]
+        },
+        {
+          "row": 110,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/compress/zlib/classes/compressoutputstream/close.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/write.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/flush.md",
+            "api/stdx/compress/zlib/index.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/index.md"
+          ]
+        },
+        {
+          "row": 111,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/crypto/crypto/structs/operationmode/field-ctr.md",
+            "api/stdx/crypto/crypto/structs/operationmode/index.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-ofb.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-cfb.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-ecb.md"
+          ]
+        },
+        {
+          "row": 112,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/stdx/crypto/digest/classes/sm3/prop-blocksize.md",
+            "api/std/crypto/digest/index.md",
+            "api/stdx/crypto/digest/structs/hashtype/prop-sm3.md",
+            "api/stdx/crypto/digest/classes/sm3/init.md",
+            "api/stdx/crypto/digest/classes/sm3/reset.md"
+          ]
+        },
+        {
+          "row": 113,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/crypto/keys/classes/sm2privatekey/decodefrompem.md",
+            "api/stdx/crypto/keys/classes/sm2privatekey/index.md",
+            "api/stdx/crypto/x509/interfaces/privatekey/index.md",
+            "api/std/unittest-mock-mockmacro/index.md",
+            "api/stdx/crypto/keys/classes/sm2privatekey/decodeder.md"
+          ]
+        },
+        {
+          "row": 114,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/crypto/x509/structs/extkeyusage/field-clientauth.md",
+            "api/stdx/crypto/x509/structs/extkeyusage/field-serverauth.md",
+            "api/stdx/crypto/x509/structs/extkeyusage/index.md",
+            "examples/security/index.md",
+            "api/std/ast/classes/litconstexpr/index.md"
+          ]
+        },
+        {
+          "row": 115,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/base64/functions/tobase64string-array-byte.md",
+            "api/stdx/encoding/base64/index.md",
+            "api/stdx/compress/zlib/classes/compressinputstream/read.md",
+            "api/stdx/compress/zlib/classes/decompressinputstream/read.md",
+            "api/stdx/compress/zlib/classes/decompressinputstream/index.md"
+          ]
+        },
+        {
+          "row": 116,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/hex/functions/tohexstring-array-byte.md",
+            "api/stdx/encoding/hex/index.md",
+            "api/stdx/encoding/hex/functions/fromhexstring-string.md",
+            "api/stdx/crypto/keys/classes/sm2publickey/encrypt.md",
+            "api/stdx/encoding/base64/functions/tobase64string-array-byte.md"
+          ]
+        },
+        {
+          "row": 117,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonvalue/asobject.md",
+            "api/stdx/encoding/json/interfaces/tojson/tojson.md",
+            "api/stdx/encoding/json/classes/jsonvalue/asarray.md",
+            "api/stdx/encoding/json/classes/jsonvalue/asbool.md",
+            "api/stdx/encoding/json/classes/jsonvalue/asfloat.md"
+          ]
+        },
+        {
+          "row": 118,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json-stream/classes/jsonwriter/writename.md",
+            "api/stdx/encoding/json-stream/classes/jsonwriter/index.md",
+            "api/stdx/log/classes/logwriter/writenone.md",
+            "api/stdx/encoding/json-stream/classes/jsonwriter/writenullvalue.md",
+            "api/stdx/encoding/json-stream/classes/jsonwriter/endarray.md"
+          ]
+        },
+        {
+          "row": 119,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/stdx/encoding/url/classes/form/index.md",
+            "api/stdx/encoding/url/classes/form/get.md",
+            "api/stdx/encoding/url/index.md",
+            "api/stdx/net/http/classes/httprequest/prop-form.md",
+            "api/stdx/encoding/url/classes/form/toencodestring.md"
+          ]
+        },
+        {
+          "row": 120,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/url/classes/url/replace.md",
+            "api/stdx/encoding/url/classes/url/prop-fragment.md",
+            "api/stdx/encoding/url/classes/url/index.md",
+            "api/stdx/encoding/url/classes/url/prop-rawfragment.md",
+            "api/stdx/encoding/url/classes/url/parse.md"
+          ]
+        },
+        {
+          "row": 121,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/fuzz/classes/fuzzdataprovider/field-remainingbytes.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/index.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/field-offset.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/withcangjiedata.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/withnativedata.md"
+          ]
+        },
+        {
+          "row": 122,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/log/classes/logrecord/prop-attrs.md",
+            "api/stdx/log/classes/nooplogger/log.md",
+            "api/stdx/log/classes/logrecord/init.md",
+            "api/stdx/log/classes/logger/log.md",
+            "api/stdx/log/classes/logrecord/index.md"
+          ]
+        },
+        {
+          "row": 123,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/logger/classes/simplelogger/withattrs.md",
+            "api/stdx/log/classes/logger/withattrs.md",
+            "api/stdx/logger/classes/jsonlogger/withattrs.md",
+            "api/stdx/logger/classes/textlogger/withattrs.md",
+            "api/stdx/logger/classes/simplelogger/index.md"
+          ]
+        },
+        {
+          "row": 124,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/http/classes/serverbuilder/maxframesize.md",
+            "api/stdx/net/http/classes/client/prop-maxframesize.md",
+            "api/stdx/net/http/classes/clientbuilder/maxframesize.md",
+            "api/stdx/net/http/classes/server/prop-maxframesize.md",
+            "api/stdx/net/http/classes/serverbuilder/initialwindowsize.md"
+          ]
+        },
+        {
+          "row": 125,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "api/stdx/net/http/classes/websocket/writepingframe.md",
+            "api/stdx/net/http/classes/websocket/writepongframe.md",
+            "api/stdx/net/http/classes/websocket/index.md",
+            "api/stdx/net/http/classes/httpresponsewriter/write.md",
+            "api/stdx/net/http/classes/websocket/write.md"
+          ]
+        },
+        {
+          "row": 126,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/tls/classes/tlssocket/prop-alpnprotocolname.md",
+            "api/stdx/net/tls/classes/tlssocket/prop-session.md",
+            "api/stdx/net/tls/classes/tlssocket/index.md",
+            "api/stdx/net/tls/classes/tlssocket/prop-tlsversion.md",
+            "api/stdx/net/tls/classes/tlssocket/prop-domain.md"
+          ]
+        },
+        {
+          "row": 127,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/serialization/classes/datamodelstruct/add.md",
+            "api/stdx/serialization/classes/datamodelstruct/index.md",
+            "api/stdx/serialization/classes/datamodelstruct/init.md",
+            "examples/json/json-roundtrip.md",
+            "api/stdx/serialization/classes/datamodelstruct/getfields.md"
+          ]
+        },
+        {
+          "row": 128,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/unittest/data/functions/csv-t-string-rune-rune-rune-option-rune-option-array-string-arr-08e5928e.md",
+            "api/stdx/unittest/data/functions/tsv-t-string-rune-rune-option-rune-option-array-string-array-ui-34262077.md",
+            "api/stdx/unittest/data/index.md",
+            "api/stdx/unittest/data/classes/csvstrategy/index.md",
+            "api/stdx/unittest/data/classes/csvstrategy/provider.md"
+          ]
+        },
+        {
+          "row": 129,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/reflect/classes/parameterinfo/prop-index.md",
+            "api/std/core/interfaces/any/isasciinumberorletter.md",
+            "language/string/3-属性.md",
+            "language/generic/6-泛型枚举/6-1-声明.md",
+            "api/std/reflect/classes/parameterinfo/index.md"
+          ]
+        },
+        {
+          "row": 130,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/database-sql/classes/sqlexception/prop-sqlstate.md",
+            "api/std/io/classes/bytebuffer/readbyte.md",
+            "api/std/unittest-testmacro/macros/configure.md",
+            "api/std/core/classes/future/cancel.md",
+            "api/std/io/classes/bufferedinputstream/readbyte.md"
+          ]
+        },
+        {
+          "row": 131,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/time/structs/datetime/prop-isoweek.md",
+            "api/std/time/structs/datetime/prop-year.md",
+            "api/std/time/structs/datetime/prop-date.md",
+            "api/std/time/structs/datetime/addyears.md",
+            "api/std/time/enums/month/of.md"
+          ]
+        },
+        {
+          "row": 132,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/collections/array/15-常见用法总结.md",
+            "api/std/net/classes/unixdatagramsocket/getsocketoptionbool.md",
+            "api/std/net/classes/udpsocket/getsocketoptionbool.md",
+            "api/std/net/classes/tcpserversocket/getsocketoptionbool.md",
+            "api/std/net/classes/unixsocket/getsocketoptionbool.md"
+          ]
+        },
+        {
+          "row": 133,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/type_system/5-类型别名/5-3-使用场景.md",
+            "language/extend/4-访问规则/4-11-导入规则.md",
+            "language/struct/3-mut-函数/3-8-mut-函数使用限制.md",
+            "api/std/ast/enums/tokenkind/value-do.md",
+            "language/collections/array/4-元素访问与修改/4-2-安全访问-get.md"
+          ]
+        },
+        {
+          "row": 134,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/function/5-闭包/5-2-什么算作变量捕获.md",
+            "api/std/ast/classes/parenexpr/prop-parenthesizedexpr.md",
+            "api/std/ast/classes/parentype/prop-parenthesizedtype.md",
+            "tools/cjc/2-核心选项速查/2-12-警告控制与零警告验收.md",
+            "tools/runtime/stack.md"
+          ]
+        },
+        {
+          "row": 135,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "examples/concurrency/atomic-counter.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-ofb.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-cfb.md",
+            "api/stdx/fuzz/classes/fuzzer/enablefakecoverage.md",
+            "api/std/unittest/classes/datastrategyprocessor/start.md"
+          ]
+        },
+        {
+          "row": 136,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/enum/3-枚举与-equatable/手动实现自定义相等语义.md",
+            "api/std/io/classes/stringreader/extensions/extend-t-stringreader-t-resource-where-t-resource.md",
+            "api/std/io/classes/stringwriter/extensions/extend-t-stringwriter-t-resource-where-t-resource.md",
+            "api/std/io/classes/bufferedinputstream/extensions/extend-t-bufferedinputstream-t-resource-where-t-resource.md",
+            "api/std/io/classes/bufferedoutputstream/extensions/extend-t-bufferedoutputstream-t-resource-where-t-resource.md"
+          ]
+        },
+        {
+          "row": 137,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/concurrency/1-并发概述/1-1-线程模型.md",
+            "language/basic_concepts/2-程序结构/2-4-值类型与引用类型.md",
+            "language/concurrency/1-并发概述/index.md",
+            "language/function/1-函数定义/1-2-参数列表.md",
+            "api/stdx/serialization/classes/datamodelstruct/init.md"
+          ]
+        },
+        {
+          "row": 138,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/core/classes/thread/prop-haspendingcancellation.md",
+            "api/std/core/classes/future/cancel.md",
+            "language/concurrency/6-访问线程/6-1-future-线程句柄.md",
+            "language/concurrency/5-终止线程/5-1-取消模型-协作式.md",
+            "api/std/core/classes/future/index.md"
+          ]
+        },
+        {
+          "row": 139,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/concurrency/4-同步机制/4-3-条件变量-condition.md",
+            "api/std/sync/classes/mutex/condition.md",
+            "api/std/sync/classes/mutex/index.md",
+            "api/std/sync/classes/mutex/unlock.md",
+            "language/concurrency/4-同步机制/4-2-可重入互斥锁-mutex.md"
+          ]
+        },
+        {
+          "row": 140,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/stdx/encoding/url/classes/form/toencodestring.md",
+            "language/error_handle/2-抛出与处理异常/2-4-catchpattern.md",
+            "language/basic_data_type/4-字符类型-rune/三种字面量形式.md",
+            "language/basic_data_type/4-字符类型-rune/index.md",
+            "language/basic_data_type/1-整数类型/1-4-字节字面量.md"
+          ]
+        },
+        {
+          "row": 141,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/function/5-闭包/5-3-什么不算作捕获.md",
+            "language/function/5-闭包/index.md",
+            "tools/cjpm/3-常用命令选项表/3-5-查看依赖树.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/index.md",
+            "tools/cjpm/3-常用命令选项表/3-4-依赖检查与锁文件.md"
+          ]
+        },
+        {
+          "row": 142,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/class/3-继承/3-3-父类构造函数调用.md",
+            "api/std/database-sql/interfaces/queryresult/index.md",
+            "api/std/database-sql/interfaces/queryresult/next.md",
+            "api/std/collection/classes/hashmapiterator/remove.md",
+            "api/std/sync/enums/catchupstyle/value-delay.md"
+          ]
+        },
+        {
+          "row": 143,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/interface/4-默认实现/4-3-在泛型约束中使用静态成员.md",
+            "api/std/ast/enums/tokenkind/value-and.md",
+            "api/std/collection/functions/collectarray-t-iterable-t.md",
+            "api/std/collection/functions/collectarraylist-t-iterable-t.md",
+            "language/extend/3-接口扩展/3-1-基本语法.md"
+          ]
+        },
+        {
+          "row": 144,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/extend/4-访问规则/4-3-扩展-struct-的-mut-函数.md",
+            "language/cffi/overview/index.md",
+            "language/cffi/overview/1-从仓颉调用-c/index.md",
+            "language/function/5-闭包/index.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md"
+          ]
+        },
+        {
+          "row": 145,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/collections/hashset/14-常见用法总结.md",
+            "language/function/5-闭包/5-2-什么算作变量捕获.md",
+            "api/std/core/structs/array/clone.md",
+            "api/std/core/functions/readln.md",
+            "api/std/unittest-mock/classes/methodactionselector/returnsconsecutively.md"
+          ]
+        },
+        {
+          "row": 146,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/ast/classes/funcdecl/prop-overloadop.md",
+            "api/stdx/index.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-2-宏模块-cjpm-toml.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-2-cjpm-toml-配置.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/index.md"
+          ]
+        },
+        {
+          "row": 147,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/ast/classes/macroexpanddecl/prop-fullidentifier.md",
+            "api/std/ast/classes/macroexpandparam/prop-fullidentifier.md",
+            "api/std/net/classes/tcpsocket/operator-ne.md",
+            "api/std/net/classes/tcpsocket/operator-eq.md",
+            "api/std/net/classes/tcpsocket/hashcode.md"
+          ]
+        },
+        {
+          "row": 148,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-5-非属性宏-自动生成-tostring.md",
+            "language/collections/hashset/8-遍历.md",
+            "examples/macros/auto-to-string.md",
+            "api/std/collection/classes/hashset/contains.md",
+            "api/std/collection/classes/hashset/remove.md"
+          ]
+        },
+        {
+          "row": 149,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "examples/failure/nothing-branch.md",
+            "examples/failure/index.md",
+            "api/std/core/interfaces/tostring/index.md",
+            "language/function/4-lambda-表达式/4-2-返回类型推断.md",
+            "language/class/1-类定义/1-9-this-类型.md"
+          ]
+        },
+        {
+          "row": 150,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/unittest/structs/timenow/init.md",
+            "api/std/unittest/structs/timenow/index.md",
+            "api/std/unittest/enums/timeunit/index.md",
+            "api/std/unittest/structs/cpucycles/prop-name.md",
+            "api/std/unittest/structs/timenow/prop-name.md"
+          ]
+        },
+        {
+          "row": 151,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/basic_concepts/5-创建-编译和运行仓颉项目.md",
+            "language/macro/build/5-调试模式.md",
+            "tools/cjpm/3-常用命令选项表/3-4-依赖检查与锁文件.md",
+            "tools/cjpm/3-常用命令选项表/index.md",
+            "tools/cjpm/index.md"
+          ]
+        },
+        {
+          "row": 152,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/unittest-testmacro/macros/types.md",
+            "api/std/unittest-testmacro/macros/unittestoption.md",
+            "language/concurrency/4-同步机制/4-4-synchronized-关键字.md",
+            "tools/cjlint/2-基本用法.md",
+            "language/extend/4-访问规则/4-5-this-和-super.md"
+          ]
+        },
+        {
+          "row": 153,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/stdx/encoding/json/index.md",
+            "api/stdx/encoding/json/interfaces/tojson/index.md",
+            "api/stdx/encoding/json/classes/jsonarray/add.md",
+            "api/stdx/encoding/json/classes/jsonobject/put.md",
+            "api/stdx/encoding/json/classes/jsonobject/get.md"
+          ]
+        },
+        {
+          "row": 154,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/time/structs/datetime/now.md",
+            "api/std/time/structs/datetime/nowutc.md",
+            "api/std/time/structs/datetime/intimezone.md",
+            "api/std/time/structs/datetime/operator-sub.md",
+            "api/std/time/structs/datetime/operator-lt.md"
+          ]
+        },
+        {
+          "row": 155,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-3-链接.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-4-示例主程序.md",
+            "tools/cjtrace-recover/overview.md",
+            "tools/cangjie-language-server/2-windows-启动示例.md",
+            "tools/cjtrace-recover/index.md"
+          ]
+        },
+        {
+          "row": 156,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/stdx/crypto/x509/structs/pementry/tostring.md",
+            "api/stdx/crypto/x509/structs/pementry/field-label.md",
+            "api/stdx/crypto/x509/structs/pem/tostring.md",
+            "api/stdx/crypto/x509/structs/pementry/index.md",
+            "api/stdx/crypto/keys/index.md"
+          ]
+        },
+        {
+          "row": 157,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/index.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/functions/index-operator.md",
+            "examples/json/serializable.md"
+          ]
+        },
+        {
+          "row": 158,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/database-sql/classes/sqloption/field-tls13ciphersuites.md",
+            "api/std/database-sql/classes/sqloption/field-tls12ciphersuites.md",
+            "api/std/unittest-mock/index.md",
+            "api/std/net/structs/socketkeepaliveconfig/index.md",
+            "api/std/database-sql/classes/sqloption/index.md"
+          ]
+        },
+        {
+          "row": 159,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "language/error_handle/1-异常层次与定义/1-4-error-api.md",
+            "language/error_handle/1-异常层次与定义/index.md",
+            "language/cffi/overview/2-类型映射/2-5-cstring-字符串.md",
+            "language/error_handle/1-异常层次与定义/1-3-exception-api.md",
+            "language/cffi/overview/2-类型映射/2-3-cpointer-指针.md"
+          ]
+        },
+        {
+          "row": 160,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/math-numeric/structs/bigint/isprobableprime.md",
+            "api/std/database-sql/classes/sqloption/field-url.md",
+            "api/std/ast/classes/funcdecl/prop-decltype.md",
+            "api/std/ast/classes/macrodecl/prop-decltype.md",
+            "api/std/ast/classes/maindecl/prop-decltype.md"
+          ]
+        }
+      ],
+      "timing": {
+        "batch_sizes": [
+          64,
+          50,
+          10,
+          4,
+          15,
+          10,
+          7
+        ],
+        "full_pass_wall_ms": [
+          1767.457,
+          1731.706
+        ],
+        "median_amortized_ms_per_query": 10.935,
+        "single_process_samples": [],
+        "single_p50_ms": null,
+        "single_p95_ms": null
+      }
+    },
+    "python_hybrid": {
+      "overall": {
+        "positive": 128,
+        "hits_at_1": 88,
+        "hits_at_5": 110,
+        "hit_at_1": 0.6875,
+        "hit_at_5": 0.859375,
+        "mrr_at_5": 0.752083,
+        "negative": 32,
+        "correct_abstentions": 29,
+        "abstention_accuracy": 0.90625
+      },
+      "by_domain": {
+        "examples": {
+          "positive": 20,
+          "hits_at_1": 14,
+          "hits_at_5": 17,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.85,
+          "mrr_at_5": 0.751667,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "language": {
+          "positive": 32,
+          "hits_at_1": 14,
+          "hits_at_5": 24,
+          "hit_at_1": 0.4375,
+          "hit_at_5": 0.75,
+          "mrr_at_5": 0.558333,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "negative": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 32,
+          "correct_abstentions": 29,
+          "abstention_accuracy": 0.90625
+        },
+        "std": {
+          "positive": 38,
+          "hits_at_1": 29,
+          "hits_at_5": 35,
+          "hit_at_1": 0.763158,
+          "hit_at_5": 0.921053,
+          "mrr_at_5": 0.81886,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "stdx": {
+          "positive": 20,
+          "hits_at_1": 17,
+          "hits_at_5": 17,
+          "hit_at_1": 0.85,
+          "hit_at_5": 0.85,
+          "mrr_at_5": 0.85,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tools": {
+          "positive": 18,
+          "hits_at_1": 14,
+          "hits_at_5": 17,
+          "hit_at_1": 0.777778,
+          "hit_at_5": 0.944444,
+          "mrr_at_5": 0.847222,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        }
+      },
+      "by_category": {
+        "concept": {
+          "positive": 5,
+          "hits_at_1": 3,
+          "hits_at_5": 5,
+          "hit_at_1": 0.6,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.8,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "constraint": {
+          "positive": 22,
+          "hits_at_1": 15,
+          "hits_at_5": 17,
+          "hit_at_1": 0.681818,
+          "hit_at_5": 0.772727,
+          "mrr_at_5": 0.719697,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "diagnosis": {
+          "positive": 20,
+          "hits_at_1": 16,
+          "hits_at_5": 20,
+          "hit_at_1": 0.8,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.866667,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "disambiguation": {
+          "positive": 13,
+          "hits_at_1": 9,
+          "hits_at_5": 9,
+          "hit_at_1": 0.692308,
+          "hit_at_5": 0.692308,
+          "mrr_at_5": 0.692308,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "foreign": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 9,
+          "correct_abstentions": 8,
+          "abstention_accuracy": 0.888889
+        },
+        "interop": {
+          "positive": 3,
+          "hits_at_1": 2,
+          "hits_at_5": 2,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 0.666667,
+          "mrr_at_5": 0.666667,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "overload": {
+          "positive": 10,
+          "hits_at_1": 7,
+          "hits_at_5": 8,
+          "hit_at_1": 0.7,
+          "hit_at_5": 0.8,
+          "mrr_at_5": 0.72,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "paraphrase": {
+          "positive": 6,
+          "hits_at_1": 2,
+          "hits_at_5": 4,
+          "hit_at_1": 0.333333,
+          "hit_at_5": 0.666667,
+          "mrr_at_5": 0.472222,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "scenario": {
+          "positive": 18,
+          "hits_at_1": 12,
+          "hits_at_5": 15,
+          "hit_at_1": 0.666667,
+          "hit_at_5": 0.833333,
+          "mrr_at_5": 0.724074,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "symbol": {
+          "positive": 13,
+          "hits_at_1": 11,
+          "hits_at_5": 12,
+          "hit_at_1": 0.846154,
+          "hit_at_5": 0.923077,
+          "mrr_at_5": 0.884615,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "syntax": {
+          "positive": 4,
+          "hits_at_1": 0,
+          "hits_at_5": 4,
+          "hit_at_1": 0.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.320833,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "tool": {
+          "positive": 12,
+          "hits_at_1": 9,
+          "hits_at_5": 12,
+          "hit_at_1": 0.75,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 0.854167,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "typo": {
+          "positive": 2,
+          "hits_at_1": 2,
+          "hits_at_5": 2,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "negative": 0,
+          "correct_abstentions": 0,
+          "abstention_accuracy": null
+        },
+        "unrelated": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 8,
+          "correct_abstentions": 7,
+          "abstention_accuracy": 0.875
+        },
+        "unsupported": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 9,
+          "correct_abstentions": 9,
+          "abstention_accuracy": 1.0
+        },
+        "wrong_domain": {
+          "positive": 0,
+          "hits_at_1": 0,
+          "hits_at_5": 0,
+          "hit_at_1": null,
+          "hit_at_5": null,
+          "mrr_at_5": null,
+          "negative": 6,
+          "correct_abstentions": 5,
+          "abstention_accuracy": 0.833333
+        }
+      },
+      "by_filter": {
+        "all": {
+          "positive": 88,
+          "hits_at_1": 57,
+          "hits_at_5": 75,
+          "hit_at_1": 0.647727,
+          "hit_at_5": 0.852273,
+          "mrr_at_5": 0.727083,
+          "negative": 26,
+          "correct_abstentions": 24,
+          "abstention_accuracy": 0.923077
+        },
+        "examples": {
+          "positive": 14,
+          "hits_at_1": 10,
+          "hits_at_5": 12,
+          "hit_at_1": 0.714286,
+          "hit_at_5": 0.857143,
+          "mrr_at_5": 0.77381,
+          "negative": 1,
+          "correct_abstentions": 0,
+          "abstention_accuracy": 0.0
+        },
+        "language": {
+          "positive": 9,
+          "hits_at_1": 5,
+          "hits_at_5": 7,
+          "hit_at_1": 0.555556,
+          "hit_at_5": 0.777778,
+          "mrr_at_5": 0.605556,
+          "negative": 1,
+          "correct_abstentions": 1,
+          "abstention_accuracy": 1.0
+        },
+        "std": {
+          "positive": 8,
+          "hits_at_1": 8,
+          "hits_at_5": 8,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "negative": 2,
+          "correct_abstentions": 2,
+          "abstention_accuracy": 1.0
+        },
+        "stdx": {
+          "positive": 6,
+          "hits_at_1": 5,
+          "hits_at_5": 5,
+          "hit_at_1": 0.833333,
+          "hit_at_5": 0.833333,
+          "mrr_at_5": 0.833333,
+          "negative": 1,
+          "correct_abstentions": 1,
+          "abstention_accuracy": 1.0
+        },
+        "tools": {
+          "positive": 3,
+          "hits_at_1": 3,
+          "hits_at_5": 3,
+          "hit_at_1": 1.0,
+          "hit_at_5": 1.0,
+          "mrr_at_5": 1.0,
+          "negative": 1,
+          "correct_abstentions": 1,
+          "abstention_accuracy": 1.0
+        }
+      },
+      "details": [
+        {
+          "row": 1,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/const/1-const-变量/1-1-基本语法.md",
+            "language/const/4-const-init/4-2-规则.md",
+            "language/const/3-const-函数/3-2-规则.md",
+            "language/const/4-const-init/4-3-完整示例.md",
+            "language/const/3-const-函数/3-1-基本语法.md"
+          ]
+        },
+        {
+          "row": 2,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_concepts/2-程序结构/2-5-作用域规则.md",
+            "language/basic_concepts/2-程序结构/index.md",
+            "language/package/2-包声明/2-1-语法.md",
+            "language/struct/3-mut-函数/3-7-接口中的-mut.md",
+            "language/generic/1-泛型概述/1-3-语法.md"
+          ]
+        },
+        {
+          "row": 3,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjlint/6-语法禁用检查.md",
+            "language/basic_concepts/3-表达式/3-3-while-do-while-循环.md",
+            "language/option/7-while-let-循环解构.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-3-while-let-循环匹配.md",
+            "language/error_handle/3-使用-option-处理错误/3-1-四种解构-使用方式.md"
+          ]
+        },
+        {
+          "row": 4,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/basic_data_type/2-浮点类型/2-3-浮点字面量后缀-仅限十进制.md",
+            "language/basic_data_type/1-整数类型/1-3-整数字面量后缀.md",
+            "language/basic_data_type/2-浮点类型/index.md",
+            "language/basic_data_type/2-浮点类型/2-2-浮点字面量.md",
+            "api/std/ast/enums/tokenkind/value-float_literal.md"
+          ]
+        },
+        {
+          "row": 5,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/error_handle/2-抛出与处理异常/2-3-try-with-resources-表达式.md",
+            "language/collections/arraylist/12-判空与包含/12-1-contains-需要-t.md",
+            "language/enum/3-枚举与-equatable/完整示例-枚举与-equatable.md",
+            "api/std/unittest-prop-test/structs/tuplewrapper2/field-tuple.md",
+            "api/std/unittest-prop-test/structs/tuplewrapper3/field-tuple.md"
+          ]
+        },
+        {
+          "row": 6,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/convert/interfaces/formattable/index.md",
+            "language/basic_data_type/11-基本运算符/11-6-位运算符-仅整数类型.md",
+            "examples/binary/big-endian.md",
+            "language/reflect_and_annotation/1-注解/1-1-整数溢出注解.md",
+            "api/std/overflow/interfaces/wrappingop/index.md"
+          ]
+        },
+        {
+          "row": 7,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/option/5-解构方式/5-2-coalescing-操作符.md",
+            "api/std/ast/enums/tokenkind/value-coalescing.md",
+            "language/basic_data_type/11-基本运算符/11-8-合并运算符.md",
+            "api/std/reflect/classes/illegaltypeexception/index.md",
+            "language/basic_data_type/11-基本运算符/11-10-运算符优先级表.md"
+          ]
+        },
+        {
+          "row": 8,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 9,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/2-类型映射/2-6-sizeof-alignof.md",
+            "api/stdx/crypto/x509/structs/derblob/prop-size.md",
+            "api/std/fs/structs/fileinfo/prop-size.md",
+            "api/std/math-numeric/structs/bigint/tobytes.md",
+            "api/std/core/structs/string/prop-size.md"
+          ]
+        },
+        {
+          "row": 10,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/cffi/overview/6-完整示例/6-3-c-回调仓颉函数.md",
+            "language/macro/overview/6-典型示例代码/6-7-ast-操作-遍历并修改节点.md",
+            "language/cffi/overview/1-从仓颉调用-c/1-1-foreign-函数声明.md",
+            "tools/cjcov/5-注意事项.md",
+            "language/macro/overview/6-典型示例代码/6-6-属性宏-条件日志.md"
+          ]
+        },
+        {
+          "row": 11,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/class/1-类定义/1-4-静态初始化器.md",
+            "language/struct/1-结构体定义/1-3-静态初始化器.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-1-项目初始化.md",
+            "api/std/core/classes/stringbuilder/init.md",
+            "api/std/sync/classes/semaphore/init.md"
+          ]
+        },
+        {
+          "row": 12,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "language/function/8-运算符重载/8-3-索引运算符.md",
+            "examples/functions/index-operator.md",
+            "language/collections/array/5-切片与分割/index.md",
+            "language/collections/hashset/15-注意事项.md",
+            "language/collections/array/5-切片与分割/5-2-范围赋值.md"
+          ]
+        },
+        {
+          "row": 13,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/collections/hashmap/6-删除/6-3-条件删除.md",
+            "language/collections/hashmap/13-常见用法总结.md",
+            "language/collections/hashmap/6-删除/index.md",
+            "language/collections/hashmap/6-删除/6-1-按键删除.md",
+            "language/collections/hashmap/6-删除/6-2-批量删除.md"
+          ]
+        },
+        {
+          "row": 14,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/collections/hashset/7-集合运算/7-5-保留交集元素-retain.md",
+            "language/collections/hashset/7-集合运算/overview.md",
+            "language/collections/hashset/2-构造/构造函数签名.md",
+            "language/collections/hashset/7-集合运算/7-1-交集.md",
+            "language/collections/hashset/7-集合运算/7-2-并集.md"
+          ]
+        },
+        {
+          "row": 15,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/concurrency/1-并发概述/1-2-跨语言注意事项.md",
+            "language/concurrency/1-并发概述/index.md",
+            "api/std/core/classes/future/index.md",
+            "language/concurrency/6-访问线程/6-1-future-线程句柄.md",
+            "api/std/core/classes/future/get.md"
+          ]
+        },
+        {
+          "row": 16,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/const/3-const-函数/3-3-接口中的-const-函数.md",
+            "language/const/3-const-函数/index.md",
+            "language/const/3-const-函数/3-2-规则.md",
+            "api/std/collection/functions/collectstring-t-string-where-t-tostring.md",
+            "language/interface/index.md"
+          ]
+        },
+        {
+          "row": 17,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/error_handle/1-异常层次与定义/1-2-自定义异常规则.md",
+            "examples/failure/custom-exception.md",
+            "language/error_handle/2-抛出与处理异常/2-1-throw-关键字.md",
+            "language/error_handle/1-异常层次与定义/1-1-两种基础异常类型.md",
+            "language/error_handle/1-异常层次与定义/index.md"
+          ]
+        },
+        {
+          "row": 18,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/extend/2-直接扩展/2-1-基本语法与示例.md",
+            "examples/abstractions/direct-extension.md",
+            "language/extend/1-扩展概述/1-2-可添加的内容.md",
+            "language/extend/4-访问规则/4-3-扩展-struct-的-mut-函数.md",
+            "language/extend/2-直接扩展/index.md"
+          ]
+        },
+        {
+          "row": 19,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/extend/index.md",
+            "language/extend/4-访问规则/4-11-导入规则.md",
+            "language/package/4-包导入/4-5-import-as-重命名导入.md",
+            "examples/abstractions/interface-extension.md",
+            "language/extend/3-接口扩展/3-5-接口扩展中的泛型约束.md"
+          ]
+        },
+        {
+          "row": 20,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/for/3-iterable-与-iterator-接口/3-2-for-in-脱糖.md",
+            "language/for/3-iterable-与-iterator-接口/3-1-接口定义.md",
+            "language/for/5-自定义可迭代类型.md",
+            "examples/abstractions/custom-iterator.md",
+            "language/for/6-最优实践/6-1-优先使用-for-in.md"
+          ]
+        },
+        {
+          "row": 21,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/function/5-闭包/5-3-什么不算作捕获.md",
+            "language/function/5-闭包/5-4-捕获规则.md",
+            "language/generic/3-泛型类/3-2-静态成员限制.md",
+            "language/basic_concepts/2-程序结构/2-3-const-变量.md",
+            "language/class/1-类定义/1-3-成员变量.md"
+          ]
+        },
+        {
+          "row": 22,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/function/7-函数重载/7-1-重载规则.md",
+            "language/class/3-继承/3-3-父类构造函数调用.md",
+            "language/class/3-继承/3-4-重写与重定义.md",
+            "language/class/3-继承/index.md",
+            "language/class/3-继承/3-1-基本规则.md"
+          ]
+        },
+        {
+          "row": 23,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 24,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/interface/1-接口定义/1-3-sealed-interface.md",
+            "language/interface/1-接口定义/1-2-接口定义与实现示例.md",
+            "language/interface/3-接口继承/3-2-子接口覆盖父接口成员.md",
+            "language/class/3-继承/3-2-sealed-抽象类.md",
+            "language/interface/2-接口实现/2-5-返回子类型示例.md"
+          ]
+        },
+        {
+          "row": 25,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/macro/overview/6-典型示例代码/6-1-快速幂-编译时代码生成.md",
+            "language/macro/overview/3-宏实现/3-3-嵌套宏.md",
+            "examples/macros/ast-call-visitor.md",
+            "tools/cjc/optimizer.md",
+            "examples/macros/macro-package.md"
+          ]
+        },
+        {
+          "row": 26,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/macro/build/4-并行宏展开.md",
+            "language/macro/overview/5-宏包编译与构建/overview.md",
+            "language/macro/build/index.md",
+            "language/macro/overview/5-宏包编译与构建/index.md",
+            "language/macro/overview/7-最优实践指导/7-5-调试与安全.md"
+          ]
+        },
+        {
+          "row": 27,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/option/6-if-let-条件解构/6-1-基本用法.md",
+            "language/option/6-if-let-条件解构/overview.md",
+            "language/error_handle/3-使用-option-处理错误/3-1-四种解构-使用方式.md",
+            "language/option/6-if-let-条件解构/6-2-多条件组合.md",
+            "language/option/6-if-let-条件解构/6-3-或条件.md"
+          ]
+        },
+        {
+          "row": 28,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "language/package/4-包导入/4-3-遮蔽与重载.md",
+            "language/function/7-函数重载/7-3-重载解析.md",
+            "language/function/7-函数重载/7-1-重载规则.md",
+            "language/function/7-函数重载/index.md",
+            "language/function/7-函数重载/7-2-不能重载的情况.md"
+          ]
+        },
+        {
+          "row": 29,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "language/pattern_match/1-match-表达式/1-1-有匹配值的-match.md",
+            "language/basic_concepts/3-表达式/3-6-match-模式匹配.md",
+            "language/pattern_match/1-match-表达式/1-2-无匹配值的-match.md",
+            "language/pattern_match/1-match-表达式/index.md",
+            "language/pattern_match/1-match-表达式/1-3-模式守卫-where.md"
+          ]
+        },
+        {
+          "row": 30,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/pattern_match/4-其他模式匹配语法-场景/4-1-变量定义与-for-in.md",
+            "language/pattern_match/3-模式可反驳性.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/index.md",
+            "language/pattern_match/2-模式类型/2-4-元组模式.md",
+            "language/pattern_match/index.md"
+          ]
+        },
+        {
+          "row": 31,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "language/collections/arraylist/4-元素访问/4-3-范围下标-切片.md",
+            "language/string/14-下标访问与切片/14-1-按字节索引.md",
+            "language/collections/array/5-切片与分割/5-1-范围下标切片.md",
+            "language/string/14-下标访问与切片/index.md",
+            "language/string/14-下标访问与切片/14-2-切片.md"
+          ]
+        },
+        {
+          "row": 32,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 33,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjdb/1-概述/1-1-前提条件.md",
+            "tools/cjc/2-核心选项速查/2-4-调试与诊断.md",
+            "tools/cjdb/1-概述/overview.md",
+            "tools/cjdb/2-启动调试/2-1-launch-方式.md",
+            "tools/cjdb/1-概述/index.md"
+          ]
+        },
+        {
+          "row": 34,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-3-链接.md",
+            "tools/cjc/2-核心选项速查/index.md",
+            "tools/cjc/index.md",
+            "tools/cjc/2-核心选项速查/2-1-输出控制.md",
+            "tools/cjc/2-核心选项速查/2-2-包与模块.md"
+          ]
+        },
+        {
+          "row": 35,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-5-测试.md",
+            "tools/cjc/1-基本用法.md",
+            "tools/cjc/diagnostics.md",
+            "tools/cjc/linker.md",
+            "tools/cjc/index.md"
+          ]
+        },
+        {
+          "row": 36,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-11-其他常用选项.md",
+            "tools/cjc/linker.md",
+            "tools/cjc/2-核心选项速查/2-4-调试与诊断.md",
+            "tools/cjc/3-典型工作流.md",
+            "tools/cjc/index.md"
+          ]
+        },
+        {
+          "row": 37,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjcov/4-典型使用示例/4-3-过滤源文件.md",
+            "tools/cjcov/4-典型使用示例/4-1-生成详细-html-报告.md",
+            "tools/cjcov/4-典型使用示例/4-4-含分支覆盖率.md",
+            "tools/cjcov/1-概述.md",
+            "tools/cjcov/4-典型使用示例/4-2-生成-xml-报告.md"
+          ]
+        },
+        {
+          "row": 38,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjcov/5-注意事项.md",
+            "tools/cjcov/index.md",
+            "tools/cjcov/1-概述.md",
+            "tools/cjcov/4-典型使用示例/4-4-含分支覆盖率.md",
+            "tools/cjcov/2-基本流程/2-1-单文件场景.md"
+          ]
+        },
+        {
+          "row": 39,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjdb/3-断点/3-2-函数断点.md",
+            "tools/cjdb/index.md",
+            "tools/cjdb/3-断点/3-1-源码断点.md",
+            "tools/cjdb/3-断点/3-3-条件断点.md",
+            "tools/cjdb/3-断点/3-4-继续执行.md"
+          ]
+        },
+        {
+          "row": 40,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjdb/4-单步执行.md",
+            "tools/cjdb/index.md",
+            "tools/cjdb/2-启动调试/2-2-attach-方式.md",
+            "tools/cjdb/2-启动调试/2-1-launch-方式.md",
+            "tools/cjdb/1-概述/overview.md"
+          ]
+        },
+        {
+          "row": 41,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjfmt/4-配置文件.md",
+            "tools/cjfmt/index.md",
+            "tools/cjfmt/5-格式化规则摘要/5-1-缩进.md",
+            "tools/cjfmt/5-格式化规则摘要/index.md",
+            "tools/cjfmt/3-命令选项.md"
+          ]
+        },
+        {
+          "row": 42,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjlint/3-命令选项.md",
+            "tools/cjlint/4-告警屏蔽/4-3-文件级屏蔽.md",
+            "tools/cjlint/2-基本用法.md",
+            "tools/cjlint/4-告警屏蔽/index.md",
+            "examples/code-quality/format-lint-gate.md"
+          ]
+        },
+        {
+          "row": 43,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjlint/5-常用规则分类/5-3-声明与函数-g-dcl-g-fun.md",
+            "tools/cjlint/4-告警屏蔽/4-2-源代码注释屏蔽.md",
+            "tools/cjlint/5-常用规则分类/5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi.md",
+            "tools/cjlint/5-常用规则分类/5-1-命名规范-g-nam.md",
+            "tools/cjlint/6-语法禁用检查.md"
+          ]
+        },
+        {
+          "row": 44,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/3-常用命令选项表/3-6-安装与卸载.md",
+            "tools/cjpm/1-基本用法.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-4-示例主程序.md",
+            "tools/cjpm/6-高级配置/6-4-构建脚本-build-cj.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md"
+          ]
+        },
+        {
+          "row": 45,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/4-依赖管理/4-1-源码依赖.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-1-有效源码包.md",
+            "tools/cjpm/2-项目结构与-cjpm-toml/2-2-基本-cjpm-toml-单模块.md",
+            "tools/cjpm/1-基本用法.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-3-主项目-cjpm-toml.md"
+          ]
+        },
+        {
+          "row": 46,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/macro/build/2-使用-cjc-编译/2-2-多模块场景.md",
+            "language/macro/build/2-使用-cjc-编译/index.md",
+            "tools/cjc/index.md",
+            "tools/cjc/2-核心选项速查/2-2-包与模块.md",
+            "language/macro/build/2-使用-cjc-编译/2-1-基本编译流程.md"
+          ]
+        },
+        {
+          "row": 47,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-3-扩展-cjpm-子命令.md",
+            "tools/cjpm/3-常用命令选项表/3-5-查看依赖树.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-5-不同平台的-cjpm-toml-配置.md",
+            "tools/cjpm/6-高级配置/6-3-交叉编译-target.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-1-有效源码包.md"
+          ]
+        },
+        {
+          "row": 48,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-2-循环依赖.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/index.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-1-有效源码包.md",
+            "tools/cjpm/3-常用命令选项表/3-5-查看依赖树.md",
+            "tools/cjpm/7-包扫描-循环依赖与命令扩展/7-3-扩展-cjpm-子命令.md"
+          ]
+        },
+        {
+          "row": 49,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "tools/cjprof/3-堆内存分析/3-2-分析对象信息.md",
+            "tools/cjprof/3-堆内存分析/3-3-查看仓颉线程栈.md",
+            "tools/cjprof/3-堆内存分析/3-4-查看对象引用关系.md",
+            "tools/cjprof/3-堆内存分析/index.md",
+            "tools/cjprof/3-堆内存分析/3-5-堆分析选项.md"
+          ]
+        },
+        {
+          "row": 50,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "tools/cjtrace-recover/overview.md",
+            "tools/cjtrace-recover/1-命令选项.md",
+            "tools/cjtrace-recover/index.md",
+            "tools/cjtrace-recover/2-还原并保存结果.md",
+            "tools/cjc/symbols.md"
+          ]
+        },
+        {
+          "row": 51,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/project-build/cjpm-minimal.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/project-build/index.md"
+          ]
+        },
+        {
+          "row": 52,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/cli-process/command-line-arguments.md",
+            "examples/cli-process/index.md",
+            "examples/cli-process/cli-exit-status.md",
+            "examples/project-build/unit-test.md",
+            "examples/text/split-limit.md"
+          ]
+        },
+        {
+          "row": 53,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 54,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/data-model/struct-mut.md",
+            "language/struct/3-mut-函数/3-2-解决方案.md",
+            "language/extend/4-访问规则/4-3-扩展-struct-的-mut-函数.md",
+            "language/struct/3-mut-函数/3-7-接口中的-mut.md",
+            "language/struct/2-创建结构体实例/2-3-值语义-赋值-传参时复制.md"
+          ]
+        },
+        {
+          "row": 55,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "examples/data-model/enum-equatable.md",
+            "examples/macros/ast-call-visitor.md",
+            "examples/abstractions/direct-extension.md",
+            "examples/abstractions/interface-polymorphism.md",
+            "examples/security/tls-custom-ca.md"
+          ]
+        },
+        {
+          "row": 56,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "examples/json/json-array-iteration.md",
+            "examples/json/array-workaround.md",
+            "examples/failure/custom-exception.md",
+            "examples/digests/digest-array.md",
+            "examples/cffi/native-array.md"
+          ]
+        },
+        {
+          "row": 57,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/nothing-branch.md",
+            "language/basic_data_type/7-nothing-类型.md",
+            "language/option/6-if-let-条件解构/overview.md",
+            "language/option/6-if-let-条件解构/6-1-基本用法.md",
+            "language/pattern_match/4-其他模式匹配语法-场景/4-2-if-let-条件匹配.md"
+          ]
+        },
+        {
+          "row": 58,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/failure/try-resource.md",
+            "examples/network/websocket-local-roundtrip.md",
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "examples/failure/custom-exception.md",
+            "examples/security/tls-custom-ca.md"
+          ]
+        },
+        {
+          "row": 59,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-3-主项目-cjpm-toml.md",
+            "tools/cjcov/2-基本流程/2-2-多文件-项目场景-推荐使用-cjpm.md",
+            "language/error_handle/2-抛出与处理异常/2-3-try-with-resources-表达式.md",
+            "language/macro/overview/7-最优实践指导/7-1-项目组织.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-1-项目结构.md"
+          ]
+        },
+        {
+          "row": 60,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/json/json-parse.md",
+            "examples/json/json-kind-validation.md",
+            "examples/json/json-roundtrip.md",
+            "examples/json/json-array-iteration.md",
+            "examples/network/compressed-json-http-roundtrip.md"
+          ]
+        },
+        {
+          "row": 61,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/collections/sort-by-key.md",
+            "examples/files/recursive-directory-walk.md",
+            "examples/collections/sort-by-comparator.md",
+            "examples/collections/index.md",
+            "examples/reflection/field-annotation.md"
+          ]
+        },
+        {
+          "row": 62,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/int64-parse.md",
+            "examples/time/datetime-parse.md",
+            "examples/json/json-parse.md",
+            "examples/network/url-parse.md",
+            "examples/functions/closure-state.md"
+          ]
+        },
+        {
+          "row": 63,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/text/numeric-format-table.md",
+            "tools/cjc/diagnostics.md",
+            "tools/cjfmt/6-注意事项.md",
+            "examples/text/split-limit.md",
+            "tools/cjfmt/2-基本用法/2-2-目录格式化.md"
+          ]
+        },
+        {
+          "row": 64,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/files/file-read.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/network/url-parse.md",
+            "examples/files/index.md",
+            "examples/binary/bytebuffer.md"
+          ]
+        },
+        {
+          "row": 65,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "language/basic_data_type/1-整数类型/1-6-数值类型转换.md",
+            "language/type_system/4-类型转换/4-2-数值转换.md",
+            "examples/binary/byte-literal-conversion.md",
+            "api/std/core/intrinsics/uint32/position.md",
+            "examples/numeric/checked-narrowing.md"
+          ]
+        },
+        {
+          "row": 66,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/concurrency/spawn-future.md",
+            "examples/project-build/cjpm-minimal.md",
+            "examples/cli-process/process-output.md",
+            "examples/concurrency/concurrent-map-insert.md",
+            "examples/network/http-local-roundtrip.md"
+          ]
+        },
+        {
+          "row": 67,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/binary/big-endian.md",
+            "examples/failure/try-resource.md",
+            "examples/text/int64-parse.md",
+            "examples/json/json-kind-validation.md",
+            "examples/failure/custom-exception.md"
+          ]
+        },
+        {
+          "row": 68,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/encoding/base64.md",
+            "examples/files/file-write.md",
+            "examples/data-model/struct-mut.md",
+            "examples/network/compressed-json-http-roundtrip.md",
+            "examples/files/file-read.md"
+          ]
+        },
+        {
+          "row": 69,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "examples/digests/digest-array.md",
+            "api/stdx/crypto/digest/classes/sha256/finish.md",
+            "examples/digests/sha256.md",
+            "api/stdx/crypto/digest/classes/sha256/prop-size.md",
+            "api/stdx/crypto/digest/classes/sha256/write.md"
+          ]
+        },
+        {
+          "row": 70,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "examples/json/index.md",
+            "examples/json/streaming-json-record.md",
+            "examples/json/array-workaround.md",
+            "examples/json/json-kind-validation.md",
+            "examples/json/serializable.md"
+          ]
+        },
+        {
+          "row": 71,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "api/std/argopt/functions/parsearguments-array-string-array-argumentspec.md",
+            "examples/cli-process/argopt-options.md",
+            "api/std/argopt/structs/parsedarguments/prop-nonoptions.md",
+            "api/std/argopt/structs/parsedarguments/prop-options.md",
+            "api/std/argopt/enums/argumentmode/value-requiredvalue.md"
+          ]
+        },
+        {
+          "row": 72,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/ast/classes/matchcase/prop-patterns.md",
+            "api/std/ast/classes/matchcase/prop-expr.md",
+            "api/std/ast/classes/matchcase/prop-keywordc.md",
+            "api/std/ast/classes/matchcase/init.md",
+            "api/std/ast/classes/matchcase/prop-block.md"
+          ]
+        },
+        {
+          "row": 73,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/binary/interfaces/littleendianorder/readlittleendian/readlittleendian-9b372222c0.md",
+            "api/std/binary/interfaces/littleendianorder/writelittleendian/writelittleendian-d8e9240d1d.md",
+            "api/std/binary/interfaces/littleendianorder/readlittleendian/readlittleendian-6b6b7916f7.md",
+            "api/std/binary/interfaces/littleendianorder/writelittleendian/writelittleendian-fb77efb16a.md",
+            "api/std/binary/interfaces/littleendianorder/readlittleendian/readlittleendian-08f22590d6.md"
+          ]
+        },
+        {
+          "row": 74,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/collection/classes/hashset/reserve.md",
+            "language/collections/hashset/9-容量管理.md",
+            "api/std/collection/classes/arraylist/reserve.md",
+            "api/std/collection/classes/arrayqueue/reserve.md",
+            "api/std/collection/classes/arraydeque/reserve.md"
+          ]
+        },
+        {
+          "row": 75,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/collection/classes/arraylist/slice.md",
+            "api/std/core/structs/range/field-step.md",
+            "api/std/core/structs/range/index.md",
+            "api/std/core/structs/range/init.md",
+            "api/std/collection/classes/arraylist/operator-indexer.md"
+          ]
+        },
+        {
+          "row": 76,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/collection-concurrent/classes/concurrentlinkedqueue/toarray.md",
+            "api/std/collection-concurrent/classes/concurrentlinkedqueue/iterator.md",
+            "api/std/collection-concurrent/classes/concurrentlinkedqueue/index.md",
+            "examples/files/file-write.md",
+            "api/std/io/classes/multioutputstream/write.md"
+          ]
+        },
+        {
+          "row": 77,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/convert/interfaces/parsable/tryparse/tryparse-d49bfe1625.md",
+            "api/std/convert/interfaces/parsable/tryparse/tryparse-b6315db431.md",
+            "api/std/convert/interfaces/parsable/tryparse/tryparse-cddfc7e662.md",
+            "api/std/convert/interfaces/parsable/tryparse/tryparse-47cb51a222.md",
+            "api/std/convert/interfaces/parsable/tryparse/tryparse-491fcc2140.md"
+          ]
+        },
+        {
+          "row": 78,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/core/intrinsics/float32/prop-inf.md",
+            "language/class/4-属性-prop-在类中的使用/4-6-实例属性与静态属性.md",
+            "api/std/core/intrinsics/float32/isinf.md",
+            "api/std/core/intrinsics/float32/extensions/extend-float32.md",
+            "language/type_system/1-类型系统概述.md"
+          ]
+        },
+        {
+          "row": 79,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/crypto/cipher/interfaces/blockcipher/prop-algorithm.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/index.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/prop-blocksize.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/decrypt.md",
+            "api/std/crypto/cipher/interfaces/blockcipher/encrypt.md"
+          ]
+        },
+        {
+          "row": 80,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/crypto/digest/interfaces/digest/finish.md",
+            "language/function/2-函数调用/2-2-非命名参数调用.md",
+            "language/function/2-函数调用/2-3-命名参数调用.md",
+            "api/stdx/crypto/digest/classes/hmac/finish.md",
+            "api/stdx/crypto/digest/classes/md5/finish.md"
+          ]
+        },
+        {
+          "row": 81,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/database-sql/interfaces/columninfo/index.md",
+            "api/std/database-sql/interfaces/columninfo/prop-scale.md",
+            "api/std/database-sql/interfaces/columninfo/prop-nullable.md",
+            "api/std/math-numeric/structs/decimal/shiftpoint.md",
+            "api/std/database-sql/interfaces/columninfo/prop-length.md"
+          ]
+        },
+        {
+          "row": 82,
+          "negative": false,
+          "rank": 4,
+          "paths": [
+            "api/std/deriving/macros/derive.md",
+            "examples/data-model/enum-equatable.md",
+            "api/std/deriving/macros/deriveorder.md",
+            "api/std/deriving/index.md",
+            "language/interface/7-属性-prop-在接口中的使用/7-2-默认实现属性.md"
+          ]
+        },
+        {
+          "row": 83,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/env/functions/getcommand.md",
+            "api/std/env/functions/getcommandline.md",
+            "api/std/env/classes/consolewriter/write/write-9959ab5c04.md",
+            "api/std/env/classes/consolewriter/writeln/writeln-ea8cc1e69e.md",
+            "api/std/env/classes/consolereader/readln.md"
+          ]
+        },
+        {
+          "row": 84,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/fs/classes/file/prop-filedescriptor.md",
+            "api/std/fs/structs/filedescriptor/index.md",
+            "api/std/fs/structs/filedescriptor/prop-filehandle.md",
+            "api/std/fs/classes/file/index.md",
+            "api/std/fs/classes/file/prop-info.md"
+          ]
+        },
+        {
+          "row": 85,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "language/string/7-分割/7-2-lazysplit-惰性分割-返回迭代器.md",
+            "api/std/io/classes/stringreader/readtoend.md",
+            "api/std/io/functions/readstringunchecked-t-t-where-t-inputstream-seekable.md",
+            "api/std/io/functions/readstring-t-t-where-t-inputstream-seekable.md",
+            "api/std/io/classes/stringreader/index.md"
+          ]
+        },
+        {
+          "row": 86,
+          "negative": false,
+          "rank": 5,
+          "paths": [
+            "api/std/math-numeric/index.md",
+            "examples/security/rsa-signed-envelope.md",
+            "api/std/math/index.md",
+            "api/std/math/functions/gcd/gcd-uint64-uint64.md",
+            "api/std/math/functions/gcd/gcd-int64-int64.md"
+          ]
+        },
+        {
+          "row": 87,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/math-numeric/structs/bigint/isprobableprime.md",
+            "api/std/math-numeric/structs/bigint/randomprobableprime.md",
+            "api/std/math-numeric/structs/bigint/index.md",
+            "api/std/math-numeric/structs/bigint/extensions/extend-bigint-integer-bigint.md",
+            "api/std/math-numeric/structs/bigint/extensions/extend-bigint-number-bigint.md"
+          ]
+        },
+        {
+          "row": 88,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/net/classes/ipaddress/isloopback.md",
+            "api/std/net/classes/ipaddress/index.md",
+            "api/std/net/classes/ipv4address/isloopback.md",
+            "api/std/net/classes/ipv6address/isloopback.md",
+            "api/std/net/classes/ipaddress/isipv4.md"
+          ]
+        },
+        {
+          "row": 89,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/reflect_and_annotation/1-注解/1-1-整数溢出注解.md",
+            "api/std/overflow/interfaces/carryingop/carryingsub.md",
+            "api/std/overflow/index.md",
+            "api/std/overflow/interfaces/throwingop/throwingsub.md",
+            "api/std/overflow/interfaces/checkedop/checkedsub.md"
+          ]
+        },
+        {
+          "row": 90,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/process/classes/subprocess/prop-stdoutpipe.md",
+            "examples/cli-process/process-output.md",
+            "api/std/io/classes/chainedinputstream/index.md",
+            "api/std/io/index.md",
+            "api/std/process/functions/executewithoutput-string-array-string-path-map-string-string-pr-9be6e6c3.md"
+          ]
+        },
+        {
+          "row": 91,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/random/classes/random/nextbytes.md",
+            "api/stdx/crypto/crypto/classes/securerandom/nextbytes.md",
+            "api/std/random/classes/random/index.md",
+            "examples/random/seeded-range.md",
+            "api/std/random/classes/random/nextbits.md"
+          ]
+        },
+        {
+          "row": 92,
+          "negative": false,
+          "rank": 3,
+          "paths": [
+            "api/std/ref/enums/cleanuppolicy/value-eager.md",
+            "api/std/ref/enums/cleanuppolicy/value-deferred.md",
+            "api/std/ref/classes/weakref/index.md",
+            "api/std/ref/enums/cleanuppolicy/index.md",
+            "api/std/ref/classes/weakref/clear.md"
+          ]
+        },
+        {
+          "row": 93,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/reflect/classes/interfacetypeinfo/prop-sealedsubtypes.md",
+            "api/std/reflect/classes/interfacetypeinfo/index.md",
+            "api/std/reflect/classes/interfacetypeinfo/issealed.md",
+            "language/interface/1-接口定义/1-3-sealed-interface.md",
+            "language/class/3-继承/3-2-sealed-抽象类.md"
+          ]
+        },
+        {
+          "row": 94,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/regex/structs/matchdata/groupcount.md",
+            "api/std/regex/structs/matchdata/index.md",
+            "api/std/regex/structs/matchdata/matchstring.md",
+            "api/std/regex/structs/matchdata/matchposition.md",
+            "language/macro/overview/4-std-ast-包与语法节点/4-5-在-quote-中插值节点.md"
+          ]
+        },
+        {
+          "row": 95,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/runtime/functions/getgccount.md",
+            "api/std/runtime/index.md",
+            "api/std/runtime/functions/setgcthreshold-uint64.md",
+            "api/std/runtime/functions/getgctime.md",
+            "api/std/runtime/functions/getgcfreedsize.md"
+          ]
+        },
+        {
+          "row": 96,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "language/collections/array/14-排序-使用-std-sort.md",
+            "api/std/sort/functions/sort/index.md",
+            "language/function/2-函数调用/2-3-命名参数调用.md",
+            "language/collections/arraylist/15-排序/15-1-使用-std-sort.md",
+            "language/function/2-函数调用/2-2-非命名参数调用.md"
+          ]
+        },
+        {
+          "row": 97,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/sort/functions/sort/sort-t-arraylist-t-t-t-bool-bool-bool.md",
+            "api/std/sort/functions/sort/sort-t-arraylist-t-bool-bool-where-t-comparable-t.md",
+            "api/std/sort/functions/sort/sort-t-k-arraylist-t-t-k-bool-bool-where-k-comparable-k.md",
+            "api/std/sort/functions/sort/sort-t-arraylist-t-t-t-ordering-bool-bool.md",
+            "examples/collections/sort-by-comparator.md"
+          ]
+        },
+        {
+          "row": 98,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/sync/classes/atomicoptionreference/swap.md",
+            "api/std/sync/classes/atomicoptionreference/compareandswap.md",
+            "api/std/sync/classes/atomicoptionreference/index.md",
+            "examples/collections/hashmap-counting.md",
+            "examples/concurrency/atomic-counter.md"
+          ]
+        },
+        {
+          "row": 99,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 100,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/time/structs/datetime/ofutc.md",
+            "api/std/time/structs/datetime/addhours.md",
+            "api/std/time/structs/datetime/addnanoseconds.md",
+            "api/std/time/structs/datetime/index.md",
+            "api/std/time/structs/datetime/prop-hour.md"
+          ]
+        },
+        {
+          "row": 101,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unicode/interfaces/unicoderuneextension/iswhitespace.md",
+            "api/std/unicode/interfaces/unicoderuneextension/extensions/extend-rune-unicoderuneextension.md",
+            "api/std/unicode/interfaces/unicoderuneextension/index.md",
+            "api/std/unicode/interfaces/unicoderuneextension/isletter.md",
+            "api/std/unicode/interfaces/unicoderuneextension/isnumber.md"
+          ]
+        },
+        {
+          "row": 102,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest/classes/testsuitebuilder/build.md",
+            "api/std/unittest/classes/testsuitebuilder/index.md",
+            "language/cffi/build/3-基于-cjpm-项目编译-推荐/3-3-构建与运行.md",
+            "language/macro/build/3-使用-cjpm-构建-推荐/3-4-构建与运行.md",
+            "language/cffi/build/2-使用-cjc-直接编译/2-4-安全编译建议.md"
+          ]
+        },
+        {
+          "row": 103,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-common/interfaces/datashrinker/shrink.md",
+            "api/std/unittest-prop-test/classes/randomdatashrinker/shrink.md",
+            "api/std/unittest-common/interfaces/datashrinker/index.md",
+            "api/std/unittest-prop-test/classes/randomdatashrinkerrange/shrink.md",
+            "api/std/unittest-prop-test/classes/randomdatashrinker/index.md"
+          ]
+        },
+        {
+          "row": 104,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-diff/interfaces/assertprintable/prop-hasnesteddiff.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-string-assertprintable-string.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-float16-assertprintable-float16.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-float32-assertprintable-float32.md",
+            "api/std/unittest-diff/interfaces/assertprintable/extensions/extend-float64-assertprintable-float64.md"
+          ]
+        },
+        {
+          "row": 105,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-mock/classes/verify/that.md",
+            "api/std/unittest-mock/classes/verify/index.md",
+            "api/std/unittest-mock/classes/verify/ordered.md",
+            "api/std/unittest-mock/classes/verify/unordered.md",
+            "api/std/unittest-mock/classes/orderedverifier/checkthat.md"
+          ]
+        },
+        {
+          "row": 106,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-mock-mockmacro/macros/called.md",
+            "api/std/unittest-mock-mockmacro/index.md",
+            "api/std/unittest-mock-mockmacro/macros/on.md",
+            "api/std/unittest-mock/classes/matchers/capture.md",
+            "api/std/unittest-mock/enums/mocksessionkind/value-verifiable.md"
+          ]
+        },
+        {
+          "row": 107,
+          "negative": false,
+          "rank": 2,
+          "paths": [
+            "api/std/unittest-prop-test/classes/generators/iterable.md",
+            "api/std/unittest-prop-test/functions/emptyiterable-t.md",
+            "api/std/core/interfaces/iterable/index.md",
+            "api/std/core/interfaces/iterable/iterator.md",
+            "api/std/unittest-prop-test/structs/tuplewrapper2/shrink.md"
+          ]
+        },
+        {
+          "row": 108,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/std/unittest-testmacro/macros/afterall.md",
+            "api/std/unittest-testmacro/macros/aftereach.md",
+            "api/std/unittest-testmacro/macros/beforeall.md",
+            "api/std/unittest-testmacro/macros/beforeeach.md",
+            "api/std/unittest-testmacro/index.md"
+          ]
+        },
+        {
+          "row": 109,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/aspectCJ/classes/insertatexit/field-init-packagename.md",
+            "api/stdx/aspectCJ/classes/insertatexit/index.md",
+            "language/basic_concepts/2-程序结构/2-1-顶层作用域.md",
+            "api/stdx/aspectCJ/classes/replacefuncbody/field-init-packagename.md",
+            "api/std/reflect/classes/globalfunctioninfo/operator-eq.md"
+          ]
+        },
+        {
+          "row": 110,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/compress/zlib/classes/compressoutputstream/close.md",
+            "examples/network/websocket-local-roundtrip.md",
+            "examples/concurrency/bounded-channel-lifecycle.md",
+            "api/stdx/net/http/classes/server/close.md",
+            "api/stdx/compress/zlib/classes/compressoutputstream/flush.md"
+          ]
+        },
+        {
+          "row": 111,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/crypto/crypto/structs/operationmode/field-ctr.md",
+            "api/stdx/crypto/crypto/structs/operationmode/index.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-cfb.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-ofb.md",
+            "api/stdx/crypto/crypto/structs/operationmode/field-ecb.md"
+          ]
+        },
+        {
+          "row": 112,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/stdx/crypto/digest/classes/sm3/prop-blocksize.md",
+            "api/stdx/crypto/digest/structs/hashtype/prop-sm3.md",
+            "api/stdx/crypto/digest/classes/sm3/init.md",
+            "api/stdx/crypto/digest/classes/sm3/reset.md",
+            "api/stdx/crypto/digest/classes/sm3/prop-algorithm.md"
+          ]
+        },
+        {
+          "row": 113,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/crypto/keys/classes/sm2privatekey/decodefrompem.md",
+            "api/stdx/crypto/keys/classes/sm2privatekey/decodeder.md",
+            "api/stdx/crypto/keys/classes/sm2privatekey/encodetopem.md",
+            "api/stdx/crypto/keys/classes/sm2privatekey/encodetoder.md",
+            "api/stdx/crypto/keys/classes/ecdsaprivatekey/decodefrompem.md"
+          ]
+        },
+        {
+          "row": 114,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/crypto/x509/structs/extkeyusage/field-clientauth.md",
+            "api/stdx/crypto/x509/structs/extkeyusage/field-serverauth.md",
+            "api/stdx/crypto/x509/structs/extkeyusage/index.md",
+            "examples/security/x509-verify-option.md",
+            "api/stdx/crypto/x509/structs/extkeyusage/field-anykey.md"
+          ]
+        },
+        {
+          "row": 115,
+          "negative": false,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 116,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/hex/functions/tohexstring-array-byte.md",
+            "api/stdx/encoding/hex/index.md",
+            "api/stdx/encoding/base64/functions/tobase64string-array-byte.md",
+            "api/stdx/encoding/hex/functions/fromhexstring-string.md",
+            "api/stdx/crypto/keys/classes/sm2publickey/encrypt.md"
+          ]
+        },
+        {
+          "row": 117,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json/classes/jsonvalue/asobject.md",
+            "api/stdx/encoding/json/classes/jsonvalue/asarray.md",
+            "api/stdx/encoding/json/classes/jsonvalue/asbool.md",
+            "api/stdx/encoding/json/classes/jsonvalue/asfloat.md",
+            "api/stdx/encoding/json/classes/jsonvalue/asint.md"
+          ]
+        },
+        {
+          "row": 118,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/json-stream/classes/jsonwriter/writename.md",
+            "api/stdx/encoding/json-stream/classes/jsonwriter/index.md",
+            "api/stdx/encoding/json-stream/classes/jsonwriter/endarray.md",
+            "api/stdx/encoding/json-stream/classes/jsonwriter/endobject.md",
+            "api/stdx/encoding/json-stream/classes/jsonwriter/writenullvalue.md"
+          ]
+        },
+        {
+          "row": 119,
+          "negative": false,
+          "rank": null,
+          "paths": [
+            "api/stdx/encoding/url/classes/form/toencodestring.md",
+            "api/stdx/encoding/url/classes/form/get.md",
+            "api/stdx/encoding/url/classes/form/index.md",
+            "api/stdx/encoding/url/classes/form/remove.md",
+            "api/stdx/encoding/url/classes/form/set.md"
+          ]
+        },
+        {
+          "row": 120,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/encoding/url/classes/url/replace.md",
+            "api/stdx/encoding/url/classes/url/prop-fragment.md",
+            "api/stdx/encoding/url/classes/url/prop-rawfragment.md",
+            "api/stdx/encoding/url/classes/url/index.md",
+            "examples/network/url-parse.md"
+          ]
+        },
+        {
+          "row": 121,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/fuzz/classes/fuzzdataprovider/field-remainingbytes.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/index.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/field-offset.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/withcangjiedata.md",
+            "api/stdx/fuzz/classes/fuzzdataprovider/withnativedata.md"
+          ]
+        },
+        {
+          "row": 122,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/log/classes/logrecord/prop-attrs.md",
+            "api/stdx/log/classes/logrecord/init.md",
+            "api/stdx/log/classes/logrecord/index.md",
+            "api/std/ast/classes/typealiasdecl/prop-assign.md",
+            "api/stdx/log/classes/logrecord/clone.md"
+          ]
+        },
+        {
+          "row": 123,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/logger/classes/simplelogger/withattrs.md",
+            "api/stdx/log/classes/logger/withattrs.md",
+            "api/stdx/logger/classes/jsonlogger/withattrs.md",
+            "api/stdx/logger/classes/textlogger/withattrs.md",
+            "api/stdx/logger/classes/simplelogger/index.md"
+          ]
+        },
+        {
+          "row": 124,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/http/classes/serverbuilder/maxframesize.md",
+            "api/stdx/net/http/classes/serverbuilder/initialwindowsize.md",
+            "api/stdx/net/http/classes/client/prop-maxframesize.md",
+            "api/stdx/net/http/classes/clientbuilder/maxframesize.md",
+            "api/stdx/net/http/classes/server/prop-maxframesize.md"
+          ]
+        },
+        {
+          "row": 125,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/http/classes/websocket/write.md",
+            "examples/network/websocket-local-roundtrip.md",
+            "api/stdx/net/http/classes/websocket/writepingframe.md",
+            "api/stdx/net/http/classes/websocket/writepongframe.md",
+            "api/stdx/net/http/classes/websocket/writecloseframe.md"
+          ]
+        },
+        {
+          "row": 126,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/net/tls/classes/tlssocket/prop-alpnprotocolname.md",
+            "api/stdx/net/tls/classes/tlssocket/prop-session.md",
+            "api/stdx/net/tls/classes/tlssocket/index.md",
+            "api/stdx/net/tls/classes/tlssocket/read.md",
+            "api/stdx/net/tls/classes/tlssocket/prop-tlsversion.md"
+          ]
+        },
+        {
+          "row": 127,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/serialization/classes/datamodelstruct/add.md",
+            "language/collections/arraylist/5-添加元素/5-1-尾部追加.md",
+            "language/collections/hashset/4-添加元素/4-1-add-添加单个元素.md",
+            "language/collections/hashset/4-添加元素/4-2-add-批量添加.md",
+            "api/stdx/serialization/classes/field/index.md"
+          ]
+        },
+        {
+          "row": 128,
+          "negative": false,
+          "rank": 1,
+          "paths": [
+            "api/stdx/unittest/data/functions/csv-t-string-rune-rune-rune-option-rune-option-array-string-arr-08e5928e.md",
+            "api/stdx/unittest/data/functions/tsv-t-string-rune-rune-option-rune-option-array-string-array-ui-34262077.md",
+            "api/stdx/unittest/data/index.md",
+            "api/stdx/unittest/data/classes/csvstrategy/index.md",
+            "api/stdx/unittest/data/classes/csvstrategy/provider.md"
+          ]
+        },
+        {
+          "row": 129,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 130,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 131,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 132,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 133,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 134,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "tools/cjc/2-核心选项速查/2-12-警告控制与零警告验收.md",
+            "tools/runtime/stack.md",
+            "api/std/ast/classes/parenexpr/prop-parenthesizedexpr.md",
+            "api/std/ast/classes/parentype/prop-parenthesizedtype.md",
+            "api/std/ast/classes/parenexpr/index.md"
+          ]
+        },
+        {
+          "row": 135,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 136,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 137,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 138,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "api/std/core/classes/thread/prop-haspendingcancellation.md",
+            "api/std/core/classes/future/cancel.md",
+            "api/std/core/classes/thread/index.md",
+            "language/concurrency/6-访问线程/6-2-thread-类.md",
+            "language/concurrency/5-终止线程/5-1-取消模型-协作式.md"
+          ]
+        },
+        {
+          "row": 139,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 140,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 141,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 142,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 143,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 144,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 145,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 146,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 147,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 148,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 149,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 150,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 151,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 152,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 153,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 154,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 155,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 156,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 157,
+          "negative": true,
+          "rank": null,
+          "paths": [
+            "examples/cli-process/cli-exit-status.md",
+            "examples/code-quality/format-lint-gate.md",
+            "examples/project-build/cjpm-minimal.md",
+            "examples/cli-process/command-line-arguments.md",
+            "examples/failure/custom-exception.md"
+          ]
+        },
+        {
+          "row": 158,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 159,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        },
+        {
+          "row": 160,
+          "negative": true,
+          "rank": null,
+          "paths": []
+        }
+      ],
+      "timing": {
+        "batch_sizes": [
+          64,
+          50,
+          10,
+          4,
+          15,
+          10,
+          7
+        ],
+        "full_pass_wall_ms": [
+          3211.693,
+          4592.766
+        ],
+        "median_amortized_ms_per_query": 24.389,
+        "single_process_samples": [],
+        "single_p50_ms": null,
+        "single_p95_ms": null
+      }
+    }
+  }
+}

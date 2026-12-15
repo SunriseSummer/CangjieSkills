@@ -71,6 +71,8 @@ def print_manifest(
         record = hit.record
         record_id = str(record.get("id"))
         print(f"### {index}. {record.get('id')} [{record.get('kind')} L{record.get('level')}] score={hit.score}")
+        if hit.approximate:
+            print("- spelling suggestion only; verify the exact identifier before calling it.")
         if seen is not None and record_id in seen:
             print(f"- same document already shown for query: {seen[record_id]!r}\n")
             continue
@@ -170,6 +172,8 @@ def focused_child_contracts(hit: Hit, limit: int = 4) -> list[dict]:
 
 def ordinary_use_ready(hit: Hit) -> bool:
     """Whether compact output already carries a normal-call implementation contract."""
+    if hit.approximate or hit.record.get("availability") == "quarantined":
+        return False
     if hit.record.get("kind") == "api-member":
         # Alias expansion may discover an equivalent operation under another
         # name. Never describe that discovery as an exact invocation.
@@ -203,7 +207,9 @@ def hit_payload(hit: Hit) -> dict:
     contracts = focused_child_contracts(hit)
     if contracts:
         payload["focused_contracts"] = contracts
-    if contracts or (hit.record.get("kind") == "api-member" and ordinary_use_ready(hit)):
+    if hit.approximate:
+        payload["spelling_suggestion"] = True
+    if ordinary_use_ready(hit):
         payload["ordinary_use_ready"] = True
     return payload
 
@@ -222,6 +228,8 @@ def batch_match_payload(groups: list[tuple[str, list[str], list[Hit]]]) -> list[
                     "score": hit.score,
                     "matched_terms": list(hit.matched_terms),
                     "reused_from_query": seen[record_id],
+                    **({"spelling_suggestion": True} if hit.approximate else {}),
+                    **({"ordinary_use_ready": True} if ordinary_use_ready(hit) else {}),
                     **({"evidence": list(hit.evidence)} if hit.evidence else {}),
                 })
             else:

@@ -5,6 +5,7 @@ import re
 
 from .hybrid import recall, fields_for, evidence, question_hits, lexical_hits, supported, qualified_member
 from .signals import Plan
+from .symbols import qualified_candidates
 from .catalog import normalized_selector, normalized_title, selected_domains, selected_kinds
 from .constants import BROAD_ROUTING_ROOTS, NON_ACTION_QUERY_TERMS
 from .content import matching_snippets
@@ -32,8 +33,10 @@ def manifest_hits(
     actual_limit = args.max_results if limit == -1 else limit
     if getattr(args, "strategy", "hybrid") == "baseline":
         return lexical_hits(candidates, scores, plan, terms, args)[:actual_limit]
+    candidates, matches = qualified_candidates(query, candidates, scores, domains)
     if plan.question:
-        return question_hits(candidates, scores, plan, query, terms, args)[:actual_limit]
+        return question_hits(candidates, scores, plan, query, terms, args, matches)[:actual_limit]
+    tokens = query.split()
     for record in candidates:
         if not domain_match(record, domains) or (kinds and record.get("kind") not in kinds):
             continue
@@ -42,7 +45,15 @@ def manifest_hits(
         if (args.all_terms and len(present) != len(terms)) or (not args.all_terms and not present):
             continue
         score = len(present) * 50
-        if qualified_member(query, record):
+        quality = matches.get(record["id"], 0)
+        if quality:
+            score += 1200 + 300 * quality
+        elif len(tokens) == 2 and record["kind"] == "api-member" and (
+            record["title"].startswith((tokens[0] + ".", tokens[0] + "<"))
+            and record["title"].endswith("." + tokens[1])
+        ):
+            score += 850
+        elif qualified_member(query, record):
             score += 1100
         if operator and operator in normalized["title"] and record.get("domain") == "language":
             score += 1300
@@ -177,12 +188,12 @@ def manifest_hits(
             score += 500
         rank = scores[record["id"]]
         score += round(3 * rank)
-        hit = Hit(score, record, tuple(present))
+        hit = Hit(score, record, tuple(present), approximate=quality in (1, 2))
         if getattr(args, "explain", False):
             evidence(hit, normalized, rank)
         hits.append(hit)
     hits.sort(key=lambda hit: (-hit.score, hit.record.get("level", 99), hit.record.get("path", "")))
-    if not supported(terms, hits, query):
+    if not any(matches.get(hit.record["id"]) for hit in hits) and not supported(terms, hits, query):
         return []
     selected = hits if actual_limit is None else hits[:actual_limit]
     if actual_limit is not None:

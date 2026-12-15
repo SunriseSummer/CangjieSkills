@@ -1,0 +1,224 @@
+{
+  "cjc -h": [
+    {
+      "document": "tools.cjc.2-核心选项速查.2-10-交叉编译",
+      "sha256": "b532a79db25b11fa0727d0459cda83a4b74af483dc0eb9d208fd36d08aa91cc1",
+      "expect": [
+        "--target <value> Generate code for the given target platform",
+        "--sysroot <value> Set the system root directory under which bin, lib and include can be found"
+      ]
+    },
+    {
+      "document": "tools.cjc.2-核心选项速查.2-11-其他常用选项",
+      "sha256": "cb8b16c322f677368b2b5359e535e0b264d505f3ad3ac484088cf3a98a87cb2d",
+      "expect": [
+        "-s, --strip-all Strip the symbol table from executable and dynamic library"
+      ]
+    },
+    {
+      "document": "tools.cjc.linker",
+      "sha256": "ab04509284982eec5aa781d8e90d419406adaf4c856da00635235f02ec48bcf3",
+      "expect": [
+        "--link-options <value> Options directly passed to linker"
+      ]
+    },
+    {
+      "document": "tools.cjc.optimizer",
+      "sha256": "e71f85e15b0cacc9eaf4927565c8b921bfe2b59e421617c53f2416731eb06442",
+      "expect": [
+        "--apc, --aggressive-parallel-compile Enable agrressive parallel compile and specify the number of tasks to run at once"
+      ]
+    },
+    {
+      "document": "tools.cjc.symbols",
+      "sha256": "1123faf182ea98f843b5716841c53839aa8fe24e9f688f104a43d8b3703f9c86",
+      "expect": [
+        "--fobf-string Enable string literal obfuscation",
+        "--fno-obf-string Disable string literal obfuscation"
+      ]
+    }
+  ],
+  "cjprof -h": [
+    {
+      "document": "tools.cjprof.1-概述",
+      "sha256": "a70f404de2108e6992f3566379571ab4aa0370654bef5b6a3d8582fb3a813334",
+      "expect": [
+        "heap Dump heap into a dump file or analyze the heap dump file",
+        "record Run a command and record its profile data into data file",
+        "report Read profile data file (created by cjprof record) and display the profile"
+      ]
+    }
+  ],
+  "cjprof record -h": [
+    {
+      "document": "tools.cjprof.2-cpu-热点函数分析.2-1-采样-record",
+      "sha256": "7f5ed7f9a72e1de74e4491fc08e484230d1b9c055d8d6e867f5d0e2e52a564a6",
+      "expect": [
+        "-f, --freq <freq> profile at this frequency",
+        "-p, --pid <pid> record events on existing process id"
+      ]
+    }
+  ],
+  "cjprof report -h": [
+    {
+      "document": "tools.cjprof.2-cpu-热点函数分析.2-2-生成报告-report",
+      "sha256": "68dd286bd3bcbb796bf819374f432b630d966dbb892ca7c6bdbc18f8b15f55bd",
+      "expect": [
+        "-F, --flame-graph generate flame graph",
+        "-i, --input <file> input file name",
+        "-o, --output <file> output file name, only used for flame graph"
+      ]
+    }
+  ],
+  "cjprof heap -h": [
+    {
+      "document": "tools.cjprof.3-堆内存分析.3-1-导出堆内存-dump",
+      "sha256": "8b1dd0eb4c608973f006e55c570b3a2aeb37e4f60e1ee56f6c06fc45813ea346",
+      "expect": [
+        "-d, --dump <pid> dump heap into a dump file",
+        "-o, --output <file> output dump file name"
+      ]
+    },
+    {
+      "document": "tools.cjprof.3-堆内存分析.3-2-分析对象信息",
+      "sha256": "3441d313b65cf7d19a2b34c041426f1b27259bd88bd3a93b2b5810cbe728babc",
+      "expect": [
+        "-i, --input <file> input dump file name, default to 'cjprof.data'"
+      ]
+    },
+    {
+      "document": "tools.cjprof.3-堆内存分析.3-3-查看仓颉线程栈",
+      "sha256": "573e245800647e98b1f68139124a8c621d3b24d7d5bdf6f47ea1279a32b6b09d",
+      "expect": [
+        "-t, --show-thread show cangjie threads and stacks with objects references"
+      ]
+    },
+    {
+      "document": "tools.cjprof.3-堆内存分析.3-4-查看对象引用关系",
+      "sha256": "274e8f7bc7d08d8e6da38e455baf2ae3dbd05e6cb9f60248e94225c6aee975ab",
+      "expect": [
+        "--show-reference[=<objnames>] show objects with outgoing references",
+        "--incoming-reference show incoming references rather than outgoings, used only with --show-reference"
+      ]
+    },
+    {
+      "document": "tools.cjprof.3-堆内存分析.3-5-堆分析选项",
+      "sha256": "00a3a74193bfa975763451c54c85a33b527b3dc8ad1def516b78667c9809815f",
+      "expect": [
+        "-D, --depth <depth> max depth to show for references, default to 10, used only with --show-reference"
+      ]
+    }
+  ],
+  "cjtrace-recover -h": [
+    {
+      "document": "tools.cjtrace-recover.1-命令选项",
+      "sha256": "186991e0cffe887a90b2878dafc9a30f13f0e135d67d18276b4a316ee4a4102b",
+      "expect": [
+        "-f <file> path to the obfuscated exception stacktrace file",
+        "-m <file,...> path to the symbol mapping files"
+      ]
+    }
+  ],
+  "cjpm install -h": [
+    {
+      "document": "tools.cjpm.3-常用命令选项表.3-6-安装与卸载",
+      "sha256": "d310355f1e7adb1e51c06504996cf06588307900b0e3fa6c6419692c1a092996",
+      "expect": [
+        "--path <value> specify path of source module, default as current path",
+        "--list list all installed modules and their versions"
+      ]
+    }
+  ],
+  "cjpm uninstall -h": [
+    {
+      "document": "tools.cjpm.3-常用命令选项表.3-6-安装与卸载",
+      "sha256": "d310355f1e7adb1e51c06504996cf06588307900b0e3fa6c6419692c1a092996",
+      "expect": [
+        "cjpm uninstall name [option]",
+        "name select binary to uninstall"
+      ]
+    }
+  ],
+  "cjpm bench -h": [
+    {
+      "document": "tools.cjpm.5-测试与基准.5-2-基准测试",
+      "sha256": "22811f613214bb5efb8713e23fe840fa6af8a825560f99d0a460c8a88ee95796",
+      "expect": [
+        "Build and run benchmarks for all packages.",
+        "--filter <value> enable filter test"
+      ]
+    }
+  ],
+  "cjdb help": [
+    {
+      "document": "tools.cjdb.2-启动调试.2-2-attach-方式",
+      "sha256": "aaaaac4887d85d5488958f704b284db4e13d907e0c9626384ef831c6d51ab04e",
+      "expect": [
+        "Attach to process by ID or name.",
+        "Syntax: _regexp-attach <pid> | <process-name>"
+      ]
+    },
+    {
+      "document": "tools.cjdb.3-断点.3-4-继续执行",
+      "sha256": "7ebaddd52a2a9083363d31e25d6eaacacc4752440e7a2ebeadde89e1a4b5cb5b",
+      "expect": [
+        "'c' is an abbreviation for 'process continue'"
+      ]
+    },
+    {
+      "document": "tools.cjdb.4-单步执行",
+      "sha256": "9412359a908eaa05b830dbf5d4c953b797e11ac8b38a8353436cd190852d5ce1",
+      "expect": [
+        "'n' is an abbreviation for 'thread step-over'",
+        "'s' is an abbreviation for 'thread step-in'",
+        "'finish' is an abbreviation for 'thread step-out'"
+      ]
+    },
+    {
+      "document": "tools.cjdb.5-变量查看与修改.5-1-查看变量",
+      "sha256": "e8cc2949fe0bc0b06308c72ed9a0bbe5d7d9db851fe1ccba780706a78b13247a",
+      "expect": [
+        "Show local variables of Cangjie for the current stack frame.",
+        "'locals' is an abbreviation for 'frame variable --'"
+      ]
+    },
+    {
+      "document": "tools.cjdb.5-变量查看与修改.5-2-修改变量",
+      "sha256": "f34d9fd922a38eca6d047ad568388fa07d87e439d5fa0676bb4044dae023d9f3",
+      "expect": [
+        "'set' is an abbreviation for 'expression -- [cj]'"
+      ]
+    },
+    {
+      "document": "tools.cjdb.6-表达式计算",
+      "sha256": "4eb0c6ce4c897cb025349928eb8b2e2373e959f592030c165d329005598e7436",
+      "expect": [
+        "Syntax: expression <cmd-options> -- <expr>",
+        "Evaluate an expression on the current thread."
+      ]
+    },
+    {
+      "document": "tools.cjdb.7-观察点",
+      "sha256": "f67cfa798932fb9aa9daee0539b777249e5bb68648e4860f9d0d4c6ac615e562",
+      "expect": [
+        "Syntax: watchpoint set variable <cmd-options> <variable-name>",
+        "Values: read | write | read_write"
+      ]
+    },
+    {
+      "document": "tools.cjdb.8-仓颉线程",
+      "sha256": "a7000bafa57eb6165c00aaa43a5b92d221d27cf3100a1eaa3f0ca5f407a87155",
+      "expect": [
+        "backtrace -- Show cjthread call stacks.",
+        "list -- Show a summary of each cjthread in the current target"
+      ]
+    },
+    {
+      "document": "tools.cjdb.9-日志",
+      "sha256": "9f665c18da2a68035e7b15e3d27d739d54d61b516112ea3f856f61c00be7e9c6",
+      "expect": [
+        "Syntax: log enable <cmd-options> <log-channel> <log-category> [<log-category> [...]]"
+      ]
+    }
+  ]
+}
