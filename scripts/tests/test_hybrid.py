@@ -90,7 +90,8 @@ class HybridTests(unittest.TestCase):
         import sqlite3
 
         with tempfile.TemporaryDirectory() as temp:
-            path = Path(temp, "测试 ? #.sqlite3")
+            # Windows forbids literal '?' in filenames. Exercise URI escaping with a literal percent sequence.
+            path = Path(temp, "测试 %3F #.sqlite3" if sys.platform == "win32" else "测试 ? #.sqlite3")
             with closing(connect()) as source, closing(sqlite3.connect(path)) as dest:
                 source.backup(dest)
             doc = "std.collection.class.arraylist.reverse"

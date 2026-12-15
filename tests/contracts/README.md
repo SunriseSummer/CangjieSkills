@@ -43,6 +43,14 @@ python scripts/validation/test_examples.py --execute --strict --jobs 3 \
 
 ### 计数口径
 
+以下数字对应 Linux 发布基线。当前清单为 624 项，新增的 5 个独立探针已在 Windows x64 cjnative 1.0.6 验证。可用下列命令单独复验数组复制边界、浮点格式、整数解析、返回类型重载冲突和 Rune 转换。
+
+```sh
+python scripts/validation/test_examples.py --execute --strict \
+  --id probe.array_copy --id probe.float_format --id probe.int64_tryparse \
+  --id probe.return_overload --id probe.rune_conversion --min-pass 5 --max-compiler-warnings 0
+```
+
 此版本清单中，415 个测试使用语法检查，158 个运行单文件程序，28 个检查编译结果，18 个验证完整工程。工程测试包括 `tools-cjpm-build-script-main`，它保留了禁止直接运行的 `skip` 标记，仅在显式允许 `build-script` 时将原文写为临时工程的 `build.cj`，验证 `cjpm build` 后的日志依次包含且仅包含 `PRE-BUILD` 与 `POST-BUILD`。
 
 全部 415 个语法测试另有[工具链验证](fixtures/README.md)，包括 10 个预期报错。使用 `--run-assertions` 时还会运行带有 153 条值断言的 114 个片段。片段编译时出现的未用变量等警告单独保存在 `compiled-fragments.json`。同一个测试不会因多次检查而多计，签名摘录的调用检查不会计为函数运行。
