@@ -41,7 +41,16 @@ python3 e2etests/accept_case.py cjpm_profile_fix --check /tmp/cj-profile
 
 ### 既有项目的独立复验
 
-`accept_cli.py` 支持 `json_config`、`sha256_lines`、`zlib_roundtrip`、`metric_book_fix`、`countdown_latch`、`tool_probe` 与 `cli_log_report`，合计 69 个测试。用法为 `python3 e2etests/accept_cli.py json_config --check <已完成的工程目录>`。以新建的 1.0.6 工程承载提交的生产源码与冻结测试，核对成功数、错误退出、示例输出或二进制往返。只对题目指定的三项扩展库任务检查导入和离线配置。另行审阅实际 API 使用、结构与复杂度。
+`accept_cli.py` 在新建的 1.0.6 工程中复验 13 道题，共 138 个测试。可运行 `python3 e2etests/accept_cli.py json_config --check <已完成的工程目录>`。以题目原始文件名复制冻结测试，核对通过数和完整样例输出。只对三道 stdx 题配置离线扩展库。
+
+| 任务 | 复验重点 |
+|---|---|
+| `json_config`、`sha256_lines`、`zlib_roundtrip` | 错误退出、输入文件、中间空行、二进制往返 |
+| `metric_book_fix`、`countdown_latch`、`tool_probe`、`cli_log_report` | 并发状态、环境与子进程、日志报告 |
+| `annotated_registry`、`decimal_invoice`、`unicode_lexer` | 反射与弱引用、精确舍入、按 Rune 分类 |
+| `binary_frame_fix`、`bounded_mailbox_fix`、`source_catalog_increment` | 大小端转换、关闭与排空、多文件增量修改 |
+
+结构检查只识别源码里的指定机制。实现质量、复杂度及未覆盖的并发交错仍需单独审阅。
 
 直接运行 stdx 程序时，需要让动态加载器找到当前平台的共享库。复验脚本只在子进程中加入本次离线配置得到的 `dynamic/stdx` 目录。若缺少共享库，先排查运行环境，不能改用手写实现替代指定库。不得在生产代码中另行定义断言函数、隐藏诊断或改动测试发现范围。
 
@@ -56,7 +65,7 @@ python3 e2etests/measure.py --repeat 2 --jobs 6 --out reports/after
 python3 e2etests/compare.py --before reports/before --after reports/after
 ~~~
 
-默认跑 9 道维护题。两边同加 `--suite cli` 跑上述 7 道 CLI 题，`--suite all` 合并跑 16 道，也可用 `--cases` 指定子集。维护题上限 28 轮，CLI 题 40 轮。每次使用新目录、独立 HOME、无历史会话，固定提示和工具权限。两边使用相同版本的测评程序，仅替换 `--skill`。
+默认跑 9 道维护题。两边同加 `--suite cli` 跑上述 13 道 CLI 题，`--suite all` 合并跑 22 道，也可用 `--cases` 指定子集。维护题上限 28 轮，CLI 题 40 轮。每次使用新目录、独立 HOME、无历史会话，固定提示和工具权限。两边使用相同版本的测评程序，仅替换 `--skill`。
 
 协议 3 在调用模型前为每种任务单独复现初始失败。只向 Agent 提供归一化的故障类别，避免随机临时路径、堆栈和运行时间影响输入。初始工程意外通过会中止测量。`checks` 和 `failed_checks` 只计 Agent 调用的检查。每次检查先格式化可改源码，再在干净工程验收。
 

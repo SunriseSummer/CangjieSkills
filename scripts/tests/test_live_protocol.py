@@ -113,6 +113,34 @@ class LiveProtocolTests(unittest.TestCase):
             validate.check_frozen_tests([task], errors, False)
             self.assertEqual(errors, ["CLI test count differs: json_config (2)"])
 
+    def test_seed_sources_and_actual_test_name_are_preserved(self):
+        for name, test in (("bounded_mailbox_fix", "bounded_mailbox_test.cj"),
+                           ("source_catalog_increment", "source_catalog_test.cj")):
+            with self.subTest(name=name), tempfile.TemporaryDirectory() as tmp:
+                task = accept_case.ROOT / name
+                project = Path(tmp) / "project"
+                protocol.prepare(task, project, accept_case.DEFAULT_SKILL, None)
+                self.assertEqual((task / test).read_bytes(), (project / "src" / test).read_bytes())
+                editable = protocol.specification(task)["editable"]
+                self.assertGreater(len(editable), 1)
+                for p in editable:
+                    self.assertEqual((project / p).read_bytes(), (task / "seed" / p).read_bytes())
+                (project / "src/extra.cj").touch()
+                with self.assertRaisesRegex(ValueError, "unexpected or missing"):
+                    protocol.check(task, project, accept_case.DEFAULT_SKILL, None)
+
+    def test_mechanism_in_a_comment_does_not_satisfy_the_task(self):
+        task = accept_case.ROOT / "decimal_invoice"
+        with tempfile.TemporaryDirectory() as tmp:
+            project, dest = Path(tmp) / "project", Path(tmp) / "fresh"
+            for folder in (project, dest):
+                (folder / "src").mkdir(parents=True)
+                (folder / "src/main.cj").write_text("package decimal_invoice\n// Decimal HalfUp\n")
+            test = accept_cli.frozen_test(task)
+            (project / "src" / test.name).write_bytes(test.read_bytes())
+            with self.assertRaisesRegex(ValueError, "missing required mechanism"):
+                accept_cli.sources(task, project, dest)
+
     def test_cli_knowledge_and_editable_files(self):
         self.assertEqual(protocol.TARGETS.keys(), accept_cli.TESTS.keys())
         db = accept_case.DEFAULT_SKILL / "references/knowledge.sqlite3"

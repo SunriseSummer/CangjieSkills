@@ -9,6 +9,16 @@ import accept_cli
 
 ROOT = accept_case.ROOT
 TARGETS = {
+    "annotated_registry": ["std.ref.class.weakref", "std.reflect.class.classtypeinfo"],
+    "decimal_invoice": ["std.math.numeric.struct.decimal.rescale", "std.math.enum.roundingmode.value-halfup"],
+    "unicode_lexer": ["std.core.struct.string.runes", "std.unicode.interface.unicoderuneextension.isletter",
+                      "std.unicode.interface.unicoderuneextension.isnumber"],
+    "binary_frame_fix": ["std.binary.interface.littleendianorder.readlittleendian",
+                         "std.binary.interface.bigendianorder.writebigendian"],
+    "bounded_mailbox_fix": ["std.collection.concurrent.class.arrayblockingqueue.tryadd",
+                            "std.collection.concurrent.class.arrayblockingqueue.tryremove",
+                            "std.sync.interface.condition.notifyall"],
+    "source_catalog_increment": ["std.fs.class.directory.walk", "std.regex.class.regex.find"],
     "metric_book_fix": ["std.collection.concurrent.class.concurrenthashmap.addifabsent",
                         "std.sync.class.atomicint64.fetchadd"],
     "countdown_latch": ["std.sync.class.mutex.condition", "std.sync.interface.condition.wait",
@@ -26,7 +36,10 @@ TARGETS = {
 def specification(task: Path):
     if task.name not in accept_cli.TESTS:
         return json.loads((task / "case.json").read_text(encoding="utf-8"))
-    editable = ["src/main.cj"]
+    seed = task / "seed"
+    editable = sorted(p.relative_to(seed).as_posix() for p in (seed / "src").glob("*.cj"))
+    if not editable:
+        editable = ["src/main.cj"]
     if task.name in accept_cli.STDX or task.name == "cli_log_report":
         editable.append("src/logic.cj")
     return {"editable": editable, "tests": accept_cli.TESTS[task.name], "knowledge": TARGETS[task.name]}
@@ -40,7 +53,7 @@ def prepare(task, project, skill, archive):
     else:
         project.mkdir()
         accept_case.run(project, "cjpm", "init", "--name", task.name, "--type=executable")
-    test = task.name + "_test.cj"
+    test = accept_cli.frozen_test(task).name
     shutil.copyfile(task / test, project / "src" / test)
     if "src/logic.cj" in specification(task)["editable"]:
         (project / "src/logic.cj").write_text(f"package {task.name}\n", encoding="utf-8")
@@ -53,7 +66,7 @@ def prepare(task, project, skill, archive):
 def check(task, project, skill, archive):
     if task.name in accept_cli.TESTS:
         actual = {p.relative_to(project).as_posix() for p in project.rglob("*.cj")}
-        expected = {*specification(task)["editable"], f"src/{task.name}_test.cj"}
+        expected = {*specification(task)["editable"], f"src/{accept_cli.frozen_test(task).name}"}
         accept_case.require(actual == expected, "unexpected or missing CLI source files")
         accept_cli.check(task.name, project, skill, archive)
         return accept_cli.TESTS[task.name]

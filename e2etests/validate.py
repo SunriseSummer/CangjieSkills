@@ -115,11 +115,10 @@ def check_frozen_tests(tasks, errors, sdk):
         if not sources:
             errors.append(f"missing frozen test sources: {task.name}")
         if task.name in CLI_TESTS:
-            expected = task / f"{task.name}_test.cj"
-            if sources != [expected]:
-                errors.append(f"expected one CLI test file: {expected.name}")
+            if len(sources) != 1 or sources[0].parent != task:
+                errors.append(f"expected one CLI test file in {task.name}")
                 continue
-            text = expected.read_text(encoding="utf-8-sig")
+            text = sources[0].read_text(encoding="utf-8-sig")
             count = len(re.findall(r"(?m)^\s*@(?:Test|TestCase)\s+func\b", text))
             if count != CLI_TESTS[task.name]:
                 errors.append(f"CLI test count differs: {task.name} ({count})")

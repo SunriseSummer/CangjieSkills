@@ -120,6 +120,8 @@ def reproduce(args, name):
             lines = str(exc).splitlines()
             if lines and lines[0].startswith("missing required import:"):
                 return "缺少题目指定导入"
+            if lines and lines[0].startswith("missing required mechanism:"):
+                return "缺少题目指定机制"
             if not lines or not re.fullmatch(r"cjpm (build|test) failed \(\d+\)", lines[0]):
                 raise
             phase = lines[0].split()[1]
