@@ -39,6 +39,12 @@ python3 e2etests/accept_case.py cjpm_profile_fix --prepare /tmp/cj-profile
 python3 e2etests/accept_case.py cjpm_profile_fix --check /tmp/cj-profile
 ~~~
 
+### 既有项目的独立复验
+
+`accept_cli.py` 支持 `json_config`、`sha256_lines`、`zlib_roundtrip`、`metric_book_fix`、`countdown_latch`、`tool_probe` 与 `cli_log_report`，合计 69 个测试。用法为 `python3 e2etests/accept_cli.py json_config --check <已完成的工程目录>`。以新建的 1.0.6 工程承载提交的生产源码与冻结测试，核对成功数、错误退出、示例输出或二进制往返。只对题目指定的三项扩展库任务检查导入和离线配置。另行审阅实际 API 使用、结构与复杂度。
+
+直接运行 stdx 程序时，需要让动态加载器找到当前平台的共享库。复验脚本只在子进程中加入本次离线配置得到的 `dynamic/stdx` 目录。若缺少共享库，先排查运行环境，不能改用手写实现替代指定库。不得在生产代码中另行定义断言函数、隐藏诊断或改动测试发现范围。
+
 ### 重复对照
 
 使用隔离 Linux x86_64 环境和可信输入，激活 1.0.6 cjnative，安装 Claude Code、Python 3.11+，用环境变量 `STDX_ZIP` 指定本地 1.0.6.1 压缩包。实测需要 `DEEPSEEK_API_KEY`，仅在进程环境注入。执行会将题目和检索结果发送至 DeepSeek 官方服务，并运行模型生成的代码。禁用其他账户凭据和敏感文件，临时目录本身不提供安全隔离。

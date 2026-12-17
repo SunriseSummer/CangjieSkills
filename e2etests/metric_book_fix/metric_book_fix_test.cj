@@ -98,7 +98,8 @@ class MetricBookTests {
         let saved = book.snapshot()
         book.record("zero", -3)
         @Assert(saved.size, 1)
-        @Assert(saved[0], ("zero", 0))
+        @Assert(saved[0][0], "zero")
+        @Assert(saved[0][1], 0)
         @Assert(book.total(), -3)
     }
 

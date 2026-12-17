@@ -6,6 +6,8 @@ from pathlib import Path
 import hashlib
 import json
 import sqlite3
+import runpy
+from unittest.mock import patch
 from contextlib import closing
 from tempfile import TemporaryDirectory
 import subprocess
@@ -53,13 +55,11 @@ class EndToEndCorpusTests(unittest.TestCase):
             self.assertIn("task inputs changed: safe_fields", result.stderr)
 
     def test_comparison_rejects_protocol_drift_and_keeps_failures(self) -> None:
-        import importlib.util
-        module = importlib.util.spec_from_file_location("e2e_compare", E2E_ROOT / "compare.py")
-        compare = importlib.util.module_from_spec(module)
-        module.loader.exec_module(compare)
+        module = runpy.run_path(str(E2E_ROOT / "compare.py"))
+        compare = module["compare"]
         info = {"claude": "cli", "compiler": "sdk", "cjpm": "pm", "model": "model", "cases": {"x": "a"},
                 "prompt": "prompt", "repeat": 1, "jobs": 1, "harness": {}, "stdx_zip": None}
-        row = dict.fromkeys(compare.COUNTERS, 0)
+        row = dict.fromkeys(module["COUNTERS"], 0)
         row.update(task="x", repetition=1, task_sha256="a", tokens={"input_tokens": 1}, total=1, tools={},
                    passed=False, accepted=False, status="no_result", exit="timeout", models=[], referenced=[])
         with TemporaryDirectory() as tmp:
@@ -68,15 +68,35 @@ class EndToEndCorpusTests(unittest.TestCase):
                 folder.mkdir()
                 (folder / "run.json").write_text(json.dumps(dict(info, skill=folder.name)), encoding="utf-8")
                 (folder / "x-1.json").write_text(json.dumps(row), encoding="utf-8")
-            result = compare.compare([a], [b])
+            result = compare([a], [b])
             self.assertEqual(result["after"]["summary"]["passed"], 0)
             self.assertEqual(result["after"]["summary"]["trials"], 1)
             (b / "run.json").write_text(json.dumps(dict(info, skill="b", prompt="changed")), encoding="utf-8")
             with self.assertRaisesRegex(ValueError, "incompatible protocol"):
-                compare.compare([a], [b])
+                compare([a], [b])
             (b / "x-1.json").unlink()
             with self.assertRaisesRegex(ValueError, "missing or extra trials"):
-                compare.compare([a], [b])
+                compare([a], [b])
+
+    def test_retained_case_guards_before_compilation(self) -> None:
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            (root / "src").mkdir()
+            for name, body, message in [
+                ("json_config", "package json_config", "missing required import"),
+                ("metric_book_fix", "package metric_book_fix\nfunc assertEqual() {}", "replace assertion"),
+            ]:
+                test = name + "_test.cj"
+                (root / "src" / test).write_bytes((E2E_ROOT / name / test).read_bytes())
+                (root / "src/main.cj").write_text(body, encoding="utf-8")
+                with patch.object(sys, "path", [str(E2E_ROOT), *sys.path]), patch.object(sys, "dont_write_bytecode", True):
+                    copy_sources = runpy.run_path(str(E2E_ROOT / "accept_cli.py"))["sources"]
+                dest = root / "trial"
+                (dest / "src").mkdir(parents=True, exist_ok=True)
+                (dest / "src/main.cj").touch()
+                with self.assertRaisesRegex(ValueError, message):
+                    copy_sources(E2E_ROOT / name, root, dest)
+                (root / "src" / test).unlink()
 
     def test_repository_task_mirror_when_available(self) -> None:
         source = PROJECT_ROOT.parents[1] / ".task"
