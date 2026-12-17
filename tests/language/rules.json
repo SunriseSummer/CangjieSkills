@@ -649,6 +649,12 @@
       "tools.cjtrace-recover.overview",
       "tools.cjtrace-recover.1-命令选项",
       "tools.cjtrace-recover.2-还原并保存结果"
+    ],
+    "macro_modules": [
+      "language.macro.build.3-使用-cjpm-构建-推荐.3-5-多宏模块项目结构"
+    ],
+    "test_coverage": [
+      "tools.cjcov.5-注意事项"
     ]
   }
 }

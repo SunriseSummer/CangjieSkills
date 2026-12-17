@@ -4,15 +4,46 @@ import argparse
 from collections import defaultdict
 import json
 import math
+import sys
 from pathlib import Path
 from statistics import median, pstdev
 
+sys.dont_write_bytecode = True
+
+TOKEN_FIELDS = {"input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens"}
 COUNTERS = ("total", "turns", "searches", "queries", "characters", "checks", "failed_checks",
             "edits_after_check", "denials", "seconds")
 
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
+
+
+def validate_trial(meta, r):
+    if type(r["passed"]) is not bool or type(r["accepted"]) is not bool:
+        raise ValueError("expected Boolean outcomes")
+    for key in COUNTERS:
+        value = r[key]
+        if key == "turns" and value is None and not r["passed"]:
+            continue
+        types = (float, int) if key == "seconds" else (int,)
+        if type(value) not in types or value < 0 or not math.isfinite(value):
+            raise ValueError(f"invalid counter: {key}")
+    if any(type(n) is not int or n < 0 for n in (*r["tokens"].values(), *r["tools"].values())):
+        raise ValueError("invalid token or tool counts")
+    if sum(r["tokens"].values()) != r["total"] or r["failed_checks"] > r["checks"]:
+        raise ValueError("inconsistent token count or checks")
+    if meta.get("protocol", 1) == 2:
+        from protocol import successful
+
+        if (set(r["tokens"]) != TOKEN_FIELDS or type(r["reproduced"]) is not bool
+                or type(r["verified_after_edit"]) is not bool
+                or (r["verified_after_edit"] and r["checks"] <= r["failed_checks"])
+                or (r["reproduced"] and not r["failed_checks"])
+                or r["passed"] != successful(r)):
+            raise ValueError("inconsistent protocol 2 evidence")
+    elif meta.get("protocol", 1) != 1:
+        raise ValueError("unknown measurement protocol")
 
 
 def read_run(directory):
@@ -29,11 +60,13 @@ def read_run(directory):
         r = load(directory / f"{name}-{rep}.json")
         if (r["task"], r["repetition"], r["task_sha256"]) != (name, rep, meta["cases"][name]):
             raise ValueError(f"changed task: {name}-{rep}")
-        if sum(r["tokens"].values()) != r["total"]:
-            raise ValueError(f"inconsistent token count: {name}-{rep}")
+        validate_trial(meta, r)
         # Only export measurements. No workspace paths, prompts, queried identifiers or raw logs.
         row = {k: r[k] for k in (*COUNTERS, "task", "repetition", "tokens", "tools", "passed",
                                  "accepted", "status", "exit", "models")}
+        for field in ("reproduced", "verified_after_edit"):
+            if field in r:
+                row[field] = r[field]
         row["referenced"] = bool(r["referenced"])
         row["turns"] = r["turns"] or 0
         rows.append(row)
@@ -47,11 +80,19 @@ def describe(rows):
     totals["accepted"] = sum(r["accepted"] for r in rows)
     totals["referenced"] = sum(r["referenced"] for r in rows)
     totals["trials"] = len(rows)
+    if "reproduced" in rows[0]:
+        for key in ("reproduced", "verified_after_edit"):
+            totals[key] = sum(r[key] for r in rows)
+    # A timeout without usage is an unknown cost. Keep its outcome but never
+    # reward the arm for a zero-charge "sample" or publish partial quantiles.
     tokens = sorted(r["total"] for r in rows)
-    totals["token_median"] = median(tokens)
-    totals["token_p90"] = tokens[math.ceil(.9 * len(tokens)) - 1]
-    totals["token_sd"] = round(pstdev(tokens), 2)
-    totals["unreported"] = sum(not r["total"] for r in rows)
+    totals["unreported"] = sum(not n for n in tokens)
+    if totals["unreported"]:
+        totals.update(total=None, token_median=None, token_p90=None, token_sd=None)
+    else:
+        totals["token_median"] = median(tokens)
+        totals["token_p90"] = tokens[math.ceil(.9 * len(tokens)) - 1]
+        totals["token_sd"] = round(pstdev(tokens), 2)
     return totals
 
 

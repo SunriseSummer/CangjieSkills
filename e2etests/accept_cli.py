@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from accept_case import DEFAULT_SKILL, ROOT, require, run
+from accept_case import DEFAULT_SKILL, ROOT, require, run, source_code
 
 TESTS = {"json_config": 6, "sha256_lines": 4, "zlib_roundtrip": 5, "metric_book_fix": 11,
          "countdown_latch": 8, "tool_probe": 6, "cli_log_report": 29}
@@ -33,9 +33,7 @@ def sources(task, project, fresh):
                 f"external source: {path.name}")
         require(not path.name.endswith("_test.cj"), "only the frozen tests may participate")
         data = path.read_text(encoding="utf-8")
-        require(not re.search(r"\bfunc\s+(?:assertEqual|assertNotEqual|expectEqual|fail)\b", data),
-                "do not replace assertion functions")
-        code.append(data)
+        code.append(source_code(data))
         dest = fresh / path.relative_to(project)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, dest)

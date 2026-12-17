@@ -135,3 +135,38 @@ def recover_trace(root: Path) -> None:
     require("missing.map" in missing, missing)
     result = execute(root, "cjtrace-recover", "-f", "trace.txt", "-m", "symbols.map")
     require("traceapp.reportFailure()" in result and "error.cj:3)" in result and "error.cj:6)" in result, result)
+
+
+def macro_modules(root: Path) -> None:
+    """Use two independently compiled macro modules in one caller."""
+    other = root / "adjust"
+    (other / "src").mkdir(parents=True)
+    config = (root / "ops/cjpm.toml").read_text(encoding="utf-8")
+    (other / "cjpm.toml").write_text(config.replace('"ops"', '"adjust"'), encoding="utf-8")
+    (other / "src/adjust.cj").write_text(
+        "macro package adjust\nimport std.ast.*\n"
+        "public macro OneMore(input: Tokens): Tokens { return quote(($(input)) + 1) }\n", encoding="utf-8")
+    (root / "src/main.cj").write_text(
+        "package consumer\nimport ops.Twice\nimport adjust.OneMore\n"
+        "main() { println(@Twice(4)); println(@OneMore(4)) }\n", encoding="utf-8")
+    missing = execute(root, "cjpm", "check", expected=1)
+    require("adjust" in missing, missing)
+    with (root / "cjpm.toml").open("a", encoding="utf-8") as out:
+        out.write('\n  adjust = { path = "adjust" }\n')
+    graph = execute(root, "cjpm", "tree")
+    require("ops" in graph and "adjust" in graph, graph)
+    output = execute(root, "cjpm", "run")
+    require(output.startswith("8\n5\n"), output)
+
+
+def test_coverage(root: Path) -> None:
+    """The test runner replaces main. Both application branches stay uncovered."""
+    execute(root, "cjc", "--test", "--coverage", "branch.cj", "branch_test.cj", "-o", "suite")
+    require("verifyTotal" in execute(root, "./suite"), "test entry point did not run")
+    execute(root, "cjcov", "--html-details", "-o", "detail")
+    app = (root / "detail/branch.cj.html").read_text(encoding="utf-8")
+    suite = (root / "detail/branch_test.cj.html").read_text(encoding="utf-8")
+    require(all(any("uncoveredLine" in line and call in line for line in app.splitlines())
+                for call in ('println("none")', 'println(args[0])')), "main path unexpectedly covered")
+    require(any("coveredLine" in line and "uncoveredLine" not in line and "@Assert" in line
+                for line in suite.splitlines()), "test assertion missing from coverage")

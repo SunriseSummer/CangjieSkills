@@ -15,6 +15,8 @@ import time
 
 sys.dont_write_bytecode = True
 import accept_case as gate
+import accept_cli
+import protocol
 
 MODEL = "deepseek-flash[1m]"
 PROMPT = """完成当前目录的 task.md，先用 Read 读取它。测评方已在 project/ 完成复制和依赖配置，不存在 seed/ 目录。
@@ -42,12 +44,13 @@ import sys
 sys.path.insert(0, {module!r})
 sys.dont_write_bytecode = True
 import accept_case as gate
+import protocol
 try:
     task = gate.ROOT / {name!r}
     for rel in {editable!r}:
         if rel.endswith('.cj'):
             gate.run(Path('project'), 'cjfmt', '-f', rel)
-    n = gate.check(task, Path('project').resolve(), Path('skill').resolve(), {archive})
+    n = protocol.check(task, Path('project').resolve(), Path('skill').resolve(), {archive})
     print('PASS', n)
 except Exception as exc:
     sys.exit(str(exc))
@@ -65,7 +68,9 @@ def fingerprint(root):
 def lines(value):
     for line in value.splitlines():
         try:
-            yield json.loads(line)
+            value = json.loads(line)
+            if isinstance(value, dict):
+                yield value
         except ValueError:
             continue
 
@@ -77,15 +82,24 @@ def metrics(stdout, folder):
     result = next((e for e in reversed(events) if e["type"] == "result"), {})
     trace = folder / "trace.jsonl"
     records = list(lines(trace.read_text(encoding="utf-8"))) if trace.exists() else []
+    records = [r for r in records if r.get("queries") and not r.get("error") and "result_ids" in r]
     usage = result.get("usage", {})
     fields = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
     stats = {k: usage.get(k, 0) for k in fields}
     checks = [x["id"] for x in calls if x["input"].get("command") == "python3 check.py"]
-    failed = [x for e in events if e["type"] == "user" for x in e["message"]["content"]
-              if isinstance(x, dict) and x.get("tool_use_id") in checks and x.get("is_error")]
+    outcomes = {x["tool_use_id"]: x for e in events if e["type"] == "user"
+                for x in e["message"]["content"] if isinstance(x, dict) and x.get("tool_use_id") in checks}
+    failed = [k for k, x in outcomes.items() if x.get("is_error")]
     first_check = next((i for i, call in enumerate(calls) if call["id"] in checks), len(calls))
+    edits = [i for i, call in enumerate(calls) if call["name"] == "Edit"]
+    last = outcomes.get(checks[-1]) if checks else None
+    last_check = max((i for i, c in enumerate(calls) if c["id"] in checks), default=-1)
+    verified = bool(last and not last.get("is_error") and "PASS " in str(last.get("content", ""))
+                    and edits and last_check > edits[-1])
+    reproduced = bool(checks and checks[0] in failed and edits and first_check < edits[0])
     return dict(tokens=stats, total=sum(stats.values()), turns=result.get("num_turns"),
                 tools=dict(Counter(x["name"] for x in calls)), checks=len(checks), failed_checks=len(failed),
+                verified_after_edit=verified, reproduced=reproduced,
                 denials=len(result.get("permission_denials", [])), status=result.get("subtype", "no_result"),
                 edits_after_check=sum(c["name"] == "Edit" for c in calls[first_check + 1:]),
                 models=sorted({e["message"]["model"] for e in events if e["type"] == "assistant"}),
@@ -96,13 +110,13 @@ def metrics(stdout, folder):
 
 def measure(args, name, rep):
     task = gate.ROOT / name
-    spec = json.loads((task / "case.json").read_text(encoding="utf-8"))
+    spec = protocol.specification(task)
     with tempfile.TemporaryDirectory() as temp:
         folder = Path(temp)
         skill, project = folder / "skill", folder / "project"
         shutil.copytree(args.skill, skill, ignore=shutil.ignore_patterns("__pycache__"))
         shutil.copyfile(task / "task.md", folder / "task.md")
-        gate.prepare(task, project, skill, args.archive)
+        protocol.prepare(task, project, skill, args.archive)
         (folder / "lookup.py").write_text(LOOKUP, encoding="utf-8")
         (folder / "check.py").write_text(CHECK.format(
             module=str(gate.ROOT), name=name, editable=spec["editable"],
@@ -120,7 +134,9 @@ def measure(args, name, rep):
                    PYTHONDONTWRITEBYTECODE="1", CLAUDE_CODE_DISABLE_BACKGROUND_TASKS="1")
         permissions = [f"Edit(./project/{rel})" for rel in spec["editable"]]
         inventory = sorted(str(p.relative_to(folder)) for p in project.rglob("*") if p.is_file())
-        cmd = ["claude", "-p", PROMPT.format(inventory="，".join(inventory)), "--model", MODEL, "--no-session-persistence", "--strict-mcp-config",
+        prompt = PROMPT.format(inventory="，".join(inventory)) + "\n可编辑文件为 " + "，".join(
+            "project/" + rel for rel in spec["editable"])
+        cmd = ["claude", "-p", prompt, "--model", MODEL, "--no-session-persistence", "--strict-mcp-config",
                "--disable-slash-commands", "--setting-sources", "", "--permission-mode", "dontAsk",
                "--append-system-prompt-file", "skill/SKILL.md", "--tools", "Read,Edit,Bash",
                "--allowedTools", "Read(./task.md)", "Read(./project/**)", *permissions,
@@ -137,15 +153,14 @@ def measure(args, name, rep):
             stats["exit"] = "timeout"
         stats["seconds"] = round(time.monotonic() - start, 2)
         try:
-            gate.check(task, project, skill, args.archive)
+            protocol.check(task, project, skill, args.archive)
             stats["accepted"] = True
         except (ValueError, KeyError, TypeError, OSError, subprocess.TimeoutExpired) as e:
             stats["accepted"] = False
             stats["failure"] = type(e).__name__
         stats.update(task=name, repetition=rep, task_sha256=fingerprint(task),
                      referenced=sorted(set(stats["hits"]) & set(spec["knowledge"])))
-        stats["passed"] = bool(stats["accepted"] and stats["searches"] and stats["exit"] == 0
-                               and stats["status"] == "success" and stats["models"] == ["deepseek-flash"])
+        stats["passed"] = protocol.successful(stats)
         path = args.out / f"{name}-{rep}.json"
         path.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
         print(name, rep, stats["passed"], stats["status"], stats["turns"], stats["total"],
@@ -161,7 +176,7 @@ def main():
     parser.add_argument("--jobs", type=int, default=1)
     parser.add_argument("--repeat", type=int, default=1)
     names = sorted(p.parent.name for p in gate.ROOT.glob("*/case.json"))
-    parser.add_argument("--cases", choices=names, nargs="+", default=names)
+    parser.add_argument("--cases", choices=names + sorted(accept_cli.TESTS), nargs="+", default=names)
     args = parser.parse_args()
     if not os.getenv("DEEPSEEK_API_KEY") or min(args.jobs, args.repeat) < 1:
         parser.error("set DEEPSEEK_API_KEY and choose positive --jobs and --repeat")
@@ -170,8 +185,9 @@ def main():
     args.skill = args.skill.resolve()
     args.out.mkdir(parents=True)
     active = {name: fingerprint(gate.ROOT / name) for name in args.cases}
-    harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in (Path(__file__), Path(gate.__file__))}
-    info = {"model": MODEL, "cases": active, "harness": harness,
+    files = [Path(__file__), *(Path(m.__file__) for m in (gate, protocol, accept_cli))]
+    harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in files}
+    info = {"protocol": 2, "model": MODEL, "cases": active, "harness": harness,
             "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,
             "cjpm": gate.run(Path.cwd(), "cjpm", "-v").strip(), "skill": fingerprint(args.skill), "prompt": sha256(PROMPT.encode()).hexdigest(),
             "claude": gate.run(Path.cwd(), "claude", "--version").strip(),

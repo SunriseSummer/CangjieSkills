@@ -160,6 +160,7 @@
   "language.macro.build.3-使用-cjpm-构建-推荐.3-1-项目结构": "6d5826c2446e29b14032c307de88c0554c3ccc7c099d18e4f55ec077e65cf649",
   "language.macro.build.3-使用-cjpm-构建-推荐.3-2-宏模块-cjpm-toml": "9cbfc715c9132177710d1889f4d951c34973953d24e4baa95d032f503409e9e2",
   "language.macro.build.3-使用-cjpm-构建-推荐.3-3-主项目-cjpm-toml": "917499ad804b39b76753e28b5be4c4187e299c5f29345682a5e044d884cd4b84",
+  "language.macro.build.3-使用-cjpm-构建-推荐.3-5-多宏模块项目结构": "eecd18ead1e08705b342a4dbceb50692a4f89cf803f220cc49ab92446eb053ae",
   "language.macro.build.4-并行宏展开": "c568ebab9c2a0c1fa0e8950d63ef58be228a5fa5fa5daef11b236ce95fddb97d",
   "language.macro.build.5-调试模式": "606f259669f2a169c0d12c0c13ff459b2e1b9b3697103ccd8a1edc6ba2daf838",
   "language.macro.build.6-常见问题.6-1-编译顺序错误": "47eeeedb86ab1b3f562330207884d7ceb8ee1cb91a2031692cf88b866ab9c6b0",
@@ -255,6 +256,7 @@
   "tools.cjcov.4-典型使用示例.4-2-生成-xml-报告": "bfef9ac0eddf59cbce624e163fa34cac2bdff033c34159579688c57804e2def6",
   "tools.cjcov.4-典型使用示例.4-3-过滤源文件": "caed3c3597e34a6e02e1edc273496acd36b64376d4aae7ab8cbd0e6d18d2f008",
   "tools.cjcov.4-典型使用示例.4-4-含分支覆盖率": "eea1512e9d07a4cfb9bc0338ad24286dadaade36130b946dd1e875f0f34edc31",
+  "tools.cjcov.5-注意事项": "4a2187fc941a4c0ece2a595bda98b6562ea9025153fa5784e7a3d53e64c7f214",
   "tools.cjdb.1-概述.1-1-前提条件": "775ad1ccab812ca166b0235a370351d3196bfb9275b1b3622571d9f21939dd75",
   "tools.cjdb.1-概述.overview": "baa4ac97ba99eb694e2c32201bb03383aea22057449c259c4d845b04a8a6834e",
   "tools.cjdb.2-启动调试.2-1-launch-方式": "65171589912bc5b50e684a3b5c88cab89603209e96e931cd8bee0dbd3c231dec",
@@ -313,7 +315,7 @@
   "tools.cjtrace-recover.2-还原并保存结果": "1e1c3822a2f9efd7d00fb57a9707615a08054865d710e1460e795d77c3ab8231",
   "tools.cjtrace-recover.overview": "7b4c2134389e5239e41d96ac505663f838a694c93e181cf9377441291cb45d53",
   "check.cj": "0d1a3197ec3b1e4b718e451254e795b4f43e12e117d21a7856f828eed3fbef14",
-  "engineering.py": "b3be6cd0612be529a8fd7ca4ae22517cf82210c242f0e986dd9084e9096e8514",
+  "engineering.py": "910fb5521a2d97ca7be9078c49e3b9947dca9a676931c154d801d158bf0dbdb9",
   "ffi/convert.c": "81f0192dff280fea8b70ffe44287a449c3780e4cc182f1bf929c40095fc391c7",
   "ffi/main.cj": "f8eda3d23fa4db05cbb81b6f3ace2307d953e260cd9dd4d592767e649a56b61e",
   "macros/cjpm.toml": "29031a008a84784cd93de8f92c8a0745fe8cc0f51d28710550ed701f2a97f45e",
@@ -342,7 +344,7 @@
   "reject/struct_private.cj": "5a2e93b97196a9e7ec73884eb7eee076c272ffb7e417f4952b3d25804d22e1e0",
   "reject/struct_write.cj": "56ec0b0d26cc28c43e68f019917c238aa51f5ff5122a7310b15998a2eb2a66de",
   "reject/unconstrained.cj": "69707b6f3defeab963bd5f6810e803049be8c048815e84df2a446b0cb0e7d12c",
-  "rules.json": "6e3eb0084dc50ea6f0f3ae2475daef7b7e1380dd53eed7593d134baa2cb07f18",
+  "rules.json": "8443db928959c189d643597727d9a1d1e9b782260249d5f5e4b7dd6ef72a2a20",
   "run/collections.cj": "44a95a66307688d8bcdd90232ca343cff3374a8c9dfbe515e23e2e4af96b9d6b",
   "run/expressions.cj": "51928d3d896a8ec30cad05b948d4d5ab80e1969de90cba7e6d430859dd142546",
   "run/functions.cj": "c39cc1c3c3f2e1d644bbc97e9ae09e5699bb70c66e5711ac71689f701ef23b49",
@@ -363,5 +365,5 @@
   "tools/mock_non_test.cj": "a5a41056cab760c851ed9f2d5e9637f22f1698312c2305e8c9d935d0d90ec3bc",
   "tools/notice.cj": "606d0915685bb03429ae32a7c6ffa45962cdd5560c09ad5ec6e7fc2026bae634",
   "tools/style.cj": "1dca3c125a4b7f6a1a1c80aa0345f2435789a9885115e93cea9bba94eeaf5d10",
-  "workflows.py": "6b16644b598b381940ac7b536e796a4bfd410eff42e1e9bd469947b47cb7d1cc"
+  "workflows.py": "7f769c506b9e46ae5153468846297b357d4dedd6fb8f110894f9acf1414d86d4"
 }

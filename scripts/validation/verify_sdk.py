@@ -109,9 +109,10 @@ def main():
     run("tests/language/check_help.py", "--report", folder / "help.json")
     run("scripts/maintenance/guide106.py")
     run("-I", "-B", "tests/skill_flow/run.py")
+    run("-I", "-B", "tests/skill_flow/offline_stdx.py", "--archive", archive, "--report", folder / "setup.json")
     if digest(DATABASE) != original:
         sys.exit("Database changed during verification. Repeat on a stable snapshot.")
-    run("scripts/evaluation/verification_report.py", "--reports", folder)
+    run("scripts/evaluation/verification_report.py", "--reports", folder, "--archive-sha256", digest(archive))
     print("Verified:", folder / "verification106.json")
 
 

@@ -88,26 +88,33 @@ def allowed_config(task, root):
         actual = manifest(root)
         require(set(actual) == {"package", "profile"} and actual["package"] == manifest(task / "seed")["package"],
                 "preserve the package and keep dependencies empty")
-        test = actual["profile"]["test"]
+        settings = table(actual["profile"], "profile")
+        test = table(settings.get("test"), "profile.test")
+        env = table(test.get("env"), "profile.test.env")
         require(set(actual["profile"]) == {"test"} and set(test) <=
                 {"random-seed", "report-path", "report-format", "env"}
-                and set(test["env"]) == {"CJ_SUITE_MODE"}, "only configure the test profile")
+                and set(env) == {"CJ_SUITE_MODE"}, "only configure the test profile")
+        variable = table(env["CJ_SUITE_MODE"], "CJ_SUITE_MODE")
+        require(set(variable) <= {"value", "splice-type"} and variable.get("value") == "offline"
+                and variable.get("splice-type") in ("replace", "absent"), "only set the offline mode")
         require(test.get("report-path", "reports") == "reports" and test.get("report-format", "xml") == "xml",
                 "write XML under reports")
     elif task.name == "cjpm_workspace_fix":
         actual = manifest(root)
         app = manifest(root / "app")
-        require(set(actual) == {"workspace"} and set(actual["workspace"]) <=
+        require(set(actual) == {"workspace"} and set(table(actual["workspace"], "workspace")) <=
                 {"members", "build-members", "test-members"}, "workspace member selection only")
         require(set(app) <= {"package", "dependencies", "test-dependencies"}
                 and app["package"] == manifest(task / "seed/app")["package"], "preserve the application package")
         for names in actual["workspace"].values():
-            require(isinstance(names, list) and all(name in {"app", "rates", "bad_app"} for name in names),
+            require(isinstance(names, list) and all(
+                    isinstance(name, str) and name in {"app", "rates", "bad_app"} for name in names),
                     "use only supplied workspace members")
         for section in ("dependencies", "test-dependencies"):
-            for name, item in app.get(section, {}).items():
+            for name, item in table(app.get(section, {}), section).items():
                 require(name in {"samples", "rates"} and isinstance(item, dict)
-                        and set(item) == {"path"} and item["path"] in {"../" + name, "./" + name},
+                        and set(item) == {"path"} and isinstance(item["path"], str)
+                        and item["path"] in {"../" + name, "./" + name},
                         "use local sibling modules and path only")
 
 
@@ -139,6 +146,26 @@ def workspace(root):
     require(run(root, "cjpm", "run", "--name", "dispatch").splitlines()[0] == "21", "wrong charge")
 
 
+# Keep independent declarations visible across comments. These checks supplement
+# compilation and execution. They are not a Cangjie parser or a security sandbox.
+_NON_CODE = re.compile(
+    r'//[^\n]*|/\*.*?\*/|(?P<hash>#+)(?P<quote>["\']).*?(?P=quote)(?P=hash)|'
+    r'(?P<delimiter>"{3}|\'{3}|"|\')(?:\\.|(?!(?P=delimiter)).)*(?P=delimiter)', re.S
+)
+
+
+def source_code(text):
+    code = _NON_CODE.sub(" ", text)
+    require(not re.search(r"\bfunc\s+`?(?:assertEqual|assertNotEqual|expectEqual|expectNotEqual|fail)\b", code),
+            "do not replace assertion functions")
+    return code
+
+
+def table(value, name):
+    require(isinstance(value, dict), f"{name} must be a TOML table")
+    return value
+
+
 def review(name, root):
     special = {"cjdb_window_fix": debug, "bench_render": benchmark,
                "cjpm_profile_fix": profile, "cjpm_workspace_fix": workspace}
@@ -147,7 +174,7 @@ def review(name, root):
     if name.startswith("cjpm_"):
         return
     text = (root / "src/solution.cj").read_text(encoding="utf-8")
-    code = re.sub(r'//[^\n]*|/\*.*?\*/|"(?:\\.|[^"\\])*"', ' ', text, flags=re.S)
+    code = source_code(text)
     # Structural signals supplement the behavioural assertions. They are not a proof of style.
     checks = {
         "bench_render": (r"\b(?:StringBuilder|String\.join)\b", r"\+="),
@@ -181,6 +208,8 @@ def check(task, project, skill=DEFAULT_SKILL, archive=None):
             part = project / rel
             require(part.resolve().is_relative_to(project.resolve()) and part.is_file(), f"missing {rel}")
             if rel in spec["editable"]:
+                if rel.endswith(".cj"):
+                    source_code(part.read_text(encoding="utf-8"))
                 shutil.copyfile(part, original)
             elif task.name == "query_multimap" and rel == "cjpm.toml":
                 # The generated archive location is the only per-run difference.

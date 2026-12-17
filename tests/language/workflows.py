@@ -348,6 +348,8 @@ class Batch {
 
 
 WORKFLOWS = {
+    "macro_modules": ("macros", engineering.macro_modules),
+    "test_coverage": ("tools", engineering.test_coverage),
     "local_install": ("tools", engineering.local_install),
     "replace_dependency": ("tools", engineering.replace_dependency),
     "dependency_scopes": ("tools", engineering.dependency_scopes),

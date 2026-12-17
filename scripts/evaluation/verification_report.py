@@ -63,7 +63,23 @@ def validate_guides(language, help_data, digest):
     )
 
 
-def summarize(folder):
+SETUP_DOCS = {
+    "tools.stdx-setup.install-version-platform",
+    "tools.stdx-setup.cache-concurrency",
+    "tools.stdx-setup.options-troubleshooting",
+}
+
+
+def validate_setup(data, digest, archive_sha256):
+    script = ROOT / "tests/skill_flow/offline_stdx.py"
+    verify(data.get("database_sha256") == digest and data.get("callers") == 3
+           and data.get("result") == "0123" and data.get("probe_sha256") == hashlib.sha256(script.read_bytes()).hexdigest()
+           and re.fullmatch("[a-f0-9]{64}", data.get("archive_sha256", ""))
+           and (archive_sha256 is None or data["archive_sha256"] == archive_sha256),
+           "missing, stale or incompatible offline stdx probe")
+
+
+def summarize(folder, archive_sha256=None):
     digest = hashlib.sha256(DEFAULT_DB.read_bytes()).hexdigest()
     language = read(folder / "language.json")
     help_data = read(folder / "help.json")
@@ -159,6 +175,10 @@ def summarize(folder):
     covered.update(expected_extensions)
     covered.update(expected_types)
     covered.update(language["documents"])
+    setup = read(folder / "setup.json")
+    validate_setup(setup, digest, archive_sha256)
+    verify(SETUP_DOCS <= leaves.keys(), "setup guide disappeared")
+    covered.update(SETUP_DOCS)
     covered.update(d for r in tests if r["mode"] != "syntax" for d in r["documents"])
     covered.update(r["document"] for r in snippets)
     verify(covered.isdisjoint(quarantine), "quarantined nodes must not count as usable")
@@ -167,6 +187,7 @@ def summarize(folder):
         "database_sha256": digest,
         "type_leaves_compiled": len(type_rows),
         "guide_behaviors": language["summary"],
+        "offline_setup": dict(setup, documents=sorted(SETUP_DOCS)),
         "help_contracts": help_data["summary"],
         "help_only_documents": sorted(set(help_data["documents"]) & set(gaps)),
         "environment": examples["environment"],
@@ -191,8 +212,10 @@ def summarize(folder):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--reports", type=Path, default=ROOT / "reports")
-    folder = parser.parse_args().reports.resolve()
-    report = summarize(folder)
+    parser.add_argument("--archive-sha256", help="cross-check the source ZIP against the install receipt")
+    args = parser.parse_args()
+    folder = args.reports.resolve()
+    report = summarize(folder, args.archive_sha256)
     path = folder / "verification106.json"
     path.write_text(
         json.dumps(report, ensure_ascii=False, indent=2, sort_keys=True) + "\n", encoding="utf-8"
