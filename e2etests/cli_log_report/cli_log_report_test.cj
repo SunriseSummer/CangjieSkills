@@ -232,7 +232,7 @@ class TestCliEnvironmentAndIo {
 
     @TestCase
     func capturesProbeOutput() {
-        let result = runProbe("cmd.exe", ["/d", "/c", "echo", "local-ok"])
+        let result = runProbe("python", ["-c", "print('local-ok')"])
         @Assert(result.code, 0)
         @Assert(result.stdout.trimAscii(), "local-ok")
         @Assert(result.stderr, "")
@@ -240,7 +240,9 @@ class TestCliEnvironmentAndIo {
 
     @TestCase
     func capturesProbeExitCode() {
-        let result = runProbe("cmd.exe", ["/d", "/c", "exit", "7"])
+        let result = runProbe("python", ["-c", "import sys; print('notice', file=sys.stderr); sys.exit(7)"])
+        @Assert(result.stdout, "")
+        @Assert(result.stderr.trimAscii(), "notice")
         @Assert(result.code, 7)
     }
 

@@ -2,10 +2,10 @@
   "task": "event_ledger_archive",
   "frozenAt": "2026-08-02",
   "toolchain": {
-    "cjc": "1.0.5 (cjnative)",
-    "cjpm": "1.0.5",
+    "cjc": "1.0.6 (cjnative)",
+    "cjpm": "1.0.6",
     "target": "x86_64-w64-mingw32",
-    "stdx": "1.0.5.1",
+    "stdx": "1.0.6.1",
     "stdxPlatform": "windows-x64",
     "stdxLinkage": "dynamic"
   },

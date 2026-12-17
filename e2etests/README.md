@@ -1,6 +1,6 @@
 # 仓颉 AI Coding 端到端测试集
 
-本目录收录 56 个经过实际 Agent 开发和仓颉工具链验证的任务，用于持续观察 Skill 对开发正确性、知识查询效率、修正轮次、工具调用和 token 开销的影响。任务覆盖从零开发、增量开发和问题修复，知识面横跨语言特性、std/stdx API、宏、AST、反射、并发、网络、文件、二进制、密码学、C FFI 与工具链。
+本目录收录 61 个面向仓颉 1.0.6 和 stdx 1.0.6.1 的任务，用于持续观察 Skill 对开发正确性、知识查询效率、修正轮次、工具调用和 token 开销的影响。任务覆盖从零开发、增量开发和问题修复，知识面横跨语言特性、std/stdx API、宏、AST、反射、并发、网络、文件、二进制、密码学、C FFI 与工具链。
 
 ## 使用方法
 
@@ -13,6 +13,50 @@
 复制或提交前运行 `python validate.py`，校验任务数量、README 收录、冻结哈希、Python 语法/规模，以及参考工程、构建产物和平台专属脚本未混入测试集。
 
 `oracle`、golden、历史 Agent 输出、trace 和构建产物均不属于测试输入，已从本目录排除。`.gitignore` 只忽略任务执行产生的本地构建与缓存，不忽略任务书、测试、seed、fixture 或验收资产。
+
+## 固定输入的工程维护题
+
+以下 9 题共 50 个行为测试。每题的 `case.json` 记录可改文件、行为测试数、相关知识 ID、检索示例与 [cangjie-rules](https://github.com/SunriseSummer/cangjie-rules/tree/40bacab1dafc7c5710a9b14c5c5c86898feed63c) 规则编号。参考查询和知识 ID 只供评测者核查，不能给 Agent 提示答案。
+
+| 任务 | 重点 | 单测以外的验收 |
+|---|---|---|
+| `cjdb_window_fix` | 窗口边界、越界和调试行号 | 编译调试产物，解析符号并实际绑定一处源码断点，独立运行样例 |
+| `bench_render` | 消除循环内重复复制，保留空行、分隔符和输入 | 运行原生基准，检查独立 CSV 数据行和计量单位 |
+| `cjpm_profile_fix` | 测试环境覆盖、宿主环境隔离 | 检查 XML、种子和两种生产运行环境 |
+| `cjpm_workspace_fix` | 本地路径依赖、测试依赖、工作区成员 | 检查依赖图并按产物名运行 |
+| `resource_scope_fix` | 资源所有权与异常传播 | 检查自动关闭机制，禁止手工二次释放 |
+| `safe_fields` | 可失败解析、输入白名单、领域异常、日志脱敏 | 检查解析机制、输出边界和异常类型 |
+| `retry_budget` | 注入单调时间，在纳秒边界裁剪预算 | 排除真实等待和读取当前时刻 |
+| `query_multimap` | stdx URL 编码、重复键和查询结果独立性 | 离线配置 stdx，检查使用多值接口 |
+| `saturating_meter` | 结构体复制、可变方法、每步有符号饱和 | 检查整型饱和运算，排除浮点中转 |
+
+### 单题验收
+
+从仓库根运行。准备目录必须不存在。Agent 按任务书改新目录，在独立临时树复验时只取白名单文件。以下示例的第一次检查应复现故障。结构检查用于发现典型违规写法，仍需人工审查实现。调试检查只证明断点位置有效，计时不设跨机器阈值。
+
+~~~sh
+python3 e2etests/accept_case.py cjpm_profile_fix --prepare /tmp/cj-profile
+python3 e2etests/accept_case.py cjpm_profile_fix --check /tmp/cj-profile
+~~~
+
+### 重复对照
+
+使用隔离 Linux x86_64 环境和可信输入，激活 1.0.6 cjnative，安装 Claude Code、Python 3.11+，用环境变量 `STDX_ZIP` 指定本地 1.0.6.1 压缩包。实测需要 `DEEPSEEK_API_KEY`，仅在进程环境注入。执行会将题目和检索结果发送至 DeepSeek 官方服务，并运行模型生成的代码。禁用其他账户凭据和敏感文件，临时目录本身不提供安全隔离。
+
+~~~sh
+python3 e2etests/validate.py
+python3 e2etests/measure.py --skill ../baseline/.agents/skills/cangjie-coding --repeat 2 --jobs 6 --out reports/before
+python3 e2etests/measure.py --repeat 2 --jobs 6 --out reports/after
+python3 e2etests/compare.py --before reports/before --after reports/after
+~~~
+
+每个试次使用新目录、独立 HOME、无历史会话、固定提示、相同工具权限和轮次上限。仅暴露题面、工程、检索与检查入口。检查会先格式化允许编辑的仓颉文件。通过须满足进程正常、模型匹配、至少一次实际检索且独立验收成功。检查次数包含开始时的故障复现。命中指定 ID 仅表示检索返回过它。累计 token 计入输入、缓存写入、缓存读取和输出，不能直接折算费用。对比需保留所有失败和超时。重复时交换执行顺序，以每题中位数、分位数和逐次记录判断波动。
+
+### 题库取舍
+
+保留并修订 52 道原有任务，合并了 4 组重复能力。计分汇总由 `event_rollup` 和 `cli_log_report` 承担，并行词频由 `sharded_word_index` 和 `metric_book_fix` 承担，排名查询由 `cli_query` 和 `route_cli` 承担，字符索引由 `unicode_lexer` 与分片索引承担。旧题的协议常量、历史输出摘要与安装的 SDK 版本分开处理。
+
+`corpus.json` 固定所有任务的原始路径和字节。变动任务书、测试、种子或验收脚本后先复核，再运行 `python3 e2etests/validate.py --refresh-lock` 并审查差异。不同指纹的成绩不得直接合并。
 
 ## 新建项目
 
@@ -28,12 +72,10 @@
 | `workspace_rule_pipeline` | 构建多模块 workspace、public import 门面和泛型规则流水线。 |
 | `unicode_label_registry` | 使用 Rune 分类、Unicode 大小写、集合和稳定去重管理标签。 |
 | `unicode_lexer` | 使用 Rune、模式匹配和自动派生实现 Unicode 词法器。 |
-| `unicode_concordance` | 构建 Unicode 词语索引、行号集合和确定性报告。 |
 | `typed_policy_chain` | 覆盖抽象类、接口、泛型约束、自定义迭代器和下标运算符。 |
 | `rule_registry` | 实现可组合规则、泛型注册表、稳定排序和异常契约。 |
 | `annotated_registry` | 结合注解、反射、弱引用、Option 与确定性清理构建注册表。 |
 | `command_router` | 实现路由优先级、闭包 Handler、中间件链和异常恢复。 |
-| `scoreboard` | 解析构建记录，按项目聚合并生成稳定质量排行榜。 |
 | `event_rollup` | 使用枚举、模式匹配、HashMap 和自定义排序汇总事件。 |
 | `layered_config` | 合并分层类型化配置，覆盖元组解构、集合遍历和优先级。 |
 
@@ -43,7 +85,6 @@
 |---|---|
 | `concurrent_cache_scheduler` | 组合有界队列、并发映射、原子量、弱引用和 Resource。 |
 | `countdown_latch` | 基于 Mutex、Condition、Duration 和 Future 实现倒计时门闩。 |
-| `parallel_frequency` | 多任务并行统计词频并确定性合并结果。 |
 | `deque_scheduler` | 使用 ArrayDeque、优先级与公平策略构建调度器。 |
 | `parallel_ledger` | 并发聚合账户变更，覆盖共享状态、原子计数和稳定快照。 |
 | `sharded_word_index` | 使用 spawn/Future、Mutex 和原子提交实现分片索引。 |
@@ -71,7 +112,6 @@
 | `cli_query` | 使用 `std.argopt`、Option 和 Unicode 大小写实现类型化查询计划。 |
 | `directory_snapshot` | 递归遍历 Path/Directory/FileInfo，排序并生成目录快照。 |
 | `tool_probe` | 探测环境变量、外部进程、源码目录和工具可用性。 |
-| `ranked_notes` | 解析 CLI 和文本输入，稳定排序并输出便签。 |
 | `route_cli` | 组合 argopt 与 Regex 实现多规则文本路由。 |
 
 ### 网络、安全与综合工程

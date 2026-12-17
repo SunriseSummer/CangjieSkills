@@ -2,7 +2,7 @@
     "schema":  1,
     "task":  "auditor_repair",
     "toolchain":  {
-                      "cjc":  "1.0.5",
+                      "cjc":  "1.0.6",
                       "backend":  "cjnative",
                       "target":  "x86_64-w64-mingw32",
                       "os":  "windows-x64"
@@ -87,17 +87,17 @@
                     }
                 ],
     "files":  {
-                  "seed/app/cjpm.toml":  "e03c91729d2667a421089857d41985d8f21893a8e4243abf0505b8b4e0554fa7",
+                  "seed/app/cjpm.toml":  "58516a0592507562e5631733d860e71ff9f01d836270b949d18327bbc60596c3",
                   "seed/app/src/main.cj":  "969f74e84421eb21280eea712acb083da6d8b500682810dc6b77545c0b0e3782",
                   "seed/cjpm.toml":  "e4a124669cafe0da68ee70b7d97d4290765bd8771e8b5ec29a769c004f3541e3",
-                  "seed/core/cjpm.toml":  "31d4941fd3a198fdd5b16fb8fb2f72493b0211055ad6c083ba6b5a8592fb7299",
+                  "seed/core/cjpm.toml":  "7405ff7934203ca8174dc356faeee3cd1659a6fc89e62a5a5fa11ec8301ef392",
                   "seed/core/src/auditor_core.cj":  "6b203fc46b603ab7ade7ab6d72cd9a8f44c757ec74575e487cdb37f2cea407fa",
                   "seed/core/src/model/model.cj":  "680e7e7d58dc8f789d4f1ff51e3e7dda921b39347088d5afc06b9933fbabb65c",
                   "seed/core/src/native/native.cj":  "9e21f8b7ef0a57dc1d704a0122991572119b7e9dbf8f3f8862de9eb14ba21641",
                   "seed/core/src/rules/rules.cj":  "e72c0e30e51cde302e8d43ef542ee2d9e00ee9aff57aa5dd201626cd501cfc96",
                   "seed/core/src/scan/scan.cj":  "3ad5fac5bc862fe27bd80d8d33e41b2d05fd7c7ddae19142a71b7da9246da9ba",
                   "seed/core/src/syntax/syntax.cj":  "ac28b38971ffe46d1854e982f5adf9f7f4e92907376bc7a9697bd2c979be3add",
-                  "seed/macros/cjpm.toml":  "cd255abd28f99d1e5187dac2862cfa54dd10ef80a35ec5f8300ea985c2bb9dd5",
+                  "seed/macros/cjpm.toml":  "e9a5d3298d331b645f19cac839a40b4113db173d10018e3b320193a3a516c002",
                   "seed/macros/src/auditor_macros.cj":  "a2052eed4b1c5ca47bc64d9aaa30846cefe2d38c7b9e7bde74675fc01cf97aaf",
                   "frozen/tests/model_test.cj":  "82793de07a341afb3f5c90600f966b88b7ce9d3efa6e99353e2b4b57497f85bf",
                   "frozen/tests/native_test.cj":  "f06a63293fce7187939e23d0377f3e290a9f150ce3582be064ea40158cf497d4",

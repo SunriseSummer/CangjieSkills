@@ -1,6 +1,6 @@
 # Shape Analytics
 
-使用仓颉 1.0.5 新建一个名为 `shape_analytics` 的可执行 cjpm 项目，实现以下公开 API。不要修改给定测试。
+使用仓颉 1.0.6 新建一个名为 `shape_analytics` 的可执行 cjpm 项目，实现以下公开 API。不要修改给定测试。
 
 ## 类型
 

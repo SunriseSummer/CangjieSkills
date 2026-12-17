@@ -6,3 +6,5 @@
 SKILL text eol=lf
 *.sqlite3 binary
 *.png binary
+# Task hashes include existing mixed line endings and binary fixtures.
+/e2etests/** -text

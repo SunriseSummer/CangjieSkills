@@ -2,7 +2,9 @@
 
 将仓颉语言特性、工具链、标准库和扩展标准库等核心知识，精炼整理后写入 SQLite 数据库，并基于自训练的轻量**梯度提升树模型**增强知识检索，离线支持自然语言查询，不依赖机器学习框架或云服务。最后将知识库、脚本工具和用法指导等封装为 `cangjie-coding` Skill，可有效指导 AI Agent 开发仓颉项目，实现仓颉编码自由🎉
 
-当前版本（v2）相比 `cangjie-1.0.5` 版本（v1）的优化情况：
+本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。[工程测评](docs/agent-evaluation-106.md)记录了同版本新旧 Skill 的重复实测和适用范围。[61 道端到端任务](e2etests/README.md)涵盖新建、增量开发、故障修复与性能调优。
+
+下图记录早期 v2 相比 `cangjie-1.0.5` 版本（v1）的优化情况：
 
 <img width="1920" height="1502" alt="download" src="https://github.com/user-attachments/assets/c68c1234-394c-4549-a8b1-db98cc099d2c" />
 
@@ -13,7 +15,7 @@
 
 npx skills add SunriseSummer/CangjieSkills
 
-> 基于这套 Skill 开发仓颉项目之前，请确保系统已全局安装 `Cangjie SDK 1.0.x` 和 `Python 3.11+`。
+> 基于这套 Skill 开发仓颉项目之前，请确保系统已安装 `Cangjie SDK 1.0.6` 和 `Python 3.11+`。使用扩展标准库时配套 `stdx 1.0.6.1`。
 
 ## 知识库查询
 

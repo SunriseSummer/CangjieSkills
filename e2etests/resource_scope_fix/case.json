@@ -1,0 +1,19 @@
+{
+  "editable": [
+    "src/solution.cj"
+  ],
+  "tests": 5,
+  "knowledge": [
+    "language.error_handle.2-抛出与处理异常.2-3-try-with-resources-表达式",
+    "std.core.interface.resource.close"
+  ],
+  "queries": [
+    "try Resource 自动关闭",
+    "资源异常处理规范"
+  ],
+  "rules": [
+    "CJ-ERR-03",
+    "CJ-ERR-04",
+    "CJ-ERR-05"
+  ]
+}

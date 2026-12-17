@@ -1,0 +1,11 @@
+[package]
+  name = "cjpm_profile_fix"
+  version = "1.0.0"
+  cjc-version = "1.0.6"
+  output-type = "executable"
+
+[profile.test]
+  random-seed = 2
+
+[profile.test.env]
+  CJ_SUITE_MODE = { value = "offline", splice-type = "absent" }

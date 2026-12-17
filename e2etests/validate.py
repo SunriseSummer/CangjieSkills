@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import ast
 import hashlib
 import json
@@ -30,7 +31,11 @@ FORBIDDEN_SUFFIXES = {
     ".log",
     ".tmp",
 }
-EXPECTED_TASKS = 56
+sys.dont_write_bytecode = True
+from measure import fingerprint
+
+EXPECTED_TASKS = 61
+EXPECTED_BOUNDED = 9
 
 
 def load_manifest(path: Path) -> list[tuple[str, str]]:
@@ -63,13 +68,55 @@ def check_manifest(path: Path, errors: list[str]) -> None:
             errors.append(f"frozen hash mismatch: {path}: {relative}")
 
 
+def check_spec(task: Path, errors: list[str]) -> None:
+    try:
+        spec = json.loads((task / "case.json").read_text(encoding="utf-8"))
+        for key in ("editable", "queries", "knowledge", "rules"):
+            items = spec[key]
+            if not isinstance(items, list) or not items or len(items) != len(set(items)) or any(
+                not isinstance(item, str) or not item.strip() for item in items
+            ):
+                raise ValueError(f"invalid {key}")
+        seed = (task / "seed").resolve()
+        for item in spec["editable"]:
+            path = seed / item
+            if not path.is_file() or not path.resolve().is_relative_to(seed) or path.relative_to(seed).as_posix() != item:
+                raise ValueError(f"invalid editable path {item}")
+            if ".." in Path(item).parts or path.is_symlink():
+                raise ValueError(f"unsafe editable path {item}")
+        if any(not re.fullmatch(r"CJ-[A-Z]+-(?:[0-9]{2}|N[0-9]+)", r) for r in spec["rules"]):
+            raise ValueError("invalid rule identifier")
+        source = (task / f"{task.name}_test.cj").read_text(encoding="utf-8")
+        count = len(re.findall(r"(?m)^\s*@Test\s+func\b", source))
+        if not count or count != spec["tests"] or f"要求 {count} 个行为测试" not in (task / "task.md").read_text(encoding="utf-8"):
+            raise ValueError("test count differs between spec, task and frozen tests")
+    except (OSError, KeyError, TypeError, ValueError) as exc:
+        errors.append(f"{task.name}/case.json: {exc}")
+
+
+def compare_lock(tasks, locked, errors):
+    actual = {task.name: fingerprint(task) for task in tasks}
+    for name in sorted(actual.keys() | locked.keys()):
+        if actual.get(name) != locked.get(name):
+            errors.append(f"task inputs changed: {name}")
+    return actual
+
+
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--refresh-lock", action="store_true", help="record reviewed task inputs")
+    args = parser.parse_args()
     root = Path(__file__).resolve().parent
     readme = (root / "README.md").read_text(encoding="utf-8")
     tasks = sorted(path for path in root.iterdir() if path.is_dir())
     errors: list[str] = []
     if len(tasks) != EXPECTED_TASKS:
         errors.append(f"expected {EXPECTED_TASKS} tasks, found {len(tasks)}")
+    bounded = [task for task in tasks if (task / "case.json").is_file()]
+    if len(bounded) != EXPECTED_BOUNDED:
+        errors.append(f"expected {EXPECTED_BOUNDED} bounded tasks, found {len(bounded)}")
+    for task in bounded:
+        check_spec(task, errors)
     for task in tasks:
         if not (task / "task.md").is_file():
             errors.append(f"task.md missing: {task.name}")
@@ -98,6 +145,8 @@ def main() -> int:
             errors.append(f"task has no concrete test or acceptance command: {task.name}")
     for path in root.rglob("*"):
         relative = path.relative_to(root)
+        if path.is_symlink():
+            errors.append(f"symbolic link: {relative}")
         if FORBIDDEN_DIRECTORIES.intersection(relative.parts):
             errors.append(f"generated/reference directory present: {relative}")
         if path.is_file() and path.suffix.lower() in FORBIDDEN_SUFFIXES:
@@ -112,6 +161,15 @@ def main() -> int:
                 errors.append(f"invalid Python file {relative}: {exc}")
     for manifest in root.rglob("frozen-hashes.json"):
         check_manifest(manifest, errors)
+    lock = root / "corpus.json"
+    if not errors and args.refresh_lock:
+        hashes = {t.name: fingerprint(t) for t in tasks}
+        lock.write_text(json.dumps(hashes, indent=2, sort_keys=True) + "\n", encoding="utf-8")
+    elif not errors:
+        try:
+            compare_lock(tasks, json.loads(lock.read_text(encoding="utf-8")), errors)
+        except (OSError, ValueError, AttributeError) as exc:
+            errors.append(f"invalid corpus.json: {exc}")
     if errors:
         for error in errors:
             print(f"ERROR: {error}", file=sys.stderr)

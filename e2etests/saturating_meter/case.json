@@ -1,0 +1,18 @@
+{
+  "editable": [
+    "src/solution.cj"
+  ],
+  "tests": 7,
+  "knowledge": [
+    "std.overflow.interface.saturatingop.saturatingadd",
+    "language.struct.3-mut-函数.3-1-问题"
+  ],
+  "queries": [
+    "Int64 saturatingAdd",
+    "struct mut 函数"
+  ],
+  "rules": [
+    "CJ-TST-02",
+    "CJ-TST-05"
+  ]
+}

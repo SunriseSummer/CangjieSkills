@@ -1,0 +1,5 @@
+[package]
+  name = "retry_budget"
+  version = "1.0.0"
+  cjc-version = "1.0.6"
+  output-type = "static"

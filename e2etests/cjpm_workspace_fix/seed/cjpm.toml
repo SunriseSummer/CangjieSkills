@@ -1,0 +1,3 @@
+[workspace]
+  members = ["rates", "bad_app"]
+  test-members = ["rates"]

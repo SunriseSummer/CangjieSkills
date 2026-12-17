@@ -4,6 +4,10 @@ from __future__ import annotations
 
 from pathlib import Path
 import hashlib
+import json
+import sqlite3
+from contextlib import closing
+from tempfile import TemporaryDirectory
 import subprocess
 import sys
 import unittest
@@ -25,7 +29,54 @@ class EndToEndCorpusTests(unittest.TestCase):
             check=False,
         )
         self.assertEqual(result.returncode, 0, result.stdout)
-        self.assertIn("PASS tasks=56", result.stdout)
+        self.assertIn("PASS tasks=61", result.stdout)
+
+    def test_mapped_knowledge_is_available(self) -> None:
+        db = PROJECT_ROOT / ".agents/skills/cangjie-coding/references/knowledge.sqlite3"
+        with closing(sqlite3.connect(db.as_uri() + "?mode=ro", uri=True)) as conn:
+            for path in E2E_ROOT.glob("*/case.json"):
+                for doc in json.loads(path.read_text(encoding="utf-8"))["knowledge"]:
+                    with self.subTest(task=path.parent.name, doc=doc):
+                        row = conn.execute("SELECT availability FROM documents WHERE id=?", (doc,)).fetchone()
+                        self.assertIsNotNone(row)
+                        self.assertNotEqual(row[0], "quarantined")
+
+    def test_corpus_rejects_test_drift(self) -> None:
+        import shutil
+        with TemporaryDirectory() as tmp:
+            root = Path(tmp) / "tasks"
+            shutil.copytree(E2E_ROOT, root)
+            test = root / "safe_fields/safe_fields_test.cj"
+            test.write_bytes(test.read_bytes() + b"// silent edit\n")
+            result = subprocess.run([sys.executable, root / "validate.py"], capture_output=True, text=True)
+            self.assertEqual(result.returncode, 1)
+            self.assertIn("task inputs changed: safe_fields", result.stderr)
+
+    def test_comparison_rejects_protocol_drift_and_keeps_failures(self) -> None:
+        import importlib.util
+        module = importlib.util.spec_from_file_location("e2e_compare", E2E_ROOT / "compare.py")
+        compare = importlib.util.module_from_spec(module)
+        module.loader.exec_module(compare)
+        info = {"claude": "cli", "compiler": "sdk", "cjpm": "pm", "model": "model", "cases": {"x": "a"},
+                "prompt": "prompt", "repeat": 1, "jobs": 1, "harness": {}, "stdx_zip": None}
+        row = dict.fromkeys(compare.COUNTERS, 0)
+        row.update(task="x", repetition=1, task_sha256="a", tokens={"input_tokens": 1}, total=1, tools={},
+                   passed=False, accepted=False, status="no_result", exit="timeout", models=[], referenced=[])
+        with TemporaryDirectory() as tmp:
+            a, b = Path(tmp) / "a", Path(tmp) / "b"
+            for folder in (a, b):
+                folder.mkdir()
+                (folder / "run.json").write_text(json.dumps(dict(info, skill=folder.name)), encoding="utf-8")
+                (folder / "x-1.json").write_text(json.dumps(row), encoding="utf-8")
+            result = compare.compare([a], [b])
+            self.assertEqual(result["after"]["summary"]["passed"], 0)
+            self.assertEqual(result["after"]["summary"]["trials"], 1)
+            (b / "run.json").write_text(json.dumps(dict(info, skill="b", prompt="changed")), encoding="utf-8")
+            with self.assertRaisesRegex(ValueError, "incompatible protocol"):
+                compare.compare([a], [b])
+            (b / "x-1.json").unlink()
+            with self.assertRaisesRegex(ValueError, "missing or extra trials"):
+                compare.compare([a], [b])
 
     def test_repository_task_mirror_when_available(self) -> None:
         source = PROJECT_ROOT.parents[1] / ".task"

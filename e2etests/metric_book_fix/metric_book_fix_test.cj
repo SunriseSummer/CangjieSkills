@@ -91,6 +91,17 @@ class MetricBookTests {
         @Assert(book.snapshot().size, 4)
     }
 
+    @TestCase
+    func zeroCreatesKeyAndSnapshotSurvivesLaterWrites() {
+        let book = MetricBook()
+        book.record("zero", 0)
+        let saved = book.snapshot()
+        book.record("zero", -3)
+        @Assert(saved.size, 1)
+        @Assert(saved[0], ("zero", 0))
+        @Assert(book.total(), -3)
+    }
+
     @TestCase func freshBooksDoNotShareState() {
         let first = MetricBook()
         let second = MetricBook()

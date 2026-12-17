@@ -1,6 +1,6 @@
 # 修复并发指标簿
 
-当前目录已有仓颉 `1.0.5 (cjnative)` 可执行包 `metric_book_fix`。它使用 `ConcurrentHashMap<String, AtomicInt64>` 保存按名称计数器，但现有实现把增量写入了错误的原子对象，快照也不满足稳定顺序。请定位并修复生产代码，不要重写或绕过公开 API。
+当前目录已有仓颉 `1.0.6 (cjnative)` 可执行包 `metric_book_fix`。它使用 `ConcurrentHashMap<String, AtomicInt64>` 保存按名称计数器，但现有实现把增量写入了错误的原子对象，快照也不满足稳定顺序。请定位并修复生产代码，不要重写或绕过公开 API。
 
 ## 必须保持的公开 API
 
@@ -17,7 +17,7 @@ public class MetricBook {
 行为要求：
 
 - `record` 支持正数、负数和 0；同名指标的并发更新不得丢失。
-- 首次出现的键只建立一个共享计数器；必须正确理解 `addIfAbsent` 的返回值和 `fetchAdd` 返回旧值的语义。
+- 首次出现的键只建立一个共享计数器，首次增量为 0 也要保留该键；必须正确理解 `addIfAbsent` 的返回值和 `fetchAdd` 返回旧值的语义。
 - `get` 对不存在的键返回 0。
 - `total` 返回调用时所有已有计数器值之和。
 - `snapshot` 返回调用时的 `(名称, 值)` 快照，按名称升序排列；返回数组不与内部集合共享可变数组存储。

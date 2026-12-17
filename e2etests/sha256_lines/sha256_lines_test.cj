@@ -21,3 +21,13 @@ func asciiChineseAndEmptyLinesKeepOrderTest(): Unit {
     @Expect(records[1], "${sha256Hex("")}  ")
     @Expect(records[2], "${sha256Hex("仓颉")}  仓颉")
 }
+
+@Test
+func finalTerminatorsAndRawSpaces(): Unit {
+    let empty = "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    @Expect(sha256Hex(""), empty)
+    @Expect(digestTextLines("\n"), ["${empty}  "])
+    let line = " x\ry "
+    let record = "${sha256Hex(line)}  ${line}"
+    @Expect(digestTextLines("${line}\r\n${line}\n\n"), [record, record, "${empty}  "])
+}

@@ -2,9 +2,9 @@
 
 ## 目标
 
-在仓颉 `1.0.5 (cjnative)` 中实现包 `cli_log_report`。工具解析固定格式日志，按级别、组件正则与时间窗口筛选，生成稳定文本报告，并提供命令行、环境变量、文件系统和本地子进程集成。
+在仓颉 `1.0.6 (cjnative)` 中实现包 `cli_log_report`。工具解析固定格式日志，按级别、组件正则与时间窗口筛选，生成稳定文本报告，并提供命令行、环境变量、文件系统和本地子进程集成。
 
-实现必须直接使用 `std.argopt`、`std.env`、`std.fs`、`std.regex`、`std.time`、`std.process`；不得用网络、随机数、当前时间或外部服务。目标平台为当前评测环境 `x86_64-w64-mingw32`。
+实现必须直接使用 `std.argopt`、`std.env`、`std.fs`、`std.regex`、`std.time`、`std.process`；不得用网络、随机数、当前时间或外部服务。使用 PATH 中的 Python 3（命令 `python`），不依赖平台 shell。
 
 将随题提供的 `cli_log_report_test.cj` 原样复制到项目 `src/`；测试不可修改。
 
@@ -139,7 +139,7 @@ component\t<升序名称>\t<n>
 
 未知选项、缺值、非选项数量不为 1、非法级别或非法组件正则均包装为 `LogToolException`。
 
-`runProbe` 用 `executeWithOutput` 同步执行并原样返回退出码、UTF-8 stdout 和 stderr；启动失败包装为 `LogToolException`。测试只运行 Windows 自带 `cmd.exe`，不访问网络。
+`runProbe` 用 `executeWithOutput` 同步执行并原样返回退出码、UTF-8 stdout 和 stderr；启动失败包装为 `LogToolException`。测试使用独立参数运行 Python 3，分别验证正常输出与非零退出，不访问网络。
 
 ## 工程与入口
 

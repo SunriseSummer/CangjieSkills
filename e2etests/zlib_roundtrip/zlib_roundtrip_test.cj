@@ -33,3 +33,20 @@ class ZlibRoundTripTests {
         assertRoundTrip(source)
     }
 }
+
+@Test
+func independentBuffersAndInvalidHeader(): Unit {
+    let input: Array<Byte> = [0, 255, 0, 10]
+    let packed = compressBytes(input)
+    let expected: Array<Byte> = [0, 255, 0, 10]
+    @Assert(input, expected)
+    let first = decompressBytes(packed)
+    first[0] = 42
+    @Assert(decompressBytes(packed), input)
+    try {
+        let _ = decompressBytes([0, 0, 0, 0])
+    } catch (_: Exception) {
+        return
+    }
+    @Fail("invalid stream accepted")
+}
