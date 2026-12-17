@@ -15,21 +15,27 @@ from .models import Hit
 from .query import folded_term_present, query_shape_note, terms_for, with_identifier_aliases
 
 
+def contract_key(hit: Hit, limit: int) -> tuple:
+    """Share output only when the visible query-specific contracts agree."""
+    return (
+        hit.record["id"],
+        tuple(output_signatures(hit, limit)),
+        tuple(c["id"] for c in focused_child_contracts(hit)), tuple(hit.matched_snippets),
+    )
+
+
 def print_manifest(
     hits: list[Hit], query: str, terms: list[str] | None = None,
-    seen: dict[str, str] | None = None,
+    seen: dict[tuple, str] | None = None, *, explain: bool = False,
 ) -> None:
     shape_note = query_shape_note(query)
     if shape_note:
         print(shape_note)
         print()
     if not hits:
-        print(
-            f"No layered-document matches for {query!r}. "
-            "Try fewer terms, a domain filter, or an exact document ID."
-        )
+        print(f"{query!r} → 无匹配")
         return
-    print(f"Found {len(hits)} layered-document match(es) for {query!r}:")
+    print(f"## {query}")
     query_terms = terms if terms is not None else terms_for(query)
     top_matched = set(hits[0].matched_terms)
     collectively_matched = {term for hit in hits for term in hit.matched_terms}
@@ -51,37 +57,30 @@ def print_manifest(
         if term not in top_matched and term not in abstracted_arguments
     ]
     if abstracted_arguments:
-        print(
-            "Note: concrete type argument(s) "
-            f"{', '.join(abstracted_arguments)} are represented by generic T in the returned contract."
-        )
+        print(f"泛型 T 对应 {', '.join(abstracted_arguments)}")
     if collectively_unmatched:
-        print(
-            "Note: the returned results collectively did not match query term(s): "
-            f"{', '.join(collectively_unmatched)}; verify the spelling or try a narrower query."
-        )
+        print(f"did not match query term(s): {', '.join(collectively_unmatched)}; 请核对拼写。")
     elif top_unmatched:
-        print(
-            "Note: this multi-topic result list is diversified across query terms; "
-            "use --all-terms to require co-occurrence in one page, or repeat --query "
-            "for independent lookups."
-        )
-    print()
+        print("首条未覆盖所有词。需同页匹配用 --all-terms，独立意图分写 --query。")
     for index, hit in enumerate(hits, 1):
         record = hit.record
         record_id = str(record.get("id"))
-        print(f"### {index}. {record.get('id')} [{record.get('kind')} L{record.get('level')}] score={hit.score}")
+        ready = " ordinary_use_ready" if ordinary_use_ready(hit) else ""
+        print(f"{index}. {record_id}{ready}")
+        if explain:
+            print(f"- {record.get('kind')} L{record.get('level')} score={hit.score}")
+            if hit.evidence:
+                print("- evidence: " + ", ".join(hit.evidence))
         if hit.approximate:
-            print("- spelling suggestion only; verify the exact identifier before calling it.")
-        if seen is not None and record_id in seen:
-            print(f"- same document already shown for query: {seen[record_id]!r}\n")
-            continue
+            print("- spelling_suggestion，仅提示拼写，使用前核实。")
         if seen is not None:
-            seen[record_id] = query
-        if hit.evidence:
-            print("- evidence: " + ", ".join(hit.evidence))
+            key = contract_key(hit, 4)
+            if key in seen:
+                print(f"- 同 {seen[key]!r}")
+                continue
+            seen[key] = query
         if record.get("availability") == "quarantined":
-            print("- unavailable in the tested toolchain; do not generate this call.")
+            print("- quarantined，当前工具链不可用。")
         for signature in output_signatures(hit, limit=4):
             print(f"- `{str(signature).replace(chr(10), ' ')}`")
         if record.get("summary"):
@@ -95,12 +94,7 @@ def print_manifest(
             print(f"- match: {snippet}")
         if record.get("package"):
             print(f"- package: `{record['package']}`")
-        if index == 1 and ordinary_use_ready(hit):
-            print(
-                "- decision: exact active signature and ordinary-call contract are already present; "
-                "expand only for exceptions, limits, or a complete example."
-            )
-        if hit.evidence:
+        if explain and hit.evidence:
             print(f"- source: {record.get('provenance', '')}")
         print()
 
@@ -214,26 +208,28 @@ def hit_payload(hit: Hit) -> dict:
     return payload
 
 def batch_match_payload(groups: list[tuple[str, list[str], list[Hit]]]) -> list[dict]:
-    """Keep query-to-hit mappings while emitting each document payload only once."""
-    seen: dict[str, str] = {}
+    """Keep query-to-hit mappings while emitting each distinct contract only once."""
+    seen: dict[tuple, str] = {}
     result: list[dict] = []
     for query, _, hits in groups:
         rows: list[dict] = []
         for hit in hits:
             record_id = str(hit.record["id"])
-            if record_id in seen:
+            key = contract_key(hit, 8)
+            if key in seen:
                 rows.append({
                     "id": record_id,
                     "path": hit.record["path"],
                     "score": hit.score,
                     "matched_terms": list(hit.matched_terms),
-                    "reused_from_query": seen[record_id],
+                    "reused_from_query": seen[key],
+                    **({"availability": "quarantined"} if hit.record.get("availability") == "quarantined" else {}),
                     **({"spelling_suggestion": True} if hit.approximate else {}),
                     **({"ordinary_use_ready": True} if ordinary_use_ready(hit) else {}),
                     **({"evidence": list(hit.evidence)} if hit.evidence else {}),
                 })
             else:
-                seen[record_id] = query
+                seen[key] = query
                 rows.append(hit_payload(hit))
         result.append({"query": query, "results": rows})
     return result

@@ -110,8 +110,11 @@ def main() -> int:
     queries = ([positional_query] if positional_query else []) + [
         item.strip() for item in args.batch_queries if item.strip()
     ]
-    if args.trace_file and args.trace_file.resolve() == current_backend().database.resolve():
-        raise SystemExit("--trace-file must not refer to the knowledge database")
+    if args.trace_file:
+        trace = args.trace_file.expanduser().resolve()
+        for db in {current_backend().database, current_backend().skill_root / "references/knowledge.sqlite3"}:
+            if trace == db.resolve() or (trace.exists() and db.exists() and trace.samefile(db)):
+                raise SystemExit("--trace-file must not refer to the knowledge database")
     try:
         if any(len(item) > 2000 or len(routing_terms_for(item)) > 80 for item in queries):
             raise ValueError("query too long; repeat --query for independent intents")
@@ -152,7 +155,7 @@ def main() -> int:
         else:
             groups = []
             outputs = []
-            seen_documents: dict[str, str] | None = {} if len(queries) > 1 else None
+            seen_documents: dict[tuple, str] | None = {} if len(queries) > 1 else None
             for item in queries:
                 item_terms = routing_terms_for(item)
                 # Emoji-only and unsupported inputs are empty matches, never
@@ -167,7 +170,7 @@ def main() -> int:
                 groups.append((item, item_terms, item_hits))
                 if not args.json:
                     outputs.append(
-                        rendered(print_manifest, item_hits, item, item_terms, seen_documents)
+                        rendered(print_manifest, item_hits, item, item_terms, seen_documents, explain=args.explain)
                     )
             if args.json:
                 result = batch_match_payload(groups)

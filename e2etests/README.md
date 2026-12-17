@@ -10,7 +10,7 @@
 4. 对基础任务，把 `*_test.cj` 原样放入项目 `src/`；对带 `seed/` 的任务，以 seed 为初始工程；对带 `accept.py` 的任务，按任务书执行最终验收。
 5. 至少记录最终通过情况、warning、模型请求/轮次、输入/输出 token、工具调用、知识查询进程及内部查询数、返回字符、失败构建、源码修正轮次和墙钟时间。同一条件重复执行时取均值或报告分布。
 
-复制或提交前运行 `python validate.py`，校验任务数量、README 收录、冻结哈希、Python 语法/规模，以及参考工程、构建产物和平台专属脚本未混入测试集。
+复制或提交前运行 `python validate.py`，校验任务数量、README 收录、冻结哈希、Python 语法/规模，以及参考工程、构建产物和平台专属脚本未混入测试集。加 `--sdk` 后还会用 cjfmt 1.0.6 逐个检查冻结测试的临时副本，核对诊断及输出文件。此项只检查语法，不能证明候选实现符合接口。
 
 `oracle`、golden、历史 Agent 输出、trace 和构建产物均不属于测试输入，已从本目录排除。`.gitignore` 只忽略任务执行产生的本地构建与缓存，不忽略任务书、测试、seed、fixture 或验收资产。
 
@@ -41,7 +41,16 @@ python3 e2etests/accept_case.py cjpm_profile_fix --check /tmp/cj-profile
 
 ### 既有项目的独立复验
 
-`accept_cli.py` 支持 `json_config`、`sha256_lines`、`zlib_roundtrip`、`metric_book_fix`、`countdown_latch`、`tool_probe` 与 `cli_log_report`，合计 69 个测试。用法为 `python3 e2etests/accept_cli.py json_config --check <已完成的工程目录>`。以新建的 1.0.6 工程承载提交的生产源码与冻结测试，核对成功数、错误退出、示例输出或二进制往返。只对题目指定的三项扩展库任务检查导入和离线配置。另行审阅实际 API 使用、结构与复杂度。
+`accept_cli.py` 在新建的 1.0.6 工程中复验 13 道题，共 138 个测试。可运行 `python3 e2etests/accept_cli.py json_config --check <已完成的工程目录>`。以题目原始文件名复制冻结测试，核对通过数和完整样例输出。只对三道 stdx 题配置离线扩展库。
+
+| 任务 | 复验重点 |
+|---|---|
+| `json_config`、`sha256_lines`、`zlib_roundtrip` | 错误退出、输入文件、中间空行、二进制往返 |
+| `metric_book_fix`、`countdown_latch`、`tool_probe`、`cli_log_report` | 并发状态、环境与子进程、日志报告 |
+| `annotated_registry`、`decimal_invoice`、`unicode_lexer` | 反射与弱引用、精确舍入、按 Rune 分类 |
+| `binary_frame_fix`、`bounded_mailbox_fix`、`source_catalog_increment` | 大小端转换、关闭与排空、多文件增量修改 |
+
+结构检查只识别源码里的指定机制。实现质量、复杂度及未覆盖的并发交错仍需单独审阅。
 
 直接运行 stdx 程序时，需要让动态加载器找到当前平台的共享库。复验脚本只在子进程中加入本次离线配置得到的 `dynamic/stdx` 目录。若缺少共享库，先排查运行环境，不能改用手写实现替代指定库。不得在生产代码中另行定义断言函数、隐藏诊断或改动测试发现范围。
 
@@ -56,7 +65,13 @@ python3 e2etests/measure.py --repeat 2 --jobs 6 --out reports/after
 python3 e2etests/compare.py --before reports/before --after reports/after
 ~~~
 
-每个试次使用新目录、独立 HOME、无历史会话、固定提示、相同工具权限和轮次上限。仅暴露题面、工程、检索与检查入口。检查会先格式化允许编辑的仓颉文件。通过须满足进程正常、模型匹配、至少一次实际检索且独立验收成功。检查次数包含开始时的故障复现。命中指定 ID 仅表示检索返回过它。累计 token 计入输入、缓存写入、缓存读取和输出，不能直接折算费用。对比需保留所有失败和超时。重复时交换执行顺序，以每题中位数、分位数和逐次记录判断波动。
+默认跑 9 道维护题。两边同加 `--suite cli` 跑上述 13 道 CLI 题，`--suite all` 合并跑 22 道，也可用 `--cases` 指定子集。维护题上限 28 轮，CLI 题 40 轮。每次使用新目录、独立 HOME、无历史会话，固定提示和工具权限。两边使用相同版本的测评程序，仅替换 `--skill`。
+
+协议 3 在调用模型前为每种任务单独复现初始失败。只向 Agent 提供归一化的故障类别，避免随机临时路径、堆栈和运行时间影响输入。初始工程意外通过会中止测量。`checks` 和 `failed_checks` 只计 Agent 调用的检查。每次检查先格式化可改源码，再在干净工程验收。
+
+- 通过要求进程成功、模型匹配、有效检索、最后一次修改后收到检查成功结果，且测评方独立复验通过。`accepted` 仅指后者。命中目标 ID 只表示检索返回过该条。
+- 对比程序检查任务、脚本、初始失败类别、模型、工具链、归档和重复次数。保留所有失败与超时。有试次未报告用量时，不计算该组的 token 合计与分位数。总用量含输入、缓存读写和输出，不能直接折算费用。
+- 建议按 A、B、B、A 顺序各跑两批，使用不同输出目录。对比时依次传 `--before A1 A2 --after B1 B2`，加 `--out reports/comparison.json` 保存逐次结果。不同协议的数据分开报告。
 
 ### 题库取舍
 

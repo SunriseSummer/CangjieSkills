@@ -1,4 +1,4 @@
-"""Independent build, frozen tests and CLI fixtures for seven retained 1.0.6 tasks."""
+"""Independent build, frozen tests and CLI fixtures for retained 1.0.6 tasks."""
 
 import argparse
 import hashlib
@@ -11,16 +11,25 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from accept_case import DEFAULT_SKILL, ROOT, require, run
+from accept_case import DEFAULT_SKILL, ROOT, require, run, source_code
 
 TESTS = {"json_config": 6, "sha256_lines": 4, "zlib_roundtrip": 5, "metric_book_fix": 11,
-         "countdown_latch": 8, "tool_probe": 6, "cli_log_report": 29}
+         "countdown_latch": 8, "tool_probe": 6, "cli_log_report": 29,
+         "annotated_registry": 11, "decimal_invoice": 12, "unicode_lexer": 11,
+         "binary_frame_fix": 12, "bounded_mailbox_fix": 12, "source_catalog_increment": 11}
 STDX = {"json_config": "stdx.encoding.json", "sha256_lines": "stdx.crypto.digest",
         "zlib_roundtrip": "stdx.compress.zlib"}
 
 
+def frozen_test(task):
+    # Incremental tasks may omit the _fix or _increment suffix from their test name.
+    tests = list(task.glob("*_test.cj"))
+    require(len(tests) == 1, f"expected one frozen test file for {task.name}")
+    return tests[0]
+
+
 def sources(task, project, fresh):
-    test = task.name + "_test.cj"
+    test = frozen_test(task).name
     frozen = (task / test).read_bytes()
     require((project / "src" / test).read_bytes() == frozen, f"frozen test differs: {test}")
     (fresh / "src/main.cj").unlink()
@@ -33,9 +42,7 @@ def sources(task, project, fresh):
                 f"external source: {path.name}")
         require(not path.name.endswith("_test.cj"), "only the frozen tests may participate")
         data = path.read_text(encoding="utf-8")
-        require(not re.search(r"\bfunc\s+(?:assertEqual|assertNotEqual|expectEqual|fail)\b", data),
-                "do not replace assertion functions")
-        code.append(data)
+        code.append(source_code(data))
         dest = fresh / path.relative_to(project)
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(path, dest)
@@ -43,6 +50,19 @@ def sources(task, project, fresh):
         required = STDX[task.name]
         require(any(re.search(r"(?m)^\s*import\s+[^\n]*" + re.escape(required) + r"\b", s) for s in code),
                 f"missing required import: {required}")
+    # These mechanisms are explicit in the task. Only examine production code.
+    required_names = {
+        "unicode_lexer": ("runes", "isLetter", "isNumber", "toLowerCase", "StringBuilder"),
+        "decimal_invoice": ("Decimal", "HalfUp"),
+        "annotated_registry": ("WeakRef", "DEFERRED", "ClassTypeInfo", "ExternalKey"),
+        "binary_frame_fix": ("binary", "readBigEndian", "writeBigEndian", "readLittleEndian", "writeLittleEndian"),
+        "source_catalog_increment": ("Regex",),
+    }
+    combined = "\n".join(code)
+    for token in required_names.get(task.name, ()):
+        require(re.search(rf"\b{token}\b", combined), f"missing required mechanism: {token}")
+    if task.name == "decimal_invoice":
+        require(not re.search(r"\bFloat64\b", combined), "do not use Float64 for money")
 
 
 def execute(root, runtime, *args, success=True):

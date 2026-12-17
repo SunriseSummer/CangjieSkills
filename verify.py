@@ -14,6 +14,7 @@ REPORTS = ROOT / "reports"
 REFERENCES = ROOT / "docs/data/v3"
 sys.path.insert(0, str(ROOT / "scripts"))
 from maintenance.upgrade import CORPORA
+from maintenance import retrieval_guard
 
 
 def run(*args):
@@ -43,20 +44,19 @@ def compare_predictions(label, reference, current):
 
 
 def retrieval():
-    # Workflow coverage deliberately revisits examples from earlier corpora.
-    # The wording of every question and all other sets of targets stay disjoint.
+    # Workflow and maintenance cases may revisit targets. No query may repeat.
     seen_queries, seen_targets = set(), set()
-    for dataset in CORPORA:
+    for dataset in (*CORPORA, retrieval_guard.EXTRA):
         path = ROOT / "scripts/tests/data" / (dataset + ".json")
         rows = json.loads(path.read_text(encoding="utf-8"))
         queries = {r["query"].casefold() for r in rows}
         targets = {p.casefold() for r in rows for p in r["relevant"]}
         if len(queries) != len(rows):
             raise ValueError(f"{dataset} contains duplicate questions")
-        if seen_queries & queries or (dataset != "workflows106" and seen_targets & targets):
+        if seen_queries & queries or (dataset not in {"workflows106", retrieval_guard.EXTRA} and seen_targets & targets):
             raise ValueError("overlap between labeled retrieval sets")
         seen_queries.update(queries)
-        if dataset != "workflows106":
+        if dataset not in {"workflows106", retrieval_guard.EXTRA}:
             seen_targets.update(targets)
         output = REPORTS / (dataset + "-check.json")
         run(
@@ -68,6 +68,8 @@ def retrieval():
             "--single-samples",
             "0",
         )
+        if dataset == retrieval_guard.EXTRA:
+            continue  # Separate maintenance sample, no historical v3 file.
         current = json.loads(output.read_text(encoding="utf-8"))["variants"]["python_hybrid"]
         reference = json.loads((REFERENCES / f"{dataset}.json").read_text(encoding="utf-8"))
         key = path.relative_to(ROOT).as_posix()
@@ -116,6 +118,7 @@ def main():
         run("scripts/evaluation/symbols106.py")
     if args.paired:
         paired()
+    retrieval_guard.check(REPORTS, suffix="-check", paired=args.paired)
     print("Local checks passed. See docs/testing.md for SDK and browser runs.")
 
 

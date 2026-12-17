@@ -142,6 +142,8 @@ def main():
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if opts.check:
         check(report, json.loads(REFERENCE.read_text(encoding="utf-8")))
+        floor = json.loads((ROOT / "docs/data/retrieval-floor106.json").read_text(encoding="utf-8"))
+        check(report, floor["sweep"])
 
 
 if __name__ == "__main__":

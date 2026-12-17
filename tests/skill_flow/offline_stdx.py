@@ -1,0 +1,79 @@
+"""Exercise the packaged setup CLI with concurrent callers, a genuine SDK and a pinned local ZIP."""
+import argparse
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import subprocess
+import sys
+from tempfile import TemporaryDirectory
+import tomllib
+
+ROOT = Path(__file__).resolve().parents[2]
+SKILL = ROOT / ".agents/skills/cangjie-coding"
+
+
+def require(condition, message):
+    if not condition:
+        raise ValueError(message)
+
+
+def exercise(folder, archive):
+    app = folder / "app"
+    app.mkdir()
+    prefix = folder / "shared"
+    home = folder / "home"
+    home.mkdir()
+
+    def run(*argv, **env):
+        child = subprocess.run(argv, cwd=app, env={**os.environ, "HOME": str(home), **env},
+                               capture_output=True, text=True, timeout=90)
+        require(child.returncode == 0, child.stderr[:600] + child.stdout[:600])
+        return child.stdout
+
+    run("cjpm", "init", "--name", "configtest", "--type=executable")
+    manifest = app / "cjpm.toml"
+    original = tomllib.loads(manifest.read_text(encoding="utf-8"))
+
+    def install(project):
+        return run(sys.executable, "-I", "-B", SKILL / "scripts/setup_stdx.py", "--archive", archive,
+                   "--offline", "--destination", prefix, "--project", project)
+
+    with ThreadPoolExecutor(3) as pool:
+        results = list(pool.map(install, [app, manifest, app]))
+    require(all("stdx 1.0.6.1" in s for s in results), "setup selected an unexpected version")
+    [receipt] = prefix.glob("*/install.json")
+    data = json.loads(receipt.read_text(encoding="utf-8"))
+    require(data["archive_sha256"] == sha256(archive.read_bytes()).hexdigest()
+            and data["stdx_version"] == "1.0.6.1" and data["platform"] == "linux-x64", "wrong installed ZIP")
+    dynamic = receipt.parent / "dynamic/stdx"
+    config = manifest.read_bytes()
+    parsed = tomllib.loads(config.decode())
+    target = parsed.pop("target")
+    require(parsed == original and target == {
+        "x86_64-unknown-linux-gnu": {"bin-dependencies": {"path-option": [str(dynamic)]}}
+    }, "concurrent edits changed unrelated fields or duplicated a dependency")
+    install(manifest)
+    require(manifest.read_bytes() == config, "setup should be idempotent")
+    (app / "src/main.cj").write_text(
+        'package configtest\nimport stdx.encoding.hex.toHexString\n'
+        'main() { println(toHexString([0x01u8, 0x23u8])) }\n', encoding="utf-8")
+    run("cjpm", "build")
+    path = os.pathsep.join([str(dynamic), os.environ.get("LD_LIBRARY_PATH", "")])
+    require(run("./target/release/bin/main", LD_LIBRARY_PATH=path) == "0123\n", "bad linked result")
+    return {"archive_sha256": data["archive_sha256"], "callers": len(results), "result": "0123",
+            "database_sha256": sha256((SKILL / "references/knowledge.sqlite3").read_bytes()).hexdigest(),
+            "probe_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--archive", type=Path, required=True)
+    parser.add_argument("--report", type=Path, required=True)
+    args = parser.parse_args()
+    with TemporaryDirectory() as tmp:
+        result = exercise(Path(tmp), args.archive.resolve())
+    with args.report.open("x", encoding="utf-8") as out:
+        json.dump(result, out, indent=2)
+    print("PASS concurrent offline install, manifest reuse and dynamic stdx call")

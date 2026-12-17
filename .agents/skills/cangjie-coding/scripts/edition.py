@@ -4,7 +4,7 @@ import re
 
 CANGJIE = "1.0.6"
 STDX = "1.0.6.1"
-MIN_EXAMPLES = 619
+MIN_EXAMPLES = 624
 MIN_API_CALLS = 6653
 
 

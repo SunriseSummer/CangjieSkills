@@ -1,6 +1,6 @@
 # 仓颉 1.0.6 工程维护与 Agent 对照测试
 
-[任务书与复现方法](../e2etests/README.md) · [逐次测量](evaluations/agent106.json) · [检索差异](evaluations/retrieval106.json) · [SDK 验证与缺口](evaluations/sdk106.json)
+[任务书与复现方法](../e2etests/README.md) · [逐次测量](evaluations/agent106.json) · [检索差异](evaluations/retrieval106.json) · [SDK 验证与缺口](evaluations/sdk106-pr2.json)
 
 比较对象是同一分支的 [43586be](https://github.com/SunriseSummer/CangjieSkills/tree/43586be309e7d9c545160e3cffed8fbf278a47a4) 和本次 [7c53d1c 发布件](https://github.com/SunriseSummer/CangjieSkills/tree/7c53d1c3af97369eea8a642690971ec975f5dbc2)。固定同一套新题、同一套验收脚本和同一台 Linux x86-64 主机。新版在 9 道维护题上保持 36/36 通过，累计 token 减少 37.6%，8 道题的中位数下降。结果仅适用于这组短任务和本次服务环境。未开展 1.0.5 跨版本对照。
 
@@ -89,7 +89,7 @@ Skill 入口由 8,133 字节缩至 3,156 字节。知识库保留 7,624 个节�
 
 完整发布验收已通过。库内 624 个示例通过，编译警告为 0。415 个代码片段全部符合预期，含 10 个预期诊断，51 个片段有与原版一致的警告。6,653 个 API 调用检查、334 个扩展、22 个类型、46 个语言及工具工作流和 26 项帮助文本检查通过。Chromium 维护台流程也通过。
 
-6,488 个叶子中有 6,412 个具备 SDK 验证证据。其余 72 个指南叶子和 4 个 API 成员列在 [SDK 核验清单](evaluations/sdk106.json)。保留 5 个隔离节点，含 4 个成员和 1 个类型。不得把帮助文本命中当作命令已经完整执行。
+6,488 个叶子中有 6,412 个具备 SDK 验证证据。其余 72 个指南叶子和 4 个 API 成员列在 [SDK 核验清单](evaluations/sdk106-pr2.json)。保留 5 个隔离节点，含 4 个成员和 1 个类型。不得把帮助文本命中当作命令已经完整执行。
 
 另在同一基准类中以 512 行固定文本、同一分隔符对照原始循环追加和 `String.join`。连续三次 `cjpm bench` 输出的单次中位耗时分别为 235.2、342.7、485.8 微秒和 4.68、5.46、8.91 微秒。并发负载下误差较大，这个独立实验只用于复核优化方向。评分不设机器相关的速度阈值。
 

@@ -126,12 +126,15 @@ def route(query, args):
             return [_api_hit(query, direct[0], "qualified-declaration")]
     # Quoting a distinctive clause is common when looking up the original API
     # from an IDE tooltip. Check for literal source support before ranking.
-    text = normalize(query)
-    exact = []
+    text = _NOISE.sub("", query)
+    folded = text.casefold()
+    exact, fallback = [], []
     for r in details:
-        clause = normalize(re.split(r"[。！？；\n]", r["summary"])[0])
-        if len(clause) >= 8 and clause in text:
-            exact.append(r)
+        clause = _NOISE.sub("", _NUM.sub("", re.split(r"[。！？；\n]", r["summary"])[0]))
+        if len(clause) >= 8 and clause.casefold() in folded:
+            # Keywords can be distinguished solely by case, e.g. this / This.
+            (exact if clause in text else fallback).append(r)
+    exact = exact or fallback
     # Several overloads may repeat the same contract. Prefer their common
     # declaration when it states that contract too.
     indexes = {r["id"] for r in exact if r["kind"] == "api-member-index"}

@@ -21,11 +21,12 @@ from pathlib import Path
 import edition
 import knowledge
 
+from .retrieval_guard import EXTRA
 from .upgrade import CORPORA, LABELS, ROOT, digest, git, read
 
 REPORTS = ROOT / "reports"
 REFERENCES = ROOT / "docs/data/v3"
-SDK_REFERENCE = ROOT / "docs/data/verification106.json"
+SDK_REFERENCE = ROOT / "docs/evaluations/sdk106.json"
 SOURCE_LOCK = ROOT / "scripts/maintenance/sources106.json"
 
 
@@ -123,7 +124,9 @@ def failures(labels, report, name):
 
 def triage(folder, suffix=""):
     cases = []
-    for name in CORPORA:
+    # The original v3 archive predates the separate maintenance sample.
+    names = CORPORA if folder == REFERENCES else (*CORPORA, EXTRA)
+    for name in names:
         path = LABELS / f"{name}.json"
         data = read(folder / f"{name}{suffix}.json")
         if data["sha256"][path.relative_to(ROOT).as_posix()] != digest(path):
@@ -346,7 +349,7 @@ def run_step(folder, name, command, hint):
         raise ValueError(f"{hint}\n{tail}")
     evidence = [log]
     if name == "regression":
-        evidence += [REPORTS / f"{s}-check.json" for s in CORPORA]
+        evidence += [REPORTS / f"{s}-check.json" for s in (*CORPORA, EXTRA)]
         evidence += [REPORTS / "paired106.json", REPORTS / "paired-challenge106.json"]
     if name == "catalog":
         evidence.append(REPORTS / "sweep106.json")
