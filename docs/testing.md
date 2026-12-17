@@ -12,9 +12,11 @@ python maintain.py check
 python verify.py --symbols --paired
 ```
 
-移除 `--symbols` 可跳过全量符号扫描，移除 `--paired` 可跳过两组固定改写回放。其余检查包括发布包一致性、树与链接、声明摘要、示例指纹、编译片段清单、Python 单元测试、维护台 HTTP 接口、API 调用生成器和七批共 1,122 道 CLI 查询。此命令不执行知识库内的示例。系统安装了 C++17 编译器、仓颉 SDK 时，会启用相应的生成器和路由器测试。缺失可选环境时，请核对测试输出的跳过项。
+移除 `--symbols` 可跳过全量符号扫描，移除 `--paired` 可跳过两组固定改写回放。其余检查包括发布包一致性、树与链接、声明摘要、示例指纹、编译片段清单、Python 单元测试、维护台 HTTP 接口、API 调用生成器和七批共 1,122 道 CLI 查询，另测 48 道独立维护问题。此命令不执行知识库内的示例。系统安装了 C++17 编译器、仓颉 SDK 时，会启用相应的生成器和路由器测试。缺失可选环境时，请核对测试输出的跳过项。
 
-`verify.py` 对照题集指纹和发布报告，逐题阻止原有首项、前五或拒答结果退化，以免总分掩盖个别回退。若原标注有误，需先核对依据并审查新报告的逐题差异。所有题集的问题文本互不重复。应用示例题按设计重新覆盖旧路径，其余题集的目标路径不交叉。完整日常检查还会扫描 8,285 道从目录生成的问题。每轮修改排序前需留出一批尚未用于调参的问题。
+`verify.py` 对照题集指纹和发布报告，逐题阻止原有首项、前五或拒答结果退化，以免总分掩盖个别回退。若原标注有误，需先核对依据并审查新报告的逐题差异。所有题集的问题文本互不重复。应用示例题和维护题按设计重新覆盖旧路径，其余题集的目标路径不交叉。完整日常检查还会扫描 8,285 道从目录生成的问题。每轮修改排序前需留出一批尚未用于调参的问题。
+
+[逐题回归基线](data/retrieval-floor106.json)在历史 v3 报告之上保护新命中。正例默认应排首位，`lower` 中的行只要求前五，`missed` 是已知遗漏，负例始终要求留空。题集指纹覆盖原问和固定改写。`maintenance106` 允许复用目标条目，独立计分，不计入 1,122 题或模型训练。
 
 ## 二、真实工具链
 
@@ -28,13 +30,13 @@ python scripts/validation/verify_sdk.py --execute --stdx "$STDX" --stdx-archive 
 
 [整体验收](../scripts/validation/verify_sdk.py)会执行已审阅的代码，含宏、构建脚本、C 动态库与本机网络服务。参数 `--execute` 明确启用上述操作。入口先检查清单和锁文件。任何一步失败或运行期间数据库校验和改变，验收即停止，终端保留失败步骤和报告目录。
 
-- [安装流程](../tests/skill_flow/README.md) 在临时目录单独安装 Skill，按首项 ID 读取正文，校验示例指纹、编译、运行并逐字比较输出。
+- [安装流程](../tests/skill_flow/README.md) 在临时目录单独安装 Skill，按首项 ID 读取正文，校验示例指纹、编译、运行并逐字比较输出。另以 3 个独立进程并发离线安装 stdx，检查清单未被重复修改、ZIP 指纹和真实动态链接结果。
 - [示例和规则](../tests/contracts/README.md) 包括语法、编译、运行、完整工程、预期失败与单独的片段编译。语法解析器只用来识别结构，实际类型检查采用 1.0.6 SDK。网络和构建脚本授权只用于已审阅的测试，其中有本机 HTTP 交互。
 - [成员调用](../tests/api_calls/README.md) 根据签名生成调用点，检查接收者、参数及返回类型兼容性。测试生成器会另行注入错误类型和不存在的成员，确认能捕获两类错误。
 - [扩展验证](../tests/extensions/README.md) 构造接口约束或调用表达式。每个泛型扩展至少使用一个具体实例。
 - [类型检查](../tests/api_types/README.md)覆盖没有子节点的独立类型。[API 审计](../tests/api_calls/coverage.md)对可写属性、返回值与默认参数做交叉验证。隔离成员另行核对编译失败的具体原因。
 - [指南验证](../tests/language/README.md)将运行断言、编译反例和真实工程命令绑定到知识 ID。仅匹配命令行帮助的条目单独列出。
-- [汇总脚本](../scripts/evaluation/verification_report.py)核对七份实际执行报告的清单、契约与测试结果，按叶节点 ID 去重。可用 `python scripts/evaluation/verification_report.py --reports reports/sdk-本次目录名` 复核报告。单独汇总不能取代在同一版本上完整执行。发布前复核输出的 `verification106.json` 并将精简结果同步到 `docs/data/`。
+- [汇总脚本](../scripts/evaluation/verification_report.py)核对八份实际执行报告的清单、契约与测试结果，按叶节点 ID 去重。可用 `python scripts/evaluation/verification_report.py --reports reports/sdk-本次目录名` 复核报告。单独汇总不能取代在同一版本上完整执行。发布前复核输出的 `verification106.json` 并将脱敏结果保存到 `docs/evaluations/`。
 
 ## 三、真实浏览器
 

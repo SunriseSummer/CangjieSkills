@@ -36,7 +36,7 @@ python scripts/validation/check_fragments.py --execute --run-assertions --jobs 3
 python scripts/validation/test_examples.py --execute --strict --jobs 3 \
   --allow stdx --stdx-archive "$STDX_ZIP" --allow network \
   --allow native-c --allow build-script --max-compiler-warnings 0 \
-  --min-pass 619 --json reports/examples.json
+  --min-pass 624 --json reports/examples.json
 ```
 
 代码会以当前用户权限运行。请先审阅数据库差异和测试文件，在无敏感凭据的隔离构建环境中执行。`--allow` 按声明和部分可识别的依赖筛选测试，不能限制任意程序的系统调用。每项测试使用单独的临时目录和超时。失败后可加 `--keep-failed` 检查临时工程。日志可能包含本机路径或示例输出，分享前请审阅。

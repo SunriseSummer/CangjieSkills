@@ -9,7 +9,10 @@ import hashlib
 import json
 from pathlib import Path
 import re
+import shutil
+import subprocess
 import sys
+import tempfile
 
 FORBIDDEN_DIRECTORIES = {
     "oracle",
@@ -33,6 +36,8 @@ FORBIDDEN_SUFFIXES = {
 }
 sys.dont_write_bytecode = True
 from measure import fingerprint
+from accept_cli import TESTS as CLI_TESTS
+from accept_case import ANSI
 
 EXPECTED_TASKS = 61
 EXPECTED_BOUNDED = 9
@@ -102,9 +107,51 @@ def compare_lock(tasks, locked, errors):
     return actual
 
 
+def check_frozen_tests(tasks, errors, sdk):
+    """Verify discovery and counts offline. Use only temporary copies for the SDK parser."""
+    tests = []
+    for task in tasks:
+        sources = sorted([*task.glob("*_test.cj"), *task.glob("frozen/tests/*.cj")])
+        if not sources:
+            errors.append(f"missing frozen test sources: {task.name}")
+        if task.name in CLI_TESTS:
+            expected = task / f"{task.name}_test.cj"
+            if sources != [expected]:
+                errors.append(f"expected one CLI test file: {expected.name}")
+                continue
+            text = expected.read_text(encoding="utf-8-sig")
+            count = len(re.findall(r"(?m)^\s*@(?:Test|TestCase)\s+func\b", text))
+            if count != CLI_TESTS[task.name]:
+                errors.append(f"CLI test count differs: {task.name} ({count})")
+        tests.extend(sources)
+    if not sdk or errors:
+        return
+    try:
+        version = subprocess.check_output(["cjfmt", "-v"], text=True, timeout=15)
+        if not re.search(r"(?<![\d.])1\.0\.6(?![\d.])", version):
+            errors.append("expected cjfmt 1.0.6")
+            return
+        for source in tests:
+            with tempfile.TemporaryDirectory() as tmp:
+                shutil.copyfile(source, Path(tmp) / source.name)
+                child = subprocess.run(["cjfmt", "-f", source.name, "-o", "formatted.cj"], cwd=tmp,
+                                       text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=30)
+                # cjfmt 1.0.6 can produce a file and return zero on a parse error.
+                output = ANSI.sub("", child.stdout)
+                result = Path(tmp) / "formatted.cj"
+                if (child.returncode or re.search(r"(?im)^\s*(error|warning)\s*:", output)
+                        or not result.is_file() or not result.stat().st_size):
+                    errors.append(f"cjfmt diagnostic for {source.name}: {output[:400]}")
+        if not errors:
+            print(f"cjfmt: {len(tests)} frozen files in {len(tasks)} tasks")
+    except (OSError, subprocess.SubprocessError) as exc:
+        errors.append(f"cannot check frozen syntax: {exc}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--refresh-lock", action="store_true", help="record reviewed task inputs")
+    parser.add_argument("--sdk", action="store_true", help="also parse frozen tests with cjfmt 1.0.6")
     args = parser.parse_args()
     root = Path(__file__).resolve().parent
     readme = (root / "README.md").read_text(encoding="utf-8")
@@ -161,6 +208,8 @@ def main() -> int:
                 errors.append(f"invalid Python file {relative}: {exc}")
     for manifest in root.rglob("frozen-hashes.json"):
         check_manifest(manifest, errors)
+    if not errors:
+        check_frozen_tests(tasks, errors, args.sdk)
     lock = root / "corpus.json"
     if not errors and args.refresh_lock:
         hashes = {t.name: fingerprint(t) for t in tasks}

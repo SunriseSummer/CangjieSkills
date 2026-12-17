@@ -60,6 +60,7 @@ def main():
     run("scripts/validation/test_examples.py", "--list", "--strict")
     run("scripts/validation/check_fragments.py")
     run("tests/language/run.py", "--check")
+    run("-B", "e2etests/validate.py", "--sdk")
     run(
         "scripts/validation/test_examples.py",
         "--execute",

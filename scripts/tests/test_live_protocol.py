@@ -3,6 +3,7 @@ from contextlib import closing
 import json
 from pathlib import Path
 import sqlite3
+import subprocess
 import sys
 import tempfile
 import unittest
@@ -15,6 +16,7 @@ with patch.object(sys, "path", [str(ROOT / "e2etests"), *sys.path]), patch.objec
     import measure
     import protocol
     import compare
+    import validate
 
 
 def trial(actions, *, error=False, valid=True):
@@ -74,6 +76,32 @@ class LiveProtocolTests(unittest.TestCase):
             with patch.object(accept_case, "manifest", return_value={**data, "profile": bad}):
                 with self.assertRaisesRegex(ValueError, "TOML table"):
                     accept_case.allowed_config(task, task)
+
+    def test_frozen_syntax_rejects_diagnostics_even_with_output_and_exit_zero(self):
+        def fake_format(argv, *, cwd, **kwargs):
+            (Path(cwd) / "formatted.cj").write_text("unchanged")
+            return subprocess.CompletedProcess(argv, 0, "\x1b[31merror\x1b[0m: expected expression")
+
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            test = root / "example_test.cj"
+            test.write_text("func broken() { !@ }")
+            errors = []
+            with patch.object(subprocess, "check_output", return_value="cjfmt Version: 1.0.6"), \
+                    patch.object(subprocess, "run", side_effect=fake_format):
+                validate.check_frozen_tests([root], errors, True)
+            self.assertTrue(errors and "expected expression" in errors[0])
+            self.assertEqual(test.read_text(), "func broken() { !@ }")
+            self.assertFalse((root / "formatted.cj").exists())
+
+    def test_cli_counts_follow_both_top_level_and_suite_methods(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            task = Path(tmp) / "json_config"
+            task.mkdir()
+            (task / "json_config_test.cj").write_text("@Test\nfunc first() {}\n@TestCase\nfunc second() {}")
+            errors = []
+            validate.check_frozen_tests([task], errors, False)
+            self.assertEqual(errors, ["CLI test count differs: json_config (2)"])
 
     def test_cli_knowledge_and_editable_files(self):
         self.assertEqual(protocol.TARGETS.keys(), accept_cli.TESTS.keys())
