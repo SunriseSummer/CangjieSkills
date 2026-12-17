@@ -60,6 +60,7 @@ def main():
     run("scripts/validation/test_examples.py", "--list", "--strict")
     run("scripts/validation/check_fragments.py")
     run("tests/language/run.py", "--check")
+    run("tests/language/check_help.py", "--report", folder / "help.json")
     run("-B", "e2etests/validate.py", "--sdk")
     run(
         "scripts/validation/test_examples.py",
@@ -107,7 +108,6 @@ def main():
     run("tests/api_types/check_types.py", "--stdx", stdx, "--report", folder / "types.json")
     run("tests/extensions/check_extensions.py", "--stdx", stdx, "--report", folder / "extensions.json")
     run("tests/language/run.py", "--jobs", jobs, "--report", folder / "language.json")
-    run("tests/language/check_help.py", "--report", folder / "help.json")
     run("scripts/maintenance/guide106.py")
     run("-I", "-B", "tests/skill_flow/run.py")
     run("-I", "-B", "tests/skill_flow/offline_stdx.py", "--archive", archive, "--report", folder / "setup.json")

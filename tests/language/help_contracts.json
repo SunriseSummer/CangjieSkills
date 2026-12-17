@@ -31,10 +31,12 @@
     },
     {
       "document": "tools.cjc.symbols",
-      "sha256": "1123faf182ea98f843b5716841c53839aa8fe24e9f688f104a43d8b3703f9c86",
+      "sha256": "113f7b7ad27c49e9afbcb5b1c6b83267dbca4c7bb493b63b6db64cba03df6b57",
       "expect": [
         "--fobf-string Enable string literal obfuscation",
-        "--fno-obf-string Disable string literal obfuscation"
+        "--fno-obf-string Disable string literal obfuscation",
+        "--fobf-layout Enable code layout obfuscation",
+        "--obf-sym-output-mapping <value> Specify the output file of symbol mapping for layout obfuscation"
       ]
     }
   ],
@@ -123,20 +125,22 @@
   "cjpm install -h": [
     {
       "document": "tools.cjpm.3-常用命令选项表.3-6-安装与卸载",
-      "sha256": "d310355f1e7adb1e51c06504996cf06588307900b0e3fa6c6419692c1a092996",
+      "sha256": "bd2bd2591ba637b468c6379ef6375cddd00ec2aee3f353e1e038281e40344713",
       "expect": [
         "--path <value> specify path of source module, default as current path",
-        "--list list all installed modules and their versions"
+        "--list list all installed modules and their versions",
+        "--root <value> specify path of installed binary"
       ]
     }
   ],
   "cjpm uninstall -h": [
     {
       "document": "tools.cjpm.3-常用命令选项表.3-6-安装与卸载",
-      "sha256": "d310355f1e7adb1e51c06504996cf06588307900b0e3fa6c6419692c1a092996",
+      "sha256": "bd2bd2591ba637b468c6379ef6375cddd00ec2aee3f353e1e038281e40344713",
       "expect": [
         "cjpm uninstall name [option]",
-        "name select binary to uninstall"
+        "name select binary to uninstall",
+        "--root <value> specify path of uninstalled binary"
       ]
     }
   ],
