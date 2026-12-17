@@ -1,6 +1,7 @@
 """Exercise the actual Linux tools in isolated, short-lived projects."""
 from __future__ import annotations
 
+import csv
 import json
 import os
 from pathlib import Path
@@ -300,7 +301,65 @@ def mock_annotation(root: Path) -> None:
         require("TOTAL: 1" in output and "CASE: testCall" in output and "PASSED" in output, output)
 
 
+def profile_environment(root: Path) -> None:
+    """Distinguish the Linux SDK default from explicit absent and replace."""
+    execute(root, "cjpm", "init", "--name", "environment")
+    manifest = root / "cjpm.toml"
+    header = manifest.read_text(encoding="utf-8") + """
+[profile.test]
+  report-path = "reports"
+  report-format = "xml"
+  random-seed = 17
+[profile.test.env]
+"""
+    (root / "src/main.cj").write_text("""package environment
+import std.env.getVariable
+main(): Unit { println(getVariable("CJ_TEST_MODE") ?? "live") }
+""", encoding="utf-8")
+    for policy, expected in (("", "offline"), ("absent", "host"), ("replace", "offline")):
+        extra = f', splice-type = "{policy}"' if policy else ""
+        manifest.write_text(header + '  CJ_TEST_MODE = { value = "offline"' + extra + ' }\n', encoding="utf-8")
+        (root / "src/mode_test.cj").write_text(f"""package environment
+import std.env.getVariable
+@Test
+func mode(): Unit {{ @Assert(getVariable("CJ_TEST_MODE") ?? "", "{expected}") }}
+""", encoding="utf-8")
+        execute(root, "cjpm", "clean")
+        output = execute(root, "cjpm", "test", "--no-color", CJ_TEST_MODE="host")
+        require("TOTAL: 1" in output and "PASSED: 1" in output, output)
+        files = list((root / "reports/tests").glob("*.xml"))
+        require(len(files) == 1 and ElementTree.parse(files[0]).getroot().get("tests") == "1", str(files))
+        shutil.rmtree(root / "reports")
+    output = execute(root, "cjpm", "run", CJ_TEST_MODE="host")
+    require(output.startswith("host\n"), output)
+
+
+def micro_benchmark(root: Path) -> None:
+    """Check discovery and real measurements without a machine-dependent time limit."""
+    execute(root, "cjpm", "init", "--name", "timing")
+    (root / "src/measure_test.cj").write_text("""package timing
+@Test
+class Batch {
+    let rows = Array<String>(128, repeat: "item")
+    var sink = ""
+    @Bench
+    func joinBatch(): Unit { sink = String.join(rows, delimiter: ",") }
+}
+""", encoding="utf-8")
+    dry = execute(root, "cjpm", "bench", "--dry-run", "--no-color")
+    require("TCS: Batch" in dry and "TOTAL: 1, SKIPPED: 0" in dry, dry)
+    execute(root, "cjpm", "bench", "--no-color", "--report-format", "csv", "--report-path", "samples")
+    rows = []
+    for report in (root / "samples/benchmarks").glob("*.csv"):
+        with report.open(encoding="utf-8", newline="") as stream:
+            rows.extend(csv.DictReader(stream))
+    require(len(rows) == 1 and rows[0]["Case"] == "joinBatch" and rows[0]["Unit"]
+            and float(rows[0]["Median"]) > 0 and float(rows[0]["Err%"]) >= 0, repr(rows))
+
+
 WORKFLOWS = {
+    "micro_benchmark": ("tools", micro_benchmark),
+    "profile_environment": ("tools", profile_environment),
     "mock_annotation": ("tools", mock_annotation),
     "package_graph": ("tools", package_graph),
     "macro_build": ("macros", macro_build),
