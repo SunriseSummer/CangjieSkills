@@ -30,7 +30,7 @@ def examples():
 
 
 def dataset():
-    rerank.TREES = ()
+    # Train the global trees on the rule shortlist, without either learned model.
     samples, labels, weights = [], [], []
     usable = 0
     for r in examples():
@@ -39,7 +39,7 @@ def dataset():
         query = r["query"]
         domains = [r["domain"]] if r.get("domain") else []
         args = argparse.Namespace(
-            domain=domains, kind=[], strategy="hybrid", all_terms=False, explain=False, max_results=5
+            domain=domains, kind=[], strategy="rules", all_terms=False, explain=False, max_results=5
         )
         terms = search.routing_terms_for(query)
         plan = Plan.build(query, terms, True)

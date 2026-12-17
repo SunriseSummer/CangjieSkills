@@ -21,8 +21,7 @@ from pathlib import Path
 import edition
 import knowledge
 
-from .retrieval_guard import EXTRA
-from .upgrade import CORPORA, LABELS, ROOT, digest, git, read
+from .upgrade import ALL_CORPORA, CORPORA, EXTRAS, LABELS, ROOT, digest, git, read
 
 REPORTS = ROOT / "reports"
 REFERENCES = ROOT / "docs/data/v3"
@@ -82,7 +81,7 @@ def audit():
         "database": digest(knowledge.DEFAULT_DB),
         "domains": counts,
         "sources": len(sources),
-        "questions": {s: len(read(LABELS / (s + ".json"))) for s in CORPORA},
+        "questions": {s: len(read(LABELS / (s + ".json"))) for s in ALL_CORPORA},
     }
 
 
@@ -124,8 +123,8 @@ def failures(labels, report, name):
 
 def triage(folder, suffix=""):
     cases = []
-    # The original v3 archive predates the separate maintenance sample.
-    names = CORPORA if folder == REFERENCES else (*CORPORA, EXTRA)
+    # The original v3 archive predates the independent evaluation sets.
+    names = CORPORA if folder == REFERENCES else (*CORPORA, *EXTRAS)
     for name in names:
         path = LABELS / f"{name}.json"
         data = read(folder / f"{name}{suffix}.json")
@@ -349,7 +348,7 @@ def run_step(folder, name, command, hint):
         raise ValueError(f"{hint}\n{tail}")
     evidence = [log]
     if name == "regression":
-        evidence += [REPORTS / f"{s}-check.json" for s in (*CORPORA, EXTRA)]
+        evidence += [REPORTS / f"{s}-check.json" for s in ALL_CORPORA]
         evidence += [REPORTS / "paired106.json", REPORTS / "paired-challenge106.json"]
     if name == "catalog":
         evidence.append(REPORTS / "sweep106.json")

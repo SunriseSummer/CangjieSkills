@@ -29,6 +29,9 @@ CORPORA = (
     "workflows106",
     "challenge106",
 )
+# Independent evaluation sets have no original v3 reference files.
+EXTRAS = ("maintenance106", "intent106", "bilingual106")
+ALL_CORPORA = CORPORA + EXTRAS
 
 
 def read(path):
@@ -79,7 +82,7 @@ def impact(db, changed):
     if not changed:
         return []
     queries = defaultdict(list)
-    for dataset in CORPORA:
+    for dataset in ALL_CORPORA:
         for row, label in enumerate(read(LABELS / (dataset + ".json")), 1):
             for path in label["relevant"]:
                 queries[path].append([dataset, row])
