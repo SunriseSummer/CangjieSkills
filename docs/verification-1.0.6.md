@@ -2,7 +2,7 @@
 
 [首页](../README.md) · [复现命令](testing.md) · [可机读的 SDK 结果与缺口](data/verification106.json) · [来源清单](../scripts/maintenance/sources106.json)
 
-> 本文记录 d0591f5 的 SDK 证据与当时的检索结果。活动数据库未改变。当前排序、训练与预留题表现见[最新检索评测](retrieval-v3.md)。
+> 本文记录 d0591f5 的 SDK 证据与当时的检索结果。历史排序与训练过程见[检索评测](retrieval-v3.md)。后续知识修订、SDK 复验和端到端对照见[本轮记录](agent-evaluation-106.md)。
 
 与[上一版 2e2fdbe](https://github.com/SunriseSummer/CangjieSkills/tree/2e2fdbe04db32b9166f1092e7b9e3703755cbb60)比较，本轮共有 181 个条目的知识字段或依据变动。按知识 ID 去重，关联真实 SDK 验证的叶节点从 5,730 个增加至 **6,410 / 6,488**。以下结果仅适用于表中数据库。
 

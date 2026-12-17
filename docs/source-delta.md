@@ -26,6 +26,14 @@ python scripts/maintenance/source_delta.py build/originals build/candidate \
 
 命令默认打印摘要。报告文件必须位于两个输入目录以外，且尚不存在。正常比较退出码为 0，添加 `--check` 后检测到变化则返回 1。输入校验、解析或输出失败返回 2。
 
+### 核对同一版本的 API 证据
+
+发布验收会对同一个已锁定的缓存运行下列命令。先核对所有源文件哈希，再逐条比较活动章节的 URL、消歧后的锚点与摘录指纹。重复条目按出现次数匹配。这样即使两次扫描使用同一个目录，也能发现数据库中缺失、多余或过期的摘录。它不验证所有人工归纳的含义，仍须检查 SDK 诊断和工程用例。
+
+```sh
+python scripts/maintenance/source_delta.py "$CJ_SOURCES" "$CJ_SOURCES" --check --verify-evidence
+```
+
 ## 怎样读报告
 
 1. 先核对 `summary.files` 和 `summary.sections` 的新旧规模。若出现大规模增删，先检查上游目录、锚点结构和页面模板。整页 HTML 模板变化也会引起文件摘要变化。

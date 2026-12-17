@@ -72,3 +72,5 @@ python scripts/evaluation/sweep.py --check
 [改写回放](../scripts/evaluation/paired106.py)直接调用安装版 Skill，默认按 `fresh106.json` 顺序读取[开发集改写](../scripts/tests/data/reformulations106.json)，加 `--challenge` 改用[预留题改写](../scripts/tests/data/challenge-rewrites106.json)。每次只向查询进程传入原问及可选的短句和范围。先检索再按原标注计分，无需连接模型。改写文件是本轮固定实验输入，重放不能反映其他模型或不同提示词的实际改写质量。
 
 [e2etests](../e2etests) 是面向完整开发项目的任务集。日常单测只检查语料和测试工程结构，不能据此报告某个大语言模型完成任务的成功率。测量模型表现时还需要固定模型、提示词、工具权限、时间预算和验收环境，逐题记录实际产物。
+
+针对工程维护任务，可按[端到端测试集说明](../e2etests/README.md)固定输入，在隔离环境使用 Claude Code 与 DeepSeek 运行重复对照。[本轮结果](agent-evaluation-106.md)区分检索命中、独立验收通过和工具实际执行范围。
