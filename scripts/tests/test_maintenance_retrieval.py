@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 from doc_search.models import Hit
 from doc_search.output import batch_match_payload, print_manifest
-from maintenance.retrieval_guard import losses
+from maintenance.retrieval_guard import losses, validate_ranks
 
 
 class ContractTests(unittest.TestCase):
@@ -73,6 +73,15 @@ class ContractTests(unittest.TestCase):
             self.assertIn("quarantined", text.getvalue())
             self.assertNotIn("notCallable", text.getvalue())
             self.assertEqual("shape" in text.getvalue(), explain)
+
+    def test_rank_must_follow_returned_paths_and_frozen_labels(self):
+        labels = [{"relevant": ["answer"]}]
+        row = dict(paths=["other", "answer"], rank=2, negative=False)
+        validate_ranks([row], labels)
+        for change in (dict(rank=1), dict(negative=True), dict(paths=[]),
+                       dict(paths=["other", "answer", "answer"]), dict(paths=list("abcdef"))):
+            with self.subTest(change=change), self.assertRaises(ValueError):
+                validate_ranks([{**row, **change}], labels)
 
     def test_floor_protects_new_hits_and_empty_answers_individually(self):
         floor = {"count": 4, "lower": [2], "missed": [3]}

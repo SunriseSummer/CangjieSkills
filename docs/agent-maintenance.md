@@ -9,7 +9,7 @@
 | 工作 | 入口 | 核查结果 |
 | --- | --- | --- |
 | 确认基线 | `python maintain.py doctor` | 实际版本、来源、题量、SDK、已知缺口和安装版一致性 |
-| 找出未解决的问题 | `python maintain.py triage --reference` | 已发布评测里的漏答、误答和排名偏差，含题号与目标路径 |
+| 找出未解决的问题 | `python maintain.py triage` | 最近一次检查的漏答、误答和排名偏差，含维护题、题号与目标路径。加 `--reference` 查看历史 v3 |
 | 再现当前分支 | `python maintain.py check` | 结构、例子清单、单测、Web API、七份固定题集与独立维护题、符号、改写和全库扫描 |
 | 调整检索 | `python maintain.py benchmark` | 新建候选评测目录，比较逐题损益，保留三种策略与耗时 |
 | 规划升级 | `python maintain.py plan X.Y.Z` | 当前提交与数据库指纹、版本引用位置、目标分支及可选的差异清单 |

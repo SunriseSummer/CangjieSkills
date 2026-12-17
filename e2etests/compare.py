@@ -36,6 +36,10 @@ def validate_trial(meta, r):
     if meta.get("protocol", 1) in (2, 3):
         from protocol import successful
 
+        edits = r["tools"].get("Edit", 0)
+        if (r["checks"] > r["tools"].get("Bash", 0) or r["edits_after_check"] > edits
+                or r["queries"] < r["searches"] or (r["verified_after_edit"] and not edits)):
+            raise ValueError("tool counts do not support the reported actions")
         if (set(r["tokens"]) != TOKEN_FIELDS or (meta["protocol"] == 2 and type(r["reproduced"]) is not bool)
                 or type(r["verified_after_edit"]) is not bool
                 or (r["verified_after_edit"] and r["checks"] <= r["failed_checks"])
@@ -50,7 +54,8 @@ def read_run(directory):
     meta = load(directory / "run.json")
     required = {"claude", "compiler", "cjpm", "prompt", "model", "cases", "skill",
                 "repeat", "jobs", "harness", "stdx_zip"}
-    if required - meta.keys() or not meta["cases"] or meta["repeat"] < 1:
+    if (required - meta.keys() or not meta["cases"]
+            or any(type(meta[k]) is not int or meta[k] < 1 for k in ("repeat", "jobs"))):
         raise ValueError(f"incomplete manifest: {directory}")
     if meta.get("protocol") == 3:
         initial = meta["initial"]

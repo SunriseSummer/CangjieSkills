@@ -8,6 +8,20 @@ from .upgrade import CORPORA, LABELS, ROOT, read
 
 EXTRA = "maintenance106"
 BASELINE = ROOT / "docs/data/retrieval-floor106.json"
+PAIRED = {"paired106": "fresh106", "paired-challenge106": "challenge106"}
+
+
+def validate_ranks(rows, labels):
+    """Check the actual answers, including null ranks and the abstention label."""
+    for i, (row, label) in enumerate(zip(rows, labels, strict=True), 1):
+        paths, targets = row["paths"], label["relevant"]
+        if not isinstance(paths, list) or len(paths) > 5 or len(set(paths)) != len(paths):
+            raise ValueError(f"invalid top five at row {i}")
+        rank = next((n for n, path in enumerate(paths, 1) if path in targets), None)
+        negative = not targets
+        if (row["negative"] is not negative or row["rank"] != rank
+                or type(row["rank"]) is not type(rank)):
+            raise ValueError(f"inconsistent rank or label at row {i}")
 
 
 def losses(rows, floor):
@@ -34,13 +48,16 @@ def check(folder: Path, *, suffix="", paired=True):
         if hashlib.sha256((LABELS / name).read_bytes()).hexdigest() != expected:
             raise ValueError(f"review changed labels: {name}")
     regressions = {}
-    pairs = ("paired106", "paired-challenge106") if paired else ()
+    pairs = PAIRED if paired else ()
     for name in (*CORPORA, EXTRA, *pairs):
-        report = read(folder / (name + ("" if name.startswith("paired") else suffix) + ".json"))
-        modes = ("rewritten", "alternating") if name.startswith("paired") else ("python_hybrid",)
+        report = read(folder / (name + ("" if name in pairs else suffix) + ".json"))
+        labels = read(LABELS / (PAIRED.get(name, name) + ".json"))
+        modes = ("rewritten", "alternating") if name in pairs else ("python_hybrid",)
         for mode in modes:
             key = f"{name}/{mode}"
-            lost = losses(report["variants"][mode]["details"], baseline["sets"][key])
+            rows = report["variants"][mode]["details"]
+            validate_ranks(rows, labels)
+            lost = losses(rows, baseline["sets"][key])
             if lost:
                 regressions[key] = lost
     if regressions:

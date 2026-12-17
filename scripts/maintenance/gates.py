@@ -124,7 +124,9 @@ def failures(labels, report, name):
 
 def triage(folder, suffix=""):
     cases = []
-    for name in CORPORA:
+    # The original v3 archive predates the separate maintenance sample.
+    names = CORPORA if folder == REFERENCES else (*CORPORA, EXTRA)
+    for name in names:
         path = LABELS / f"{name}.json"
         data = read(folder / f"{name}{suffix}.json")
         if data["sha256"][path.relative_to(ROOT).as_posix()] != digest(path):

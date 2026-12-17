@@ -62,6 +62,16 @@ class LiveProtocolTests(unittest.TestCase):
         for name in ("total", "token_median", "token_p90", "token_sd"):
             self.assertIsNone(stats[name])
 
+    def test_independent_pass_without_edit_is_kept_as_protocol_failure(self):
+        row = trial(["Bash"])
+        self.assertTrue(row["accepted"])
+        self.assertFalse(row["passed"])
+        compare.validate_trial({"protocol": 3}, row)
+        for change in (dict(verified_after_edit=True, passed=True), dict(checks=2),
+                       dict(edits_after_check=1), dict(searches=2)):
+            with self.subTest(change=change), self.assertRaisesRegex(ValueError, "tool counts"):
+                compare.validate_trial({"protocol": 3}, {**row, **change})
+
     def test_assertion_guards_ignore_comments_and_strings(self):
         code = accept_case.source_code('/* func fail() {} */ let message = "func assertEqual()"')
         self.assertNotIn("assertEqual", code)

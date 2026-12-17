@@ -50,7 +50,7 @@ python web/browser_smoke.py
 
 ## 四、检索策略对照
 
-运行 `python maintain.py benchmark` 生成完整的 Python 检索评测。每组比较 BM25、规则和混合检索。复查失分原因可运行 `python maintain.py triage --reference`。下面的独立命令还可以加入两个实验性原生实现。
+运行 `python maintain.py benchmark` 生成完整的 Python 检索评测。每组比较 BM25、规则和混合检索。查看本次目录的 `triage.json`，或在 `check` 后运行 `python maintain.py triage`。两者均包含单独计分的维护题。`--reference` 只查看历史 v3 的七组题。下面的独立命令还可以加入两个实验性原生实现。
 
 ```sh
 python scripts/maintenance/build_router.py
