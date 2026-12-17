@@ -18,7 +18,7 @@ from .query import folded_term_present, query_shape_note, terms_for, with_identi
 def contract_key(hit: Hit, limit: int) -> tuple:
     """Share output only when the visible query-specific contracts agree."""
     return (
-        hit.record["id"], hit.approximate, ordinary_use_ready(hit),
+        hit.record["id"],
         tuple(output_signatures(hit, limit)),
         tuple(c["id"] for c in focused_child_contracts(hit)), tuple(hit.matched_snippets),
     )

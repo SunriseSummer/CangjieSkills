@@ -33,15 +33,15 @@ def validate_trial(meta, r):
         raise ValueError("invalid token or tool counts")
     if sum(r["tokens"].values()) != r["total"] or r["failed_checks"] > r["checks"]:
         raise ValueError("inconsistent token count or checks")
-    if meta.get("protocol", 1) == 2:
+    if meta.get("protocol", 1) in (2, 3):
         from protocol import successful
 
-        if (set(r["tokens"]) != TOKEN_FIELDS or type(r["reproduced"]) is not bool
+        if (set(r["tokens"]) != TOKEN_FIELDS or (meta["protocol"] == 2 and type(r["reproduced"]) is not bool)
                 or type(r["verified_after_edit"]) is not bool
                 or (r["verified_after_edit"] and r["checks"] <= r["failed_checks"])
-                or (r["reproduced"] and not r["failed_checks"])
+                or (r.get("reproduced") and not r["failed_checks"])
                 or r["passed"] != successful(r)):
-            raise ValueError("inconsistent protocol 2 evidence")
+            raise ValueError("inconsistent trial evidence")
     elif meta.get("protocol", 1) != 1:
         raise ValueError("unknown measurement protocol")
 
@@ -52,6 +52,10 @@ def read_run(directory):
                 "repeat", "jobs", "harness", "stdx_zip"}
     if required - meta.keys() or not meta["cases"] or meta["repeat"] < 1:
         raise ValueError(f"incomplete manifest: {directory}")
+    if meta.get("protocol") == 3:
+        initial = meta["initial"]
+        if set(initial) != set(meta["cases"]) or not all(initial.values()):
+            raise ValueError("missing seed failure evidence")
     expected = {(name, rep) for name in meta["cases"] for rep in range(1, meta["repeat"] + 1)}
     if {p.name for p in directory.glob("*.json")} != {"run.json"} | {f"{n}-{i}.json" for n, i in expected}:
         raise ValueError(f"missing or extra trials: {directory}")
@@ -80,8 +84,8 @@ def describe(rows):
     totals["accepted"] = sum(r["accepted"] for r in rows)
     totals["referenced"] = sum(r["referenced"] for r in rows)
     totals["trials"] = len(rows)
-    if "reproduced" in rows[0]:
-        for key in ("reproduced", "verified_after_edit"):
+    for key in ("reproduced", "verified_after_edit"):
+        if key in rows[0]:
             totals[key] = sum(r[key] for r in rows)
     # A timeout without usage is an unknown cost. Keep its outcome but never
     # reward the arm for a zero-charge "sample" or publish partial quantiles.
