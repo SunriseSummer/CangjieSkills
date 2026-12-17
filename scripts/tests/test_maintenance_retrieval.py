@@ -1,0 +1,88 @@
+"""Cross-check batched contracts, safe tracing and regression evidence."""
+from contextlib import redirect_stdout
+import io
+import json
+from pathlib import Path
+import subprocess
+import sys
+import tempfile
+import unittest
+
+ROOT = Path(__file__).resolve().parents[2]
+sys.path.insert(0, str(ROOT / "scripts"))
+from doc_search.models import Hit
+from doc_search.output import batch_match_payload, print_manifest
+from maintenance.retrieval_guard import losses
+
+
+class ContractTests(unittest.TestCase):
+    def test_batch_shares_each_contract_only_with_equivalent_evidence(self):
+        # More signatures than both rendering budgets. Coverage picks different subsets.
+        record = {"kind": "api-member", "id": "sample", "title": "sample", "path": "sample.md",
+                  "summary": "Two argument families.", "signatures": [
+                      f"sample(value: {name}): Unit" for name in ("UInt8", "Float64", *[f"T{i}" for i in range(10)])
+                  ]}
+        small = Hit(1, record, ("uint8",))
+        wide = Hit(1, record, ("float64",))
+        groups = [("small", [], [small]), ("wide", [], [wide]), ("again", [], [wide])]
+        a, b, c = [row["results"][0] for row in batch_match_payload(groups)]
+        self.assertIn("UInt8", a["signatures"][0])
+        self.assertIn("Float64", b["signatures"][0])
+        self.assertEqual("wide", c["reused_from_query"])
+        output = io.StringIO()
+        seen = {}
+        with redirect_stdout(output):
+            for q, _, hits in groups:
+                print_manifest(hits, q, [], seen)
+        self.assertEqual(output.getvalue().count("Float64"), 1)
+        self.assertEqual(output.getvalue().count("UInt8"), 1)
+
+    def test_quoted_keyword_case_survives_identifier_folding(self):
+        cmd = [sys.executable, "-I", "-B", str(ROOT / "scripts/search_docs.py"), "--json"]
+        for word in ("this", "This"):
+            cmd += ["--query", f"std.ast.TokenKind 构造一个表示 {word} 的枚举实例"]
+        reply = json.loads(subprocess.check_output(cmd, timeout=30))
+        self.assertEqual([x["results"][0]["title"] for x in reply["queries"]],
+                         ["TokenKind.THIS", "TokenKind.THISTYPE"])
+
+    def test_trace_alias_must_not_modify_the_database(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            db = Path(tmp) / "copy.db"
+            alias = Path(tmp) / "log"
+            db.write_bytes(b"read only")
+            alias.hardlink_to(db)
+            result = subprocess.run([sys.executable, "-I", "-B", ROOT / "scripts/search_docs.py",
+                                     "--trace-file", alias, "--db", db, "--query", "File"],
+                                    capture_output=True, text=True, timeout=30)
+            self.assertNotEqual(result.returncode, 0)
+            self.assertIn("must not refer to the knowledge database", result.stderr)
+            self.assertEqual(db.read_bytes(), b"read only")
+
+    def test_quarantine_and_explanations_are_not_lost(self):
+        hit = Hit(1, {"kind": "api-member", "id": "member", "path": "x", "availability": "quarantined",
+                     "signature": "notCallable()", "provenance": "reference"}, (), evidence=("shape",))
+        groups = [(q, [], [hit]) for q in ("a", "b")]
+        for group in batch_match_payload(groups):
+            row = group["results"][0]
+            self.assertEqual(row["availability"], "quarantined")
+            self.assertNotIn("signature", row)
+            self.assertNotIn("ordinary_use_ready", row)
+        for explain in (False, True):
+            with redirect_stdout(io.StringIO()) as text:
+                print_manifest([hit], "x", [], explain=explain)
+            self.assertIn("quarantined", text.getvalue())
+            self.assertNotIn("notCallable", text.getvalue())
+            self.assertEqual("shape" in text.getvalue(), explain)
+
+    def test_floor_protects_new_hits_and_empty_answers_individually(self):
+        floor = {"count": 4, "lower": [2], "missed": [3]}
+        rows = [{"row": i, "negative": i == 4, "rank": n, "paths": ["any"] if n else []}
+                for i, n in enumerate((1, 5, None, None), 1)]
+        self.assertEqual(losses(rows, floor), [])
+        rows[0]["rank"], rows[1]["rank"], rows[2]["rank"] = 2, None, 1
+        rows[3]["paths"].append("unexpected")
+        self.assertEqual(losses(rows, floor), [1, 2, 4])
+        with self.assertRaises(ValueError):
+            losses(rows[:-1], floor)
+        with self.assertRaises(ValueError):
+            losses(rows[::-1], floor)

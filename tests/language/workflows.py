@@ -8,9 +8,8 @@ from pathlib import Path
 import shutil
 from xml.etree import ElementTree
 
-
-from tool_support import execute, require
 import engineering
+from tool_support import execute, require
 
 
 def macro_build(root: Path) -> None:
