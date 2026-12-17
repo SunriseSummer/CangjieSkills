@@ -119,6 +119,7 @@
   "language.for.3-iterable-与-iterator-接口.3-3-已实现-iterable-的内置类型": "2655457726edbb3565f41435091885e8c498179d988963149a8dc3295cde72b1",
   "language.for.6-最优实践.6-3-where-替代-if": "e75a88f7bd300e21f244f40a4e6c17800a8ee6d814faefe682f4311aa53d1ff0",
   "language.for.6-最优实践.6-4-注意无序集合": "41acd58ccc849124a07fcf052308ff7993d463fc494774b1bdd5a36cc615a09b",
+  "language.function.1-函数定义.1-2-参数列表": "4b0a92a3ae4041fa12dab96964eda0a9e826f9dfdc14c61cdf515156ea095efc",
   "language.function.1-函数定义.1-3-返回类型": "9082d71b73abb466a58ad3f8b7cbb0eaf2b309ea8424880e48f35628f76424dd",
   "language.function.1-函数定义.1-4-函数体": "a6abfb16574049a3f013f26cb61c7e5d98335b21f17dd41049b181cd1d279610",
   "language.function.2-函数调用.2-1-基本调用语法": "553f61bb7b3fd1c927065bb5d1a0f807395907f3f6f6be55cf62405cb74e0ce1",
@@ -315,7 +316,7 @@
   "tools.cjtrace-recover.2-还原并保存结果": "1e1c3822a2f9efd7d00fb57a9707615a08054865d710e1460e795d77c3ab8231",
   "tools.cjtrace-recover.overview": "7b4c2134389e5239e41d96ac505663f838a694c93e181cf9377441291cb45d53",
   "check.cj": "0d1a3197ec3b1e4b718e451254e795b4f43e12e117d21a7856f828eed3fbef14",
-  "engineering.py": "910fb5521a2d97ca7be9078c49e3b9947dca9a676931c154d801d158bf0dbdb9",
+  "engineering.py": "03b9fcc6128c843f86903460f5d5a5a11f4ce51660f52f413e11986d8bd53dbd",
   "ffi/convert.c": "81f0192dff280fea8b70ffe44287a449c3780e4cc182f1bf929c40095fc391c7",
   "ffi/main.cj": "f8eda3d23fa4db05cbb81b6f3ace2307d953e260cd9dd4d592767e649a56b61e",
   "macros/cjpm.toml": "29031a008a84784cd93de8f92c8a0745fe8cc0f51d28710550ed701f2a97f45e",
@@ -344,7 +345,7 @@
   "reject/struct_private.cj": "5a2e93b97196a9e7ec73884eb7eee076c272ffb7e417f4952b3d25804d22e1e0",
   "reject/struct_write.cj": "56ec0b0d26cc28c43e68f019917c238aa51f5ff5122a7310b15998a2eb2a66de",
   "reject/unconstrained.cj": "69707b6f3defeab963bd5f6810e803049be8c048815e84df2a446b0cb0e7d12c",
-  "rules.json": "8443db928959c189d643597727d9a1d1e9b782260249d5f5e4b7dd6ef72a2a20",
+  "rules.json": "16a0782e8b5c22d613650cf19a6164673a1741f2c0d1009a48436659b2a072b1",
   "run/collections.cj": "44a95a66307688d8bcdd90232ca343cff3374a8c9dfbe515e23e2e4af96b9d6b",
   "run/expressions.cj": "51928d3d896a8ec30cad05b948d4d5ab80e1969de90cba7e6d430859dd142546",
   "run/functions.cj": "c39cc1c3c3f2e1d644bbc97e9ae09e5699bb70c66e5711ac71689f701ef23b49",
@@ -365,5 +366,5 @@
   "tools/mock_non_test.cj": "a5a41056cab760c851ed9f2d5e9637f22f1698312c2305e8c9d935d0d90ec3bc",
   "tools/notice.cj": "606d0915685bb03429ae32a7c6ffa45962cdd5560c09ad5ec6e7fc2026bae634",
   "tools/style.cj": "1dca3c125a4b7f6a1a1c80aa0345f2435789a9885115e93cea9bba94eeaf5d10",
-  "workflows.py": "b7597cf3c3c46881d8b32a736ebc74bbaefe5b704c57fe0b3ec1b568e6071e5e"
+  "workflows.py": "a4c2a011afec04d1373d152d2e9c4e6b444bb7418bd044eadfe0c46e3b4ad6f3"
 }

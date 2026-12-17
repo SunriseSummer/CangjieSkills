@@ -347,6 +347,7 @@ class Batch {
 
 
 WORKFLOWS = {
+    "unused_parameter": ("tools", engineering.unused_parameter),
     "macro_modules": ("macros", engineering.macro_modules),
     "test_coverage": ("tools", engineering.test_coverage),
     "local_install": ("tools", engineering.local_install),

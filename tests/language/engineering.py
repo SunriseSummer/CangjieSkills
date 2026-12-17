@@ -170,3 +170,17 @@ def test_coverage(root: Path) -> None:
                 for call in ('println("none")', 'println(args[0])')), "main path unexpectedly covered")
     require(any("coveredLine" in line and "uncoveredLine" not in line and "@Assert" in line
                 for line in suite.splitlines()), "test assertion missing from coverage")
+
+
+def unused_parameter(root: Path) -> None:
+    """An anonymous positional parameter keeps the call shape and has no unused binding."""
+    for name in ("value", "_value", "_"):
+        (root / "callback.cj").write_text(
+            f'public func ignore({name}: String): Int64 {{ 1 }}\nmain() {{ println(ignore("input")) }}\n',
+            encoding="utf-8")
+        output = execute(root, "cjc", "--diagnostic-format=noColor", "callback.cj", "-o", "callback")
+        if name == "_":
+            require("warning:" not in output, output)
+        else:
+            require(f"warning: unused variable:'{name}'" in output, output)
+        require(execute(root, "./callback") == "1\n", "changed call shape")
