@@ -25,7 +25,7 @@ from .upgrade import CORPORA, LABELS, ROOT, digest, git, read
 
 REPORTS = ROOT / "reports"
 REFERENCES = ROOT / "docs/data/v3"
-SDK_REFERENCE = ROOT / "docs/data/verification106.json"
+SDK_REFERENCE = ROOT / "docs/evaluations/sdk106.json"
 SOURCE_LOCK = ROOT / "scripts/maintenance/sources106.json"
 
 

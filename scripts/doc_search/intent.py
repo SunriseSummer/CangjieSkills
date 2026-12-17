@@ -151,6 +151,11 @@ def corrections(query: str) -> list[str]:
 # Common semantic operations expressed as the vocabulary used in declarations
 # and titles. Multiple independent signals can reinforce the same candidate.
 CLUES = {
+    "星期几|周几|day of (?:the )?week|weekday": "dayofweek",
+    "逻辑与|逻辑或|短路求值|short.circuit|logical (?:and|or)": "逻辑运算符",
+    "仿函数|像函数|callable object|functor": "函数调用运算符",
+    "裁剪|去除首尾|trim (?:both|leading)": "trimstart",
+    "裁剪|去除首尾|trim (?:both|trailing)": "trimend",
     "inside (?:a )?function|local scope": "函数内",
     "function pointer|函数指针": "cfunc",
     "default (?:parameter|argument)|named default": "默认参数",
@@ -247,6 +252,8 @@ def concept_terms(query):
             if noun in query:
                 clues.extend([symbol, "init"])
                 break
+    if re.search(r"\btype\s+\w+\s*=", query, re.ASCII) and re.search("转换|构造|cast|convert", plain):
+        clues.extend(["类型别名", "限制"])
     if "++" in query:
         clues.append("自增")
     return list(dict.fromkeys(clues))

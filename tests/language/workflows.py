@@ -6,21 +6,11 @@ import json
 import os
 from pathlib import Path
 import shutil
-import subprocess
 from xml.etree import ElementTree
 
 
-def execute(root: Path, *args: str, expected: int = 0, **env: str) -> str:
-    result = subprocess.run(args, cwd=root, env={**os.environ, **env}, timeout=60,
-                            text=True, encoding="utf-8", stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-    if result.returncode != expected:
-        raise RuntimeError(f"{' '.join(args)} exited {result.returncode}\n{result.stdout}")
-    return result.stdout
-
-
-def require(condition: bool, detail: str) -> None:
-    if not condition:
-        raise ValueError(detail)
+from tool_support import execute, require
+import engineering
 
 
 def macro_build(root: Path) -> None:
@@ -358,6 +348,12 @@ class Batch {
 
 
 WORKFLOWS = {
+    "local_install": ("tools", engineering.local_install),
+    "replace_dependency": ("tools", engineering.replace_dependency),
+    "dependency_scopes": ("tools", engineering.dependency_scopes),
+    "package_options": ("tools", engineering.package_options),
+    "inspect_codegen": ("tools", engineering.inspect_codegen),
+    "recover_trace": ("tools", engineering.recover_trace),
     "micro_benchmark": ("tools", micro_benchmark),
     "profile_environment": ("tools", profile_environment),
     "mock_annotation": ("tools", mock_annotation),

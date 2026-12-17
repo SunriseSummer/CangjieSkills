@@ -109,7 +109,8 @@ def fingerprints(cases: list[Case], database: Path) -> dict[str, str]:
                 WHERE id=? AND kind='guide-leaf'""", (doc,)).fetchone()
             require(fields is not None and fields[3] != "quarantined", f"missing or unavailable: {doc}")
             result[doc] = sha256(json.dumps(fields, ensure_ascii=False).encode()).hexdigest()
-    files = [HERE / "rules.json", HERE / "check.cj", HERE / "workflows.py"]
+    files = [HERE / "rules.json", HERE / "check.cj", HERE / "workflows.py",
+             HERE / "engineering.py", HERE / "tool_support.py"]
     for folder in ("run", "reject", "tools", "ffi", "macros"):
         files.extend(p for p in (HERE / folder).rglob("*") if p.is_file())
     for path in sorted(files):
