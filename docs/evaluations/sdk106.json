@@ -31,7 +31,7 @@
       "quarantined: unavailable on Linux x64 1.0.6"
     ]
   ],
-  "database_sha256": "7a0549693cf1c60d1d6cf5cd9f5f1755b5b022269aaa317cf045c9a199184fcb",
+  "database_sha256": "78973038153dabd2ae37ab3a2a98773d5636088be0436fc9490f8270a840c942",
   "environment": {
     "cjc": "Cangjie Compiler: 1.0.6 (cjnative)",
     "cjpm": "Cangjie Project Manager: 1.0.6",
@@ -107,10 +107,10 @@
     "syntax-fcf65712bc-1"
   ],
   "guide_behaviors": {
-    "cases": 46,
-    "documents": 299,
+    "cases": 55,
+    "documents": 316,
     "failed": 0,
-    "passed": 46
+    "passed": 55
   },
   "help_contracts": {
     "contracts": 26,
@@ -120,9 +120,6 @@
   "help_only_documents": [
     "tools.cjc.2-核心选项速查.2-10-交叉编译",
     "tools.cjc.2-核心选项速查.2-11-其他常用选项",
-    "tools.cjc.linker",
-    "tools.cjc.optimizer",
-    "tools.cjc.symbols",
     "tools.cjdb.2-启动调试.2-2-attach-方式",
     "tools.cjdb.3-断点.3-4-继续执行",
     "tools.cjdb.4-单步执行",
@@ -132,7 +129,6 @@
     "tools.cjdb.7-观察点",
     "tools.cjdb.8-仓颉线程",
     "tools.cjdb.9-日志",
-    "tools.cjpm.3-常用命令选项表.3-6-安装与卸载",
     "tools.cjprof.1-概述",
     "tools.cjprof.2-cpu-热点函数分析.2-1-采样-record",
     "tools.cjprof.2-cpu-热点函数分析.2-2-生成报告-report",
@@ -140,15 +136,14 @@
     "tools.cjprof.3-堆内存分析.3-2-分析对象信息",
     "tools.cjprof.3-堆内存分析.3-3-查看仓颉线程栈",
     "tools.cjprof.3-堆内存分析.3-4-查看对象引用关系",
-    "tools.cjprof.3-堆内存分析.3-5-堆分析选项",
-    "tools.cjtrace-recover.1-命令选项"
+    "tools.cjprof.3-堆内存分析.3-5-堆分析选项"
   ],
   "leaves": {
     "total": 6488,
-    "with_sdk_probe": 6412,
+    "with_sdk_probe": 6430,
     "without_sdk_probe_by_kind": {
       "api-member": 4,
-      "guide-leaf": 72
+      "guide-leaf": 54
     }
   },
   "leaves_without_sdk_probe": [
@@ -161,7 +156,6 @@
     "language.cffi.overview.7-使用约束",
     "language.concurrency.1-并发概述.1-2-跨语言注意事项",
     "language.macro.build.2-使用-cjc-编译.2-2-多模块场景",
-    "language.macro.build.3-使用-cjpm-构建-推荐.3-5-多宏模块项目结构",
     "language.macro.overview.3-宏实现.3-4-嵌套宏通信",
     "language.macro.overview.4-std-ast-包与语法节点.4-4-常用节点类型与属性",
     "language.macro.overview.5-宏包编译与构建.overview",
@@ -179,14 +173,8 @@
     "tools.cangjie-language-server.1-启动参数",
     "tools.cangjie-language-server.2-windows-启动示例",
     "tools.cangjie-language-server.overview",
-    "tools.chir-dis.2-转换文件",
-    "tools.chir-dis.overview",
     "tools.cjc.2-核心选项速查.2-10-交叉编译",
     "tools.cjc.2-核心选项速查.2-11-其他常用选项",
-    "tools.cjc.linker",
-    "tools.cjc.optimizer",
-    "tools.cjc.symbols",
-    "tools.cjcov.5-注意事项",
     "tools.cjcov.6-常见问题",
     "tools.cjdb.10-常见问题",
     "tools.cjdb.2-启动调试.2-2-attach-方式",
@@ -199,12 +187,7 @@
     "tools.cjdb.8-仓颉线程",
     "tools.cjdb.9-日志",
     "tools.cjlint.5-常用规则分类.5-7-安全相关-g-chk-g-con-g-sec-g-fio-g-ser-g-oth-p-ffi",
-    "tools.cjpm.3-常用命令选项表.3-6-安装与卸载",
-    "tools.cjpm.4-依赖管理.4-2-测试依赖",
-    "tools.cjpm.4-依赖管理.4-3-依赖替换",
-    "tools.cjpm.4-依赖管理.4-4-构建脚本依赖",
     "tools.cjpm.6-高级配置.6-3-交叉编译-target",
-    "tools.cjpm.6-高级配置.6-5-包级别配置",
     "tools.cjprof.1-概述",
     "tools.cjprof.2-cpu-热点函数分析.2-1-采样-record",
     "tools.cjprof.2-cpu-热点函数分析.2-2-生成报告-report",
@@ -214,9 +197,6 @@
     "tools.cjprof.3-堆内存分析.3-4-查看对象引用关系",
     "tools.cjprof.3-堆内存分析.3-5-堆分析选项",
     "tools.cjprof.4-术语说明",
-    "tools.cjtrace-recover.1-命令选项",
-    "tools.cjtrace-recover.2-还原并保存结果",
-    "tools.cjtrace-recover.overview",
     "tools.runtime.compatibility",
     "tools.runtime.deployment",
     "tools.runtime.gwp-asan",
@@ -224,11 +204,20 @@
     "tools.runtime.logging",
     "tools.runtime.memory",
     "tools.runtime.migration",
-    "tools.runtime.stack",
-    "tools.stdx-setup.cache-concurrency",
-    "tools.stdx-setup.install-version-platform",
-    "tools.stdx-setup.options-troubleshooting"
+    "tools.runtime.stack"
   ],
+  "offline_setup": {
+    "archive_sha256": "0ea5649aa81a772bcc12de729d57769e1a3a94c967d8c506c20445d562fee393",
+    "callers": 3,
+    "database_sha256": "78973038153dabd2ae37ab3a2a98773d5636088be0436fc9490f8270a840c942",
+    "documents": [
+      "tools.stdx-setup.cache-concurrency",
+      "tools.stdx-setup.install-version-platform",
+      "tools.stdx-setup.options-troubleshooting"
+    ],
+    "probe_sha256": "4d51df5686f6a22fdca1e0b8ccae1bf32e7c8e64f8be47278705d8862262b6a7",
+    "result": "0123"
+  },
   "quarantined": [
     "std.unittest.class.testpackage.enableoptimizedmockforbench",
     "std.unittest.struct.keyoptimizemocksforbench",
