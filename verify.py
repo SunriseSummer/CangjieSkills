@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parent
 REPORTS = ROOT / "reports"
 REFERENCES = ROOT / "docs/data/v3"
 sys.path.insert(0, str(ROOT / "scripts"))
-from maintenance.upgrade import CORPORA
+from maintenance.upgrade import ALL_CORPORA, EXTRAS
 from maintenance import retrieval_guard
 
 
@@ -44,19 +44,19 @@ def compare_predictions(label, reference, current):
 
 
 def retrieval():
-    # Workflow and maintenance cases may revisit targets. No query may repeat.
+    # Workflow and independent evaluation cases may revisit targets. No query may repeat.
     seen_queries, seen_targets = set(), set()
-    for dataset in (*CORPORA, retrieval_guard.EXTRA):
+    for dataset in ALL_CORPORA:
         path = ROOT / "scripts/tests/data" / (dataset + ".json")
         rows = json.loads(path.read_text(encoding="utf-8"))
         queries = {r["query"].casefold() for r in rows}
         targets = {p.casefold() for r in rows for p in r["relevant"]}
         if len(queries) != len(rows):
             raise ValueError(f"{dataset} contains duplicate questions")
-        if seen_queries & queries or (dataset not in {"workflows106", retrieval_guard.EXTRA} and seen_targets & targets):
+        if seen_queries & queries or (dataset not in {"workflows106", *EXTRAS} and seen_targets & targets):
             raise ValueError("overlap between labeled retrieval sets")
         seen_queries.update(queries)
-        if dataset not in {"workflows106", retrieval_guard.EXTRA}:
+        if dataset not in {"workflows106", *EXTRAS}:
             seen_targets.update(targets)
         output = REPORTS / (dataset + "-check.json")
         run(
@@ -68,8 +68,8 @@ def retrieval():
             "--single-samples",
             "0",
         )
-        if dataset == retrieval_guard.EXTRA:
-            continue  # Separate maintenance sample, no historical v3 file.
+        if dataset in EXTRAS:
+            continue  # Independent samples have no historical v3 file.
         current = json.loads(output.read_text(encoding="utf-8"))["variants"]["python_hybrid"]
         reference = json.loads((REFERENCES / f"{dataset}.json").read_text(encoding="utf-8"))
         key = path.relative_to(ROOT).as_posix()

@@ -31,7 +31,7 @@
       "quarantined: unavailable on Linux x64 1.0.6"
     ]
   ],
-  "database_sha256": "78973038153dabd2ae37ab3a2a98773d5636088be0436fc9490f8270a840c942",
+  "database_sha256": "d052f9eea5929ce2203648dbc08fef12c654f3f42734837d59388620926de638",
   "environment": {
     "cjc": "Cangjie Compiler: 1.0.6 (cjnative)",
     "cjpm": "Cangjie Project Manager: 1.0.6",
@@ -209,7 +209,7 @@
   "offline_setup": {
     "archive_sha256": "0ea5649aa81a772bcc12de729d57769e1a3a94c967d8c506c20445d562fee393",
     "callers": 3,
-    "database_sha256": "78973038153dabd2ae37ab3a2a98773d5636088be0436fc9490f8270a840c942",
+    "database_sha256": "d052f9eea5929ce2203648dbc08fef12c654f3f42734837d59388620926de638",
     "documents": [
       "tools.stdx-setup.cache-concurrency",
       "tools.stdx-setup.install-version-platform",

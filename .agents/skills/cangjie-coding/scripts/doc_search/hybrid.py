@@ -16,7 +16,6 @@ from .intent import (
 )
 from .models import Hit
 from .query import domain_match, folded_term_present, operator_term
-from .rerank import rerank
 from .semantics import concepts
 from .signals import Plan, field_evidence, fts_expression
 from .support import admit, qualified_member
@@ -242,4 +241,6 @@ def question_hits(records, scores, plan, query, terms, args, matches):
     ordered = admit(hits, query, plan, matches, anchors, operator, aliases)
     if getattr(args, "strategy", "hybrid") == "rules":
         return ordered
+    from .rerank import rerank
+
     return rerank(query, plan, args, ordered)

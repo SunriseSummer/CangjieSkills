@@ -4,9 +4,8 @@ from __future__ import annotations
 import hashlib
 from pathlib import Path
 
-from .upgrade import CORPORA, LABELS, ROOT, read
+from .upgrade import ALL_CORPORA, LABELS, ROOT, read
 
-EXTRA = "maintenance106"
 BASELINE = ROOT / "docs/data/retrieval-floor106.json"
 PAIRED = {"paired106": "fresh106", "paired-challenge106": "challenge106"}
 
@@ -49,7 +48,7 @@ def check(folder: Path, *, suffix="", paired=True):
             raise ValueError(f"review changed labels: {name}")
     regressions = {}
     pairs = PAIRED if paired else ()
-    for name in (*CORPORA, EXTRA, *pairs):
+    for name in (*ALL_CORPORA, *pairs):
         report = read(folder / (name + ("" if name in pairs else suffix) + ".json"))
         labels = read(LABELS / (PAIRED.get(name, name) + ".json"))
         modes = ("rewritten", "alternating") if name in pairs else ("python_hybrid",)

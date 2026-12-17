@@ -54,8 +54,12 @@ class SQLiteBackend:
                 normalized_search_record,
                 searchable_page_content,
             )
-            from .scoped import headings, members
+            from .receiver import siblings, type_names
+            from .scoped import headings, members, tool_sections
 
+            siblings.cache_clear()
+            type_names.cache_clear()
+            tool_sections.cache_clear()
             headings.cache_clear()
             members.cache_clear()
             normalized_search_fields.cache_clear()

@@ -99,22 +99,27 @@ class MaintenanceTests(unittest.TestCase):
             [(1, "false_positive"), (2, "miss"), (3, "ranking")],
         )
 
-    def test_current_triage_requires_separate_maintenance_report(self):
+    def test_current_triage_requires_each_independent_report(self):
         with tempfile.TemporaryDirectory() as tmp, patch.object(gates, "CORPORA", ()):
             folder = Path(tmp)
             self.assertEqual(gates.triage(gates.REFERENCES)["queries"], [])
-            with self.assertRaises(FileNotFoundError):
-                gates.triage(folder, "-check")
-            labels = gates.LABELS / f"{gates.EXTRA}.json"
-            rows = [dict(row=i, negative=not q["relevant"], rank=None, paths=[])
-                    for i, q in enumerate(upgrade.read(labels), 1)]
-            gates.write(folder / f"{gates.EXTRA}-check.json", {
-                "sha256": {labels.relative_to(ROOT).as_posix(): gates.digest(labels)},
-                "variants": {"python_hybrid": {"details": rows}},
-            })
+            misses = 0
+            for name in gates.EXTRAS:
+                with self.assertRaises(FileNotFoundError):
+                    gates.triage(folder, "-check")
+                labels = gates.LABELS / f"{name}.json"
+                rows = [
+                    dict(row=i, negative=not q["relevant"], rank=None, paths=[])
+                    for i, q in enumerate(upgrade.read(labels), 1)
+                ]
+                misses += sum(not r["negative"] for r in rows)
+                gates.write(folder / f"{name}-check.json", {
+                    "sha256": {labels.relative_to(ROOT).as_posix(): gates.digest(labels)},
+                    "variants": {"python_hybrid": {"details": rows}},
+                })
             issues = gates.triage(folder, "-check")
-            self.assertEqual(issues["counts"], {"miss": sum(not r["negative"] for r in rows)})
-            self.assertEqual({q["corpus"] for q in issues["queries"]}, {gates.EXTRA})
+            self.assertEqual(issues["counts"], {"miss": misses})
+            self.assertEqual({q["corpus"] for q in issues["queries"]}, set(gates.EXTRAS))
 
     def test_failed_gate_never_packages_or_records_success(self):
         import argparse

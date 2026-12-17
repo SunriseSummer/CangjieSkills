@@ -1,6 +1,6 @@
 # Agent 如何接手、升级和交付
 
-[仓库规则](../AGENTS.md) · [检索评测](retrieval-v3.md) · [知识勘误](maintenance.md) · [版本差异](source-delta.md) · [测试说明](testing.md)
+[仓库规则](../AGENTS.md) · [检索评测](retrieval-106.md) · [知识勘误](maintenance.md) · [版本差异](source-delta.md) · [测试说明](testing.md)
 
 使用者只需给出目标版本。例如“将知识库和 Skill 适配到仓颉 X.Y.Z”。执行任务的 Agent 负责准备环境、判断上游变化、补充知识和测试、检查回退、生成交付件。使用者可随时打开管理台查阅结果。下文的命令由维护 Agent 执行。
 
@@ -9,8 +9,8 @@
 | 工作 | 入口 | 核查结果 |
 | --- | --- | --- |
 | 确认基线 | `python maintain.py doctor` | 实际版本、来源、题量、SDK、已知缺口和安装版一致性 |
-| 找出未解决的问题 | `python maintain.py triage` | 最近一次检查的漏答、误答和排名偏差，含维护题、题号与目标路径。加 `--reference` 查看历史 v3 |
-| 再现当前分支 | `python maintain.py check` | 结构、例子清单、单测、Web API、七份固定题集与独立维护题、符号、改写和全库扫描 |
+| 找出未解决的问题 | `python maintain.py triage` | 最近一次检查的漏答、误答和排名偏差，含独立题集、题号与目标路径。加 `--reference` 查看历史 v3 |
+| 再现当前分支 | `python maintain.py check` | 结构、例子清单、单测、Web API、七份历史题集与三份独立题集、符号、改写和全库扫描 |
 | 调整检索 | `python maintain.py benchmark` | 新建候选评测目录，比较逐题损益，保留三种策略与耗时 |
 | 规划升级 | `python maintain.py plan X.Y.Z` | 当前提交与数据库指纹、版本引用位置、目标分支及可选的差异清单 |
 | 交付 | `python maintain.py release --execute` | 包含日常检查、官方资料核对、浏览器和 SDK 验收，成功后生成独立安装包 |

@@ -53,6 +53,37 @@ def headings(backend):
     return table
 
 
+_TOOL = re.compile(r"\bcj[a-z]+(?:-[a-z]+)?\b", re.ASCII)
+
+
+@lru_cache(maxsize=1)
+def tool_sections(backend):
+    """Inherit each manual's executable from its heading, not its path."""
+    sections = {}
+    for doc, parent, title in backend.connection().execute(
+        "SELECT id,parent_id,title FROM documents WHERE domain='tools' ORDER BY level"
+    ):
+        if parent in sections:
+            sections[doc] = sections[parent]
+        elif match := _TOOL.match(title):
+            sections[doc] = match[0]
+    return sections
+
+
+def tool_candidates(query, plan, winner, records):
+    """Resolve a conflicting manual without losing legitimate cross-tool answers."""
+    if winner.get("domain") != "tools":
+        return []
+    tools = set(_TOOL.findall(query))
+    if len(tools) != 1:
+        return []
+    sections = tool_sections(current_backend())
+    manual = sections.get(winner["id"])
+    if not manual or manual in tools.union(plan.hints):
+        return []
+    return [r for r in records if sections.get(r["id"]) in tools]
+
+
 @lru_cache(maxsize=128)
 def members(backend, package, owner):
     # Resolve the declared receiver, excluding incidental occurrences in code.

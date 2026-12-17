@@ -250,8 +250,8 @@
   "tools.cjc.optimizer": "dab6b898f460ca2792d847dedc719bbed810bbb0e1ae247ebfc116baff51103c",
   "tools.cjc.symbols": "9394c27da3d373b1b7d2614be4f1fde8b54b7c8270d32e7190f3a420b92aaa2b",
   "tools.cjcov.1-概述": "c597fec05f0abdb5e027a06ccea7bd91a078c727ad5c38a1eaf53b980300badf",
-  "tools.cjcov.2-基本流程.2-1-单文件场景": "8d92f945e2c1de986ef6fc61823efd2cd65db4d51d8351d7ae843c35e7d10f16",
-  "tools.cjcov.2-基本流程.2-2-多文件-项目场景-推荐使用-cjpm": "5417d26acdac16b4e60ebfd7e8fd2a5b558f538f21f32bd98f777ee28649b6af",
+  "tools.cjcov.2-基本流程.2-1-单文件场景": "201d949f597a7cdd599b3c287c517fa7cebd7ba16f889ede68c06cf6115caa91",
+  "tools.cjcov.2-基本流程.2-2-多文件-项目场景-推荐使用-cjpm": "a186bced2c03ecf24c82aaed87efd3c6e2c73106322d6ab86b18014f85dfd3b5",
   "tools.cjcov.3-命令选项": "48ec8f21d5f72afe9b04f586cd5e710c1583599b14c6e84a01f3df75c39104c0",
   "tools.cjcov.4-典型使用示例.4-1-生成详细-html-报告": "8067c6ad486ce5cadf6167fca809af72bdeab86182dd962d19d0878e38ef58c3",
   "tools.cjcov.4-典型使用示例.4-2-生成-xml-报告": "bfef9ac0eddf59cbce624e163fa34cac2bdff033c34159579688c57804e2def6",
@@ -293,7 +293,7 @@
   "tools.cjpm.1-基本用法": "262ca5a528d5a9a6338d06664b63bcbdc0cd20ee20c923d5b617bc3be1b18858",
   "tools.cjpm.2-项目结构与-cjpm-toml.2-1-目录结构": "d533635609491274c38bb14f61e4cf5a3f16bc475fe6808d8087afa3d750f6c2",
   "tools.cjpm.2-项目结构与-cjpm-toml.2-3-工作空间-cjpm-toml": "fa299893aa276f7d389aaf53f86ab18cd8381d23a1b8b30c929d91507d232733",
-  "tools.cjpm.3-常用命令选项表.3-1-build-选项": "de971a71e24f46bb3471914491b2ee0b3df64aae214a8c7fe0d269d544285c7b",
+  "tools.cjpm.3-常用命令选项表.3-1-build-选项": "9cb4f8c71443e69c68a82764bf7e00fc763db23acc8064aa6230ee7b6b07114a",
   "tools.cjpm.3-常用命令选项表.3-2-run-选项": "8c9c174e2c2c022951705ba7763c5a7b62eca10e7f16ab9d8b185c3efd518225",
   "tools.cjpm.3-常用命令选项表.3-3-test-选项": "1a39994e41e9a6a51ae1c3e09bdfd99baff20baea243abdb8ed5e9a9e9314f3d",
   "tools.cjpm.3-常用命令选项表.3-4-依赖检查与锁文件": "d5698ef72aeffdbef99ea3c441c715c5afc68262751ad11c4548a5ece840c937",
@@ -366,5 +366,5 @@
   "tools/mock_non_test.cj": "a5a41056cab760c851ed9f2d5e9637f22f1698312c2305e8c9d935d0d90ec3bc",
   "tools/notice.cj": "606d0915685bb03429ae32a7c6ffa45962cdd5560c09ad5ec6e7fc2026bae634",
   "tools/style.cj": "1dca3c125a4b7f6a1a1c80aa0345f2435789a9885115e93cea9bba94eeaf5d10",
-  "workflows.py": "a4c2a011afec04d1373d152d2e9c4e6b444bb7418bd044eadfe0c46e3b4ad6f3"
+  "workflows.py": "ad6499e045ea2feecc80102342ae262a278f7986b2dc1a11497f4ca50d3d053a"
 }

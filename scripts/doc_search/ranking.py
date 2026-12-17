@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import re
 
+from . import receiver
 from .catalog import (
     normalized_selector,
     normalized_title,
@@ -27,7 +28,7 @@ from .query import (
     routing_terms_for,
     with_identifier_aliases,
 )
-from .scoped import route
+from .scoped import route, tool_candidates
 from .signals import Plan
 from .support import qualified_member, supported
 from .symbols import qualified_candidates
@@ -46,22 +47,34 @@ def manifest_hits(
     phrase = query.casefold()
     hits: list[Hit] = []
     operator = operator_term(query)
+    local = None
+    actual_limit = args.max_results if limit == -1 else limit
     if records is None and not args.all_terms and getattr(args, "strategy", "hybrid") != "baseline":
         if unsupported_request(query):
             return []
         result = route(query, args)
         if result is not None:
-            return result if limit is None else result[: args.max_results if limit == -1 else limit]
+            return result[:actual_limit]
+        if not kinds and getattr(args, "strategy", "hybrid") == "hybrid":
+            local = receiver.rank(query, terms, domains)
+            if local and local.confident:
+                return local.hits(args)[:actual_limit]
     candidates, scores, plan = recall(query, terms, args, domains, kinds)
     if records is not None:
         allowed = {r["id"] for r in records}
         candidates = [r for r in candidates if r["id"] in allowed]
-    actual_limit = args.max_results if limit == -1 else limit
     if getattr(args, "strategy", "hybrid") == "baseline":
         return lexical_hits(candidates, scores, plan, terms, args)[:actual_limit]
     candidates, matches = qualified_candidates(query, candidates, scores, domains)
     if plan.question:
-        return question_hits(candidates, scores, plan, query, terms, args, matches)[:actual_limit]
+        hits = question_hits(candidates, scores, plan, query, terms, args, matches)
+        if hits and records is None and not args.all_terms and getattr(args, "strategy", "hybrid") == "hybrid":
+            scoped = tool_candidates(query, plan, hits[0].record, candidates)
+            if scoped:
+                hits = question_hits(scoped, scores, plan, query, terms, args, matches) or hits
+        if local:
+            hits = local.combine(hits, args)
+        return hits[:actual_limit]
     tokens = query.split()
     for record in candidates:
         if not domain_match(record, domains) or (kinds and record.get("kind") not in kinds):
@@ -252,6 +265,15 @@ def compact_routing_hits(hits: list[Hit], query: str, limit: int) -> list[Hit]:
         if record_id not in BROAD_ROUTING_ROOTS or is_requested_root:
             specific.append(hit)
     candidates = list(specific if specific else hits)
+    # A type lookup does not name an operation. Keep homonyms in different
+    # packages, but don't present a random sibling as the next best answer.
+    if candidates and re.fullmatch(r"[A-Z][A-Za-z_0-9]+", query):
+        def exact_type(hit):
+            return (hit.record["kind"] == "api-type"
+                    and re.split(r"[^A-Za-z_0-9]", hit.record["title"], 1)[0] == query)
+
+        if exact_type(candidates[0]):
+            candidates = [h for h in candidates if exact_type(h)]
     selected: list[Hit] = []
     covered: set[str] = set()
     positions = {id(hit): index for index, hit in enumerate(candidates)}

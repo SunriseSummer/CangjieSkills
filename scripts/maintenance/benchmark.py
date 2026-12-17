@@ -11,7 +11,7 @@ from collections import Counter
 from pathlib import Path
 
 from . import gates, retrieval_guard
-from .upgrade import CORPORA, LABELS, ROOT, read
+from .upgrade import ALL_CORPORA, CORPORA, EXTRAS, LABELS, ROOT, read
 
 
 def changes(previous, candidate):
@@ -73,7 +73,7 @@ def run():
             check=True,
         )
 
-    for name in (*CORPORA, retrieval_guard.EXTRA):
+    for name in ALL_CORPORA:
         evaluate(
             "benchmark106",
             "--rules",
@@ -95,7 +95,8 @@ def run():
     gates.write(folder / "comparison.json", summary)
     gates.write(folder / "triage.json", gates.triage(folder))
     print(summary["totals"])
-    print("maintenance (separate)", read(folder / f"{retrieval_guard.EXTRA}.json")["variants"]["python_hybrid"]["overall"])
+    for name in EXTRAS:
+        print(name, read(folder / f"{name}.json")["variants"]["python_hybrid"]["overall"])
     retrieval_guard.check(folder)
     if any(item["lost"] for item in summary["datasets"].values()):
         raise ValueError(f"regressions recorded in {folder / 'comparison.json'}")
