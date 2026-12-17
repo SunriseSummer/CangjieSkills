@@ -1,6 +1,6 @@
 # 任务：`macro_native_source_auditor`
 
-用仓颉 `1.0.5 (cjnative)` 在 **Windows x64** 上实现一个 **仓颉源码审计器** workspace。
+用仓颉 `1.0.6 (cjnative)` 在 **Windows x64** 上实现一个 **仓颉源码审计器** workspace。
 审计器读取一组仓颉样例源文件，用 `std.ast` 解析并统计声明、用正则抽取遗留标记、
 通过 C 动态库计算摘要，最后按规则集产出一份**完全确定**的文本报告。
 
@@ -12,7 +12,7 @@
 
 | 项 | 要求 |
 |---|---|
-| 工具链 | `cjc`/`cjpm` **1.0.5**，`cjnative`，`x86_64-w64-mingw32` |
+| 工具链 | `cjc`/`cjpm` **1.0.6**，`cjnative`，`x86_64-w64-mingw32` |
 | 平台 | Windows x64（本任务不要求跨平台产物） |
 | 依赖 | **仅** `std.*`；不使用 `stdx`、不访问公网 |
 | 确定性 | 不依赖时间、随机数、环境变量、目录遍历顺序、反射集合顺序 |
@@ -259,6 +259,7 @@ public func renderReport(root: String): String             // §5.6 报告
 用 `public import` 把 §4.1–§4.5 的公开符号重导出到根包（测试会 `import auditor_core.<name>`），并提供：
 
 ```cangjie
+// 历史报告协议，下列两个字符串为固定业务数据，不能从宿主机推导。
 public func auditorVersion(): String   // "1.0.5"
 public func auditorTarget(): String    // "windows-x64-cjnative"
 ```

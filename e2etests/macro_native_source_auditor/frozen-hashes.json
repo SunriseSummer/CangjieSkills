@@ -2,7 +2,7 @@
     "schema":  1,
     "task":  "macro_native_source_auditor",
     "toolchain":  {
-                      "cjc":  "1.0.5",
+                      "cjc":  "1.0.6",
                       "backend":  "cjnative",
                       "target":  "x86_64-w64-mingw32",
                       "os":  "windows-x64"

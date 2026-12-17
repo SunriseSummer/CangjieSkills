@@ -1,0 +1,18 @@
+{
+  "editable": [
+    "cjpm.toml"
+  ],
+  "tests": 3,
+  "knowledge": [
+    "tools.cjpm.6-高级配置.6-1-profile-配置",
+    "std.env.func.getvariable-string"
+  ],
+  "queries": [
+    "cjpm 测试环境变量覆盖",
+    "cjpm profile.test XML"
+  ],
+  "rules": [
+    "CJ-STR-01",
+    "CJ-TST-08"
+  ]
+}

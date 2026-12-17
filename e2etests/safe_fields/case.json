@@ -1,0 +1,21 @@
+{
+  "editable": [
+    "src/solution.cj"
+  ],
+  "tests": 6,
+  "knowledge": [
+    "std.convert.interface.parsable.tryparse",
+    "tools.cjlint.5-常用规则分类.5-6-错误处理与包-g-err-g-pkg"
+  ],
+  "queries": [
+    "tryParse UInt16",
+    "异常日志脱敏"
+  ],
+  "rules": [
+    "CJ-ERR-01",
+    "CJ-ERR-08",
+    "CJ-ERR-09",
+    "CJ-SEC-02",
+    "CJ-SEC-06"
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "editable": [
+    "src/solution.cj"
+  ],
+  "tests": 7,
+  "knowledge": [
+    "stdx.encoding.url.class.form.getall",
+    "stdx.encoding.url.class.url.prop-rawquery"
+  ],
+  "queries": [
+    "Form.getAll",
+    "URL.rawQuery"
+  ],
+  "rules": [
+    "CJ-TST-09",
+    "CJ-SEC-01"
+  ]
+}

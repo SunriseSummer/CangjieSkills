@@ -187,10 +187,35 @@ def changes(before: Section | None, after: Section | None) -> list[str]:
     return result
 
 
-def compare(old: Path, new: Path, database: Path) -> dict:
+def active_excerpts(sections: list[Section]) -> Counter:
+    """Match import semantics, including distinct occurrences of the same heading."""
+    return Counter(
+        (item.url, section.anchor, api106.sha("\n".join([item.heading, item.signature, *item.prose])))
+        for section in sections
+        if not (item := section.item).deprecated
+    )
+
+
+def verify_evidence(database: Path, sections: list[Section]) -> int:
+    """File checksums alone cannot detect a missing, duplicated or outdated API excerpt."""
+    current = active_excerpts(sections)
+    with closing(sqlite3.connect(database.resolve().as_uri() + "?mode=ro", uri=True)) as db:
+        recorded = Counter(db.execute(
+            "SELECT url,anchor,excerpt_hash FROM evidence WHERE relation IN ('declaration','heading')"
+        ))
+    if current != recorded:
+        missing, stale = current - recorded, recorded - current
+        url, anchor, _ = next(iter(missing or stale))
+        raise ValueError(f"API evidence mismatch: missing={sum(missing.values())}, "
+                         f"stale={sum(stale.values())}, first={source_path(url)}#{anchor}")
+    return sum(current.values())
+
+
+def compare(old: Path, new: Path, database: Path, *, verify_api=False) -> dict:
     old_files, new_files = inventory(old), inventory(new)
     pages, sections = baseline(database, old_files)
-    old_api, new_api = extract(old, old_files), extract(new, new_files)
+    old_api = extract(old, old_files)
+    new_api = old_api if old.resolve() == new.resolve() else extract(new, new_files)
     files, declarations = [], []
     for path in sorted(old_files.keys() | new_files.keys()):
         if old_files.get(path) == new_files.get(path):
@@ -227,6 +252,8 @@ def compare(old: Path, new: Path, database: Path) -> dict:
         "direct_review_count": len(targeted),
         "review_count": len(review),
     }
+    if verify_api:
+        summary["verified_excerpts"] = verify_evidence(database, old_api)
     return {
         "format": 1, "summary": summary, "files": files,
         "declarations": declarations, "direct_review_ids": sorted(targeted), "review_ids": review,
@@ -244,6 +271,7 @@ def main() -> int:
     parser.add_argument("--db", type=Path, default=DATABASE, help="Read-only baseline database")
     parser.add_argument("--report", type=Path, help="New JSON file outside the source trees")
     parser.add_argument("--check", action="store_true", help="Exit 1 when differences are found")
+    parser.add_argument("--verify-evidence", action="store_true", help="Verify all active API excerpts in the baseline")
     args = parser.parse_args()
     try:
         if args.report:
@@ -252,7 +280,7 @@ def main() -> int:
                 output.is_relative_to(p.resolve()) for p in (args.old, args.new)
             ):
                 parser.error("Choose a new report outside the source trees")
-        report = compare(args.old, args.new, args.db)
+        report = compare(args.old, args.new, args.db, verify_api=args.verify_evidence)
         if args.report:
             args.report.parent.mkdir(parents=True, exist_ok=True)
             with args.report.open("x", encoding="utf-8") as stream:

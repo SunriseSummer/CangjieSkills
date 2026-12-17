@@ -1,0 +1,20 @@
+{
+  "editable": [
+    "cjpm.toml",
+    "app/cjpm.toml"
+  ],
+  "tests": 4,
+  "knowledge": [
+    "tools.cjpm.2-项目结构与-cjpm-toml.2-3-工作空间-cjpm-toml",
+    "tools.cjpm.4-依赖管理.4-2-测试依赖"
+  ],
+  "queries": [
+    "cjpm workspace test-members",
+    "cjpm test-dependencies"
+  ],
+  "rules": [
+    "CJ-STR-03",
+    "CJ-STR-04",
+    "CJ-STR-11"
+  ]
+}

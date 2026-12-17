@@ -93,6 +93,21 @@ class SourceDeltaTests(unittest.TestCase):
             text=True, encoding="utf-8", capture_output=True, timeout=20,
         )
 
+    def test_active_excerpts_require_exact_coverage(self):
+        sections = delta.extract(self.old, delta.inventory(self.old))
+        expected = delta.active_excerpts(sections)
+        self.assertEqual(sum(expected.values()), 4)  # three overloads/functions and a type
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("ALTER TABLE evidence ADD COLUMN relation TEXT")
+            db.execute("ALTER TABLE evidence ADD COLUMN excerpt_hash TEXT")
+            db.executemany("INSERT INTO evidence(url,anchor,excerpt_hash,relation) VALUES(?,?,?,'heading')",
+                           expected.elements())
+        self.assertEqual(delta.verify_evidence(self.database, sections), 4)
+        with closing(sqlite3.connect(self.database)) as db, db:
+            db.execute("UPDATE evidence SET excerpt_hash='stale' WHERE anchor='entry' AND relation='heading'")
+        with self.assertRaisesRegex(ValueError, "missing=1, stale=1"):
+            delta.verify_evidence(self.database, sections)
+
     def test_zero_change_is_read_only(self):
         before = self.database.read_bytes()
         result = self.cli("--check")

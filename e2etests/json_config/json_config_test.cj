@@ -37,3 +37,19 @@ func wrongFieldTypeTest(): Unit {
 func malformedJsonTest(): Unit {
     @Expect(capturedError("{not-json}"), "invalid JSON document")
 }
+
+@Test
+func ignoresUnknownAndPreservesZero(): Unit {
+    @Expect(normalizeConfig("{\"enabled\":false,\"other\":9,\"workers\":0,\"name\":\"\"}"),
+        "name=;workers=0;enabled=false")
+}
+
+@Test
+func checksInFieldOrderAndDistinguishesNull(): Unit {
+    @Expect(capturedError("[]"), "invalid JSON document")
+    @Expect(capturedError("{}"), "missing field 'name'")
+    @Expect(capturedError("{\"name\":null}"), "field 'name' must be a string")
+    @Expect(capturedError("{\"name\":\"仓颉\",\"workers\":2}"), "missing field 'enabled'")
+    @Expect(capturedError("{\"name\":\"x\",\"workers\":1,\"enabled\":0}"), "field 'enabled' must be a boolean")
+    @Expect(capturedError("{\"name\":\"x\",\"workers\":2.5}"), "field 'workers' must be an integer")
+}

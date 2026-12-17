@@ -304,7 +304,7 @@ def stages(args):
     if args.command == "release":
         yield (
             "sources",
-            ["scripts/maintenance/source_delta.py", args.sources, args.sources, "--check"],
+            ["scripts/maintenance/source_delta.py", args.sources, args.sources, "--check", "--verify-evidence"],
             "Restore the pinned official sources",
         )
         yield (

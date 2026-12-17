@@ -1,0 +1,19 @@
+{
+  "editable": [
+    "src/solution.cj",
+    "debug.cjdb"
+  ],
+  "tests": 6,
+  "knowledge": [
+    "tools.cjdb.2-启动调试.2-1-launch-方式",
+    "tools.cjdb.3-断点.3-1-源码断点"
+  ],
+  "queries": [
+    "cjdb 批处理 源码断点",
+    "cjdb 调试符号"
+  ],
+  "rules": [
+    "CJ-ERR-02",
+    "CJ-TST-05"
+  ]
+}

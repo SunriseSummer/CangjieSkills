@@ -1,0 +1,18 @@
+{
+  "editable": [
+    "src/solution.cj"
+  ],
+  "tests": 6,
+  "knowledge": [
+    "std.time.struct.monotime.operator-sub",
+    "std.time.struct.monotime.now"
+  ],
+  "queries": [
+    "MonoTime 减法 Duration",
+    "单调时钟 计时"
+  ],
+  "rules": [
+    "CJ-PRF-07",
+    "CJ-TST-03"
+  ]
+}

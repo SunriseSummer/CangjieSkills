@@ -52,10 +52,11 @@
   "cjprof record -h": [
     {
       "document": "tools.cjprof.2-cpu-热点函数分析.2-1-采样-record",
-      "sha256": "7f5ed7f9a72e1de74e4491fc08e484230d1b9c055d8d6e867f5d0e2e52a564a6",
+      "sha256": "0382fd59250298fb29b2a7644dafd55ca721bd5b1ea979453040720e1e73cc5a",
       "expect": [
         "-f, --freq <freq> profile at this frequency",
-        "-p, --pid <pid> record events on existing process id"
+        "-p, --pid <pid> record events on existing process id",
+        "-o, --output <file> output file name"
       ]
     }
   ],
@@ -142,10 +143,13 @@
   "cjpm bench -h": [
     {
       "document": "tools.cjpm.5-测试与基准.5-2-基准测试",
-      "sha256": "22811f613214bb5efb8713e23fe840fa6af8a825560f99d0a460c8a88ee95796",
+      "sha256": "2ff0285ee93e825eff8dbc84dcdb675a5f055f9ad66e0a12a1690e2106d18586",
       "expect": [
         "Build and run benchmarks for all packages.",
-        "--filter <value> enable filter test"
+        "--filter <value> enable filter test",
+        "--dry-run print benchmarks without execution",
+        "--report-path <value> specify path to directory of report",
+        "--report-format <value> specify format of report"
       ]
     }
   ],
@@ -160,7 +164,7 @@
     },
     {
       "document": "tools.cjdb.3-断点.3-4-继续执行",
-      "sha256": "7ebaddd52a2a9083363d31e25d6eaacacc4752440e7a2ebeadde89e1a4b5cb5b",
+      "sha256": "1381509cbcf329d836c0da7e2cb295258f51cd83d70835f1972bfa890e7c65d7",
       "expect": [
         "'c' is an abbreviation for 'process continue'"
       ]
@@ -184,7 +188,7 @@
     },
     {
       "document": "tools.cjdb.5-变量查看与修改.5-2-修改变量",
-      "sha256": "f34d9fd922a38eca6d047ad568388fa07d87e439d5fa0676bb4044dae023d9f3",
+      "sha256": "a50873abd6bc644ab18ab753836d668f57411b2ddab2adda9e470fdb50682d90",
       "expect": [
         "'set' is an abbreviation for 'expression -- [cj]'"
       ]
@@ -199,7 +203,7 @@
     },
     {
       "document": "tools.cjdb.7-观察点",
-      "sha256": "f67cfa798932fb9aa9daee0539b777249e5bb68648e4860f9d0d4c6ac615e562",
+      "sha256": "5d11bcef7f6368942f8a1d2c2425c8e169cc828c19a16bb650f9be6715238115",
       "expect": [
         "Syntax: watchpoint set variable <cmd-options> <variable-name>",
         "Values: read | write | read_write"

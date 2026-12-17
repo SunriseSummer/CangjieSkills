@@ -1,0 +1,20 @@
+{
+  "editable": [
+    "src/solution.cj",
+    "src/hot_test.cj"
+  ],
+  "tests": 6,
+  "knowledge": [
+    "tools.cjpm.5-测试与基准.5-2-基准测试",
+    "language.string.12-拼接与重复.12-5-stringbuilder-高效拼接"
+  ],
+  "queries": [
+    "cjpm bench 基准测试 CSV",
+    "循环字符串拼接优化"
+  ],
+  "rules": [
+    "CJ-PRF-04",
+    "CJ-PRF-10",
+    "CJ-PRF-11"
+  ]
+}

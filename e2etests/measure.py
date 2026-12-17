@@ -1,0 +1,189 @@
+"""Opt-in live Claude Code benchmark. Use only trusted tasks in a disposable Linux environment."""
+
+import argparse
+from collections import Counter
+from concurrent.futures import ThreadPoolExecutor
+from hashlib import sha256
+import json
+import os
+from pathlib import Path
+import shutil
+import subprocess
+import sys
+import tempfile
+import time
+
+sys.dont_write_bytecode = True
+import accept_case as gate
+
+MODEL = "deepseek-flash[1m]"
+PROMPT = """完成当前目录的 task.md，先用 Read 读取它。测评方已在 project/ 完成复制和依赖配置，不存在 seed/ 目录。
+任务书内的相对路径均在 project/ 下。所有输入如下，不需要列目录，也不要查看脚本本身。
+{inventory}
+
+已由系统加载 cangjie-coding 的 SKILL.md，根目录是 skill。仅以下操作已授权：
+Read 读取任务、源码、清单及随题测试。Edit 仅改指定文件。不要使用其他 shell 命令。
+调用 Bash 执行 python3 lookup.py --query "..." --query "..." --max-results 2 访问知识库；
+它原样调用 skill/scripts/search_docs.py 并记录测评指标，支持 --node 和 --view leaves。
+至少查询一次与任务有关的知识，先看摘要。用 Bash 运行 python3 check.py 复现并验收；
+它在临时副本按任务书执行格式化、构建、测试及全部专用门禁，已替代其他终端命令。
+先运行一次 check，阅读首个错误，修改后复验，PASS 后立即结束。最后用一句话报告。"""
+
+LOOKUP = """import sys
+from pathlib import Path
+sys.path.insert(0, str(Path('skill/scripts').resolve()))
+sys.argv.extend(['--trace-file', 'trace.jsonl'])
+import search_docs
+raise SystemExit(search_docs.main())
+"""
+
+CHECK = """from pathlib import Path
+import sys
+sys.path.insert(0, {module!r})
+sys.dont_write_bytecode = True
+import accept_case as gate
+try:
+    task = gate.ROOT / {name!r}
+    for rel in {editable!r}:
+        if rel.endswith('.cj'):
+            gate.run(Path('project'), 'cjfmt', '-f', rel)
+    n = gate.check(task, Path('project').resolve(), Path('skill').resolve(), {archive})
+    print('PASS', n)
+except Exception as exc:
+    sys.exit(str(exc))
+"""
+
+
+def fingerprint(root):
+    h = sha256()
+    for p in sorted(root.rglob("*")):
+        if p.is_file() and "__pycache__" not in p.parts and not p.is_symlink():
+            h.update(p.relative_to(root).as_posix().encode() + b"\0" + sha256(p.read_bytes()).digest())
+    return h.hexdigest()
+
+
+def lines(value):
+    for line in value.splitlines():
+        try:
+            yield json.loads(line)
+        except ValueError:
+            continue
+
+
+def metrics(stdout, folder):
+    events = list(lines(stdout))
+    calls = [c for e in events if e.get("type") == "assistant"
+             for c in e["message"]["content"] if c["type"] == "tool_use"]
+    result = next((e for e in reversed(events) if e["type"] == "result"), {})
+    trace = folder / "trace.jsonl"
+    records = list(lines(trace.read_text(encoding="utf-8"))) if trace.exists() else []
+    usage = result.get("usage", {})
+    fields = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
+    stats = {k: usage.get(k, 0) for k in fields}
+    checks = [x["id"] for x in calls if x["input"].get("command") == "python3 check.py"]
+    failed = [x for e in events if e["type"] == "user" for x in e["message"]["content"]
+              if isinstance(x, dict) and x.get("tool_use_id") in checks and x.get("is_error")]
+    first_check = next((i for i, call in enumerate(calls) if call["id"] in checks), len(calls))
+    return dict(tokens=stats, total=sum(stats.values()), turns=result.get("num_turns"),
+                tools=dict(Counter(x["name"] for x in calls)), checks=len(checks), failed_checks=len(failed),
+                denials=len(result.get("permission_denials", [])), status=result.get("subtype", "no_result"),
+                edits_after_check=sum(c["name"] == "Edit" for c in calls[first_check + 1:]),
+                models=sorted({e["message"]["model"] for e in events if e["type"] == "assistant"}),
+                searches=len(records), queries=sum(len(x["queries"]) for x in records),
+                characters=sum(x.get("response_characters", 0) for x in records),
+                hits=sorted({i for r in records for i in r.get("result_ids", [])}))
+
+
+def measure(args, name, rep):
+    task = gate.ROOT / name
+    spec = json.loads((task / "case.json").read_text(encoding="utf-8"))
+    with tempfile.TemporaryDirectory() as temp:
+        folder = Path(temp)
+        skill, project = folder / "skill", folder / "project"
+        shutil.copytree(args.skill, skill, ignore=shutil.ignore_patterns("__pycache__"))
+        shutil.copyfile(task / "task.md", folder / "task.md")
+        gate.prepare(task, project, skill, args.archive)
+        (folder / "lookup.py").write_text(LOOKUP, encoding="utf-8")
+        (folder / "check.py").write_text(CHECK.format(
+            module=str(gate.ROOT), name=name, editable=spec["editable"],
+            archive=f"Path({str(args.archive.resolve())!r})" if args.archive else "None"), encoding="utf-8")
+        home = folder / "home"
+        home.mkdir()
+        env = {k: v for k, v in os.environ.items() if k.upper() in {
+            "PATH", "LANG", "CANGJIE_HOME", "LD_LIBRARY_PATH", "CANGJIE_PATH", "NODE_EXTRA_CA_CERTS",
+            "SSL_CERT_FILE", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "NODE_USE_ENV_PROXY"}}
+        env.update(HOME=str(home), ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic",
+                   ANTHROPIC_AUTH_TOKEN=os.environ["DEEPSEEK_API_KEY"], ANTHROPIC_MODEL=MODEL,
+                   ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-flash", ANTHROPIC_DEFAULT_SONNET_MODEL=MODEL,
+                   ANTHROPIC_DEFAULT_OPUS_MODEL=MODEL, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
+                   DISABLE_TELEMETRY="1", DISABLE_AUTOUPDATER="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1",
+                   PYTHONDONTWRITEBYTECODE="1", CLAUDE_CODE_DISABLE_BACKGROUND_TASKS="1")
+        permissions = [f"Edit(./project/{rel})" for rel in spec["editable"]]
+        inventory = sorted(str(p.relative_to(folder)) for p in project.rglob("*") if p.is_file())
+        cmd = ["claude", "-p", PROMPT.format(inventory="，".join(inventory)), "--model", MODEL, "--no-session-persistence", "--strict-mcp-config",
+               "--disable-slash-commands", "--setting-sources", "", "--permission-mode", "dontAsk",
+               "--append-system-prompt-file", "skill/SKILL.md", "--tools", "Read,Edit,Bash",
+               "--allowedTools", "Read(./task.md)", "Read(./project/**)", *permissions,
+               "Bash(python3 lookup.py *)", "Bash(python3 check.py)",
+               "--max-turns", "28", "--output-format", "stream-json", "--verbose"]
+        start = time.monotonic()
+        try:
+            proc = subprocess.run(cmd, cwd=folder, env=env, text=True, capture_output=True,
+                                  stdin=subprocess.DEVNULL, timeout=480)
+            stats = metrics(proc.stdout, folder)
+            stats["exit"] = proc.returncode
+        except subprocess.TimeoutExpired as e:
+            stats = metrics((e.stdout or b"").decode(errors="replace"), folder)
+            stats["exit"] = "timeout"
+        stats["seconds"] = round(time.monotonic() - start, 2)
+        try:
+            gate.check(task, project, skill, args.archive)
+            stats["accepted"] = True
+        except (ValueError, KeyError, TypeError, OSError, subprocess.TimeoutExpired) as e:
+            stats["accepted"] = False
+            stats["failure"] = type(e).__name__
+        stats.update(task=name, repetition=rep, task_sha256=fingerprint(task),
+                     referenced=sorted(set(stats["hits"]) & set(spec["knowledge"])))
+        stats["passed"] = bool(stats["accepted"] and stats["searches"] and stats["exit"] == 0
+                               and stats["status"] == "success" and stats["models"] == ["deepseek-flash"])
+        path = args.out / f"{name}-{rep}.json"
+        path.write_text(json.dumps(stats, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(name, rep, stats["passed"], stats["status"], stats["turns"], stats["total"],
+              stats["searches"], stats["checks"], stats["denials"], flush=True)
+        return stats["passed"]
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--skill", type=Path, default=gate.DEFAULT_SKILL)
+    parser.add_argument("--archive", type=Path, default=os.environ.get("STDX_ZIP"))
+    parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--repeat", type=int, default=1)
+    names = sorted(p.parent.name for p in gate.ROOT.glob("*/case.json"))
+    parser.add_argument("--cases", choices=names, nargs="+", default=names)
+    args = parser.parse_args()
+    if not os.getenv("DEEPSEEK_API_KEY") or min(args.jobs, args.repeat) < 1:
+        parser.error("set DEEPSEEK_API_KEY and choose positive --jobs and --repeat")
+    if len(set(args.cases)) != len(args.cases):
+        parser.error("duplicate cases: use --repeat")
+    args.skill = args.skill.resolve()
+    args.out.mkdir(parents=True)
+    active = {name: fingerprint(gate.ROOT / name) for name in args.cases}
+    harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in (Path(__file__), Path(gate.__file__))}
+    info = {"model": MODEL, "cases": active, "harness": harness,
+            "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,
+            "cjpm": gate.run(Path.cwd(), "cjpm", "-v").strip(), "skill": fingerprint(args.skill), "prompt": sha256(PROMPT.encode()).hexdigest(),
+            "claude": gate.run(Path.cwd(), "claude", "--version").strip(),
+            "compiler": gate.run(Path.cwd(), "cjc", "-v").strip(), "jobs": args.jobs, "repeat": args.repeat}
+    (args.out / "run.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
+    cases = [(name, i + 1) for i in range(args.repeat) for name in args.cases]
+    with ThreadPoolExecutor(args.jobs) as pool:
+        outcomes = list(pool.map(lambda pair: measure(args, *pair), cases))
+    if fingerprint(args.skill) != info["skill"] or any(fingerprint(gate.ROOT / n) != h for n, h in active.items()):
+        sys.exit("Skill or tasks changed during the run")
+    return int(not all(outcomes))
+
+
+if __name__ == "__main__":
+    sys.exit(main())

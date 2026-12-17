@@ -1,0 +1,450 @@
+{
+  "before": {
+    "correct_abstentions": 180,
+    "hits_at_1": 877,
+    "hits_at_5": 920,
+    "negative": 180,
+    "positive": 942
+  },
+  "after": {
+    "correct_abstentions": 180,
+    "hits_at_1": 879,
+    "hits_at_5": 920,
+    "negative": 180,
+    "positive": 942
+  },
+  "sets": {
+    "blind2/python_hybrid": {
+      "rank_changes": [],
+      "before": {
+        "positive": 128,
+        "negative": 32,
+        "hits_at_1": 128,
+        "hits_at_5": 128,
+        "mrr_at_5": 1.0,
+        "correct_abstentions": 32
+      },
+      "after": {
+        "positive": 128,
+        "negative": 32,
+        "hits_at_1": 128,
+        "hits_at_5": 128,
+        "mrr_at_5": 1.0,
+        "correct_abstentions": 32
+      }
+    },
+    "challenge106/python_hybrid": {
+      "rank_changes": [
+        [
+          39,
+          4,
+          1
+        ],
+        [
+          116,
+          3,
+          2
+        ]
+      ],
+      "before": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 63,
+        "hits_at_5": 85,
+        "mrr_at_5": 0.665723,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 64,
+        "hits_at_5": 85,
+        "mrr_at_5": 0.674371,
+        "correct_abstentions": 20
+      }
+    },
+    "fresh106/python_hybrid": {
+      "rank_changes": [],
+      "before": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 76,
+        "hits_at_5": 79,
+        "mrr_at_5": 0.966667,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 76,
+        "hits_at_5": 79,
+        "mrr_at_5": 0.966667,
+        "correct_abstentions": 20
+      }
+    },
+    "holdout106/python_hybrid": {
+      "rank_changes": [],
+      "before": {
+        "positive": 113,
+        "negative": 27,
+        "hits_at_1": 113,
+        "hits_at_5": 113,
+        "mrr_at_5": 1.0,
+        "correct_abstentions": 27
+      },
+      "after": {
+        "positive": 113,
+        "negative": 27,
+        "hits_at_1": 113,
+        "hits_at_5": 113,
+        "mrr_at_5": 1.0,
+        "correct_abstentions": 27
+      }
+    },
+    "queries106/python_hybrid": {
+      "rank_changes": [],
+      "before": {
+        "positive": 219,
+        "negative": 41,
+        "hits_at_1": 218,
+        "hits_at_5": 219,
+        "mrr_at_5": 0.997717,
+        "correct_abstentions": 41
+      },
+      "after": {
+        "positive": 219,
+        "negative": 41,
+        "hits_at_1": 218,
+        "hits_at_5": 219,
+        "mrr_at_5": 0.997717,
+        "correct_abstentions": 41
+      }
+    },
+    "scenarios106/python_hybrid": {
+      "rank_changes": [
+        [
+          42,
+          2,
+          3
+        ],
+        [
+          81,
+          2,
+          1
+        ],
+        [
+          199,
+          2,
+          3
+        ]
+      ],
+      "before": {
+        "positive": 217,
+        "negative": 40,
+        "hits_at_1": 201,
+        "hits_at_5": 217,
+        "mrr_at_5": 0.961598,
+        "correct_abstentions": 40
+      },
+      "after": {
+        "positive": 217,
+        "negative": 40,
+        "hits_at_1": 202,
+        "hits_at_5": 217,
+        "mrr_at_5": 0.962366,
+        "correct_abstentions": 40
+      }
+    },
+    "workflows106/python_hybrid": {
+      "rank_changes": [],
+      "before": {
+        "positive": 79,
+        "negative": 0,
+        "hits_at_1": 78,
+        "hits_at_5": 79,
+        "mrr_at_5": 0.993671,
+        "correct_abstentions": 0
+      },
+      "after": {
+        "positive": 79,
+        "negative": 0,
+        "hits_at_1": 78,
+        "hits_at_5": 79,
+        "mrr_at_5": 0.993671,
+        "correct_abstentions": 0
+      }
+    },
+    "paired106/original": {
+      "rank_changes": [],
+      "before": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 76,
+        "hits_at_5": 79,
+        "mrr_at_5": 0.966667,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 76,
+        "hits_at_5": 79,
+        "mrr_at_5": 0.966667,
+        "correct_abstentions": 20
+      }
+    },
+    "paired106/rewritten": {
+      "rank_changes": [
+        [
+          14,
+          3,
+          4
+        ],
+        [
+          26,
+          2,
+          1
+        ]
+      ],
+      "before": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 76,
+        "hits_at_5": 80,
+        "mrr_at_5": 0.972917,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 77,
+        "hits_at_5": 80,
+        "mrr_at_5": 0.978125,
+        "correct_abstentions": 20
+      }
+    },
+    "paired106/alternating": {
+      "rank_changes": [],
+      "before": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 77,
+        "hits_at_5": 80,
+        "mrr_at_5": 0.9775,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 80,
+        "negative": 20,
+        "hits_at_1": 77,
+        "hits_at_5": 80,
+        "mrr_at_5": 0.9775,
+        "correct_abstentions": 20
+      }
+    },
+    "paired-challenge106/original": {
+      "rank_changes": [
+        [
+          39,
+          4,
+          1
+        ],
+        [
+          116,
+          3,
+          2
+        ]
+      ],
+      "before": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 63,
+        "hits_at_5": 85,
+        "mrr_at_5": 0.665723,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 64,
+        "hits_at_5": 85,
+        "mrr_at_5": 0.674371,
+        "correct_abstentions": 20
+      }
+    },
+    "paired-challenge106/rewritten": {
+      "rank_changes": [
+        [
+          35,
+          2,
+          1
+        ],
+        [
+          85,
+          3,
+          2
+        ]
+      ],
+      "before": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 57,
+        "hits_at_5": 96,
+        "mrr_at_5": 0.691667,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 58,
+        "hits_at_5": 96,
+        "mrr_at_5": 0.697956,
+        "correct_abstentions": 20
+      }
+    },
+    "paired-challenge106/alternating": {
+      "rank_changes": [
+        [
+          35,
+          4,
+          2
+        ],
+        [
+          39,
+          3,
+          1
+        ]
+      ],
+      "before": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 66,
+        "hits_at_5": 95,
+        "mrr_at_5": 0.729717,
+        "correct_abstentions": 20
+      },
+      "after": {
+        "positive": 106,
+        "negative": 20,
+        "hits_at_1": 67,
+        "hits_at_5": 95,
+        "mrr_at_5": 0.738365,
+        "correct_abstentions": 20
+      }
+    }
+  },
+  "change_rows": [
+    [
+      "challenge106",
+      "python_hybrid",
+      2
+    ],
+    [
+      "scenarios106",
+      "python_hybrid",
+      3
+    ],
+    [
+      "paired106",
+      "rewritten",
+      2
+    ],
+    [
+      "paired-challenge106",
+      "original",
+      2
+    ],
+    [
+      "paired-challenge106",
+      "rewritten",
+      2
+    ],
+    [
+      "paired-challenge106",
+      "alternating",
+      2
+    ]
+  ],
+  "before_db_sha256": "f32d4caf749fc01e81ed7451b22a28452e987686ed609dd18ca7449d899eb633",
+  "after_db_sha256": "7a0549693cf1c60d1d6cf5cd9f5f1755b5b022269aaa317cf045c9a199184fcb",
+  "sweep": {
+    "database_sha256": "7a0549693cf1c60d1d6cf5cd9f5f1755b5b022269aaa317cf045c9a199184fcb",
+    "inventory_sha256": "961b03b1fd657e98c32eb61b97e41e4c70cd42d9d9b508774912278b2783ae4c",
+    "questions": 8285,
+    "by_category": {
+      "absent": {
+        "positive": 0,
+        "hits_at_1": 0,
+        "hits_at_5": 0,
+        "hit_at_1": null,
+        "hit_at_5": null,
+        "mrr_at_5": null,
+        "negative": 106,
+        "correct_abstentions": 106,
+        "abstention_accuracy": 1.0
+      },
+      "declarations": {
+        "positive": 4167,
+        "hits_at_1": 4167,
+        "hits_at_5": 4167,
+        "hit_at_1": 1.0,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 1.0,
+        "negative": 0,
+        "correct_abstentions": 0,
+        "abstention_accuracy": null
+      },
+      "excerpts": {
+        "positive": 3336,
+        "hits_at_1": 3334,
+        "hits_at_5": 3335,
+        "hit_at_1": 0.9994,
+        "hit_at_5": 0.9997,
+        "mrr_at_5": 0.99955,
+        "negative": 0,
+        "correct_abstentions": 0,
+        "abstention_accuracy": null
+      },
+      "headings": {
+        "positive": 676,
+        "hits_at_1": 674,
+        "hits_at_5": 676,
+        "hit_at_1": 0.997041,
+        "hit_at_5": 1.0,
+        "mrr_at_5": 0.998521,
+        "negative": 0,
+        "correct_abstentions": 0,
+        "abstention_accuracy": null
+      }
+    },
+    "overall": {
+      "positive": 8179,
+      "hits_at_1": 8175,
+      "hits_at_5": 8178,
+      "hit_at_1": 0.999511,
+      "hit_at_5": 0.999878,
+      "mrr_at_5": 0.999694,
+      "negative": 106,
+      "correct_abstentions": 106,
+      "abstention_accuracy": 1.0
+    },
+    "non_first": [
+      [
+        4832,
+        null
+      ],
+      [
+        6970,
+        2
+      ],
+      [
+        7658,
+        2
+      ],
+      [
+        8134,
+        2
+      ]
+    ]
+  }
+}

@@ -617,6 +617,12 @@
     ],
     "mock_annotation": [
       "language.reflect_and_annotation.1-注解.1-2-测试框架注解"
+    ],
+    "micro_benchmark": [
+      "tools.cjpm.5-测试与基准.5-2-基准测试"
+    ],
+    "profile_environment": [
+      "tools.cjpm.6-高级配置.6-1-profile-配置"
     ]
   }
 }
