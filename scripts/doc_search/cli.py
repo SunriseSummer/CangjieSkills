@@ -30,6 +30,7 @@ from .ranking import compact_routing_hits, manifest_hits
 from .resolve import resolve_query_batch_tolerant
 from .signals import STOP, Plan
 from .sqlite_backend import SQLiteBackend
+from .tokenizer import words
 
 
 def parse_args() -> argparse.Namespace:
@@ -38,7 +39,7 @@ def parse_args() -> argparse.Namespace:
         "--strategy",
         choices=("baseline", "rules", "hybrid"),
         default="hybrid",
-        help="BM25, rules only, or rules with offline tree reranking (default)",
+        help="BM25, rules only, or rules with offline learned ranking (default)",
     )
     parser.add_argument("--db", type=Path, help=f"Use an alternate {CANGJIE} knowledge.sqlite3")
     parser.add_argument("--explain", action="store_true", help="Show ranking evidence")
@@ -166,7 +167,13 @@ def main() -> int:
                 else:
                     item_hits = compact_routing_hits(hits, item, args.max_results)
                 if Plan.build(item, item_terms, True).question:
-                    item_terms = [x for x in item_terms if x.isascii() and x not in STOP]
+                    # Ordinary words in prose are not misspelled identifiers.
+                    # Keep explicit code anchors for the coverage warning.
+                    anchors = {
+                        w.lower() for w in words(item)
+                        if w.isascii() and any(c.isupper() or c.isdigit() or c == "_" for c in w)
+                    }
+                    item_terms = [x for x in item_terms if x in anchors and x not in STOP]
                 groups.append((item, item_terms, item_hits))
                 if not args.json:
                     outputs.append(

@@ -246,13 +246,21 @@ def format_diagnostics(root: Path) -> None:
 
 
 def workspace(root: Path) -> None:
-    for name in ("one", "two"):
-        (root / name).mkdir()
-        execute(root / name, "cjpm", "init", "--name", name, "--type=executable")
+    for name, folder in (("one", "app"), ("two", "two")):
+        (root / folder).mkdir()
+        execute(root / folder, "cjpm", "init", "--name", name, "--type=executable")
     manifest = root / "cjpm.toml"
-    manifest.write_text('[workspace]\nmembers = ["one", "two"]\n', encoding="utf-8")
+    manifest.write_text('[workspace]\nmembers = ["app", "two"]\n', encoding="utf-8")
     order = execute(root, "cjpm", "check")
     require("one -> two" in order or "two -> one" in order, order)
+    # --member takes the workspace path, even if the package name differs.
+    invalid = execute(root, "cjpm", "build", "--member", "one", expected=1)
+    require("member module path" in invalid, invalid)
+    execute(root, "cjpm", "build", "-m", "app", "--no-feature-deduce")
+    products = root / "target/release/bin"
+    require((products / "one").is_file() and not (products / "two").exists(), "wrong workspace subset")
+    unknown = execute(root, "cjpm", "build", "-m", "app", "--enable-features", "missing", expected=1)
+    require("did not match with any of the features" in unknown, unknown)
     with manifest.open("a", encoding="utf-8") as stream:
         stream.write('[package]\nname = "collision"\n')
     conflict = execute(root, "cjpm", "check", expected=1)
