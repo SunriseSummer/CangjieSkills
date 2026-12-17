@@ -21,6 +21,7 @@ from pathlib import Path
 import edition
 import knowledge
 
+from .retrieval_guard import EXTRA
 from .upgrade import CORPORA, LABELS, ROOT, digest, git, read
 
 REPORTS = ROOT / "reports"
@@ -346,7 +347,7 @@ def run_step(folder, name, command, hint):
         raise ValueError(f"{hint}\n{tail}")
     evidence = [log]
     if name == "regression":
-        evidence += [REPORTS / f"{s}-check.json" for s in CORPORA]
+        evidence += [REPORTS / f"{s}-check.json" for s in (*CORPORA, EXTRA)]
         evidence += [REPORTS / "paired106.json", REPORTS / "paired-challenge106.json"]
     if name == "catalog":
         evidence.append(REPORTS / "sweep106.json")
