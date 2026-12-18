@@ -54,6 +54,27 @@ class LiveProtocolTests(unittest.TestCase):
             with self.subTest(change=change), self.assertRaises(ValueError):
                 compare.validate_trial({"protocol": 3}, {**row, **change})
 
+    def test_node_only_expansions_do_not_hide_cost_or_replace_a_search(self):
+        nodes = {"mode": "leaves", "queries": [], "result_ids": ["leaf"], "response_characters": 300}
+        mixed = {"mode": "indexes", "queries": ["query"], "result_ids": ["index"], "response_characters": 120}
+        with tempfile.TemporaryDirectory() as tmp:
+            trace = Path(tmp) / "trace.jsonl"
+            trace.write_text(json.dumps(nodes))
+            self.assertEqual(measure.metrics("", Path(tmp))["searches"], 0)
+            trace.write_text("\n".join(map(json.dumps, [nodes, mixed, dict(nodes, error="failed")])))
+            stats = measure.metrics("", Path(tmp))
+        self.assertEqual((stats["searches"], stats["queries"], stats["characters"]), (1, 1, 120))
+        self.assertEqual((stats["node_calls"], stats["node_characters"]), (1, 300))
+        row = dict(trial(["Edit", "Bash"]), node_calls=1, node_characters=300, characters=120, referenced=True)
+        compare.validate_trial({"protocol": 4}, row)
+        self.assertEqual(compare.describe([row])["lookup_characters"], 420)
+        for bad in (dict(node_calls=-1), dict(node_characters=0), dict(node_calls=0)):
+            with self.subTest(bad=bad), self.assertRaises(ValueError):
+                compare.validate_trial({"protocol": 4}, {**row, **bad})
+        del row["node_characters"]
+        with self.assertRaisesRegex(ValueError, "missing node"):
+            compare.validate_trial({"protocol": 4}, row)
+
     def test_timeout_is_a_failure_with_unknown_cost(self):
         row = dict(trial(["Edit", "Bash"]), referenced=True)
         missing = dict(row, exit="timeout", passed=False, total=0, tokens=dict.fromkeys(row["tokens"], 0))

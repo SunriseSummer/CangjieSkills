@@ -14,6 +14,8 @@ TOKEN_FIELDS = {"input_tokens", "cache_creation_input_tokens", "cache_read_input
 COUNTERS = ("total", "turns", "searches", "queries", "characters", "checks", "failed_checks",
             "edits_after_check", "denials", "seconds")
 
+NODE_COUNTERS = ("node_calls", "node_characters")
+
 
 def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
@@ -22,7 +24,9 @@ def load(path):
 def validate_trial(meta, r):
     if type(r["passed"]) is not bool or type(r["accepted"]) is not bool:
         raise ValueError("expected Boolean outcomes")
-    for key in COUNTERS:
+    if meta.get("protocol") == 4 and not all(k in r for k in NODE_COUNTERS):
+        raise ValueError("missing node expansion counters")
+    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") == 4 else ()):
         value = r[key]
         if key == "turns" and value is None and not r["passed"]:
             continue
@@ -33,9 +37,13 @@ def validate_trial(meta, r):
         raise ValueError("invalid token or tool counts")
     if sum(r["tokens"].values()) != r["total"] or r["failed_checks"] > r["checks"]:
         raise ValueError("inconsistent token count or checks")
-    if meta.get("protocol", 1) in (2, 3):
+    if meta.get("protocol", 1) in (2, 3, 4):
         from protocol import successful
 
+        # One shell tool call may contain several lookup processes.
+        if meta["protocol"] == 4 and (r["node_characters"] < r["node_calls"]
+                                      or (not r["node_calls"] and r["node_characters"])):
+            raise ValueError("inconsistent node expansion counters")
         edits = r["tools"].get("Edit", 0)
         if (r["checks"] > r["tools"].get("Bash", 0) or r["edits_after_check"] > edits
                 or r["queries"] < r["searches"] or (r["verified_after_edit"] and not edits)):
@@ -57,7 +65,7 @@ def read_run(directory):
     if (required - meta.keys() or not meta["cases"]
             or any(type(meta[k]) is not int or meta[k] < 1 for k in ("repeat", "jobs"))):
         raise ValueError(f"incomplete manifest: {directory}")
-    if meta.get("protocol") == 3:
+    if meta.get("protocol") in (3, 4):
         initial = meta["initial"]
         if set(initial) != set(meta["cases"]) or not all(initial.values()):
             raise ValueError("missing seed failure evidence")
@@ -73,6 +81,8 @@ def read_run(directory):
         # Only export measurements. No workspace paths, prompts, queried identifiers or raw logs.
         row = {k: r[k] for k in (*COUNTERS, "task", "repetition", "tokens", "tools", "passed",
                                  "accepted", "status", "exit", "models")}
+        if meta.get("protocol") == 4:
+            row.update((k, r[k]) for k in NODE_COUNTERS)
         for field in ("reproduced", "verified_after_edit"):
             if field in r:
                 row[field] = r[field]
@@ -84,6 +94,9 @@ def read_run(directory):
 
 def describe(rows):
     totals = {key: round(sum(r[key] for r in rows), 2) for key in COUNTERS}
+    if "node_calls" in rows[0]:
+        totals.update((key, sum(r[key] for r in rows)) for key in NODE_COUNTERS)
+        totals["lookup_characters"] = totals["characters"] + totals["node_characters"]
     totals["tools"] = sum(sum(r["tools"].values()) for r in rows)
     totals["passed"] = sum(r["passed"] for r in rows)
     totals["accepted"] = sum(r["accepted"] for r in rows)
