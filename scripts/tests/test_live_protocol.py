@@ -2,6 +2,7 @@
 from contextlib import closing
 import json
 from pathlib import Path
+from types import SimpleNamespace
 import sqlite3
 import subprocess
 import sys
@@ -81,6 +82,24 @@ class LiveProtocolTests(unittest.TestCase):
                     with verification.slot(folder):
                         raise ValueError("interrupted")
                 fcntl.flock(observer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_seed_classification_uses_complete_log_not_the_agent_excerpt(self):
+        args = SimpleNamespace(skill=None, archive=None)
+        command = [sys.executable, "/tmp/accept.py"]
+        build = "cjpm build success\n"
+        failed = "    [ FAILED ] CASE: check\n"
+        padding = "prior test passed\n" * 200
+        with patch.object(protocol, "prepare"), patch.object(protocol, "check") as check:
+            check.side_effect = accept_case.CommandFailure(command, 1, build + padding + failed + padding)
+            self.assertNotIn(build, str(check.side_effect))
+            self.assertIn(failed, str(check.side_effect))
+            self.assertEqual(measure.reproduce(args, "auditor_repair"), "种子工程未通过冻结测试")
+            for output in (build + "process killed", failed, build + "FAILED: 0", "no build output"):
+                check.side_effect = accept_case.CommandFailure(command, 1, output)
+                with self.assertRaises(accept_case.CommandFailure):
+                    measure.reproduce(args, "auditor_repair")
+            check.side_effect = accept_case.CommandFailure(["cjpm", "test"], 1, failed + padding + "warning: w\n" + padding)
+            self.assertEqual(measure.reproduce(args, "bench_render"), "cjpm test 产生警告")
 
     def test_verification_preserves_first_failure_and_discards_paths(self):
         command = [sys.executable, "/private/path/accept.py"]

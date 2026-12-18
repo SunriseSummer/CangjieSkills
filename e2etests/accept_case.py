@@ -17,6 +17,7 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SKILL = ROOT.parent / ".agents/skills/cangjie-coding"
 ANSI = re.compile(r"\x1b(?:\[[0-9;?]*[a-zA-Z]|[78])")
+WARNING = re.compile(r"(?im)^\s*warning\s*:")
 
 
 def require(condition, message):
@@ -35,10 +36,14 @@ def phase(command):
 
 
 class CommandFailure(ValueError):
-    def __init__(self, args, code, excerpt):
+    def __init__(self, args, code, output):
         self.phase = phase(args)
         self.returncode = code
-        super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{excerpt}")
+        # Classify the full log before bounding what is shown to the agent.
+        self.built = "cjpm build success" in output
+        self.warned = bool(WARNING.search(output))
+        self.failed_tests = bool(re.search(r"(?m)^\s*(?:\[\s*FAILED\s*\]\s*CASE:|FAILED:\s*[1-9]\d*\b)", output))
+        super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{diagnostic(output)}")
 
 
 def diagnostic(output):
@@ -74,8 +79,8 @@ def run(root, *args, **env):
             result.wait()
             raise
     out = ANSI.sub("", output)
-    if result.returncode or re.search(r"(?im)^\s*warning\s*:", out):
-        raise CommandFailure(args, result.returncode, diagnostic(out))
+    if result.returncode or WARNING.search(out):
+        raise CommandFailure(args, result.returncode, out)
     return out
 
 

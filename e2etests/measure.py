@@ -117,23 +117,23 @@ def reproduce(args, name):
             return "这是待实现的新工程，已为各源文件预建可编辑的占位内容"
         try:
             protocol.check(task, project, args.skill, args.archive)
-        except ValueError as exc:
-            lines = str(exc).splitlines()
-            if name in projects.AUDITORS and "accept.py failed (1)" in lines[0] and "cjpm build success" in str(exc):
+        except gate.CommandFailure as exc:
+            if (name in projects.AUDITORS and exc.phase == "accept.py"
+                    and exc.returncode == 1 and exc.built and exc.failed_tests):
                 return "种子工程未通过冻结测试"
-            if lines and lines[0].startswith("missing required import:"):
-                return "缺少题目指定导入"
-            if lines and lines[0].startswith("missing required mechanism:"):
-                return "缺少题目指定机制"
-            if not lines or not re.fullmatch(r"cjpm (build|test) failed \(\d+\)", lines[0]):
+            if exc.phase not in ("cjpm build", "cjpm test") or exc.returncode < 0:
                 raise
-            phase = lines[0].split()[1]
-            # Only classify the failure, independent of locale, paths, times or test order.
-            if any(line.strip().startswith("warning:") for line in lines):
-                return f"cjpm {phase} 产生警告"
-            if phase == "test" and "FAILED" in str(exc):
+            if exc.warned:
+                return f"{exc.phase} 产生警告"
+            if exc.phase == "cjpm test" and exc.failed_tests:
                 return "cjpm test 行为测试失败"
-            return f"cjpm {phase} 未通过"
+            return f"{exc.phase} 未通过"
+        except ValueError as exc:
+            if str(exc).startswith("missing required import:"):
+                return "缺少题目指定导入"
+            if str(exc).startswith("missing required mechanism:"):
+                return "缺少题目指定机制"
+            raise
         raise ValueError(f"expected the initial project to fail: {name}")
 
 
