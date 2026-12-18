@@ -1,0 +1,221 @@
+{
+  "base": "a585f7dc80da7df38503bd26de4a0f87482c44b9",
+  "labels_tree": "cf305a7c4bba078f76df4aa78c41e17ff04b7c93",
+  "runtime_tree": "a3c354e95125346304f340dbf92a00a9f7b62125",
+  "database_sha256": "2591400471f2f90f58d18fa518434e4b82095a0c08a667a996bb222fe17ecd58",
+  "installed_bytes": {"before": 22149018, "after": 22252111},
+  "format": "Rows follow each labeled corpus. 1..5 is rank, 0 a miss, -1 correct empty and -2 false positive. Changes are [one-based row, previous, current].",
+  "development": {
+    "items": 2859,
+    "groups": 1946,
+    "candidates": 30494,
+    "trees": 192,
+    "depth": 4,
+    "intent_weights": 1532,
+    "features": 95,
+    "diagnostic": {
+      "linear": {"positive": 435, "first": 310, "five": 403, "outside": 73, "deferred": 64},
+      "3": {"positive": 435, "first": 352, "five": 421, "outside": 73, "deferred": 52},
+      "4": {"positive": 435, "first": 350, "five": 423, "outside": 73, "deferred": 53},
+      "5": {"positive": 435, "first": 346, "five": 423, "outside": 73, "deferred": 53},
+      "6": {"positive": 435, "first": 346, "five": 424, "outside": 73, "deferred": 51}
+    }
+  },
+  "corpora": {
+    "queries106": {
+      "sha256": "564ea6bae8104e838cd2faef12a9626aff24dd70aad572289344c160307e7564",
+      "before": {"positive": 219, "first": 218, "two": 219, "five": 219, "mrr5": 0.997717, "negative": 41, "abstained": 41},
+      "after": {"positive": 219, "first": 218, "two": 219, "five": 219, "mrr5": 0.997717, "negative": 41, "abstained": 41},
+      "changes": []
+    },
+    "holdout106": {
+      "sha256": "12e044949a606981f4c6e723c9cfcdec5243465eb834462c3e5d389cb3960381",
+      "before": {"positive": 113, "first": 113, "two": 113, "five": 113, "mrr5": 1.0, "negative": 27, "abstained": 27},
+      "after": {"positive": 113, "first": 113, "two": 113, "five": 113, "mrr5": 1.0, "negative": 27, "abstained": 27},
+      "changes": []
+    },
+    "blind2": {
+      "sha256": "e1e94a1c91a8ceb437d1f8f982e60f36bb4095c700a4b897d1113d43621f0ec6",
+      "before": {"positive": 128, "first": 128, "two": 128, "five": 128, "mrr5": 1.0, "negative": 32, "abstained": 32},
+      "after": {"positive": 128, "first": 128, "two": 128, "five": 128, "mrr5": 1.0, "negative": 32, "abstained": 32},
+      "changes": []
+    },
+    "fresh106": {
+      "sha256": "dd836630c02a2389e4f06f8e44076e6abcda069df3abcf53c3d19ca038e4ef01",
+      "before": {"positive": 80, "first": 77, "two": 79, "five": 80, "mrr5": 0.979167, "negative": 20, "abstained": 20},
+      "after": {"positive": 80, "first": 77, "two": 79, "five": 80, "mrr5": 0.979167, "negative": 20, "abstained": 20},
+      "changes": []
+    },
+    "scenarios106": {
+      "sha256": "5fc2d50418da10e8f4614be39dc2bdf9846d4a88cf8b3911a966c99370b549e9",
+      "before": {"positive": 217, "first": 202, "two": 212, "five": 217, "mrr5": 0.961598, "negative": 40, "abstained": 40},
+      "after": {"positive": 217, "first": 202, "two": 212, "five": 217, "mrr5": 0.961598, "negative": 40, "abstained": 40},
+      "changes": []
+    },
+    "workflows106": {
+      "sha256": "2acbe363f991d7203f7716f0824ce8e919223f42d9570228c4a168aaf7ed2b06",
+      "before": {"positive": 79, "first": 78, "two": 79, "five": 79, "mrr5": 0.993671, "negative": 0, "abstained": 0},
+      "after": {"positive": 79, "first": 78, "two": 79, "five": 79, "mrr5": 0.993671, "negative": 0, "abstained": 0},
+      "changes": []
+    },
+    "challenge106": {
+      "sha256": "7578bb695650b7c3bb69a81d3da2a03d80975c113f54de52f63b4cbff97a4e88",
+      "before": {"positive": 106, "first": 82, "two": 91, "five": 106, "mrr5": 0.853459, "negative": 20, "abstained": 20},
+      "after": {"positive": 106, "first": 83, "two": 93, "five": 106, "mrr5": 0.862893, "negative": 20, "abstained": 20},
+      "changes": [[104, 2, 1], [109, 4, 2], [110, 4, 2]]
+    },
+    "maintenance106": {
+      "sha256": "869073cd23b0f6d02a81ed0a201ce6ee8d45df304d0679d72addb20740342625",
+      "before": {"positive": 40, "first": 35, "two": 38, "five": 39, "mrr5": 0.9175, "negative": 8, "abstained": 8},
+      "after": {"positive": 40, "first": 35, "two": 38, "five": 39, "mrr5": 0.9175, "negative": 8, "abstained": 8},
+      "changes": []
+    },
+    "intent106": {
+      "sha256": "3c397f79d42e1ce98d125a5f436971cbac16bd67f0ca897582e1b08ab26571a6",
+      "before": {"positive": 216, "first": 142, "two": 166, "five": 190, "mrr5": 0.745833, "negative": 24, "abstained": 24},
+      "after": {"positive": 216, "first": 144, "two": 175, "five": 194, "mrr5": 0.762731, "negative": 24, "abstained": 24},
+      "changes": [[4, 3, 2], [15, 3, 5], [16, 4, 3], [18, 3, 2], [25, 3, 2], [62, 0, 5], [67, 3, 2], [76, 4, 3], [90, 3, 2], [94, 0, 4], [95, 3, 2], [104, 2, 1], [119, 3, 2], [124, 0, 3], [126, 5, 1], [174, 3, 2], [177, 0, 5]]
+    },
+    "bilingual106": {
+      "sha256": "ad64e905bd98e9058a065ef87bacf8f3f26f90514ea0c1a276d158181019c74d",
+      "before": {"positive": 128, "first": 88, "two": 99, "five": 118, "mrr5": 0.771484, "negative": 0, "abstained": 0},
+      "after": {"positive": 128, "first": 95, "two": 111, "five": 125, "mrr5": 0.835677, "negative": 0, "abstained": 0},
+      "changes": [[5, 4, 3], [6, 0, 4], [31, 4, 1], [33, 0, 3], [36, 0, 2], [43, 3, 2], [44, 5, 1], [58, 3, 4], [59, 3, 1], [60, 3, 1], [61, 3, 2], [63, 3, 2], [70, 3, 2], [76, 2, 1], [81, 0, 5], [82, 5, 3], [84, 2, 1], [88, 0, 3], [89, 4, 3], [90, 4, 3], [94, 5, 2], [98, 2, 1], [114, 3, 2], [118, 0, 5], [120, 4, 3], [126, 0, 2]]
+    },
+    "discovery106": {
+      "sha256": "4e59eb9dab0cb79abe84685aecb17f29f9c4e35e86d2f96417fd5255e3e68dc2",
+      "before": {"positive": 132, "first": 38, "two": 60, "five": 78, "mrr5": 0.406439, "negative": 16, "abstained": 16},
+      "after": {"positive": 132, "first": 48, "two": 72, "five": 89, "mrr5": 0.488763, "negative": 16, "abstained": 16},
+      "changes": [[2, 2, 1], [3, 5, 2], [4, 3, 2], [11, 5, 3], [12, 5, 2], [19, 3, 2], [26, 2, 1], [29, 0, 5], [31, 0, 4], [37, 3, 2], [38, 5, 3], [41, 2, 1], [44, 4, 2], [45, 3, 2], [50, 3, 2], [55, 2, 1], [63, 4, 2], [67, 5, 3], [68, 0, 5], [70, 2, 1], [73, 2, 1], [76, 0, 4], [84, 2, 1], [87, 0, 4], [92, 0, 5], [100, 0, 2], [101, 2, 1], [105, 5, 3], [108, 0, 1], [115, 0, 4], [116, 0, 4], [124, 5, 2], [126, 2, 1], [131, 0, 4]]
+    },
+    "transfer106": {
+      "sha256": "13d707c2bc9d898f207084a36aac9436086a38b470edc39aafa471ba9e83a21b",
+      "before": {"positive": 96, "first": 46, "two": 68, "five": 74, "mrr5": 0.610069, "negative": 8, "abstained": 8},
+      "after": {"positive": 96, "first": 61, "two": 74, "five": 80, "mrr5": 0.718924, "negative": 8, "abstained": 8},
+      "changes": [[8, 2, 1], [10, 3, 2], [12, 2, 1], [13, 2, 1], [14, 2, 1], [16, 2, 1], [17, 2, 1], [23, 0, 5], [30, 5, 3], [32, 3, 2], [33, 2, 1], [35, 4, 2], [37, 2, 1], [46, 2, 1], [58, 0, 4], [62, 0, 1], [63, 4, 2], [65, 0, 1], [71, 0, 3], [73, 2, 1], [76, 2, 1], [82, 2, 1], [92, 2, 1], [93, 0, 5]]
+    },
+    "operations106": {
+      "sha256": "52b96008da90bc841b118befc0825c3d5e3add00af3397d5aa07f959ac437289",
+      "before": {"positive": 160, "first": 48, "two": 64, "five": 88, "mrr5": 0.390625, "negative": 16, "abstained": 16},
+      "after": {"positive": 160, "first": 68, "two": 88, "five": 111, "mrr5": 0.527083, "negative": 16, "abstained": 16},
+      "changes": [[5, 3, 1], [8, 0, 4], [11, 1, 2], [12, 4, 1], [14, 0, 5], [15, 2, 1], [20, 3, 2], [21, 0, 3], [24, 5, 3], [29, 2, 1], [30, 0, 1], [35, 5, 2], [36, 0, 4], [39, 2, 1], [40, 3, 2], [46, 4, 2], [50, 3, 2], [54, 4, 0], [60, 4, 1], [62, 0, 2], [64, 0, 4], [66, 0, 3], [68, 4, 2], [70, 0, 1], [80, 2, 1], [82, 5, 2], [84, 2, 1], [87, 0, 5], [88, 4, 1], [92, 0, 2], [94, 3, 1], [98, 0, 1], [99, 4, 3], [101, 0, 4], [103, 0, 3], [107, 3, 2], [108, 0, 1], [111, 2, 3], [112, 1, 3], [120, 2, 1], [121, 0, 5], [122, 4, 1], [125, 0, 5], [130, 0, 3], [132, 0, 1], [137, 0, 2], [142, 0, 1], [143, 5, 4], [145, 0, 4], [148, 0, 1], [152, 3, 4], [154, 4, 1], [155, 2, 1], [158, 0, 1]],
+      "ranks": {
+        "before": [1, 0, 1, 1, 3, 0, 2, 0, 1, 0, 1, 4, 1, 0, 2, 0, 0, 0, 1, 3, 0, 2, 1, 5, 1, 0, 0, 0, 2, 0, 1, 0, 0, 5, 5, 0, 0, 0, 2, 3, 1, 0, 0, 0, 0, 4, 0, 1, 0, 3, 1, 0, 1, 4, 1, 0, 2, 0, 0, 4, 0, 0, 1, 0, 0, 0, 1, 4, 1, 0, 1, 1, 0, 1, 1, 1, 4, 0, 0, 2, 1, 5, 1, 2, 0, 1, 0, 4, 0, 1, 2, 0, 0, 3, 0, 2, 0, 0, 4, 0, 0, 1, 0, 1, 1, 3, 3, 0, 1, 0, 2, 1, 1, 1, 1, 0, 1, 1, 0, 2, 0, 4, 0, 0, 0, 2, 2, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 1, 1, 0, 0, 5, 0, 0, 3, 1, 0, 1, 1, 2, 3, 0, 4, 2, 1, 0, 0, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "without_refine": [1, 0, 1, 1, 3, 0, 2, 0, 1, 0, 1, 4, 1, 0, 2, 0, 0, 0, 1, 3, 0, 2, 1, 5, 1, 0, 0, 0, 2, 0, 1, 0, 0, 5, 5, 0, 0, 0, 2, 3, 1, 0, 0, 0, 0, 4, 0, 1, 0, 3, 1, 0, 1, 4, 1, 0, 2, 0, 0, 1, 0, 0, 1, 0, 0, 5, 1, 4, 1, 1, 1, 1, 0, 1, 1, 1, 4, 0, 0, 1, 1, 5, 1, 2, 0, 1, 0, 4, 0, 1, 2, 2, 0, 3, 0, 2, 0, 2, 4, 0, 0, 1, 0, 1, 1, 3, 3, 0, 1, 0, 2, 1, 1, 1, 1, 0, 1, 1, 0, 2, 0, 4, 0, 0, 0, 2, 2, 0, 1, 0, 1, 1, 0, 0, 0, 0, 0, 1, 1, 1, 0, 2, 5, 0, 0, 3, 1, 1, 1, 1, 2, 3, 0, 2, 2, 1, 0, 0, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "after": [1, 0, 1, 1, 1, 0, 2, 4, 1, 0, 2, 1, 1, 5, 1, 0, 0, 0, 1, 2, 3, 2, 1, 3, 1, 0, 0, 0, 1, 1, 1, 0, 0, 5, 2, 4, 0, 0, 1, 2, 1, 0, 0, 0, 0, 2, 0, 1, 0, 2, 1, 0, 1, 0, 1, 0, 2, 0, 0, 1, 0, 2, 1, 4, 0, 3, 1, 2, 1, 1, 1, 1, 0, 1, 1, 1, 4, 0, 0, 1, 1, 2, 1, 1, 0, 1, 5, 1, 0, 1, 2, 2, 0, 1, 0, 2, 0, 1, 3, 0, 4, 1, 3, 1, 1, 3, 2, 1, 1, 0, 3, 3, 1, 1, 1, 0, 1, 1, 0, 1, 5, 1, 0, 0, 5, 2, 2, 0, 1, 3, 1, 1, 0, 0, 0, 0, 2, 1, 1, 1, 0, 1, 4, 0, 4, 3, 1, 1, 1, 1, 2, 4, 0, 1, 1, 1, 0, 1, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "bm25": [3, 0, 1, 2, 2, 0, 0, 0, 1, 2, 1, 4, 1, 0, 2, 0, 0, 0, 5, 3, 0, 2, 1, 1, 0, 0, 2, 2, 0, 0, 4, 0, 0, 3, 0, 3, 0, 0, 0, 0, 2, 0, 0, 0, 0, 2, 0, 1, 0, 1, 3, 0, 2, 1, 1, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 4, 1, 3, 5, 1, 1, 1, 0, 1, 1, 1, 0, 4, 0, 1, 1, 5, 1, 0, 0, 0, 3, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 3, 4, 0, 0, 1, 0, 0, 1, 3, 3, 0, 0, 0, 4, 5, 1, 1, 1, 0, 1, 0, 3, 2, 0, 2, 0, 0, 0, 0, 0, 1, 1, 0, 1, 1, 3, 0, 0, 0, 0, 2, 1, 1, 0, 3, 0, 0, 0, 1, 1, 2, 1, 1, 1, 2, 0, 4, 0, 1, 0, 1, 1, 1, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2],
+        "rules": [1, 0, 1, 1, 3, 0, 2, 0, 1, 0, 1, 4, 1, 0, 2, 0, 0, 0, 1, 0, 0, 2, 1, 0, 1, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 0, 0, 0, 4, 4, 1, 0, 0, 0, 0, 3, 0, 1, 0, 1, 1, 0, 1, 2, 1, 0, 3, 0, 0, 4, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0, 1, 1, 0, 1, 1, 0, 5, 0, 0, 2, 2, 3, 1, 0, 0, 1, 4, 0, 0, 0, 0, 0, 0, 2, 0, 0, 0, 0, 4, 0, 0, 3, 3, 1, 1, 0, 2, 0, 1, 0, 2, 1, 1, 2, 1, 0, 1, 4, 0, 4, 3, 2, 0, 0, 3, 0, 0, 0, 1, 0, 1, 0, 4, 0, 0, 5, 0, 1, 1, 0, 0, 0, 0, 0, 0, 2, 1, 0, 0, 1, 2, 2, 0, 4, 0, 1, 0, 0, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+      },
+      "by_language": {
+        "zh": {
+          "before": {"positive": 80, "first": 31, "two": 41, "five": 47, "mrr5": 0.469583, "negative": 0, "abstained": 0},
+          "after": {"positive": 80, "first": 35, "two": 44, "five": 55, "mrr5": 0.530417, "negative": 0, "abstained": 0}
+        },
+        "en": {
+          "before": {"positive": 80, "first": 17, "two": 23, "five": 41, "mrr5": 0.311667, "negative": 0, "abstained": 0},
+          "after": {"positive": 80, "first": 33, "two": 44, "five": 56, "mrr5": 0.52375, "negative": 0, "abstained": 0}
+        }
+      },
+      "package_sensitivity": {
+        "1": {"better": 15, "worse": 1, "unchanged": 21, "leave_one_package_out_delta_pp": [11.18, 13.46]},
+        "2": {"better": 16, "worse": 2, "unchanged": 19, "leave_one_package_out_delta_pp": [13.16, 16.03]},
+        "5": {"better": 16, "worse": 1, "unchanged": 20, "leave_one_package_out_delta_pp": [11.84, 16.0]}
+      },
+      "misses": {"2": "ranked-5", "6": "ranked-1", "10": "bypassed", "16": "absent", "17": "gate", "18": "ranked-14", "26": "gate", "27": "ranked-18", "28": "ranked-1", "32": "bypassed", "33": "absent", "37": "absent", "38": "absent", "42": "absent", "43": "bypassed", "44": "ranked-5", "45": "absent", "47": "ranked-7", "49": "absent", "52": "absent", "54": "absent", "56": "ranked-15", "58": "ranked-18", "59": "gate", "61": "ranked-1", "65": "absent", "73": "absent", "78": "ranked-4", "79": "ranked-1", "85": "absent", "89": "absent", "93": "ranked-3", "95": "ranked-8", "97": "ranked-9", "100": "ranked-7", "110": "absent", "116": "absent", "119": "ranked-3", "123": "ranked-9", "124": "absent", "128": "bypassed", "133": "ranked-8", "134": "bypassed", "135": "gate", "136": "ranked-1", "141": "absent", "144": "absent", "153": "ranked-6", "157": "ranked-19"}
+    }
+  },
+  "historical": {
+    "before": {"positive": 1554, "first": 1247, "two": 1352, "five": 1441, "mrr5": 0.852145, "negative": 236, "abstained": 236},
+    "after": {"positive": 1554, "first": 1282, "two": 1393, "five": 1469, "mrr5": 0.874142, "negative": 236, "abstained": 236}
+  },
+  "prefix_checks": {"queries": 2153, "limits": [1, 2], "mismatches": 0},
+  "compatibility": {"python": "3.13.5", "sqlite": "3.46.1", "dataset": "operations106", "rows": 176, "different_paths_or_ranks": 0},
+  "full_batch": {
+    "corpus": "operations106",
+    "positive": 160,
+    "max_results": 2,
+    "repeats": 5,
+    "before": {"cpu_ms_per_query": 49.604, "cpu_samples": [49.389, 43.499, 58.344, 49.604, 57.322], "rss_kib": 44916, "chars": 75683},
+    "after": {"cpu_ms_per_query": 62.283, "cpu_samples": [55.796, 63.677, 50.416, 62.283, 63.082], "rss_kib": 58248, "chars": 70244}
+  },
+  "context": {
+    "columns": ["hits", "characters"],
+    "limits": {
+      "before": {"2": [64, 75683], "3": [73, 107434], "5": [88, 175897]},
+      "after": {"2": [88, 70244], "3": [98, 97792], "5": [111, 155396]}
+    }
+  },
+  "performance": {
+    "platform": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "repeats": 13,
+    "metrics": {
+      "exact": {
+        "argv": ["--query", "ArrayList.add"],
+        "after": {"cpu_ms": 147.652, "rss_kib": 16384, "chars": 281, "cpu_max_ms": 247.031},
+        "before": {"cpu_ms": 180.255, "rss_kib": 16384, "chars": 281, "cpu_max_ms": 361.35}
+      },
+      "type": {
+        "argv": ["--query", "std.collection.ArrayList"],
+        "before": {"cpu_ms": 168.92, "rss_kib": 18048, "chars": 975, "cpu_max_ms": 226.706},
+        "after": {"cpu_ms": 180.156, "rss_kib": 18048, "chars": 975, "cpu_max_ms": 301.692}
+      },
+      "usage": {
+        "argv": ["--query", "HashMap怎么遍历"],
+        "after": {"cpu_ms": 287.412, "rss_kib": 21760, "chars": 489, "cpu_max_ms": 640.754},
+        "before": {"cpu_ms": 233.474, "rss_kib": 21760, "chars": 489, "cpu_max_ms": 419.256}
+      },
+      "zh": {
+        "argv": ["--query", "仓颉用泛型指针读取它指向的数据，谁负责保证地址有效？"],
+        "before": {"cpu_ms": 291.243, "rss_kib": 21240, "chars": 619, "cpu_max_ms": 415.498},
+        "after": {"cpu_ms": 314.171, "rss_kib": 22908, "chars": 604, "cpu_max_ms": 512.544}
+      },
+      "en": {
+        "argv": ["--query", "What is the upper bound for an unsigned integer of native word size?"],
+        "after": {"cpu_ms": 340.118, "rss_kib": 22976, "chars": 551, "cpu_max_ms": 1418.609},
+        "before": {"cpu_ms": 282.051, "rss_kib": 22144, "chars": 551, "cpu_max_ms": 395.44}
+      },
+      "batch16": {
+        "argv": ["--query", "仓颉用泛型指针读取它指向的数据，谁负责保证地址有效？", "--query", "What is the upper bound for an unsigned integer of native word size?", "--query", "解析完 HTTP Cookie 后，想拿到那些没有被识别并解析的属性，它们以字符串列表形式保存。", "--query", "Seek to a position in a buffered input stream", "--query", "无符号 16 位原子变量按默认内存序写入新值", "--query", "Parse a token stream into an expression in the syntax tree", "--query", "怎样反射出实例属性声明的全部修饰符？", "--query", "How can I read or replace the token representing the subtype operator in an interface declaration?", "--query", "拿到一个 IPv4 地址对象，想判断它是否属于链路本地地址范围。", "--query", "Set a global variable via reflection", "--query", "想给一个文件的所有者加执行权限，在文件信息对象上如何操作？", "--query", "Send an HTTP POST request with a byte array, stream or text payload", "--query", "想让 HTTP 服务器在内部套接字完成绑定之后、开始接受连接之前，执行一段自定义回调。", "--query", "List registered database driver names in alphabetical order", "--query", "从异常堆栈元素中获取异常发生位置对应的行号。", "--query", "How can I obtain the standard input stream belonging to the currently running process?"],
+        "before": {"cpu_ms": 1019.693, "rss_kib": 32744, "chars": 10232, "cpu_max_ms": 1315.423},
+        "after": {"cpu_ms": 1102.27, "rss_kib": 35408, "chars": 9174, "cpu_max_ms": 1617.901}
+      },
+      "leaves": {
+        "argv": ["--node", "std.collection.class.arraylist.add", "--view", "leaves"],
+        "after": {"cpu_ms": 203.431, "rss_kib": 16384, "chars": 1438, "cpu_max_ms": 246.547},
+        "before": {"cpu_ms": 212.309, "rss_kib": 16256, "chars": 1438, "cpu_max_ms": 318.658}
+      },
+      "indexes": {
+        "argv": ["--node", "std.collection.class.arraylist", "--view", "indexes", "--depth", "1"],
+        "before": {"cpu_ms": 178.95, "rss_kib": 16256, "chars": 3950, "cpu_max_ms": 647.457},
+        "after": {"cpu_ms": 204.291, "rss_kib": 16384, "chars": 3950, "cpu_max_ms": 237.52}
+      }
+    }
+  },
+  "verification": {
+    "api_calls": {
+      "checked": 6653,
+      "documents": 5364,
+      "failed": 0,
+      "macros": 32,
+      "skipped": {"quarantined: unavailable on Linux x64 1.0.6": 4},
+      "total": 6657
+    },
+    "guide_behaviors": {"cases": 55, "documents": 316, "failed": 0, "passed": 55},
+    "offline_setup": {"archive_sha256": "1aa4b054bdee47cd902078ee0a6c0b2871159b37089291c087c13ccaf62de732", "callers": 3, "database_sha256": "2591400471f2f90f58d18fa518434e4b82095a0c08a667a996bb222fe17ecd58", "documents": ["tools.stdx-setup.cache-concurrency", "tools.stdx-setup.install-version-platform", "tools.stdx-setup.options-troubleshooting"], "http2_limits": ["4294967295", "0", "8192", "32768"], "http2_probe_sha256": "7d14dcde2a395c4d39b964c2ea7b63c0599d5b0777a263c01cf0ab3609e12694", "probe_sha256": "da53b210233bc06148f3072234da99c8ea8decaffdca5563d9e16814205a38d4", "result": "0123"},
+    "tests": {
+      "by_mode": {"compile": 29, "project": 18, "run": 162, "syntax": 415},
+      "compiler_warnings": 0,
+      "legacy_skips": 0,
+      "pass": 624
+    },
+    "fragment_compilations": {"assertions": 153, "cases": 415, "cjpm": 1, "declarations": 98, "documents": 287, "failed": 0, "negative": 10, "packages": 11, "ran_assertions": 114, "with_warnings": 51},
+    "extension_leaves_compiled": 334,
+    "type_leaves_compiled": 22,
+    "queries": {"miss": 134, "ranking": 230},
+    "deployment": {"bytes": 4793040, "file": "dist/cangjie-coding-1.0.6.zip", "sha256": "2675ceeb58a5545c1023c5369135424fa35205a5ad3efc018971c412d14e5c9a"},
+    "sweep": {"positive": 8179, "hits_at_1": 8176, "hits_at_5": 8179, "hit_at_1": 0.999633, "hit_at_5": 1.0, "mrr_at_5": 0.999817, "negative": 106, "correct_abstentions": 106, "abstention_accuracy": 1.0},
+    "sweep_non_first": [[6970, 2], [7658, 2], [8134, 2]]
+  }
+}

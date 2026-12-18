@@ -1,6 +1,6 @@
 # Agent 如何接手、升级和交付
 
-[仓库规则](../AGENTS.md) · [检索评测](retrieval-106.md) · [知识勘误](maintenance.md) · [版本差异](source-delta.md) · [测试说明](testing.md)
+[仓库规则](../AGENTS.md) · [检索评测](retrieval-operations106.md) · [知识勘误](maintenance.md) · [版本差异](source-delta.md) · [测试说明](testing.md)
 
 使用者只需给出目标版本。例如“将知识库和 Skill 适配到仓颉 X.Y.Z”。执行任务的 Agent 负责准备环境、判断上游变化、补充知识和测试、检查回退、生成交付件。使用者可随时打开管理台查阅结果。下文的命令由维护 Agent 执行。
 
@@ -76,7 +76,7 @@ python maintain.py check
 python maintain.py triage
 ```
 
-检索回退的首要诊断是复现原问题和限定域，再看预期条目是否仍存在、候选是否被提前过滤、排序是否靠后。比较 `--strategy rules` 和 `--strategy hybrid` 的解释。编写按现象归纳的回归测试，避免添加与一道题整句匹配的规则。评测基准只能在核验候选报告、解释行级差异后更新。换库时先核实新增、退役、改名和隔离项，再重新标注并保留迁移说明。
+检索回退的首要诊断是复现原问题和限定域，再看预期条目是否仍存在、候选是否被提前过滤、排序是否靠后。比较 `--strategy rules` 和 `--strategy hybrid` 的解释。编写按现象归纳的回归测试，避免添加与一道题整句匹配的规则。评测基准只能在核验候选报告、解释行级差异后更新。`retrieval-floor106.json` 对主查询集逐题保留首位、前二、前五与正确留空。新增独立验证题须同时纳入 `upgrade.EXTRAS` 和基准，不能加入训练清单。换库时先核实新增、退役、改名和隔离项，再重新标注并保留迁移说明。
 
 ## 4. 在同一版本上验收
 
