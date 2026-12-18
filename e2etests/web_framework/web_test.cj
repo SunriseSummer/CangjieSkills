@@ -496,12 +496,12 @@ class TestMiddleware {
     func testMiddlewareOrder() {
         let app = WebApp()
         let order = ArrayList<String>()
-        app.use({ ctx: HttpContext, next: () -> Unit =>
+        app.use({ _: HttpContext, next: () -> Unit =>
             order.add("first-before")
             next()
             order.add("first-after")
         })
-        app.use({ ctx: HttpContext, next: () -> Unit =>
+        app.use({ _: HttpContext, next: () -> Unit =>
             order.add("second-before")
             next()
             order.add("second-after")
@@ -538,7 +538,7 @@ class TestMiddleware {
     @TestCase
     func testMiddlewareShortCircuit() {
         let app = WebApp()
-        app.use({ ctx: HttpContext, _next: () -> Unit =>
+        app.use({ ctx: HttpContext, _: () -> Unit =>
             ctx.response.statusCode = 403
             ctx.response.body = "Forbidden"
         })
