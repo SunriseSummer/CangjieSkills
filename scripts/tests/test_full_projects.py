@@ -1,4 +1,6 @@
 """Test the additional adapters with frozen inputs, without a compiler or a live service."""
+import json
+import os
 from pathlib import Path
 import sys
 import tempfile
@@ -11,6 +13,7 @@ with patch.object(sys, "path", [str(ROOT / "e2etests"), *sys.path]), patch.objec
     import accept_cli
     import extended
     import projects
+    import measure
     import protocol
 
 
@@ -34,6 +37,22 @@ class FullProjects(unittest.TestCase):
                 extended.check_demo(task, demo + "\ncjpm run finished\n")
                 with self.assertRaises(ValueError):
                     extended.check_demo(task, "extra\n" + demo + "\ncjpm run finished\n")
+
+    def test_cli_dispatches_every_project_once(self):
+        all_tasks = {p.parent.name for p in gate.ROOT.glob("*/task.md")}
+        for suite, expected in (("all", all_tasks), ("bounded", all_tasks - set(projects.NAMES))):
+            with self.subTest(suite=suite), tempfile.TemporaryDirectory() as tmp:
+                out = Path(tmp) / "run"
+                argv = ["measure.py", "--suite", suite, "--out", str(out), "--skill", str(gate.DEFAULT_SKILL)]
+                with (patch.object(sys, "argv", argv), patch.dict(os.environ, {"DEEPSEEK_API_KEY": "mock"}, clear=True),
+                      patch.object(gate, "run", return_value="mock"),
+                      patch.object(measure, "reproduce", return_value="mock"),
+                      patch.object(measure, "measure", return_value=True) as run):
+                    self.assertEqual(measure.main(), 0)
+                manifest = json.loads((out / "run.json").read_text(encoding="utf-8"))
+                self.assertEqual(set(manifest["cases"]), expected)
+                self.assertCountEqual([(c.args[1], c.args[2]) for c in run.call_args_list],
+                                      [(name, 1) for name in expected])
 
     def test_seed_overlays_only_declared_edits(self):
         task = gate.ROOT / "frame_decoder_fix"

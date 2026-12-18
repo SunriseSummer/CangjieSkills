@@ -56,22 +56,30 @@ python3 e2etests/accept_case.py cjpm_profile_fix --check /tmp/cj-profile
 
 ### 重复对照
 
-使用隔离 Linux x86_64 环境和可信输入，激活 1.0.6 cjnative，安装 Claude Code、Python 3.11+，用环境变量 `STDX_ZIP` 指定本地 1.0.6.1 压缩包。实测需要 `DEEPSEEK_API_KEY`，仅在进程环境注入。执行会将题目和检索结果发送至 DeepSeek 官方服务，并运行模型生成的代码。禁用其他账户凭据和敏感文件，临时目录本身不提供安全隔离。
+使用隔离 Linux x86_64 环境和可信输入，激活 1.0.6 cjnative，安装 Claude Code、Python 3.11+、OpenSSL、cc 和 clang，用环境变量 `STDX_ZIP` 指定本地 1.0.6.1 压缩包。实测需要 `DEEPSEEK_API_KEY`，仅在进程环境注入。执行会将题目和检索结果发送至 DeepSeek 官方服务，并运行模型生成的代码。禁用其他账户凭据和敏感文件，临时目录本身不提供安全隔离。
 
 ~~~sh
 python3 e2etests/validate.py
-python3 e2etests/measure.py --skill ../baseline/.agents/skills/cangjie-coding --repeat 2 --jobs 6 --out reports/before
-python3 e2etests/measure.py --repeat 2 --jobs 6 --out reports/after
+python3 e2etests/measure.py --suite all --skill ../baseline/.agents/skills/cangjie-coding --repeat 2 --jobs 6 --out reports/before
+python3 e2etests/measure.py --suite all --repeat 2 --jobs 6 --out reports/after
 python3 e2etests/compare.py --before reports/before --after reports/after
 ~~~
 
-默认跑 9 道维护题。两边同加 `--suite cli` 跑上述 13 道 CLI 题，`--suite all` 合并跑 22 道，也可用 `--cases` 指定子集。维护题上限 28 轮，CLI 题 40 轮。每次使用新目录、独立 HOME、无历史会话，固定提示和工具权限。两边使用相同版本的测评程序，仅替换 `--skill`。
+选择相同的 `--suite`，仅替换 `--skill`。可用 `--cases` 指定题名。每题使用独立的工作目录和 HOME，不恢复历史会话。完整对照需要多次编译和真实模型调用，按主机可用资源调整并发，两组保持相同配置。
 
-协议 4 保留协议 3 的 `characters` 口径，统计包含查询的成功输出。另记仅按节点展开的次数 `node_calls` 和字符数 `node_characters`，两类字符之和为 `lookup_characters`。混合查询与节点的命令只统计一次，失败命令不计。只展开节点不能替代必需的查询。
+| 选项 | 范围 | 每题最多轮数 |
+| --- | --- | --- |
+| `maintenance`（默认） | 9 道维护题 | 28 |
+| `cli` | 13 道 CLI 题 | 40 |
+| `bounded` | 以上 22 道，原协议 4 的 all 范围 | 同上 |
+| `all` | 全部 61 道 | 另 39 道按可编辑文件数量分为 60 轮和 120 轮（超过 3 个文件） |
 
-测评在调用模型前为每种任务单独复现初始失败。只向 Agent 提供归一化的故障类别，避免随机临时路径、堆栈和运行时间影响输入。初始工程意外通过会中止测量。`checks` 和 `failed_checks` 只计 Agent 调用的检查。每次检查先格式化可改源码，再在干净工程验收。
+协议 5 在保留原有两类检查的基础上接入另外 39 个工程。已有工程先在副本复现初始故障，提供归一化故障类别。新工程准备空白源文件、依赖和测试，题目考查的清单、实现或质量脚本留给 Agent 编写。每次检查只格式化可改源码，再从冻结输入重建工程、叠加白名单内的修改。测试、夹具和非授权配置逐字节核对。
 
-- 通过要求进程成功、模型匹配、有效检索、最后一次修改后收到检查成功结果，且测评方独立复验通过。`accepted` 仅指后者。命中目标 ID 只表示检索返回过该条。
+- 普通工程检查构建、测试总数、零跳过、零告警与运行结果。题目提供固定演示输出时核对原文。开放演示只检查指定格式或能否运行。程序语义仍由随题测试约束。
+- 通过原有 `accept.py` 复验 3 个源码审计项目、归档账本、本地同步和表达式虚拟机。同步和账本在独立 HOME 预置同一份 stdx 缓存。Kalman 项目编译本地 C 库，笔记服务临时签发回环地址证书。
+- `checks` 和 `failed_checks` 只计 Agent 触发的检查。包含查询的成功输出计入 `characters`。仅按节点展开的次数和字符数分别计入 `node_calls`、`node_characters`。两类字符之和为 `lookup_characters`，混合调用只计一次。
+- 通过要求进程成功、模型匹配、有效检索、最后一次修改后收到检查成功结果，且测评方独立复验通过。`accepted` 仅指后者。原 22 题的目标 ID 命中仅表明检索返回过该条。其余题未标注目标，不用于计算引用率。
 - 对比程序检查任务、脚本、初始失败类别、模型、工具链、归档和重复次数。保留所有失败与超时。有试次未报告用量时，不计算该组的 token 合计与分位数。总用量含输入、缓存读写和输出，不能直接折算费用。
 - 建议按 A、B、B、A 顺序各跑两批，使用不同输出目录。对比时依次传 `--before A1 A2 --after B1 B2`，加 `--out reports/comparison.json` 保存逐次结果。不同协议的数据分开报告。
 

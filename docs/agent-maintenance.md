@@ -1,6 +1,6 @@
 # Agent 如何接手、升级和交付
 
-[仓库规则](../AGENTS.md) · [检索评测](retrieval-operations106.md) · [知识勘误](maintenance.md) · [版本差异](source-delta.md) · [测试说明](testing.md)
+[仓库规则](../AGENTS.md) · [检索评测](retrieval-contracts106.md) · [知识勘误](maintenance.md) · [版本差异](source-delta.md) · [测试说明](testing.md)
 
 使用者只需给出目标版本。例如“将知识库和 Skill 适配到仓颉 X.Y.Z”。执行任务的 Agent 负责准备环境、判断上游变化、补充知识和测试、检查回退、生成交付件。使用者可随时打开管理台查阅结果。下文的命令由维护 Agent 执行。
 
