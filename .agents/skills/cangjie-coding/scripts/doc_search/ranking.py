@@ -11,11 +11,7 @@ from .hybrid import evidence, fields_for, lexical_hits, question_hits, recall
 from .intent import unsupported_request
 from .models import Hit
 from .query import (
-    domain_match,
-    folded_term_present,
-    operator_term,
-    routing_terms_for,
-    with_identifier_aliases,
+    domain_match, folded_term_present, operator_term, routing_terms_for, with_identifier_aliases,
 )
 from .scoped import route, tool_candidates
 from .signals import Plan
