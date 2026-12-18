@@ -41,6 +41,15 @@ class CommandFailure(ValueError):
         super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{excerpt}")
 
 
+def diagnostic(output):
+    """Retain the actual assertion before cjpm repeats the case name in a summary."""
+    if len(output) <= 2500:
+        return output
+    issue = re.search(r"(?im)^[ \t]*(?:\[\s*(?:FAILED|ERROR)\s*\]\s*CASE:|(?:error|warning):)", output)
+    start = min(max(0, issue.start() - 100), len(output) - 2500) if issue else 0
+    return output[start:start + 1895] + "\n...\n" + output[-600:]
+
+
 def run(root, *args, **env):
     # The model credential must never be passed to student code or cjpm.
     inherited = {k: v for k, v in os.environ.items() if k in {
@@ -66,8 +75,7 @@ def run(root, *args, **env):
             raise
     out = ANSI.sub("", output)
     if result.returncode or re.search(r"(?im)^\s*warning\s*:", out):
-        excerpt = out if len(out) <= 2500 else out[:1500] + "\n...\n" + out[-1000:]
-        raise CommandFailure(args, result.returncode, excerpt)
+        raise CommandFailure(args, result.returncode, diagnostic(out))
     return out
 
 
