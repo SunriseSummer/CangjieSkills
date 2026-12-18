@@ -24,9 +24,10 @@ def validate_ranks(rows, labels):
 
 
 def losses(rows, floor):
-    """Require first or empty by default. A known non-first hit must still be in the top five."""
+    """Preserve first, top two, top five and empty answers by row."""
     lower, missed = (set(floor[key]) for key in ("lower", "missed"))
-    if (len(rows) != floor["count"] or lower & missed
+    second = set(floor.get("second", ()))
+    if (len(rows) != floor["count"] or lower & missed or not second <= lower
             or not (lower | missed) <= set(range(1, len(rows) + 1))):
         raise ValueError("invalid retrieval baseline or changed row count")
     lost = []
@@ -36,8 +37,10 @@ def losses(rows, floor):
         if row["negative"]:
             if row["paths"]:
                 lost.append(i)
-        elif i not in missed and (not row["rank"] or (i not in lower and row["rank"] != 1)):
-            lost.append(i)
+        elif i not in missed:
+            limit = 1 if i not in lower else 2 if i in second else 5
+            if not row["rank"] or row["rank"] > limit:
+                lost.append(i)
     return lost
 
 
@@ -60,4 +63,4 @@ def check(folder: Path, *, suffix="", paired=True):
             if lost:
                 regressions[key] = lost
     if regressions:
-        raise ValueError(f"lost first results, top-five hits or empty answers: {regressions}")
+        raise ValueError(f"lost first results, top-two or top-five hits or empty answers: {regressions}")

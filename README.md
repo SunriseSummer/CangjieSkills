@@ -1,8 +1,8 @@
 # 仓颉通用程序开发 Skill· 1.0.6
 
-`cangjie-coding` 将语言、工具链、标准库和扩展库知识保存在 SQLite 中。检索时，梯度提升树比较跨领域的结果，两个小型线性模型分别处理已知类型和只知道用途的问题。训练、查询都只需 Python 标准库和随 Python 提供的 SQLite FTS5，可在 CPU 上离线运行。
+`cangjie-coding` 将语言、工具链、标准库和扩展库知识保存在 SQLite 中。已知符号时优先定位声明，只知道用途时结合类型、操作和签名比较候选。查询和新操作模型的训练都能在 CPU 上离线完成，只用 Python 标准库与 SQLite FTS5。
 
-本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。参阅[检索与工程实测](docs/retrieval-discovery106.md)、[知识库验收范围](docs/quality-106.md)和[61 道端到端任务](e2etests/README.md)。
+本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。参阅[检索与工程实测](docs/retrieval-contracts106.md)、[知识库验收范围](docs/quality-106.md)和[61 道端到端任务](e2etests/README.md)。
 
 下图记录早期 v2 相比 `cangjie-1.0.5` 版本（v1）的优化情况：
 
@@ -29,7 +29,7 @@ python scripts/search_docs.py --node examples.collections.hashmap-counting --vie
 | --- | --- |
 | 只知道类型，想看可用成员 | `--query "std.collection.ArrayList" --max-results 1` |
 | 掌握具体成员的参数 | `--query "ArrayList.add" --domain std --explain` |
-| 只知道想完成的操作 | `--query "有序集合 从指定值逆序遍历" --max-results 5` |
+| 只知道想完成的操作 | `--query "无符号 16 位原子变量按默认内存序写入新值" --max-results 2` |
 | 需要可运行的代码 | `--query "如何统计词频" --domain examples`，从返回项选取 ID |
 | 核实异常和边界 | `--node std.collection.class.arraylist.add --view leaves --json` |
 | 要了解一个主题的结构 | `--node language.collections --view indexes --depth 1` |
@@ -66,8 +66,8 @@ python maintain.py triage --reference
 
 - **契约与示例**　Linux 1.0.6 发布验收包含 624 项主测试。415 个语法片段均有工具链检查，其中 114 个还验证执行结果。6,657 条成员声明中，6,653 条通过编译验证，4 条保留隔离标记并核对预期诊断。
 - **知识覆盖**　[知识库验收记录](docs/quality-106.md)列出 6,488 个叶节点的实测范围、工程验证和未覆盖项。每个条目只为关联断言提供证据。
-- **检索回归**　1,122 道历史题含开发样本。942 道正例首位命中 898 道，全部进入前五，180 道负例全部正确留空。另有 48 道维护题，40 道正例首位命中 35 道，39 道进入前五，8 道负例全部正确留空。
-- **自然语言检索**　[本轮新增 252 道查询](docs/retrieval-discovery106.md)。其中独立验证的 96 道中英文操作题，首位命中从 33 增至 46，前五从 46 增至 74。另 8 个不存在的接口均正确留空。参阅[上一轮已知类型检索对照](docs/retrieval-106.md)。
+- **检索回归**　1,966 道历史题含开发样本。1,714 道正例中，1,357 道首位命中，1,484 道进入前二，1,581 道进入前五。252 道负例全部正确留空。
+- **重载与声明**　[本轮预留 140 题](docs/retrieval-contracts106.md)。相对[上一版](docs/retrieval-operations106.md)，128 道正例首位命中 79 → 99，前二 92 → 107，前五 110 → 119。12 道负例均正确留空。已知类型时可用 `StringBuilder.append Bool` 指明参数。
 - **适用范围**　实测平台为 Linux x86‑64。详见[检索协议](docs/retrieval-v3.md)、[历史 SDK 验证](docs/verification-1.0.6.md)和[成员检查边界](tests/api_calls/coverage.md)。
 
 ```sh

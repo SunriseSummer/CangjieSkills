@@ -18,6 +18,8 @@ sys.dont_write_bytecode = True
 import accept_case as gate
 import accept_cli
 import protocol
+import projects
+import extended
 
 MODEL = "deepseek-flash[1m]"
 PROMPT = """完成当前目录的 task.md，先用 Read 读取它。测评方已在 project/ 完成复制和依赖配置，不存在 seed/ 目录。
@@ -28,7 +30,7 @@ PROMPT = """完成当前目录的 task.md，先用 Read 读取它。测评方已
 Read 读取任务、源码、清单及随题测试。Edit 仅改指定文件。不要使用其他 shell 命令。
 调用 Bash 执行 python3 lookup.py --query "..." --query "..." --max-results 2 访问知识库；
 它原样调用 skill/scripts/search_docs.py 并记录测评指标，支持 --node 和 --view leaves。
-至少查询一次与任务有关的知识，先看摘要。测评方已在干净副本复现初始失败，摘要为 {initial}。
+至少查询一次与任务有关的知识，先看摘要。{initial}。
 修改后用 Bash 运行 python3 check.py。它按任务书执行格式化、构建、测试及全部专用检查，已替代其他终端命令。
 修改后必须重新检查，PASS 后立即结束。最后用一句话报告。可编辑文件为 {editable}。"""
 
@@ -119,10 +121,14 @@ def reproduce(args, name):
     with tempfile.TemporaryDirectory() as temp:
         project = Path(temp) / "project"
         protocol.prepare(task, project, args.skill, args.archive)
+        if name in projects.NAMES and not (task / "seed").exists():
+            return "这是待实现的新工程，已为各源文件预建可编辑的占位内容"
         try:
             protocol.check(task, project, args.skill, args.archive)
         except ValueError as exc:
             lines = str(exc).splitlines()
+            if name in projects.AUDITORS and "accept.py failed (1)" in lines[0] and "cjpm build success" in str(exc):
+                return "种子工程未通过冻结测试"
             if lines and lines[0].startswith("missing required import:"):
                 return "缺少题目指定导入"
             if lines and lines[0].startswith("missing required mechanism:"):
@@ -165,18 +171,28 @@ def measure(args, name, rep):
                    PYTHONDONTWRITEBYTECODE="1", CLAUDE_CODE_DISABLE_BACKGROUND_TASKS="1")
         permissions = [f"Edit(./project/{rel})" for rel in spec["editable"]]
         inventory = sorted(str(p.relative_to(folder)) for p in project.rglob("*") if p.is_file())
-        prompt = PROMPT.format(inventory="，".join(inventory), initial=args.initial[name],
+        initial = args.initial[name]
+        if name not in projects.NAMES or (task / "seed").exists():
+            initial = "测评方已在干净副本复现初始失败，摘要为 " + initial
+        if name == "notebook":
+            initial += "。测评方会按题意生成本地测试证书"
+        if name == "kalman_filter":
+            initial += "。测评方会从 c_src 自动编译题目要求的动态库"
+        turns = 40 if name in accept_cli.TESTS else 28
+        if name in projects.NAMES:
+            turns = 120 if len(permissions) > 3 else 60
+        prompt = PROMPT.format(inventory="，".join(inventory), initial=initial,
                                editable="，".join("project/" + rel for rel in spec["editable"]))
         cmd = ["claude", "-p", prompt, "--model", MODEL, "--no-session-persistence", "--strict-mcp-config",
                "--disable-slash-commands", "--setting-sources", "", "--permission-mode", "dontAsk",
                "--append-system-prompt-file", "skill/SKILL.md", "--tools", "Read,Edit,Bash",
                "--allowedTools", "Read(./task.md)", "Read(./project/**)", *permissions,
                "Bash(python3 lookup.py *)", "Bash(python3 check.py)",
-               "--max-turns", "40" if name in accept_cli.TESTS else "28", "--output-format", "stream-json", "--verbose"]
+               "--max-turns", str(turns), "--output-format", "stream-json", "--verbose"]
         start = time.monotonic()
         try:
             proc = subprocess.run(cmd, cwd=folder, env=env, text=True, capture_output=True,
-                                  stdin=subprocess.DEVNULL, timeout=480)
+                                  stdin=subprocess.DEVNULL, timeout=1800 if name in projects.NAMES else 480)
             stats = metrics(proc.stdout, folder)
             stats["exit"] = proc.returncode
         except subprocess.TimeoutExpired as e:
@@ -189,6 +205,12 @@ def measure(args, name, rep):
         except (ValueError, KeyError, TypeError, OSError, subprocess.TimeoutExpired) as e:
             stats["accepted"] = False
             stats["failure"] = type(e).__name__
+            for phase in ("cjpm clean", "cjpm build", "cjpm test", "cjpm run", "accept.py",
+                          "check demo output", "frozen input", "project files", "cc -shared"):
+                if phase in str(e):
+                    stats["failure"] = phase
+                    break
+        stats["usage_reported"] = bool(stats["total"])
         stats.update(task=name, repetition=rep, task_sha256=fingerprint(task),
                      referenced=sorted(set(stats["hits"]) & set(spec["knowledge"])))
         stats["passed"] = protocol.successful(stats)
@@ -208,12 +230,14 @@ def main():
     parser.add_argument("--repeat", type=int, default=1)
     names = sorted(p.parent.name for p in gate.ROOT.glob("*/case.json"))
     selection = parser.add_mutually_exclusive_group()
-    selection.add_argument("--cases", choices=names + sorted(accept_cli.TESTS), nargs="+")
-    selection.add_argument("--suite", choices=["maintenance", "cli", "all"], default="maintenance")
+    bounded = names + sorted(accept_cli.TESTS)
+    full = sorted(bounded + projects.NAMES)
+    selection.add_argument("--cases", choices=full, nargs="+")
+    selection.add_argument("--suite", choices=["maintenance", "cli", "bounded", "all"], default="maintenance")
     args = parser.parse_args()
     if not args.cases:
         args.cases = {"maintenance": names, "cli": sorted(accept_cli.TESTS),
-                      "all": names + sorted(accept_cli.TESTS)}[args.suite]
+                      "bounded": bounded, "all": full}[args.suite]
     if not os.getenv("DEEPSEEK_API_KEY") or min(args.jobs, args.repeat) < 1:
         parser.error("set DEEPSEEK_API_KEY and choose positive --jobs and --repeat")
     if len(set(args.cases)) != len(args.cases):
@@ -221,17 +245,18 @@ def main():
     args.skill = args.skill.resolve()
     args.out.mkdir(parents=True)
     active = {name: fingerprint(gate.ROOT / name) for name in args.cases}
-    files = [Path(__file__), *(Path(m.__file__) for m in (gate, protocol, accept_cli))]
+    files = [Path(__file__), *(Path(m.__file__) for m in (gate, protocol, accept_cli, projects, extended))]
     harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in files}
     with ThreadPoolExecutor(args.jobs) as pool:
         args.initial = dict(zip(args.cases, pool.map(lambda n: reproduce(args, n), args.cases), strict=True))
-    info = {"protocol": 4, "initial": args.initial, "model": MODEL, "cases": active, "harness": harness,
+    info = {"protocol": 5, "initial": args.initial, "model": MODEL, "cases": active, "harness": harness,
             "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,
             "cjpm": gate.run(Path.cwd(), "cjpm", "-v").strip(), "skill": fingerprint(args.skill), "prompt": sha256(PROMPT.encode()).hexdigest(),
             "claude": gate.run(Path.cwd(), "claude", "--version").strip(),
             "compiler": gate.run(Path.cwd(), "cjc", "-v").strip(), "jobs": args.jobs, "repeat": args.repeat}
     (args.out / "run.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     cases = [(name, i + 1) for i in range(args.repeat) for name in args.cases]
+    cases.sort(key=lambda pair: -len((gate.ROOT / pair[0] / "task.md").read_bytes()))
     with ThreadPoolExecutor(args.jobs) as pool:
         outcomes = list(pool.map(lambda pair: measure(args, *pair), cases))
     if ({p.name: sha256(p.read_bytes()).hexdigest() for p in files} != harness

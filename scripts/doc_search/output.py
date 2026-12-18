@@ -9,7 +9,7 @@ import re
 import sys
 import time
 
-from .backend import current_backend
+from .overloads import focused_child_contracts, overload_summary
 from .constants import GENERIC_ARGUMENT_TERMS
 from .content import prepare_search_content
 from .models import Hit
@@ -84,16 +84,22 @@ def print_manifest(
             seen[key] = query
         if record.get("availability") == "quarantined":
             print("- quarantined，当前工具链不可用。")
-        for signature in output_signatures(hit, limit=4):
-            print(f"- `{str(signature).replace(chr(10), ' ')}`")
-        if record.get("summary"):
-            print(f"- {record['summary']}")
+        contracts = focused_child_contracts(hit)
+        if record["kind"] == "api-member-index":
+            # A family summary may describe only the first child. Never
+            # attach it to a different signature selected for this query.
+            if not contracts and record.get("availability") != "quarantined":
+                print("- " + overload_summary(hit))
+        else:
+            for signature in output_signatures(hit, limit=4):
+                print(f"- `{str(signature).replace(chr(10), ' ')}`")
+            if record.get("summary"):
+                print(f"- {record['summary']}")
         if outline:
             print(f"- {outline}")
-        for contract in focused_child_contracts(hit):
+        for contract in contracts:
             print(
-                f"- exact overload `{contract['signature']}` — {contract['summary']} "
-                f"(id: `{contract['id']}`)"
+                f"- `{contract['signature']}` {contract['summary']} [{contract['id']}]"
             )
         for snippet in hit.matched_snippets:
             print(f"- match: {snippet}")
@@ -127,47 +133,6 @@ def output_signatures(hit: Hit, limit: int = 8) -> list[str]:
         if coverage == best_coverage and coverage > 0
     ]
     return (matched or [str(signature) for signature in signatures])[:limit]
-
-def focused_child_contracts(hit: Hit, limit: int = 4) -> list[dict]:
-    """Expose exact overload leaves selected by a compact overload-index hit."""
-    if hit.record.get("kind") != "api-member-index" or not hit.matched_terms:
-        return []
-    parent_id = str(hit.record.get("id", ""))
-    candidates: list[tuple[int, int, str, dict]] = []
-    for record in current_backend().children(parent_id):
-        if record.get("availability") == "quarantined":
-            continue
-        if record.get("parent") != parent_id or record.get("kind") != "api-member":
-            continue
-        signatures = record.get("signatures") or ([record.get("signature", "")] if record.get("signature") else [])
-        text = with_identifier_aliases(
-            " ".join((str(record.get("title", "")), " ".join(signatures)))
-        ).casefold()
-        coverage = sum(
-            1 for term in hit.matched_terms if folded_term_present(text, term)
-        )
-        candidates.append((coverage, -int(record.get("level", 99)), str(record.get("path", "")), record))
-    if not candidates:
-        return []
-    best_coverage = max(item[0] for item in candidates)
-    # A subject-only match does not identify an overload.  Require at least one
-    # additional matched term before attaching detail contracts.
-    if best_coverage < 2:
-        return []
-    selected = sorted(
-        (item for item in candidates if item[0] == best_coverage),
-        key=lambda item: (-item[0], item[2]),
-    )[:limit]
-    contracts: list[dict] = []
-    for _, _, _, record in selected:
-        signatures = record.get("signatures") or ([record.get("signature", "")] if record.get("signature") else [])
-        contracts.append({
-            "id": record["id"],
-            "signature": str(signatures[0]) if signatures else "",
-            "summary": str(record.get("summary", "")),
-            "path": str(record.get("path", "")),
-        })
-    return contracts
 
 def ordinary_use_ready(hit: Hit) -> bool:
     """Whether compact output already carries a normal-call implementation contract."""
@@ -204,6 +169,8 @@ def hit_payload(hit: Hit) -> dict:
     if hit.matched_snippets:
         payload["matched_snippets"] = list(hit.matched_snippets)
     contracts = focused_child_contracts(hit)
+    if hit.record.get("kind") == "api-member-index" and not hit.approximate:
+        payload["summary"] = contracts[0]["summary"] if len(contracts) == 1 else "重载集合，按参数和返回类型选择声明。"
     if contracts:
         payload["focused_contracts"] = contracts
     if hit.approximate:

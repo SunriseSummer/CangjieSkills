@@ -34,7 +34,8 @@ def run(root, *args, **env):
                             env={**inherited, **env}, timeout=120)
     out = ANSI.sub("", result.stdout)
     if result.returncode or re.search(r"(?im)^\s*warning\s*:", out):
-        raise ValueError(f"{' '.join(map(str, args[:2]))} failed ({result.returncode})\n{out[:2500]}")
+        excerpt = out if len(out) <= 2500 else out[:1500] + "\n...\n" + out[-1000:]
+        raise ValueError(f"{' '.join(map(str, args[:2]))} failed ({result.returncode})\n{excerpt}")
     return out
 
 

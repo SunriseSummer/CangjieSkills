@@ -56,7 +56,7 @@
   "typed_policy_chain": "c89eb9a4012205723e03809d648ece5abea4746235d16339c68b63f189935623",
   "unicode_label_registry": "a356037266acc976289bd1cc107ce124686937d188472c7bef5e82a6f1838dc9",
   "unicode_lexer": "3b240190972e983c89d820fd236cdaef441331e191bd14c3d4a93cbb6e9de81c",
-  "web_framework": "6734d3757589998d6cd40d70dccac191e063ad13a5f14c923a99ecbfde686f46",
+  "web_framework": "a64402d589ca636c0f67dc1bd8eab25bdd87ae447f5194eac4766c190523431b",
   "workspace_rule_pipeline": "04d6e0ba93f66d7da3a8de959e42c5ec9edb07ed6fcbadd6f4b11d5ea4893fe5",
   "x509_chain_inspector": "9e7b88a71c2299ef2f83c06370df2767f77cce5413c48e24baf58d7e1d14c78a",
   "zlib_roundtrip": "f0f0124cff2cdb626a04ce1dd053c3320c52c420a67df95eb24421393ab2acf8"

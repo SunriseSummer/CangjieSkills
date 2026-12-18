@@ -150,11 +150,12 @@ def predict(query, plan, domains, choices):
     from .discovery_model import WEIGHTS
 
     ranked = [(score(row, WEIGHTS), r) for r, row in features(query, plan, domains, choices)]
+    pool = [r for _, r in ranked]
     ranked.sort(key=lambda pair: -pair[0])
     # Zero is the fitted outside option (no supported declaration).
     if not ranked:
         return None
-    return Ranking(query, plan, ranked, source="discovery")
+    return Ranking(query, plan, ranked, source="discovery", pool=pool)
 
 
 def agreement(query, domains, proposal, hits):
@@ -196,12 +197,21 @@ def blend(query, plan, domains, hits, local, args):
     proposal = predict(query, plan, domains, choices)
     if not proposal:
         return hits
+    from . import contracts
+    from .operation_ranker import refine
+
+    current = combine(query, domains, hits, choices, args, proposal)
+    current = refine(query, plan, domains, choices, proposal, current, args)
+    return contracts.refine(query, plan, domains, choices, proposal, current, args)
+
+
+def combine(query, domains, hits, choices, args, proposal):
     best = proposal.ranked[0][0]
     if best < -1.5 or (choices and best <= 0):
         return hits
     agreed = None if choices else agreement(query, domains, proposal, hits)
     if not hits:
-        return proposal.hits(args, prefer=agreed)
+        return proposal.hits(args, limit=max(5, args.max_results), prefer=agreed)
 
     # Exclude navigation roots before allocating slots, as in compact_routing_hits.
     hits = [h for h in hits if h.record["id"] not in BROAD_ROUTING_ROOTS] or hits
