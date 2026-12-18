@@ -44,3 +44,23 @@ def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
         return "直接成员 " + grouped
     short = " ".join(dict.fromkeys(names))
     return "直接成员名 " + short if len(short) <= budget else ""
+
+
+def conditional_extension(hit: Hit) -> str:
+    """A method signature alone cannot establish a constrained extension's applicability."""
+    if hit.approximate or hit.record.get("kind") not in {"api-member", "api-member-index"}:
+        return ""
+    parent = hit.record.get("parent")
+    for _ in range(2):  # Member → optional overload family → extension.
+        if not parent:
+            break
+        matches = current_backend().exact(parent)
+        if len(matches) != 1:
+            break
+        owner = matches[0]
+        if owner["kind"] == "api-extension" and " where " in owner["title"]:
+            return owner["title"]
+        if owner["kind"] != "api-member-index":
+            break
+        parent = owner.get("parent")
+    return ""

@@ -13,7 +13,7 @@ from .overloads import focused_child_contracts, overload_summary
 from .constants import GENERIC_ARGUMENT_TERMS
 from .content import prepare_search_content
 from .models import Hit
-from .outline import type_outline
+from .outline import conditional_extension, type_outline
 from .query import folded_term_present, query_shape_note, terms_for, with_identifier_aliases
 
 
@@ -84,6 +84,8 @@ def print_manifest(
             seen[key] = query
         if record.get("availability") == "quarantined":
             print("- quarantined，当前工具链不可用。")
+        if extension := conditional_extension(hit):
+            print(f"- 适用条件 `{extension}`")
         contracts = focused_child_contracts(hit)
         if record["kind"] == "api-member-index":
             # A family summary may describe only the first child. Never
@@ -156,6 +158,8 @@ def hit_payload(hit: Hit) -> dict:
         "matched_terms": list(hit.matched_terms),
         **{key: value for key, value in hit.record.items() if key not in omitted},
     }
+    if extension := conditional_extension(hit):
+        payload["conditional_extension"] = extension
     signatures = output_signatures(hit)
     if hit.record.get("signature") and len(signatures) == 1:
         payload["signature"] = signatures[0]

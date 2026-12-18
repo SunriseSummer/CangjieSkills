@@ -2,12 +2,16 @@
 import argparse
 import math
 from pathlib import Path
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import edition
 import search_docs as search
 from doc_search.contract_model import TREES
 from doc_search.output import hit_payload
@@ -71,6 +75,35 @@ class ContractTests(unittest.TestCase):
         self.assertIn("logger(", text)
         self.assertLessEqual(len(text), 905)
         self.assertEqual(compact(["x(): A", "y(v: Int8): A", "z(): B"], "A", 10), "")
+
+    def test_conditional_extension_is_visible_on_the_member(self):
+        query = "std.io.BufferedInputStream.isClosed"
+        member = lookup(query)[0]
+        condition = hit_payload(member)["conditional_extension"]
+        self.assertIn("where T <: Resource", condition)
+        self.assertIn(condition, search.rendered(search.print_manifest, [member], query))
+        self.assertNotIn("conditional_extension", hit_payload(lookup("std.io.BufferedInputStream.readByte")[0]))
+
+    @unittest.skipUnless(shutil.which("cjc"), "requires the Cangjie compiler")
+    def test_resource_constraint_is_required_for_closed_state(self):
+        version = subprocess.check_output(["cjc", "-v"], stderr=subprocess.STDOUT, text=True, timeout=15)
+        if not edition.matches_toolchain(version):
+            self.skipTest(f"requires Cangjie {edition.CANGJIE}")
+        with tempfile.TemporaryDirectory() as tmp:
+            for bound in ("InputStream", "InputStream & Resource"):
+                source = ("package conditional\nimport std.io.{BufferedInputStream, InputStream}\n"
+                          "public func closed<T>(stream: BufferedInputStream<T>): Bool where T <: "
+                          + bound + " { return stream.isClosed() }\n")
+                (Path(tmp) / "condition.cj").write_text(source, encoding="utf-8")
+                result = subprocess.run(["cjc", "--diagnostic-format=noColor", "--output-type=staticlib",
+                                         "condition.cj", "-o", "libcondition.a"], cwd=tmp, text=True,
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60)
+                if bound == "InputStream":
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("'isClosed' is not a member", result.stdout)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stdout)
+                    self.assertNotIn("warning:", result.stdout)
 
     def test_model_schema(self):
         rows, _ = train_contracts.prepare(read(LABELS / "contracts-dev106.json")[0])
