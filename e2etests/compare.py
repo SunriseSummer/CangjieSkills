@@ -24,9 +24,9 @@ def load(path):
 def validate_trial(meta, r):
     if type(r["passed"]) is not bool or type(r["accepted"]) is not bool:
         raise ValueError("expected Boolean outcomes")
-    if meta.get("protocol") == 4 and not all(k in r for k in NODE_COUNTERS):
+    if meta.get("protocol") in (4, 5) and not all(k in r for k in NODE_COUNTERS):
         raise ValueError("missing node expansion counters")
-    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") == 4 else ()):
+    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") in (4, 5) else ()):
         value = r[key]
         if key == "turns" and value is None and not r["passed"]:
             continue
@@ -37,11 +37,11 @@ def validate_trial(meta, r):
         raise ValueError("invalid token or tool counts")
     if sum(r["tokens"].values()) != r["total"] or r["failed_checks"] > r["checks"]:
         raise ValueError("inconsistent token count or checks")
-    if meta.get("protocol", 1) in (2, 3, 4):
+    if meta.get("protocol", 1) in (2, 3, 4, 5):
         from protocol import successful
 
         # One shell tool call may contain several lookup processes.
-        if meta["protocol"] == 4 and (r["node_characters"] < r["node_calls"]
+        if meta["protocol"] in (4, 5) and (r["node_characters"] < r["node_calls"]
                                       or (not r["node_calls"] and r["node_characters"])):
             raise ValueError("inconsistent node expansion counters")
         edits = r["tools"].get("Edit", 0)
@@ -65,7 +65,7 @@ def read_run(directory):
     if (required - meta.keys() or not meta["cases"]
             or any(type(meta[k]) is not int or meta[k] < 1 for k in ("repeat", "jobs"))):
         raise ValueError(f"incomplete manifest: {directory}")
-    if meta.get("protocol") in (3, 4):
+    if meta.get("protocol") in (3, 4, 5):
         initial = meta["initial"]
         if set(initial) != set(meta["cases"]) or not all(initial.values()):
             raise ValueError("missing seed failure evidence")
@@ -81,7 +81,7 @@ def read_run(directory):
         # Only export measurements. No workspace paths, prompts, queried identifiers or raw logs.
         row = {k: r[k] for k in (*COUNTERS, "task", "repetition", "tokens", "tools", "passed",
                                  "accepted", "status", "exit", "models")}
-        if meta.get("protocol") == 4:
+        if meta.get("protocol") in (4, 5):
             row.update((k, r[k]) for k in NODE_COUNTERS)
         for field in ("reproduced", "verified_after_edit"):
             if field in r:

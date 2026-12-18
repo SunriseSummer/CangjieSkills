@@ -6,6 +6,8 @@ import sys
 
 import accept_case
 import accept_cli
+import extended
+import projects
 
 ROOT = accept_case.ROOT
 TARGETS = {
@@ -34,6 +36,8 @@ TARGETS = {
 
 
 def specification(task: Path):
+    if task.name in projects.NAMES:
+        return projects.specification(task)
     if task.name not in accept_cli.TESTS:
         return json.loads((task / "case.json").read_text(encoding="utf-8"))
     seed = task / "seed"
@@ -46,6 +50,8 @@ def specification(task: Path):
 
 
 def prepare(task, project, skill, archive):
+    if task.name in projects.NAMES:
+        return projects.prepare(task, project, skill, archive)
     if task.name not in accept_cli.TESTS:
         return accept_case.prepare(task, project, skill, archive)
     if (task / "seed").is_dir():
@@ -64,6 +70,8 @@ def prepare(task, project, skill, archive):
 
 
 def check(task, project, skill, archive):
+    if task.name in projects.NAMES:
+        return extended.check(task, project, skill, archive)
     if task.name in accept_cli.TESTS:
         actual = {p.relative_to(project).as_posix() for p in project.rglob("*.cj")}
         expected = {*specification(task)["editable"], f"src/{accept_cli.frozen_test(task).name}"}
