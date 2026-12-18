@@ -17,6 +17,7 @@ with patch.object(sys, "path", [str(ROOT / "e2etests"), *sys.path]), patch.objec
     import protocol
     import compare
     import validate
+    import verification
 
 
 def trial(actions, *, error=False, valid=True):
@@ -39,6 +40,77 @@ def trial(actions, *, error=False, valid=True):
 
 
 class LiveProtocolTests(unittest.TestCase):
+    def test_verification_requires_clean_evidence_and_preserves_costs(self):
+        ok = dict(kind="pass", phase="complete", queue_ms=8, check_ms=120)
+        timeout = dict(ok, kind="timeout", phase="cjpm test")
+        row = dict(trial(["Edit", "Bash"]), verification=ok, self_checks=[ok], referenced=True)
+        for version in (3, 4, 5, 6):
+            compare.validate_trial({"protocol": version}, row)
+        for record in (dict(ok, check_ms=True), dict(ok, queue_ms=-1), dict(ok, log="private"),
+                       dict(ok, phase="/private/path"), dict(ok, kind="warning"), timeout, None):
+            with self.subTest(record=record), self.assertRaises(ValueError):
+                compare.validate_trial({"protocol": 6}, dict(row, verification=record))
+        for checks in ([], [ok, timeout], "missing"):
+            with self.subTest(checks=checks), self.assertRaises(ValueError):
+                compare.validate_trial({"protocol": 6}, dict(row, self_checks=checks))
+        failed = dict(row, self_checks=[timeout], verified_after_edit=False, passed=False, failed_checks=1)
+        compare.validate_trial({"protocol": 6}, failed)
+        stats = compare.describe([row, failed])
+        self.assertEqual(stats["self_timeouts"], 1)
+        self.assertEqual(stats["verification_timeouts"], 0)
+        self.assertEqual(stats["queue_ms"], 32)
+        self.assertEqual(stats["without_cache_read"], 14)
+        self.assertIsNone(compare.describe([dict(failed, total=0)])["without_cache_read"])
+
+    def test_compiler_slot_is_exclusive_and_released_on_failure(self):
+        try:
+            import fcntl
+        except ImportError:
+            self.skipTest("live compiler slots require POSIX file locks")
+        with tempfile.TemporaryDirectory() as folder:
+            path = Path(folder) / "0.lock"
+            with self.assertRaisesRegex(ValueError, "missing verification"):
+                with verification.slot(folder):
+                    self.fail("must fail before entering slot")
+            path.touch()
+            with path.open("rb") as observer:
+                with self.assertRaisesRegex(ValueError, "interrupted"), verification.slot(folder):
+                    with self.assertRaises(BlockingIOError):
+                        fcntl.flock(observer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    (Path(folder) / "1.lock").touch()
+                    with verification.slot(folder):
+                        raise ValueError("interrupted")
+                fcntl.flock(observer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+
+    def test_verification_preserves_first_failure_and_discards_paths(self):
+        command = [sys.executable, "/private/path/accept.py"]
+        for exc, kind, phase in (
+                (subprocess.TimeoutExpired(command, 120), "timeout", "accept.py"),
+                (accept_case.CommandFailure(command, 0, "secret"), "warning", "accept.py"),
+                (accept_case.CommandFailure(["cjpm", "test"], 1, "secret"), "exit", "cjpm test"),
+                (ValueError("check demo output differs: secret"), "validation", "check demo output"),
+                (FileNotFoundError("/private/path"), "os", "environment")):
+            with self.subTest(kind=kind), tempfile.TemporaryDirectory() as folder:
+                (Path(folder) / "0.lock").touch()
+                with patch.object(protocol, "check", side_effect=exc) as run:
+                    result = verification.check(folder, None, None, None, None)
+                    run.assert_called_once()
+                self.assertEqual((result["kind"], result["phase"]), (kind, phase))
+                self.assertNotRegex(json.dumps(result), "secret|private")
+
+    @unittest.skipUnless(hasattr(accept_case.os, "killpg"), "POSIX process groups")
+    def test_timeout_stops_compiler_tree_and_reaps_child(self):
+        with patch.object(subprocess, "Popen") as popen, patch.object(accept_case.os, "killpg") as kill:
+            process = popen.return_value.__enter__.return_value
+            process.communicate.side_effect = subprocess.TimeoutExpired(["cjpm", "test"], 120)
+            with patch.dict(accept_case.os.environ, {"DEEPSEEK_API_KEY": "private"}):
+                with self.assertRaises(subprocess.TimeoutExpired):
+                    accept_case.run(ROOT, "cjpm", "test")
+            kill.assert_called_once_with(process.pid, accept_case.signal.SIGKILL)
+            process.wait.assert_called_once()
+            self.assertTrue(popen.call_args.kwargs["start_new_session"])
+            self.assertNotIn("DEEPSEEK_API_KEY", popen.call_args.kwargs["env"])
+
     def test_requires_valid_search_and_success_after_last_edit(self):
         self.assertTrue(trial(["Edit", "Bash"])["passed"])
         for actions in (["Bash"], ["Edit"], ["Bash", "Edit"], ["Edit", "Bash", "Edit"]):

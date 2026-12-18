@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -23,19 +24,50 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def phase(command):
+    name = Path(command[0]).name
+    action = str(command[1]) if len(command) > 1 else ""
+    if name == "cjpm" and action in ("init", "clean", "build", "test", "run", "bench"):
+        return f"cjpm {action}"
+    if name.startswith("python") and Path(action).name in ("accept.py", "setup_stdx.py"):
+        return Path(action).name
+    return name if name in ("cjdb", "cjfmt", "cc", "openssl") else "command"
+
+
+class CommandFailure(ValueError):
+    def __init__(self, args, code, excerpt):
+        self.phase = phase(args)
+        self.returncode = code
+        super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{excerpt}")
+
+
 def run(root, *args, **env):
     # The model credential must never be passed to student code or cjpm.
     inherited = {k: v for k, v in os.environ.items() if k in {
         "PATH", "HOME", "LANG", "LD_LIBRARY_PATH", "CANGJIE_HOME", "CANGJIE_PATH",
         "USER", "TMPDIR", "SystemRoot", "TEMP", "TMP", "DYLD_LIBRARY_PATH"
     }}
-    result = subprocess.run(args, cwd=root, text=True, stdin=subprocess.DEVNULL,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            env={**inherited, **env}, timeout=120)
-    out = ANSI.sub("", result.stdout)
+    # A timed-out accept.py may still have cjpm and test children using the tree.
+    grouped = os.name == "posix"
+    with subprocess.Popen(args, cwd=root, text=True, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          env={**inherited, **env}, start_new_session=grouped) as result:
+        try:
+            output, _ = result.communicate(timeout=120)
+        except subprocess.TimeoutExpired:
+            if grouped:
+                try:
+                    os.killpg(result.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            else:
+                result.kill()
+            result.wait()
+            raise
+    out = ANSI.sub("", output)
     if result.returncode or re.search(r"(?im)^\s*warning\s*:", out):
         excerpt = out if len(out) <= 2500 else out[:1500] + "\n...\n" + out[-1000:]
-        raise ValueError(f"{' '.join(map(str, args[:2]))} failed ({result.returncode})\n{excerpt}")
+        raise CommandFailure(args, result.returncode, excerpt)
     return out
 
 

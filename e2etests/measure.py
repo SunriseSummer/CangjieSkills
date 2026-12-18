@@ -20,6 +20,7 @@ import accept_cli
 import protocol
 import projects
 import extended
+import verification
 
 MODEL = "deepseek-flash[1m]"
 PROMPT = """完成当前目录的 task.md，先用 Read 读取它。测评方已在 project/ 完成复制和依赖配置，不存在 seed/ 目录。
@@ -46,17 +47,8 @@ CHECK = """from pathlib import Path
 import sys
 sys.path.insert(0, {module!r})
 sys.dont_write_bytecode = True
-import accept_case as gate
-import protocol
-try:
-    task = gate.ROOT / {name!r}
-    for rel in {editable!r}:
-        if rel.endswith('.cj'):
-            gate.run(Path('project'), 'cjfmt', '-f', rel)
-    n = protocol.check(task, Path('project').resolve(), Path('skill').resolve(), {archive})
-    print('PASS', n)
-except Exception as exc:
-    sys.exit(str(exc))
+import verification
+verification.agent_check({slots!r}, {name!r}, {archive})
 """
 
 
@@ -101,7 +93,7 @@ def metrics(stdout, folder):
     edits = [i for i, call in enumerate(calls) if call["name"] == "Edit"]
     last = outcomes.get(checks[-1]) if checks else None
     last_check = max((i for i, c in enumerate(calls) if c["id"] in checks), default=-1)
-    verified = bool(last and not last.get("is_error") and "PASS " in str(last.get("content", ""))
+    verified = bool(last and not last.get("is_error") and re.search(r"(?m)^PASS [1-9]\d*\s*$", str(last.get("content", "")))
                     and edits and last_check > edits[-1])
     return dict(tokens=stats, total=sum(stats.values()), turns=result.get("num_turns"),
                 tools=dict(Counter(x["name"] for x in calls)), checks=len(checks), failed_checks=len(failed),
@@ -156,7 +148,7 @@ def measure(args, name, rep):
         protocol.prepare(task, project, skill, args.archive)
         (folder / "lookup.py").write_text(LOOKUP, encoding="utf-8")
         (folder / "check.py").write_text(CHECK.format(
-            module=str(gate.ROOT), name=name, editable=spec["editable"],
+            module=str(gate.ROOT), name=name, slots=args.slots,
             archive=f"Path({str(args.archive.resolve())!r})" if args.archive else "None"), encoding="utf-8")
         home = folder / "home"
         home.mkdir()
@@ -199,17 +191,14 @@ def measure(args, name, rep):
             stats = metrics((e.stdout or b"").decode(errors="replace"), folder)
             stats["exit"] = "timeout"
         stats["seconds"] = round(time.monotonic() - start, 2)
-        try:
-            protocol.check(task, project, skill, args.archive)
-            stats["accepted"] = True
-        except (ValueError, KeyError, TypeError, OSError, subprocess.TimeoutExpired) as e:
-            stats["accepted"] = False
-            stats["failure"] = type(e).__name__
-            for phase in ("cjpm clean", "cjpm build", "cjpm test", "cjpm run", "accept.py",
-                          "check demo output", "frozen input", "project files", "cc -shared"):
-                if phase in str(e):
-                    stats["failure"] = phase
-                    break
+        attempts = folder / "checks.jsonl"
+        stats["self_checks"] = list(lines(attempts.read_text(encoding="utf-8"))) if attempts.exists() else []
+        stats["verified_after_edit"] = bool(stats["verified_after_edit"] and stats["self_checks"]
+                                             and stats["self_checks"][-1]["kind"] == "pass")
+        stats["verification"] = verification.check(args.slots, task, project, skill, args.archive)
+        stats["accepted"] = stats["verification"]["kind"] == "pass"
+        if not stats["accepted"]:
+            stats["failure"] = stats["verification"]["phase"]
         stats["usage_reported"] = bool(stats["total"])
         stats.update(task=name, repetition=rep, task_sha256=fingerprint(task),
                      referenced=sorted(set(stats["hits"]) & set(spec["knowledge"])))
@@ -227,6 +216,7 @@ def main():
     parser.add_argument("--archive", type=Path, default=os.environ.get("STDX_ZIP"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1)
+    parser.add_argument("--check-jobs", type=int, default=2, help="limit simultaneous compiler checks within this run")
     parser.add_argument("--repeat", type=int, default=1)
     names = sorted(p.parent.name for p in gate.ROOT.glob("*/case.json"))
     selection = parser.add_mutually_exclusive_group()
@@ -238,18 +228,20 @@ def main():
     if not args.cases:
         args.cases = {"maintenance": names, "cli": sorted(accept_cli.TESTS),
                       "bounded": bounded, "all": full}[args.suite]
-    if not os.getenv("DEEPSEEK_API_KEY") or min(args.jobs, args.repeat) < 1:
-        parser.error("set DEEPSEEK_API_KEY and choose positive --jobs and --repeat")
+    if not os.getenv("DEEPSEEK_API_KEY") or min(args.jobs, args.repeat, args.check_jobs) < 1:
+        parser.error("set DEEPSEEK_API_KEY and choose positive --jobs, --check-jobs and --repeat")
     if len(set(args.cases)) != len(args.cases):
         parser.error("duplicate cases: use --repeat")
     args.skill = args.skill.resolve()
     args.out.mkdir(parents=True)
+    args.check_jobs = min(args.jobs, args.check_jobs)
     active = {name: fingerprint(gate.ROOT / name) for name in args.cases}
-    files = [Path(__file__), *(Path(m.__file__) for m in (gate, protocol, accept_cli, projects, extended))]
+    files = [Path(__file__), *(Path(m.__file__) for m in (gate, protocol, accept_cli, projects, extended, verification))]
     harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in files}
-    with ThreadPoolExecutor(args.jobs) as pool:
+    with ThreadPoolExecutor(args.check_jobs) as pool:
         args.initial = dict(zip(args.cases, pool.map(lambda n: reproduce(args, n), args.cases), strict=True))
-    info = {"protocol": 5, "initial": args.initial, "model": MODEL, "cases": active, "harness": harness,
+    info = {"protocol": 6, "check_jobs": args.check_jobs, "initial": args.initial, "model": MODEL,
+            "cases": active, "harness": harness,
             "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,
             "cjpm": gate.run(Path.cwd(), "cjpm", "-v").strip(), "skill": fingerprint(args.skill), "prompt": sha256(PROMPT.encode()).hexdigest(),
             "claude": gate.run(Path.cwd(), "claude", "--version").strip(),
@@ -257,7 +249,9 @@ def main():
     (args.out / "run.json").write_text(json.dumps(info, indent=2) + "\n", encoding="utf-8")
     cases = [(name, i + 1) for i in range(args.repeat) for name in args.cases]
     cases.sort(key=lambda pair: -len((gate.ROOT / pair[0] / "task.md").read_bytes()))
-    with ThreadPoolExecutor(args.jobs) as pool:
+    with tempfile.TemporaryDirectory() as args.slots, ThreadPoolExecutor(args.jobs) as pool:
+        for i in range(args.check_jobs):
+            (Path(args.slots) / f"{i}.lock").touch()
         outcomes = list(pool.map(lambda pair: measure(args, *pair), cases))
     if ({p.name: sha256(p.read_bytes()).hexdigest() for p in files} != harness
             or fingerprint(args.skill) != info["skill"]

@@ -21,12 +21,36 @@ def load(path):
     return json.loads(path.read_text(encoding="utf-8"))
 
 
+def validate_verification(r):
+    # A rejected tool request can appear in the transcript without ever
+    # starting a check. Do not invent timing or a phase for such requests.
+    commands = {"cjpm " + action for action in ("init", "clean", "build", "test", "run", "bench")}
+    commands.update(("accept.py", "setup_stdx.py", "cjdb", "cjfmt", "cc", "openssl", "command"))
+    phases = {"pass": {"complete"}, "os": {"environment"}, "timeout": commands, "exit": commands,
+              "warning": commands, "validation": {"check demo output", "frozen input", "project files",
+                                                  "missing required", "contract"}}
+    checks, final = r["self_checks"], r["verification"]
+    if not isinstance(checks, list):
+        raise ValueError("missing self-check evidence")
+    for item in [*checks, final]:
+        if (not isinstance(item, dict) or set(item) != {"kind", "phase", "queue_ms", "check_ms"}
+                or not all(isinstance(item[k], str) for k in ("kind", "phase"))
+                or item["phase"] not in phases.get(item["kind"], ())
+                or any(type(item[k]) is not int or item[k] < 0 for k in ("queue_ms", "check_ms"))):
+            raise ValueError("invalid verification record")
+    if (r["accepted"] != (final["kind"] == "pass")
+            or (r["verified_after_edit"] and (not checks or checks[-1]["kind"] != "pass"))):
+        raise ValueError("verification contradicts trial evidence")
+
+
 def validate_trial(meta, r):
+    if meta.get("protocol") == 6:
+        validate_verification(r)
     if type(r["passed"]) is not bool or type(r["accepted"]) is not bool:
         raise ValueError("expected Boolean outcomes")
-    if meta.get("protocol") in (4, 5) and not all(k in r for k in NODE_COUNTERS):
+    if meta.get("protocol") in (4, 5, 6) and not all(k in r for k in NODE_COUNTERS):
         raise ValueError("missing node expansion counters")
-    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") in (4, 5) else ()):
+    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") in (4, 5, 6) else ()):
         value = r[key]
         if key == "turns" and value is None and not r["passed"]:
             continue
@@ -37,11 +61,11 @@ def validate_trial(meta, r):
         raise ValueError("invalid token or tool counts")
     if sum(r["tokens"].values()) != r["total"] or r["failed_checks"] > r["checks"]:
         raise ValueError("inconsistent token count or checks")
-    if meta.get("protocol", 1) in (2, 3, 4, 5):
+    if meta.get("protocol", 1) in (2, 3, 4, 5, 6):
         from protocol import successful
 
         # One shell tool call may contain several lookup processes.
-        if meta["protocol"] in (4, 5) and (r["node_characters"] < r["node_calls"]
+        if meta["protocol"] in (4, 5, 6) and (r["node_characters"] < r["node_calls"]
                                       or (not r["node_calls"] and r["node_characters"])):
             raise ValueError("inconsistent node expansion counters")
         edits = r["tools"].get("Edit", 0)
@@ -65,7 +89,10 @@ def read_run(directory):
     if (required - meta.keys() or not meta["cases"]
             or any(type(meta[k]) is not int or meta[k] < 1 for k in ("repeat", "jobs"))):
         raise ValueError(f"incomplete manifest: {directory}")
-    if meta.get("protocol") in (3, 4, 5):
+    if meta.get("protocol") == 6 and (type(meta.get("check_jobs")) is not int
+                                      or not 1 <= meta["check_jobs"] <= meta["jobs"]):
+        raise ValueError("invalid compiler concurrency")
+    if meta.get("protocol") in (3, 4, 5, 6):
         initial = meta["initial"]
         if set(initial) != set(meta["cases"]) or not all(initial.values()):
             raise ValueError("missing seed failure evidence")
@@ -81,8 +108,10 @@ def read_run(directory):
         # Only export measurements. No workspace paths, prompts, queried identifiers or raw logs.
         row = {k: r[k] for k in (*COUNTERS, "task", "repetition", "tokens", "tools", "passed",
                                  "accepted", "status", "exit", "models")}
-        if meta.get("protocol") in (4, 5):
+        if meta.get("protocol") in (4, 5, 6):
             row.update((k, r[k]) for k in NODE_COUNTERS)
+        if meta.get("protocol") == 6:
+            row.update(verification=r["verification"], self_checks=r["self_checks"])
         for field in ("reproduced", "verified_after_edit"):
             if field in r:
                 row[field] = r[field]
@@ -97,6 +126,11 @@ def describe(rows):
     if "node_calls" in rows[0]:
         totals.update((key, sum(r[key] for r in rows)) for key in NODE_COUNTERS)
         totals["lookup_characters"] = totals["characters"] + totals["node_characters"]
+    if "verification" in rows[0]:
+        totals["verification_timeouts"] = sum(r["verification"]["kind"] == "timeout" for r in rows)
+        totals["self_timeouts"] = sum(c["kind"] == "timeout" for r in rows for c in r["self_checks"])
+        totals["queue_ms"] = sum(c["queue_ms"] for r in rows for c in [*r["self_checks"], r["verification"]])
+        totals["check_ms"] = sum(c["check_ms"] for r in rows for c in [*r["self_checks"], r["verification"]])
     totals["tools"] = sum(sum(r["tools"].values()) for r in rows)
     totals["passed"] = sum(r["passed"] for r in rows)
     totals["accepted"] = sum(r["accepted"] for r in rows)
@@ -109,6 +143,9 @@ def describe(rows):
     # reward the arm for a zero-charge "sample" or publish partial quantiles.
     tokens = sorted(r["total"] for r in rows)
     totals["unreported"] = sum(not n for n in tokens)
+    if all(set(r["tokens"]) == TOKEN_FIELDS for r in rows):
+        totals["without_cache_read"] = (None if totals["unreported"] else
+                                        sum(r["total"] - r["tokens"]["cache_read_input_tokens"] for r in rows))
     if totals["unreported"]:
         totals.update(total=None, token_median=None, token_p90=None, token_sd=None)
     else:
