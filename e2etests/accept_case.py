@@ -40,9 +40,13 @@ class CommandFailure(ValueError):
         self.phase = phase(args)
         self.returncode = code
         # Classify the full log before bounding what is shown to the agent.
-        self.built = "cjpm build success" in output
         self.warned = bool(WARNING.search(output))
         self.failed_tests = bool(re.search(r"(?m)^\s*(?:\[\s*FAILED\s*\]\s*CASE:|FAILED:\s*[1-9]\d*\b)", output))
+        # A seeded API addition can fail while compiling frozen tests, before any case runs.
+        self.audit_test_failed = (
+            "cjpm build success" in output and output.rstrip().endswith("ACCEPT ERROR: cjpm test failed with exit code 1")
+            and (self.failed_tests or ("error:" in output and "_test.cj:" in output))
+        )
         super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{diagnostic(output)}")
 
 

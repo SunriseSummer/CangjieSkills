@@ -119,7 +119,7 @@ def reproduce(args, name):
             protocol.check(task, project, args.skill, args.archive)
         except gate.CommandFailure as exc:
             if (name in projects.AUDITORS and exc.phase == "accept.py"
-                    and exc.returncode == 1 and exc.built and exc.failed_tests):
+                    and exc.returncode == 1 and exc.audit_test_failed):
                 return "种子工程未通过冻结测试"
             if exc.phase not in ("cjpm build", "cjpm test") or exc.returncode < 0:
                 raise

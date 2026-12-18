@@ -88,13 +88,18 @@ class LiveProtocolTests(unittest.TestCase):
         command = [sys.executable, "/tmp/accept.py"]
         build = "cjpm build success\n"
         failed = "    [ FAILED ] CASE: check\n"
+        end = "ACCEPT ERROR: cjpm test failed with exit code 1\n"
         padding = "prior test passed\n" * 200
         with patch.object(protocol, "prepare"), patch.object(protocol, "check") as check:
-            check.side_effect = accept_case.CommandFailure(command, 1, build + padding + failed + padding)
+            check.side_effect = accept_case.CommandFailure(command, 1, build + padding + failed + padding + end)
             self.assertNotIn(build, str(check.side_effect))
             self.assertIn(failed, str(check.side_effect))
             self.assertEqual(measure.reproduce(args, "auditor_repair"), "种子工程未通过冻结测试")
-            for output in (build + "process killed", failed, build + "FAILED: 0", "no build output"):
+            compile_error = "error: undeclared identifier\n ==> core/src/policy_test.cj:8:13\n"
+            check.side_effect = accept_case.CommandFailure(command, 1, build + compile_error + end)
+            self.assertEqual(measure.reproduce(args, "auditor_incremental"), "种子工程未通过冻结测试")
+            for output in (build + "process killed", failed + end, build + "FAILED: 0\n" + end,
+                           build + failed, build + "error: out of memory\n" + end, "no build output"):
                 check.side_effect = accept_case.CommandFailure(command, 1, output)
                 with self.assertRaises(accept_case.CommandFailure):
                     measure.reproduce(args, "auditor_repair")
