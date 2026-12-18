@@ -132,6 +132,10 @@ def route(query, args):
     allowed = [r for r in records if domain_match(r, domains) and (not kinds or r["kind"] in kinds)]
     if not allowed:
         return None
+    if not ref.owner and query.strip().strip("`") == f"{ref.package}.{owner}":
+        types = [r for r in allowed if r["kind"] == "api-type"]
+        if len(types) == 1:
+            return [_api_hit(query, types[0], "qualified-type")]
     details = [r for r in allowed if r["kind"] != "api-type"]
     direct = [r for r in details if ref.owner and ref.match(r) == 3]
     if not direct and ref.owner:

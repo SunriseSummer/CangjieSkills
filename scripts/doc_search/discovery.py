@@ -8,11 +8,12 @@ from collections import defaultdict
 from functools import lru_cache
 
 from .backend import current_backend
+from .constants import BROAD_ROUTING_ROOTS
 from .lexicon import TERMS
 from .receiver import Ranking, score
 from .signals import STOP, fts_expression
 from .symbols import reference
-from .tokenizer import words
+from .tokenizer import tokens, words
 
 _ALIASES = defaultdict(set)
 for _line in TERMS:
@@ -20,6 +21,9 @@ for _line in TERMS:
     for _variant in _variants:
         _ALIASES[_variant].add(_word)
 
+_CHINESE = {
+    term.split()[0]: tuple(t for t in term.split()[1:] if not t.isascii()) for term in TERMS
+}
 _LONG = {k for k in _ALIASES if not k.isascii() and len(k) > 3}
 _STOP = STOP | set("are was be from me at if it my its s get want need us about given any inside specific".split())
 _EXPLICIT = re.compile(r"\b(?:stdx?\.|cj\w+\b)|--[A-Za-z]", re.ASCII)
@@ -91,11 +95,17 @@ def features(query, plan, domains, choices=()):
     backend = current_backend()
     latin, han, pairs, triples = pieces(query)
     terms = expand(latin, pairs, triples, query)
+    # A separated term such as "hash map" can correspond to one identifier.
+    phrase = "".join(w.lower() for w in words(query) if w.isascii())
+    hints = set(plan.hints) | set(plan.concepts)
+    terms.update(t for t in hints if t.isascii() and t not in _STOP)
     if choices:
         candidates = [r for _, key in choices for r in backend.children(key)]
     else:
         title = fts_expression(sorted(terms, key=lambda x: (-len(x), x))[:20])
-        summary = fts_expression(sorted(latin | pairs)[:30])
+        # Chinese summaries use adjacent Han pairs in the existing FTS index.
+        translations = {t for w in terms for phrase_zh in _CHINESE.get(w, ()) for t in tokens(phrase_zh)}
+        summary = fts_expression(sorted(latin | pairs)[:30] + sorted(translations - pairs)[:18])
         expression = ' OR '.join(f'{field} : ({expr})' for field, expr in
                                  (('title', title), ('summary', summary)) if expr)
         if not expression:
@@ -106,7 +116,6 @@ def features(query, plan, domains, choices=()):
     common = [1, int(query.isascii()), int(bool(choices)), math.log1p(len(query)),
               int(query.endswith(('?', '？'))), int(bool(re.search(
                   r'语法|示例|报错|规则|为什么|原因|例子|编译|\b(?:error|compile|example|syntax|why)\b', query, re.I)))]
-    hints = set(plan.hints) | set(plan.concepts)
     for record in candidates:
         if record['kind'] not in ('api-member', 'api-member-index') or record.get('availability') == 'quarantined':
             continue
@@ -119,6 +128,12 @@ def features(query, plan, domains, choices=()):
             int(name == 'init'), int(record['kind'] == 'api-member-index'),
             int(bool(subject & terms) and bool(overlap)), int(bool(overlap - subject)),
             int(owner.lower() in hints), int(name.lower() in hints), len(hints & action),
+            int(len(owner) > 2 and owner.lower() in phrase),
+            int(len(name) > 2 and name.lower() in phrase),
+            int(bool(subject) and subject <= terms), int(bool(action) and action <= terms),
+            int(bool(subject & terms) and bool((meaning - subject) & terms)),
+            int(bool(action & terms) and bool((meaning - action) & terms)),
+            int(any(t.isdigit() for t in terms & sig)), int(any(t.isdigit() for t in terms & subject)),
         ]
         for source, target in (
             (terms, subject), (terms, action), (terms, package), (terms, meaning),
@@ -137,24 +152,57 @@ def predict(query, plan, domains, choices):
     ranked = [(score(row, WEIGHTS), r) for r, row in features(query, plan, domains, choices)]
     ranked.sort(key=lambda pair: -pair[0])
     # Zero is the fitted outside option (no supported declaration).
-    if not ranked or ranked[0][0] <= 0:
+    if not ranked:
         return None
     return Ranking(query, plan, ranked, source="discovery")
+
+
+def agreement(query, domains, proposal, hits):
+    """Check whether independent, unexpanded BM25 supports a proposed operation."""
+    if hits and hits[0].record["kind"] not in {"guide-leaf", "example-leaf", "api-type"}:
+        return None
+    if re.search(r"示例|例子|用例|代码|\b(?:example|code)\b", query, re.I):
+        return None
+    raw = fts_expression(list(dict.fromkeys(tokens(query, split_symbols=False))))
+    if not raw:
+        return None
+    lexical = current_backend().candidates(raw, domains, set(), weighted=False, limit=5)
+    keys = [r["id"] for r, _ in lexical]
+    if hits and hits[0].record["id"] in keys:
+        return None
+    # Require stronger agreement to override a language rule. If there is
+    # no winner, any of the five independent lexical hits can break a tie.
+    if hits and hits[0].record["kind"] in {"guide-leaf", "example-leaf"}:
+        keys = keys[:2]
+    for i, (_, record) in enumerate(proposal.ranked[:2]):
+        if record["id"] in keys:
+            return i
+    return None
 
 
 def blend(query, plan, domains, hits, local, args):
     """Give discovery a chance to fill gaps, without displacing exact answers."""
     if not eligible(query, plan, domains):
         return hits
-    if hits and (hits[0].approximate or hits[0].record["kind"] in {"example-leaf", "api-package"}):
+    if hits and (hits[0].approximate or hits[0].record.get("domain") == "tools"
+                 or hits[0].record["kind"] == "api-package"):
         return hits
     choices = local.choices if local else ()
     proposal = predict(query, plan, domains, choices)
     if not proposal:
         return hits
+    best = proposal.ranked[0][0]
+    if best < -1.5 or (choices and best <= 0):
+        return hits
+    agreed = None if choices else agreement(query, domains, proposal, hits)
     if not hits:
-        return proposal.hits(args)
+        return proposal.hits(args, prefer=agreed)
+
+    # Exclude navigation roots before allocating slots, as in compact_routing_hits.
+    hits = [h for h in hits if h.record["id"] not in BROAD_ROUTING_ROOTS] or hits
     first = hits[0]
+    if first.record["kind"] == "guide-leaf" and best <= 0 and agreed is None:
+        return hits
     # The tree uses an offset of 100000 and 1000 points per margin unit.
     # A weak unrelated API winner is easier to replace than a sibling or a guide.
     same = first.record.get("parent") == proposal.ranked[0][1].get("parent")
@@ -162,16 +210,26 @@ def blend(query, plan, domains, hits, local, args):
     strength = (first.score - 100000) / 1000
     api = first.record["kind"].startswith("api-")
     promote = (
-        (proposal.gap >= 1.25 and (api or bool(choices)))
-        or (bool(choices) and close and proposal.gap >= 0.25)
+        agreed is not None
+        or (proposal.gap >= 1.5 and (api or bool(choices)))
+        or (bool(choices) and close and proposal.gap >= 0.5)
         or (api and not choices and not same and strength < 4 and proposal.gap > 0)
-        or (not api and strength < 5 and proposal.gap >= 0.5)
+        or (first.record["kind"] == "guide-leaf" and strength < 5 and proposal.gap >= 0.5)
     )
-    # Alternate the two routes, keeping candidates supported by both within
-    # the top five. Use ordinal spacing, never add logits from different models.
-    proposals = proposal.hits(args, limit=5)
+    # Only admitted questions can show alternatives below the outside option.
+    floor = 0 if choices else min(0, best - 3)
+    proposals = proposal.hits(args, limit=5, floor=floor, prefer=agreed)
+    return interleave(hits, proposals, promote, same)
+
+
+def interleave(hits, proposals, promote, same):
+    """Reserve shared results before alternating routes. Do not sum different models' logits."""
+    first = hits[0]
     a, b = (proposals, hits) if promote else (hits, proposals)
     common = {h.record["id"] for h in a[:5]} & {h.record["id"] for h in b[:5]}
+    # A type's own members take precedence over unrelated expansion hits.
+    if same and first.record["kind"] == "api-member":
+        common.update(h.record["id"] for h in hits[:5] if h.record.get("parent") == first.record.get("parent"))
     merged = {}
     for i in range(5):
         for source in (a, b):
