@@ -2,7 +2,7 @@
 
 `cangjie-coding` 将语言、工具链、标准库和扩展库知识保存在 SQLite 中。已知符号时优先定位声明，只知道用途时结合类型、操作和签名比较候选。查询和新操作模型的训练都能在 CPU 上离线完成，只用 Python 标准库与 SQLite FTS5。
 
-本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。参阅[检索与工程实测](docs/retrieval-contracts106.md)、[知识库验收范围](docs/quality-106.md)和[61 道端到端任务](e2etests/README.md)。
+本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。参阅[检索与工程实测](docs/retrieval-integration106.md)、[知识库验收范围](docs/quality-106.md)和[61 道端到端任务](e2etests/README.md)。
 
 下图记录早期 v2 相比 `cangjie-1.0.5` 版本（v1）的优化情况：
 
@@ -66,8 +66,8 @@ python maintain.py triage --reference
 
 - **契约与示例**　Linux 1.0.6 发布验收包含 624 项主测试。415 个语法片段均有工具链检查，其中 114 个还验证执行结果。6,657 条成员声明中，6,653 条通过编译验证，4 条保留隔离标记并核对预期诊断。
 - **知识覆盖**　[知识库验收记录](docs/quality-106.md)列出 6,488 个叶节点的实测范围、工程验证和未覆盖项。每个条目只为关联断言提供证据。
-- **检索回归**　1,966 道历史题含开发样本。1,714 道正例中，1,357 道首位命中，1,484 道进入前二，1,581 道进入前五。252 道负例全部正确留空。
-- **重载与声明**　[本轮预留 140 题](docs/retrieval-contracts106.md)。相对[上一版](docs/retrieval-operations106.md)，128 道正例首位命中 79 → 99，前二 92 → 107，前五 110 → 119。12 道负例均正确留空。已知类型时可用 `StringBuilder.append Bool` 指明参数。
+- **检索回归**　2,106 道历史题含开发样本。1,842 道正例中，1,473 道首位命中，1,604 道进入前二，1,704 道进入前五。264 道负例全部正确留空。
+- **新题对照**　[64 道集成查询](docs/retrieval-integration106.md)中，56 道正例相对[上一版](docs/retrieval-contracts106.md)首位命中 36 → 43，前五 50 → 53。8 道负例均正确留空。检索时保留接收者、入参类型和输出约束，例如 `StringWriter 写 UInt16 并换行`。
 - **适用范围**　实测平台为 Linux x86‑64。详见[检索协议](docs/retrieval-v3.md)、[历史 SDK 验证](docs/verification-1.0.6.md)和[成员检查边界](tests/api_calls/coverage.md)。
 
 ```sh
