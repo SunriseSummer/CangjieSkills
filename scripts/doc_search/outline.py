@@ -64,3 +64,24 @@ def conditional_extension(hit: Hit) -> str:
             break
         parent = owner.get("parent")
     return ""
+
+
+def declared_type(query: str, hits: list[Hit]) -> str:
+    """A type mentioned in a package's signatures may be declared elsewhere."""
+    if not hits or hits[0].record.get("kind") not in {"api-package", "api-member", "api-member-index"}:
+        return ""
+    package = hits[0].record.get("package")
+    prefix, _, name = query.strip().strip("`").rpartition(".")
+    if not package or prefix != package or not re.fullmatch(r"[A-Z]\w*", name, re.ASCII):
+        return ""
+    from .receiver import type_names
+
+    backend = current_backend()
+    matches = type_names(backend).get(name, ())
+    if len(matches) != 1 or matches[0][1] != hits[0].record.get("domain"):
+        return ""
+    owners = backend.exact(matches[0][0])
+    if len(owners) != 1 or owners[0].get("availability") == "quarantined":
+        return ""
+    owner = owners[0].get("package")
+    return f"{owner}.{name}" if owner and owner != package else ""

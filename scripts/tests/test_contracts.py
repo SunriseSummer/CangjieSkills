@@ -76,6 +76,23 @@ class ContractTests(unittest.TestCase):
         self.assertLessEqual(len(text), 905)
         self.assertEqual(compact(["x(): A", "y(v: Int8): A", "z(): B"], "A", 10), "")
 
+    def test_a_reference_in_a_signature_does_not_prove_the_import_path(self):
+        from doc_search.outline import declared_type
+
+        query = "std.math.numeric.RoundingMode"
+        hits = lookup(query)
+        expected = "std.math.RoundingMode"
+        self.assertIn(expected, search.rendered(search.print_manifest, hits, query))
+        groups = [(query, [], hits), ("std.math.numeric", [], hits), (query, [], hits)]
+        rows = [group["results"][0] for group in search.batch_match_payload(groups)]
+        self.assertEqual([row.get("type_declared_as") for row in rows], [expected, None, expected])
+        self.assertEqual(rows[2]["reused_from_query"], query)
+        for text in ("std.math.numeric.Position", "std.math.numeric.Decimal", "std.math.numeric.Unknown",
+                     "std.math.numeric.RoundingMode.HalfUp", "std.math.numeric.round"):
+            self.assertFalse(declared_type(text, hits))
+        self.assertFalse(declared_type(query, []))
+        self.assertFalse(declared_type(expected, lookup(expected)))
+
     def test_conditional_extension_is_visible_on_the_member(self):
         query = "std.io.BufferedInputStream.isClosed"
         member = lookup(query)[0]
