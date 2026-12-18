@@ -10,7 +10,7 @@ from pathlib import Path
 from edition import CANGJIE
 
 from .backend import configure_backend, current_backend, load_pages, load_records
-from .catalog import build_catalog
+from .catalog import build_catalog, normalized_selector
 from .constants import DEFAULT_MAX_CHARS, DEFAULT_MAX_PAGES
 from .expansion import (
     enforce_expansion_limits,
@@ -126,7 +126,10 @@ def main() -> int:
         if args.view == "matches" and not queries:
             raise ValueError("query must contain at least one word")
         if args.view != "matches":
-            catalog = build_catalog(load_records())
+            records = None
+            if not queries and not args.domain and not args.kind:
+                records = current_backend().subtrees([normalized_selector(s) for s in args.node])
+            catalog = build_catalog(records if records is not None else load_records())
             roots, warnings = resolve_query_batch_tolerant(queries, catalog, args)
             roots, policy_warnings = keep_bounded_roots(roots, catalog, args)
             warnings.extend(policy_warnings)
@@ -137,7 +140,7 @@ def main() -> int:
             output = (
                 json.dumps(payload, ensure_ascii=False, indent=2)
                 if args.json
-                else rendered(print_expansion, payload, args.estimate)
+                else rendered(print_expansion, payload, args.estimate, args.explain)
             )
             sys.stdout.write(output + ("" if output.endswith("\n") else "\n"))
             append_trace(

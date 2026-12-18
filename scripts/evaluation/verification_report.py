@@ -72,7 +72,10 @@ SETUP_DOCS = {
 
 def validate_setup(data, digest, archive_sha256):
     script = ROOT / "tests/skill_flow/offline_stdx.py"
+    limits = script.with_name("http2_limits.cj")
     verify(data.get("database_sha256") == digest and data.get("callers") == 3
+           and data.get("http2_probe_sha256") == hashlib.sha256(limits.read_bytes()).hexdigest()
+           and data.get("http2_limits") == ["4294967295", "0", "8192", "32768"]
            and data.get("result") == "0123" and data.get("probe_sha256") == hashlib.sha256(script.read_bytes()).hexdigest()
            and re.fullmatch("[a-f0-9]{64}", data.get("archive_sha256", ""))
            and (archive_sha256 is None or data["archive_sha256"] == archive_sha256),

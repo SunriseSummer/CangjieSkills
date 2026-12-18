@@ -19,6 +19,9 @@ def require(condition, message):
         raise ValueError(message)
 
 
+HTTP_PROBE = Path(__file__).with_name("http2_limits.cj")
+
+
 def exercise(folder, archive):
     app = folder / "app"
     app.mkdir()
@@ -56,13 +59,17 @@ def exercise(folder, archive):
     }, "concurrent edits changed unrelated fields or duplicated a dependency")
     install(manifest)
     require(manifest.read_bytes() == config, "setup should be idempotent")
+    (app / "src/http2_limits.cj").write_bytes(HTTP_PROBE.read_bytes())
     (app / "src/main.cj").write_text(
         'package configtest\nimport stdx.encoding.hex.toHexString\n'
-        'main() { println(toHexString([0x01u8, 0x23u8])) }\n', encoding="utf-8")
+        'main() {\n    println(toHexString([0x01u8, 0x23u8]))\n    checkHeaderLimits()\n}\n', encoding="utf-8")
     run("cjpm", "build")
     path = os.pathsep.join([str(dynamic), os.environ.get("LD_LIBRARY_PATH", "")])
-    require(run("./target/release/bin/main", LD_LIBRARY_PATH=path) == "0123\n", "bad linked result")
+    actual = run("./target/release/bin/main", LD_LIBRARY_PATH=path).splitlines()
+    require(actual[:1] == ["0123"], "bad linked result")
+    require(actual[1:] == ["4294967295", "0", "8192", "32768"], f"HTTP/2 header limits changed: {actual[1:]}")
     return {"archive_sha256": data["archive_sha256"], "callers": len(results), "result": "0123",
+            "http2_limits": actual[1:], "http2_probe_sha256": sha256(HTTP_PROBE.read_bytes()).hexdigest(),
             "database_sha256": sha256((SKILL / "references/knowledge.sqlite3").read_bytes()).hexdigest(),
             "probe_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
 

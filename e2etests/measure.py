@@ -83,7 +83,11 @@ def metrics(stdout, folder):
     result = next((e for e in reversed(events) if e["type"] == "result"), {})
     trace = folder / "trace.jsonl"
     records = list(lines(trace.read_text(encoding="utf-8"))) if trace.exists() else []
-    records = [r for r in records if r.get("queries") and not r.get("error") and "result_ids" in r]
+    # Protocol 3 only measured commands with queries. Count successful node-only
+    # expansions separately so a mixed --query/--node command is never counted twice.
+    complete = [r for r in records if not r.get("error") and "result_ids" in r]
+    records = [r for r in complete if r.get("queries")]
+    nodes = [r for r in complete if not r.get("queries") and r.get("mode") in ("leaves", "indexes")]
     usage = result.get("usage", {})
     fields = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
     stats = {k: usage.get(k, 0) for k in fields}
@@ -105,6 +109,7 @@ def metrics(stdout, folder):
                 models=sorted({e["message"]["model"] for e in events if e["type"] == "assistant"}),
                 searches=len(records), queries=sum(len(x["queries"]) for x in records),
                 characters=sum(x.get("response_characters", 0) for x in records),
+                node_calls=len(nodes), node_characters=sum(x["response_characters"] for x in nodes),
                 hits=sorted({i for r in records for i in r.get("result_ids", [])}))
 
 
@@ -220,7 +225,7 @@ def main():
     harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in files}
     with ThreadPoolExecutor(args.jobs) as pool:
         args.initial = dict(zip(args.cases, pool.map(lambda n: reproduce(args, n), args.cases), strict=True))
-    info = {"protocol": 3, "initial": args.initial, "model": MODEL, "cases": active, "harness": harness,
+    info = {"protocol": 4, "initial": args.initial, "model": MODEL, "cases": active, "harness": harness,
             "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,
             "cjpm": gate.run(Path.cwd(), "cjpm", "-v").strip(), "skill": fingerprint(args.skill), "prompt": sha256(PROMPT.encode()).hexdigest(),
             "claude": gate.run(Path.cwd(), "claude", "--version").strip(),

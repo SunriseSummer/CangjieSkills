@@ -122,6 +122,23 @@ def check(report, reference):
         raise ValueError(f"lost first result, top-five hit or empty answer at rows {lost[:25]}")
 
 
+def check_history(report, rows, floor, reference):
+    """Verify both inventories, even when reviewed excerpt corrections reorder the questions."""
+    check(report, floor)
+    # Restore only old question text. Categories, scopes and answer labels must still
+    # match the immutable v3 digest, and results follow their questions through the sort.
+    edits = floor.get("v3_queries", {})
+    previous = [dict(row, query=edits.get(str(i), row["query"])) for i, row in enumerate(rows, 1)]
+    order = sorted(range(len(rows)), key=lambda i: (
+        previous[i]["category"], previous[i]["domain"], previous[i]["query"]
+    ))
+    positions = {i + 1: j for j, i in enumerate(order, 1)}
+    check({
+        "inventory_sha256": digest([previous[i] for i in order]),
+        "non_first": [[positions[i], rank] for i, rank in report["non_first"]],
+    }, reference)
+
+
 def main():
     cli = argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--checkout", type=Path, default=ROOT)
@@ -141,9 +158,8 @@ def main():
     print(json.dumps(report["by_category"], ensure_ascii=False))
     out.write_text(json.dumps(report, indent=2) + "\n", encoding="utf-8")
     if opts.check:
-        check(report, json.loads(REFERENCE.read_text(encoding="utf-8")))
         floor = json.loads((ROOT / "docs/data/retrieval-floor106.json").read_text(encoding="utf-8"))
-        check(report, floor["sweep"])
+        check_history(report, rows, floor["sweep"], json.loads(REFERENCE.read_text(encoding="utf-8")))
 
 
 if __name__ == "__main__":

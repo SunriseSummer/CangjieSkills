@@ -1,0 +1,154 @@
+{
+  "base": "03f6d92a5406c9af1c3ac014a361524f2b7ff971",
+  "initial": "33b1b997315b00adf13a2a4a0f4e6a06f43d98b3",
+  "revised": "aa6be1792285d48289f6844809678b67eff74a1e",
+  "runtime": "d78979228b4de90299d8a6d21b2ec4b62d6a95d2",
+  "runtime_tree": "c3ae4143db3d9a042c55afc1b6eed8b0a6e7065e",
+  "database_sha256": "2591400471f2f90f58d18fa518434e4b82095a0c08a667a996bb222fe17ecd58",
+  "format": "Rows in label order. 1..5 rank, 0 missed, -1 correct empty, -2 incorrect nonempty. Delta rows are [one-based row, old, new].",
+  "development": {"queries": 1210, "candidates": 44970, "folds": 5, "columns": ["positive", "first", "five", "outside", "deferred"], "hard": [978, 728, 917, 202, 180], "softmax": [978, 725, 913, 202, 163]},
+  "sets": {
+    "discovery106": {
+      "sha256": "4e59eb9dab0cb79abe84685aecb17f29f9c4e35e86d2f96417fd5255e3e68dc2",
+      "before": {"positive": 132, "first": 23, "five": 47, "mrr5": 0.24053, "negative": 16, "abstained": 16},
+      "after": {"positive": 132, "first": 38, "five": 78, "mrr5": 0.406439, "negative": 16, "abstained": 16},
+      "ranks": {
+        "before": [1, 0, 5, 3, 4, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 5, 0, 3, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 1, 0, 3, 0, 0, 2, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0, 5, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 0, 4, 1, 0, 1, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 2, 0, 0, 1, 3, 1, 0, 0, 3, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 5, 1, 0, 1, 2, 0, 1, 0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "after": [1, 2, 5, 3, 4, 2, 1, 1, 4, 0, 5, 5, 1, 2, 0, 1, 0, 0, 3, 0, 2, 0, 0, 1, 0, 2, 0, 1, 0, 2, 0, 0, 1, 1, 0, 0, 3, 5, 0, 1, 2, 3, 0, 4, 3, 1, 0, 1, 2, 3, 0, 0, 2, 0, 2, 0, 1, 2, 0, 0, 1, 0, 4, 1, 1, 1, 5, 0, 0, 2, 4, 1, 2, 0, 2, 0, 0, 0, 0, 1, 1, 0, 1, 2, 1, 2, 0, 2, 1, 0, 2, 0, 0, 1, 0, 1, 0, 0, 0, 0, 2, 0, 0, 1, 5, 1, 1, 0, 1, 1, 1, 0, 2, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 5, 1, 2, 1, 2, 0, 1, 0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "bm25": [1, 1, 0, 2, 5, 3, 1, 4, 0, 0, 4, 1, 1, 0, 0, 3, 0, 0, 0, 0, 1, 0, 1, 2, 0, 2, 0, 2, 0, 0, 0, 0, 4, 0, 0, 0, 3, 0, 1, 1, 5, 4, 0, 0, 4, 1, 0, 1, 0, 1, 0, 0, 0, 0, 0, 0, 1, 2, 1, 0, 0, 0, 0, 2, 1, 4, 0, 0, 0, 2, 0, 1, 5, 1, 2, 0, 0, 0, 0, 3, 4, 0, 1, 3, 1, 0, 0, 2, 1, 0, 1, 0, 1, 2, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 1, 2, 1, 1, 1, 2, 0, 4, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0, 0, 1, 0, 4, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2, -2],
+        "without_discovery": [1, 0, 5, 3, 4, 2, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 5, 0, 3, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 4, 0, 0, 0, 0, 3, 0, 0, 0, 2, 0, 1, 0, 3, 0, 0, 2, 0, 0, 0, 1, 2, 0, 0, 0, 0, 0, 0, 1, 0, 5, 0, 0, 0, 0, 1, 5, 0, 0, 0, 0, 0, 0, 4, 1, 0, 1, 0, 1, 0, 0, 2, 1, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0, 2, 0, 0, 1, 3, 1, 0, 0, 3, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 5, 1, 0, 1, 2, 0, 1, 0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "rules": [1, 0, 4, 2, 0, 3, 0, 0, 0, 0, 0, 0, 2, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 3, 0, 2, 0, 0, 0, 3, 0, 0, 1, 0, 0, 0, 2, 0, 5, 0, 0, 3, 0, 0, 0, 3, 0, 1, 0, 3, 0, 0, 2, 0, 0, 0, 1, 2, 5, 0, 0, 0, 0, 0, 1, 0, 4, 0, 0, 0, 0, 1, 3, 0, 3, 0, 0, 0, 0, 5, 1, 0, 1, 0, 1, 0, 0, 2, 1, 0, 5, 0, 5, 1, 0, 1, 0, 0, 4, 0, 2, 0, 4, 1, 0, 1, 4, 0, 3, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 1, 0, 0, 2, 1, 0, 1, 2, 0, 1, 0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "initial": [1, 0, 5, 3, 2, 2, 2, 1, 0, 0, 3, 0, 1, 0, 0, 1, 0, 0, 0, 0, 2, 0, 0, 5, 0, 3, 0, 1, 0, 2, 0, 0, 1, 2, 0, 0, 2, 0, 0, 1, 2, 3, 0, 0, 0, 1, 0, 1, 2, 3, 0, 0, 2, 0, 0, 0, 1, 2, 0, 0, 1, 0, 0, 1, 1, 1, 0, 0, 0, 2, 0, 1, 5, 0, 0, 0, 0, 0, 0, 2, 1, 0, 1, 0, 1, 2, 0, 2, 1, 0, 2, 0, 0, 1, 0, 1, 0, 0, 0, 0, 2, 0, 0, 1, 3, 1, 0, 0, 3, 1, 1, 0, 0, 1, 0, 0, 0, 1, 0, 0, 1, 0, 0, 5, 1, 0, 1, 2, 0, 1, 0, 1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1, -1]
+      },
+      "candidate_study": {
+        "unranked": {"positive": 132, "first": 50, "five": 94, "mrr5": 0.50404, "negative": 0, "abstained": 0},
+        "scored": {"positive": 132, "first": 50, "five": 91, "mrr5": 0.505808, "negative": 0, "abstained": 0}
+      },
+      "by_language": {
+        "zh": {
+          "before": {"positive": 66, "first": 12, "five": 23, "mrr5": 0.238889, "negative": 0, "abstained": 0},
+          "after": {"positive": 66, "first": 17, "five": 38, "mrr5": 0.375758, "negative": 0, "abstained": 0}
+        },
+        "en": {
+          "before": {"positive": 66, "first": 11, "five": 24, "mrr5": 0.242172, "negative": 0, "abstained": 0},
+          "after": {"positive": 66, "first": 21, "five": 40, "mrr5": 0.437121, "negative": 0, "abstained": 0}
+        }
+      }
+    },
+    "transfer106": {
+      "sha256": "13d707c2bc9d898f207084a36aac9436086a38b470edc39aafa471ba9e83a21b",
+      "before": {"positive": 96, "first": 33, "five": 46, "mrr5": 0.403125, "negative": 8, "abstained": 8},
+      "after": {"positive": 96, "first": 46, "five": 74, "mrr5": 0.610069, "negative": 8, "abstained": 8},
+      "ranks": {
+        "before": [0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 2, 0, 0, 0, 3, 0, 0, 0, 5, 2, 1, 1, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 3, 2, 2, 1, 1, 1, 3, 1, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "after": [2, 1, 0, 0, 1, 1, 1, 2, 1, 3, 2, 2, 2, 2, 1, 2, 2, 1, 1, 1, 1, 1, 0, 0, 2, 1, 1, 1, 0, 5, 1, 3, 2, 0, 4, 1, 2, 1, 5, 1, 1, 1, 0, 2, 1, 2, 1, 1, 1, 1, 1, 1, 1, 2, 1, 0, 0, 0, 1, 1, 0, 0, 4, 0, 0, 1, 1, 1, 2, 0, 0, 1, 2, 0, 2, 2, 1, 1, 1, 1, 1, 2, 1, 1, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "bm25": [2, 2, 0, 0, 1, 1, 1, 5, 1, 3, 3, 3, 0, 3, 1, 0, 2, 1, 0, 1, 1, 2, 0, 0, 0, 1, 1, 1, 0, 3, 2, 0, 0, 0, 3, 1, 0, 2, 0, 2, 1, 1, 0, 1, 0, 1, 1, 3, 0, 0, 2, 1, 1, 2, 1, 3, 0, 0, 1, 1, 0, 1, 3, 0, 0, 1, 1, 0, 0, 0, 2, 1, 0, 0, 0, 0, 2, 2, 1, 1, 1, 1, 1, 1, 2, 0, 1, 0, 1, 0, 1, 1, 2, 0, 1, 3, -2, -2, -2, -2, -2, -2, -2, -2],
+        "without_discovery": [0, 1, 0, 0, 1, 1, 1, 0, 1, 0, 1, 0, 0, 1, 1, 0, 0, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 2, 0, 0, 0, 0, 0, 0, 0, 5, 2, 1, 1, 0, 2, 1, 0, 1, 0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 2, 0, 0, 0, 0, 0, 0, 3, 2, 2, 1, 1, 1, 3, 1, 0, 2, 0, 0, 0, 2, 1, 1, 2, 0, 0, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1],
+        "rules": [0, 1, 0, 0, 1, 1, 1, 0, 1, 5, 1, 3, 0, 1, 1, 0, 4, 0, 1, 1, 1, 1, 0, 0, 0, 1, 1, 1, 0, 0, 2, 0, 0, 0, 4, 0, 0, 0, 0, 2, 1, 1, 0, 2, 1, 2, 1, 4, 0, 1, 0, 0, 1, 0, 1, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 2, 5, 5, 0, 0, 0, 0, 3, 2, 2, 1, 1, 1, 3, 1, 0, 2, 0, 0, 0, 2, 1, 1, 5, 0, 0, 1, 1, -1, -1, -1, -1, -1, -1, -1, -1]
+      },
+      "candidate_study": {
+        "unranked": {"positive": 96, "first": 45, "five": 64, "mrr5": 0.55191, "negative": 0, "abstained": 0},
+        "scored": {"positive": 96, "first": 55, "five": 78, "mrr5": 0.676042, "negative": 0, "abstained": 0}
+      },
+      "by_language": {
+        "zh": {
+          "before": {"positive": 48, "first": 20, "five": 27, "mrr5": 0.479861, "negative": 0, "abstained": 0},
+          "after": {"positive": 48, "first": 23, "five": 38, "mrr5": 0.61875, "negative": 0, "abstained": 0}
+        },
+        "en": {
+          "before": {"positive": 48, "first": 13, "five": 19, "mrr5": 0.326389, "negative": 0, "abstained": 0},
+          "after": {"positive": 48, "first": 23, "five": 36, "mrr5": 0.601389, "negative": 0, "abstained": 0}
+        }
+      }
+    },
+    "intent106": {
+      "sha256": "3c397f79d42e1ce98d125a5f436971cbac16bd67f0ca897582e1b08ab26571a6",
+      "before": {"positive": 216, "first": 139, "five": 188, "mrr5": 0.732485, "negative": 24, "abstained": 24},
+      "after": {"positive": 216, "first": 142, "five": 190, "mrr5": 0.745833, "negative": 24, "abstained": 24},
+      "changed": [[15, 2, 3], [26, 3, 5], [36, 2, 1], [43, 2, 3], [47, 3, 2], [67, 0, 3], [78, 4, 2], [83, 3, 2], [84, 5, 1], [88, 2, 3], [104, 5, 2], [125, 0, 1], [134, 3, 4], [146, 4, 3]]
+    },
+    "bilingual106": {
+      "sha256": "ad64e905bd98e9058a065ef87bacf8f3f26f90514ea0c1a276d158181019c74d",
+      "before": {"positive": 128, "first": 85, "five": 116, "mrr5": 0.748698, "negative": 0, "abstained": 0},
+      "after": {"positive": 128, "first": 88, "five": 118, "mrr5": 0.771484, "negative": 0, "abstained": 0},
+      "changed": [[7, 4, 2], [43, 2, 3], [50, 4, 2], [64, 2, 1], [74, 0, 1], [76, 4, 2], [84, 0, 2], [89, 3, 4], [90, 3, 4], [100, 2, 1]]
+    }
+  },
+  "historical": {
+    "totals": {"count": 1538, "old1": 1157, "old5": 1285, "new1": 1163, "new5": 1289, "absent": 212},
+    "changes": {"maintenance106": [[16, 3, 5]], "scenarios106": [[108, 2, 3]]}
+  },
+  "performance": {
+    "platform": "x86_64",
+    "python": "3.12.16",
+    "sqlite": "3.55.0",
+    "repeats": 13,
+    "metrics": {
+      "exact": {
+        "argv": ["--query", "ArrayList.add"],
+        "after": {"cpu_ms": 156.5, "rss_kib": 16384, "chars": 281, "cpu_max_ms": 312.773},
+        "before": {"cpu_ms": 147.981, "rss_kib": 16440, "chars": 281, "cpu_max_ms": 289.731}
+      },
+      "type": {
+        "argv": ["--query", "std.collection.ArrayList"],
+        "before": {"cpu_ms": 167.906, "rss_kib": 18108, "chars": 553, "cpu_max_ms": 273.964},
+        "after": {"cpu_ms": 177.864, "rss_kib": 18048, "chars": 975, "cpu_max_ms": 418.241}
+      },
+      "usage": {
+        "argv": ["--query", "HashMap怎么遍历"],
+        "after": {"cpu_ms": 202.705, "rss_kib": 21760, "chars": 489, "cpu_max_ms": 426.044},
+        "before": {"cpu_ms": 207.274, "rss_kib": 20664, "chars": 489, "cpu_max_ms": 323.325}
+      },
+      "zh": {
+        "argv": ["--query", "如何判断迭代器是否为空？"],
+        "before": {"cpu_ms": 170.609, "rss_kib": 18612, "chars": 350, "cpu_max_ms": 321.339},
+        "after": {"cpu_ms": 189.552, "rss_kib": 20716, "chars": 332, "cpu_max_ms": 375.231}
+      },
+      "en": {
+        "argv": ["--query", "How do I create a new hard link to an existing file path in the filesystem module?"],
+        "after": {"cpu_ms": 199.942, "rss_kib": 21760, "chars": 923, "cpu_max_ms": 230.676},
+        "before": {"cpu_ms": 180.13, "rss_kib": 20284, "chars": 923, "cpu_max_ms": 303.407}
+      },
+      "batch16": {
+        "argv": ["--query", "如何判断迭代器是否为空？", "--query", "How do I create a new hard link to an existing file path in the filesystem module?", "--query", "怎样按默认内存序给 32 位有符号原子整数赋值？", "--query", "What is the way to insert an element at the tail end of a double-ended queue?", "--query", "HMAC 对象在完成前如何多次更新数据？", "--query", "How do I read the secure flag value from an HTTP cookie object?", "--query", "如何获取密封类所在包内所有子类的类型信息？", "--query", "How can I obtain the numeric value of an address family?", "--query", "读取 X.509 证书的有效期截止时间要调哪个接口？", "--query", "How do I remove all key-value pairs from a hash map that satisfy a predicate lambda?", "--query", "RSA 私钥怎么编码成 PEM 格式？", "--query", "How do I produce a new big integer with a specified bit index cleared to zero?", "--query", "如何逐个迭代字符串中的 Unicode 码点？", "--query", "How can I compare two unsigned 32-bit integers and get their ordering?", "--query", "命名形参里的感叹号标记，怎么读取或修改？", "--query", "How do I construct an ordering instance that represents equality?"],
+        "before": {"cpu_ms": 570.21, "rss_kib": 26284, "chars": 10761, "cpu_max_ms": 671.342},
+        "after": {"cpu_ms": 753.264, "rss_kib": 33668, "chars": 10293, "cpu_max_ms": 867.552}
+      },
+      "leaves": {
+        "argv": ["--node", "std.collection.class.arraylist.add", "--view", "leaves"],
+        "after": {"cpu_ms": 141.634, "rss_kib": 16256, "chars": 1438, "cpu_max_ms": 256.707},
+        "before": {"cpu_ms": 242.942, "rss_kib": 29440, "chars": 1729, "cpu_max_ms": 405.307}
+      },
+      "indexes": {
+        "argv": ["--node", "std.collection.class.arraylist", "--view", "indexes", "--depth", "1"],
+        "before": {"cpu_ms": 261.186, "rss_kib": 29460, "chars": 5003, "cpu_max_ms": 425.659},
+        "after": {"cpu_ms": 150.436, "rss_kib": 16384, "chars": 3950, "cpu_max_ms": 266.623}
+      }
+    }
+  },
+  "verification": {
+    "api_calls": {
+      "checked": 6653,
+      "documents": 5364,
+      "failed": 0,
+      "macros": 32,
+      "skipped": {"quarantined: unavailable on Linux x64 1.0.6": 4},
+      "total": 6657
+    },
+    "guide_behaviors": {"cases": 55, "documents": 316, "failed": 0, "passed": 55},
+    "offline_setup": {"archive_sha256": "1aa4b054bdee47cd902078ee0a6c0b2871159b37089291c087c13ccaf62de732", "callers": 3, "database_sha256": "2591400471f2f90f58d18fa518434e4b82095a0c08a667a996bb222fe17ecd58", "documents": ["tools.stdx-setup.cache-concurrency", "tools.stdx-setup.install-version-platform", "tools.stdx-setup.options-troubleshooting"], "http2_limits": ["4294967295", "0", "8192", "32768"], "http2_probe_sha256": "7d14dcde2a395c4d39b964c2ea7b63c0599d5b0777a263c01cf0ab3609e12694", "probe_sha256": "da53b210233bc06148f3072234da99c8ea8decaffdca5563d9e16814205a38d4", "result": "0123"},
+    "tests": {
+      "by_mode": {"compile": 29, "project": 18, "run": 162, "syntax": 415},
+      "compiler_warnings": 0,
+      "legacy_skips": 0,
+      "pass": 624
+    },
+    "fragment_compilations": {"assertions": 153, "cases": 415, "cjpm": 1, "declarations": 98, "documents": 287, "failed": 0, "negative": 10, "packages": 11, "ran_assertions": 114, "with_warnings": 51},
+    "extension_leaves_compiled": 334,
+    "type_leaves_compiled": 22,
+    "queries": {"miss": 113, "ranking": 194},
+    "deployment": {"bytes": 4748491, "file": "dist/cangjie-coding-1.0.6.zip", "sha256": "536724224cb4868a50c25cacd1a0d6c79dbd5f7267d746a2faa6c0320a44d40a"},
+    "sweep": {"positive": 8179, "hits_at_1": 8176, "hits_at_5": 8179, "hit_at_1": 0.999633, "hit_at_5": 1.0, "mrr_at_5": 0.999817, "negative": 106, "correct_abstentions": 106, "abstention_accuracy": 1.0},
+    "sweep_non_first": [[6970, 2], [7658, 2], [8134, 2]]
+  }
+}

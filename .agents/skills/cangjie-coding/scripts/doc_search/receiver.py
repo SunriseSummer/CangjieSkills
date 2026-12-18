@@ -129,28 +129,36 @@ def score(row, weights):
 
 
 class Ranking:
-    def __init__(self, query, plan, ranked):
+    def __init__(self, query, plan, ranked, choices=(), source="receiver"):
         self.query = query
         self.plan = plan
         self.ranked = ranked
+        self.choices = choices
+        self.source = source
         # Compete both with the next sibling and the outside option (zero).
         self.gap = ranked[0][0] - max(0.0, ranked[1][0] if len(ranked) > 1 else 0.0)
         self.confident = self.gap >= 2.5
 
-    def hits(self, args):
+    def hits(self, args, limit=None, floor=0, prefer=None):
         from .hybrid import fields_for
 
         result = []
-        for margin, record in self.ranked[: args.max_results]:
-            if margin <= 0:
+        for margin, record in self.ranked[:limit or max(args.max_results, (prefer or 0) + 1)]:
+            if margin <= floor:
                 break
             _, text = fields_for(record)
             matched = tuple(t for t in self.plan.primary if folded_term_present(text, t))
             why = ()
             if getattr(args, "explain", False):
-                why = (f"receiver-margin={margin:.3f}", f"receiver-gap={self.gap:.3f}")
+                why = (f"{self.source}-margin={margin:.3f}", f"{self.source}-gap={self.gap:.3f}")
             result.append(Hit(100000 + round(1000 * margin), record, matched, evidence=why))
-        return result
+        if prefer and prefer < len(result):
+            promoted = result.pop(prefer)
+            promoted.score = result[0].score + 1
+            if getattr(args, "explain", False):
+                promoted.evidence += ("lexical-agreement",)
+            result.insert(0, promoted)
+        return result[:limit or args.max_results]
 
     def combine(self, hits, args):
         if not hits:
@@ -185,4 +193,18 @@ def rank(query, terms, domains):
     if not ranked:
         return None
     ranked.sort(key=lambda x: -x[0])
-    return Ranking(query, plan, ranked)
+    ranking = Ranking(query, plan, ranked, choices)
+    if ranking.confident:
+        # An explicit member word can conflict with a strong match on other
+        # words in the description. Resolve only when both signals agree.
+        literal = set(plan.primary) - STOP
+        def named(record):
+            return record["title"].rsplit(".", 1)[-1].lower() in literal
+        if not named(ranked[0][1]) and any(named(r) for _, r in ranked[1:5]):
+            from .discovery import predict
+
+            other = predict(query, plan, domains, choices)
+            if other and other.gap > 0 and named(other.ranked[0][1]):
+                other.confident = True
+                return other
+    return ranking

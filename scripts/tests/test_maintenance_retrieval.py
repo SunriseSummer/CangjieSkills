@@ -10,12 +10,28 @@ import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
+sys.path.insert(0, str(ROOT / "scripts/evaluation"))
+import sweep
 from doc_search.models import Hit
 from doc_search.output import batch_match_payload, print_manifest
 from maintenance.retrieval_guard import losses, validate_ranks
 
 
 class ContractTests(unittest.TestCase):
+    def test_sweep_moves_results_with_reworded_questions_and_locks_both_inventories(self):
+        rows = [dict(category="excerpts", domain="std", query=q, relevant=[p])
+                for q, p in [("a", "first"), ("b", "second")]]
+        previous = [rows[1], dict(rows[0], query="c")]
+        history = dict(inventory_sha256=sweep.digest(previous), non_first=[[2, 2]])
+        floor = dict(inventory_sha256=sweep.digest(rows), non_first=[[1, 2]], v3_queries={"1": "c"})
+        sweep.check_history(floor, rows, floor, history)
+        with self.assertRaisesRegex(ValueError, "inputs changed"):
+            sweep.check_history(floor, rows, dict(floor, v3_queries={"1": "wrong"}), history)
+        with self.assertRaisesRegex(ValueError, "inputs changed"):
+            sweep.check_history(floor, [dict(rows[0], relevant=["other"]), rows[1]], floor, history)
+        with self.assertRaisesRegex(ValueError, "lost first"):
+            sweep.check_history(dict(floor, non_first=[[1, None]]), rows, floor, history)
+
     def test_batch_shares_each_contract_only_with_equivalent_evidence(self):
         # More signatures than both rendering budgets. Coverage picks different subsets.
         record = {"kind": "api-member", "id": "sample", "title": "sample", "path": "sample.md",

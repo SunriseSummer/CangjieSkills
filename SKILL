@@ -11,22 +11,22 @@ description: "开发、调试、调优和审查仓颉 1.0.6 工程。通过渐�
 
 ## 工作流
 
-1. 读任务、相关代码和测试，确定可改文件、接口及验收命令。已有失败记录就复用。新建用 `cjpm init --name <包名> --type=executable`，库用 static 或 dynamic。
-2. 沿用项目中已验证的用法。一次查清阻碍实现的少数未知项，拿到签名和摘要就写最小可编译切片。先构建或运行测试，再针对首个未解诊断补查。避免逐行查语法或重复确认已知签名。
+1. 先读任务，再在同一轮并行读取独立的源码、配置和测试，确认可改文件、接口及验收命令。已有失败记录就复用。新建用 `cjpm init --name <包名> --type=executable`，库用 static 或 dynamic。
+2. 沿用项目中已验证的用法。一次批量查清阻碍实现的关键接口，拿到签名就写最小可编译切片。先验收，遇到失败对照首条诊断或断言再改。相同错误再次出现时复核输入、实际输出和调用契约，避免反复猜改。
 3. 只有 `p!:` 按名传 `p: value`。普通参数按位置传，确实不用且允许改形参名时写 `_: T`。`_name` 仍会触发 unused 告警。
 4. 需要 stdx 时复用配置，缺失才运行 `python <skill-root>/scripts/setup_stdx.py --project <目录>`，离线加 `--archive <zip> --offline`。切换版本后 `cjpm clean`。
 5. 优先用项目验收脚本。否则逐文件运行 `cjfmt -f <file>`，不要格式化不可修改测试或无关代码。核对诊断、差异、测试总数、失败与跳过数，报告实测范围。
 
 ## 检索
 
-在 Skill 根目录运行。精确符号取一条，有歧义取两条。
+在 Skill 根目录运行。只知类型时优先查 `包名.类型`，一次查看直接成员的签名或名称。已知方法用 `类型.成员`，只知道用途就描述对象和操作。
 
 ~~~sh
-python scripts/search_docs.py --query "ArrayList.add" --query "cjpm profile.test" --max-results 1
+python scripts/search_docs.py --query "std.collection.ArrayList" --query "File.readFrom" --max-results 1
 python scripts/search_docs.py --node std.collection.class.arraylist.add --view leaves
 ~~~
 
-- `ordinary_use_ready` 表示已有普通调用契约。仅为异常、边界或完整示例合并展开选中的 `--node`。宽主题用 `--view indexes --depth 1`。可用 `--domain` 限定 language、std、stdx、tools 或 examples。
+- `ordinary_use_ready` 表示已有普通调用契约。仅在摘要不足以判断边界时，合并展开具体成员的 `--node`。避免展开整个类型的 leaves。宽主题用 `--view indexes --depth 1`。可用 `--domain` 限定 language、std、stdx、tools 或 examples。
 - `spelling_suggestion` 只提示拼写，`quarantined` 不可调用。无结果就保留接收者、动作和关键约束改写一次，再用 SDK 验证。`--explain` 显示排序依据。
 
 ## 工程自查
