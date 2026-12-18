@@ -39,14 +39,12 @@ class CommandFailure(ValueError):
     def __init__(self, args, code, output):
         self.phase = phase(args)
         self.returncode = code
-        # Classify the full log before bounding what is shown to the agent.
         self.warned = bool(WARNING.search(output))
         self.failed_tests = bool(re.search(r"(?m)^\s*(?:\[\s*FAILED\s*\]\s*CASE:|FAILED:\s*[1-9]\d*\b)", output))
-        # A seeded API addition can fail while compiling frozen tests, before any case runs.
-        self.audit_test_failed = (
-            "cjpm build success" in output and output.rstrip().endswith("ACCEPT ERROR: cjpm test failed with exit code 1")
-            and (self.failed_tests or ("error:" in output and "_test.cj:" in output))
-        )
+        # Check the full log. A missing API may prevent frozen tests from compiling.
+        self.audit_test_failed = ("cjpm build success" in output
+                                  and output.rstrip().endswith("ACCEPT ERROR: cjpm test failed with exit code 1")
+                                  and (self.failed_tests or ("error:" in output and "_test.cj:" in output)))
         super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{diagnostic(output)}")
 
 
@@ -196,8 +194,7 @@ def workspace(root):
     require(run(root, "cjpm", "run", "--name", "dispatch").splitlines()[0] == "21", "wrong charge")
 
 
-# Keep independent declarations visible across comments. These checks supplement
-# compilation and execution. They are not a Cangjie parser or a security sandbox.
+# Keep declarations separate across comments. These checks supplement compilation and execution.
 _NON_CODE = re.compile(
     r'//[^\n]*|/\*.*?\*/|(?P<hash>#+)(?P<quote>["\']).*?(?P=quote)(?P=hash)|'
     r'(?P<delimiter>"{3}|\'{3}|"|\')(?:\\.|(?!(?P=delimiter)).)*(?P=delimiter)', re.S
@@ -225,7 +222,6 @@ def review(name, root):
         return
     text = (root / "src/solution.cj").read_text(encoding="utf-8")
     code = source_code(text)
-    # Structural signals supplement the behavioural assertions. They are not a proof of style.
     checks = {
         "bench_render": (r"\b(?:StringBuilder|String\.join)\b", r"\+="),
         "resource_scope_fix": (r"\btry\s*\(", r"\.close\s*\(|\bfinally\b"),
