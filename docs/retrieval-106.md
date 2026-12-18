@@ -1,5 +1,7 @@
 # 仓颉 1.0.6 自然语言检索与工程验证
 
+后续对照见[只知道用途时如何检索 API](retrieval-discovery106.md)。下文保留已知类型检索的原始测量。
+
 对照 [PR #3 合入版](https://github.com/SunriseSummer/CangjieSkills/tree/946dfd10277490ece1f0ceab3f3ef34cc5b9a60e) 和[本轮冻结的 Skill](https://github.com/SunriseSummer/CangjieSkills/tree/6a68ed60febbb330a088e1fb023e2c84fb58fb47)。两版使用同一条查询、相同的过滤条件和前五条结果。检索进程只用 Python 3.11+ 标准库及随 Python 提供的 SQLite FTS5。
 
 ## 哪些问题受益
