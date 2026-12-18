@@ -137,6 +137,11 @@ def reproduce(args, name):
         raise ValueError(f"expected the initial project to fail: {name}")
 
 
+# The shell waits for the queue, formatting and every stage of the check.
+# Keep the existing 120 s per child and the overall limits on each session.
+SHELL_WAIT_MS = 480_000
+
+
 def measure(args, name, rep):
     task = gate.ROOT / name
     spec = protocol.specification(task)
@@ -157,6 +162,7 @@ def measure(args, name, rep):
             "SSL_CERT_FILE", "HTTPS_PROXY", "HTTP_PROXY", "NO_PROXY", "NODE_USE_ENV_PROXY"}}
         env.update(HOME=str(home), ANTHROPIC_BASE_URL="https://api.deepseek.com/anthropic",
                    ANTHROPIC_AUTH_TOKEN=os.environ["DEEPSEEK_API_KEY"], ANTHROPIC_MODEL=MODEL,
+                   BASH_DEFAULT_TIMEOUT_MS=str(SHELL_WAIT_MS),
                    ANTHROPIC_DEFAULT_HAIKU_MODEL="deepseek-flash", ANTHROPIC_DEFAULT_SONNET_MODEL=MODEL,
                    ANTHROPIC_DEFAULT_OPUS_MODEL=MODEL, CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC="1",
                    DISABLE_TELEMETRY="1", DISABLE_AUTOUPDATER="1", CLAUDE_CODE_DISABLE_AUTO_MEMORY="1",
@@ -216,7 +222,7 @@ def main():
     parser.add_argument("--archive", type=Path, default=os.environ.get("STDX_ZIP"))
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--jobs", type=int, default=1)
-    parser.add_argument("--check-jobs", type=int, default=2, help="limit simultaneous compiler checks within this run")
+    parser.add_argument("--check-jobs", type=int, default=1, help="limit simultaneous compiler checks within this run")
     parser.add_argument("--repeat", type=int, default=1)
     names = sorted(p.parent.name for p in gate.ROOT.glob("*/case.json"))
     selection = parser.add_mutually_exclusive_group()
@@ -240,7 +246,8 @@ def main():
     harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in files}
     with ThreadPoolExecutor(args.check_jobs) as pool:
         args.initial = dict(zip(args.cases, pool.map(lambda n: reproduce(args, n), args.cases), strict=True))
-    info = {"protocol": 6, "check_jobs": args.check_jobs, "initial": args.initial, "model": MODEL,
+    info = {"protocol": 6, "check_jobs": args.check_jobs, "shell_wait_ms": SHELL_WAIT_MS,
+            "initial": args.initial, "model": MODEL,
             "cases": active, "harness": harness,
             "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,
             "cjpm": gate.run(Path.cwd(), "cjpm", "-v").strip(), "skill": fingerprint(args.skill), "prompt": sha256(PROMPT.encode()).hexdigest(),

@@ -54,7 +54,7 @@ def run(root, *args, **env):
                           env={**inherited, **env}, start_new_session=grouped) as result:
         try:
             output, _ = result.communicate(timeout=120)
-        except subprocess.TimeoutExpired:
+        except BaseException:  # Also clean up on a cancelled shell or interrupt, then propagate.
             if grouped:
                 try:
                     os.killpg(result.pid, signal.SIGKILL)

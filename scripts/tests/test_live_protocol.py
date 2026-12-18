@@ -99,17 +99,40 @@ class LiveProtocolTests(unittest.TestCase):
                 self.assertNotRegex(json.dumps(result), "secret|private")
 
     @unittest.skipUnless(hasattr(accept_case.os, "killpg"), "POSIX process groups")
-    def test_timeout_stops_compiler_tree_and_reaps_child(self):
-        with patch.object(subprocess, "Popen") as popen, patch.object(accept_case.os, "killpg") as kill:
-            process = popen.return_value.__enter__.return_value
-            process.communicate.side_effect = subprocess.TimeoutExpired(["cjpm", "test"], 120)
-            with patch.dict(accept_case.os.environ, {"DEEPSEEK_API_KEY": "private"}):
-                with self.assertRaises(subprocess.TimeoutExpired):
-                    accept_case.run(ROOT, "cjpm", "test")
-            kill.assert_called_once_with(process.pid, accept_case.signal.SIGKILL)
-            process.wait.assert_called_once()
-            self.assertTrue(popen.call_args.kwargs["start_new_session"])
-            self.assertNotIn("DEEPSEEK_API_KEY", popen.call_args.kwargs["env"])
+    def test_timeout_and_cancellation_stop_compiler_tree_and_reap_child(self):
+        for exc in (subprocess.TimeoutExpired(["cjpm", "test"], 120), SystemExit(143)):
+            with (self.subTest(reason=type(exc)), patch.object(subprocess, "Popen") as popen,
+                  patch.object(accept_case.os, "killpg") as kill):
+                process = popen.return_value.__enter__.return_value
+                process.communicate.side_effect = exc
+                with patch.dict(accept_case.os.environ, {"DEEPSEEK_API_KEY": "private"}):
+                    with self.assertRaises(type(exc)) as caught:
+                        accept_case.run(ROOT, "cjpm", "test")
+                self.assertIs(caught.exception, exc)
+                kill.assert_called_once_with(process.pid, accept_case.signal.SIGKILL)
+                process.wait.assert_called_once()
+                self.assertTrue(popen.call_args.kwargs["start_new_session"])
+                self.assertNotIn("DEEPSEEK_API_KEY", popen.call_args.kwargs["env"])
+
+    @unittest.skipUnless(hasattr(accept_case.os, "killpg"), "Linux verification pool")
+    def test_waiter_reserves_admission_but_releases_it_before_running(self):
+        import fcntl
+
+        with tempfile.TemporaryDirectory() as folder:
+            lock = Path(folder) / "0.lock"
+            lock.touch()
+            with lock.open("rb") as busy, (Path(folder) / "queue").open("a") as observer:
+                fcntl.flock(busy, fcntl.LOCK_EX)
+
+                def release(_):
+                    with self.assertRaises(BlockingIOError):
+                        fcntl.flock(observer, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    fcntl.flock(busy, fcntl.LOCK_UN)
+
+                with patch.object(verification.time, "sleep", side_effect=release) as wait:
+                    with verification.slot(folder):
+                        wait.assert_called_once()
+                        fcntl.flock(observer, fcntl.LOCK_EX | fcntl.LOCK_NB)
 
     def test_requires_valid_search_and_success_after_last_edit(self):
         self.assertTrue(trial(["Edit", "Bash"])["passed"])

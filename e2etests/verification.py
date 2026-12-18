@@ -3,6 +3,7 @@
 from contextlib import contextmanager
 import json
 from pathlib import Path
+import signal
 import subprocess
 import sys
 import time
@@ -19,16 +20,21 @@ def slot(directory):
     files = sorted(Path(directory).glob("*.lock"))
     if not files:
         raise ValueError("missing verification slots")
-    while True:
-        for path in files:
-            with path.open("rb") as handle:
-                try:
-                    fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
-                except BlockingIOError:
-                    continue
-                yield
-                return
-        time.sleep(0.1)
+    # Only the oldest admitted waiter polls the pool. New requests cannot
+    # repeatedly steal its next free slot. Locks also release on process exit.
+    with (Path(directory) / "queue").open("a") as queue:
+        fcntl.flock(queue, fcntl.LOCK_EX)
+        while True:
+            for path in files:
+                with path.open("rb") as handle:
+                    try:
+                        fcntl.flock(handle, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                    except BlockingIOError:
+                        continue
+                    fcntl.flock(queue, fcntl.LOCK_UN)
+                    yield
+                    return
+            time.sleep(0.1)
 
 
 def failure(exc):
@@ -70,6 +76,12 @@ def check(directory, task, project, skill, archive, *, agent=False):
 
 
 def agent_check(directory, task_name, archive):
+    # The shell may cancel a check while its compiler has its own process
+    # group. Unwind gate.run and release the slot only after the child exits.
+    def cancel(signum, frame):
+        raise SystemExit(128 + signum)
+
+    signal.signal(signal.SIGTERM, cancel)
     task = gate.ROOT / task_name
     result = check(directory, task, Path("project").resolve(), Path("skill").resolve(), archive, agent=True)
     with Path("checks.jsonl").open("a", encoding="utf-8") as stream:
