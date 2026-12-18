@@ -8,6 +8,7 @@ import math
 import re
 
 from .backend import current_backend
+from . import constraints
 from .discovery import fields, pieces
 from .operations import expand, numeric_types, recall, score
 from .tokenizer import words
@@ -130,18 +131,24 @@ def refine(query, plan, domains, choices, initial, hits, args):
     from .operation_ranker import cues
     from .operation_model import INTENT
 
-    if not hits or hits[0].approximate:
+    if hits and hits[0].approximate:
         return hits
-    first = hits[0].record
-    kind = first["kind"]
+    first = hits[0].record if hits else {}
+    kind = first.get("kind")
     intent = math.fsum(INTENT.get(k, 0) for k in cues(query))
-    if intent < 0 or kind not in {"api-member", "api-member-index", "api-type", "guide-leaf"}:
+    create = constraints.building(query)
+    pair = constraints.contrast(query)
+    opposed = bool(pair[0])
+    if intent < 0 and not (create or opposed):
         return hits
-    if kind == "guide-leaf" and re.search(r"示例|例子|样例|导入|\b(?:imports?|examples?|sample)\b", query, re.I):
+    if kind not in {None, "api-member", "api-member-index", "api-type", "guide-leaf"} and not (
+            opposed and kind == "example-leaf"):
+        return hits
+    if kind in {"guide-leaf", "example-leaf"} and re.search(r"示例|例子|样例|导入|\b(?:imports?|examples?|sample)\b", query, re.I):
         return hits
     # Skip ordinary single-receiver and low-intent searches unless they
     # contain a type constraint or a construction request.
-    if kind != "api-member-index" and (choices or intent < 1):
+    if not create and not opposed and kind and kind != "api-member-index" and (choices or intent < 1):
         if (not numeric_types(query.lower()) and not _PATTERNS[0][1].search(query)
                 and sum(bool(_TYPE.fullmatch(w)) for w in words(query)) < 2):
             return hits
@@ -149,17 +156,28 @@ def refine(query, plan, domains, choices, initial, hits, args):
 
     ranked = [(score(row, TREES), r, row) for r, row in features(query, plan, domains, choices, initial)]
     ranked.sort(key=lambda item: -item[0])
-    best, record, row = ranked[0]
-    if record["id"] == first["id"]:
+    if not ranked:
         return hits
-    gap = best - max(0, ranked[1][0] if len(ranked) > 1 else 0)
-    old = next((v for v, r, _ in ranked if r["id"] == first["id"]), -math.inf)
+    selected = constraints.prefer(query, ranked, pair) if opposed else None
+    if create and selected is None:
+        selected = constraints.constructor(query, ranked)
+    if kind == "example-leaf" and selected is None:
+        return hits
+    best, record, row = selected or ranked[0]
+    if record["id"] == first.get("id") or (intent < 0 and not selected):
+        return hits
+    if constraints.keep_receiver(query, first, record):
+        return hits
+    gap = best - max(0, next((v for v, r, _ in ranked if r is not record), 0))
+    old = next((v for v, r, _ in ranked if r["id"] == first.get("id")), -math.inf)
     # Overload, scalar width, an explicit argument, or a requested constructor.
-    child = record.get("parent") == first["id"] and kind == "api-member-index"
+    if not hits and not (intent >= 1 and gap >= 2 and row[8]):
+        return hits
+    child = kind == "api-member-index" and record.get("parent") == first["id"]
     numeric, named, exact_args = row[3], row[7], row[15]
     constructor, requested = row[11:13]
     precise = numeric or (named and exact_args) or (constructor and requested)
-    promote = ((child and gap > .25) or (precise and best >= 0 and best - old >= .5)
+    promote = (not hits or selected is not None or (child and gap > .25) or (precise and best >= 0 and best - old >= .5)
                or (not choices and intent >= 2 and gap >= 2 and old < 0))
     if not promote and not (precise and best >= -1.5 or not choices and intent >= 1 and best >= 1):
         return hits
@@ -178,8 +196,10 @@ def refine(query, plan, domains, choices, initial, hits, args):
         hit = Hit(0, record, tuple(t for t in plan.primary if folded_term_present(text, t)))
     if getattr(args, "explain", False):
         hit.evidence += (f"contract-margin={best:.3f}", f"contract-gap={gap:.3f}")
+        if selected:
+            hit.evidence += ("explicit-construction" if row[11] else "explicit-operation",)
     hits.insert(place, hit)
-    base = hits[0 if place else 1].score
+    base = hits[0 if place else 1].score if len(hits) > 1 else 100000
     for i, entry in enumerate(hits[:6]):
         entry.score = base + (6 - i) * 1000
     return hits

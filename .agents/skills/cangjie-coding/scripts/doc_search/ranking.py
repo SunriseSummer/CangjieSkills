@@ -49,8 +49,11 @@ def manifest_hits(
         if not kinds and strategy == "hybrid":
             local = receiver.rank(query, terms, domains)
             if local and local.confident:
+                from .constraints import building, contrast
+
                 found = local.hits(args)
-                if found and found[0].record["kind"] == "api-member-index":
+                if found and (found[0].record["kind"] == "api-member-index"
+                              or building(query) or contrast(query)[0]):
                     from . import contracts, discovery
 
                     initial = discovery.predict(query, local.plan, domains, local.choices)

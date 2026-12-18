@@ -124,18 +124,26 @@ def check(report, reference):
 
 def check_history(report, rows, floor, reference):
     """Verify both inventories, even when reviewed excerpt corrections reorder the questions."""
+    if digest(rows) != report["inventory_sha256"]:
+        raise ValueError("sweep inputs changed since scoring")
     check(report, floor)
+    # New excerpts must pass today's floor. Only the original questions can
+    # also be checked against the immutable v3 inventory and its row order.
+    additions = set(floor.get("added_excerpts", ()))
+    if any(type(i) is not int or not 1 <= i <= len(rows) or rows[i - 1]["category"] != "excerpts"
+           for i in additions):
+        raise ValueError("invalid added excerpt")
     # Restore only old question text. Categories, scopes and answer labels must still
     # match the immutable v3 digest, and results follow their questions through the sort.
     edits = floor.get("v3_queries", {})
     previous = [dict(row, query=edits.get(str(i), row["query"])) for i, row in enumerate(rows, 1)]
-    order = sorted(range(len(rows)), key=lambda i: (
+    order = sorted((i for i in range(len(rows)) if i + 1 not in additions), key=lambda i: (
         previous[i]["category"], previous[i]["domain"], previous[i]["query"]
     ))
     positions = {i + 1: j for j, i in enumerate(order, 1)}
     check({
         "inventory_sha256": digest([previous[i] for i in order]),
-        "non_first": [[positions[i], rank] for i, rank in report["non_first"]],
+        "non_first": [[positions[i], rank] for i, rank in report["non_first"] if i not in additions],
     }, reference)
 
 

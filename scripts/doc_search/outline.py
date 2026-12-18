@@ -6,6 +6,19 @@ from .backend import current_backend
 from .models import Hit
 
 
+def compact(declarations, owner, budget):
+    """Factor repeated fluent return types without hiding parameters or changing them."""
+    suffix = "): " + owner
+    fluent = [s[:-len(suffix)] + ")" for s in declarations if s.endswith(suffix)]
+    if len(fluent) < 2:
+        return ""
+    other = [s for s in declarations if not s.endswith(suffix)]
+    label = f"以下方法均返回 {owner}　"
+    parts = ([" · ".join(other)] if other else []) + [label + " · ".join(fluent)]
+    result = "　".join(parts)
+    return result if len(result) <= budget else ""
+
+
 def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
     """List direct declarations only for a verbatim type lookup in the text UI."""
     record = hit.record
@@ -23,8 +36,11 @@ def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
         declarations.extend(child.get("signatures") or [child.get("signature") or names[-1]])
     if not declarations:
         return ""
-    complete = " · ".join(dict.fromkeys(declarations))
+    declarations = list(dict.fromkeys(declarations))
+    complete = " · ".join(declarations)
     if len(complete) <= budget:
         return "直接成员 " + complete
+    if grouped := compact(declarations, name, budget):
+        return "直接成员 " + grouped
     short = " ".join(dict.fromkeys(names))
     return "直接成员名 " + short if len(short) <= budget else ""
