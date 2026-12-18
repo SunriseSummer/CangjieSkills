@@ -188,6 +188,11 @@ def blend(query, plan, domains, hits, local, args):
                  or hits[0].record["kind"] == "api-package"):
         return hits
     choices = local.choices if local else ()
+    if choices and hits and hits[0].record["kind"] == "guide-leaf":
+        # A named type plus a verbatim tutorial heading is a usage question.
+        heading = re.sub(r"^[\d.\s]+", "", hits[0].record["title"]).strip()
+        if len(heading) >= 2 and heading.casefold() in query.casefold():
+            return hits
     proposal = predict(query, plan, domains, choices)
     if not proposal:
         return hits
