@@ -7,13 +7,7 @@ from . import receiver
 from .catalog import normalized_selector, normalized_title, selected_domains, selected_kinds
 from .constants import BROAD_ROUTING_ROOTS, NON_ACTION_QUERY_TERMS
 from .content import matching_snippets
-from .hybrid import (
-    evidence,
-    fields_for,
-    lexical_hits,
-    question_hits,
-    recall,
-)
+from .hybrid import evidence, fields_for, lexical_hits, question_hits, recall
 from .intent import unsupported_request
 from .models import Hit
 from .query import (
@@ -55,7 +49,14 @@ def manifest_hits(
         if not kinds and strategy == "hybrid":
             local = receiver.rank(query, terms, domains)
             if local and local.confident:
-                return local.hits(args)[:actual_limit]
+                found = local.hits(args)
+                if found and found[0].record["kind"] == "api-member-index":
+                    from . import contracts, discovery
+
+                    initial = discovery.predict(query, local.plan, domains, local.choices)
+                    if initial:
+                        found = contracts.refine(query, local.plan, domains, local.choices, initial, found, args)
+                return found[:actual_limit]
     candidates, scores, plan = recall(query, terms, args, domains, kinds)
     if records is not None:
         allowed = {r["id"] for r in records}

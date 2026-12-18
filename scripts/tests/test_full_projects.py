@@ -1,0 +1,61 @@
+"""Test the additional adapters with frozen inputs, without a compiler or a live service."""
+from pathlib import Path
+import sys
+import tempfile
+import unittest
+from unittest.mock import patch
+
+ROOT = Path(__file__).resolve().parents[2]
+with patch.object(sys, "path", [str(ROOT / "e2etests"), *sys.path]), patch.object(sys, "dont_write_bytecode", True):
+    import accept_case as gate
+    import accept_cli
+    import extended
+    import projects
+    import protocol
+
+
+class FullProjects(unittest.TestCase):
+    def test_all_tasks_have_exactly_one_adapter(self):
+        maintenance = {p.parent.name for p in gate.ROOT.glob("*/case.json")}
+        bounded = maintenance | set(accept_cli.TESTS)
+        others = set(projects.NAMES)
+        self.assertEqual((len(bounded), len(others)), (22, 39))
+        self.assertFalse(others & bounded)
+        self.assertEqual(others | bounded, {p.parent.name for p in gate.ROOT.glob("*/task.md")})
+        for name in others:
+            task = gate.ROOT / name
+            spec = protocol.specification(task)
+            self.assertGreater(spec["tests"], 0)
+            self.assertTrue(spec["editable"])
+            for rel in spec["editable"]:
+                self.assertFalse(rel.endswith(("_test.cj", "accept.py", "fixtures.cj")))
+                self.assertFalse(Path(rel).is_absolute() or ".." in Path(rel).parts)
+            if demo := extended.expected(task):
+                extended.check_demo(task, demo + "\ncjpm run finished\n")
+                with self.assertRaises(ValueError):
+                    extended.check_demo(task, "extra\n" + demo + "\ncjpm run finished\n")
+
+    def test_seed_overlays_only_declared_edits(self):
+        task = gate.ROOT / "frame_decoder_fix"
+        for edit in ("src/decoder.cj", "src/extra.cj", "src/" + projects.test_file(task).name, "cjpm.toml"):
+            with self.subTest(edit=edit), tempfile.TemporaryDirectory() as tmp:
+                project, clean = (Path(tmp) / s for s in ("project", "fresh"))
+                projects.prepare(task, project, None, None)
+                path = project / edit
+                path.write_text("changed", encoding="utf-8")
+                if edit == "src/decoder.cj":
+                    projects.restore(task, project, clean, None, None)
+                    self.assertEqual(projects.read(clean / edit), "changed")
+                else:
+                    with self.assertRaises(ValueError):
+                        projects.restore(task, project, clean, None, None)
+
+    def test_increment_exposes_policy_but_cannot_edit_frozen_sources(self):
+        task = gate.ROOT / "auditor_incremental"
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp) / "project"
+            projects.prepare(task, root, None, None)
+            self.assertTrue((root / "core/src/policy/policy.cj").is_file())
+            (root / "frozen/tests/policy_test.cj").write_bytes(b"")
+            with self.assertRaisesRegex(ValueError, "frozen input changed"):
+                projects.restore(task, root, Path(tmp) / "fresh", None, None)

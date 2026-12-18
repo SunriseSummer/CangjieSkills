@@ -184,6 +184,20 @@ def measure(data, predictor):
     return dict(counts)
 
 
+def split_by_target(data):
+    """Group by the answer so paraphrases cannot straddle the diagnostic split."""
+    train, valid = [], []
+    for item, group in data:
+        keys = item["relevant"] or [item["query"]]
+        folds = {int(hashlib.sha256(key.encode()).hexdigest(), 16) % 4 for key in keys}
+        # Omit mixed groups so no target straddles this split.
+        if 0 not in folds:
+            train.append(group)
+        elif folds == {0}:
+            valid.append(group)
+    return train, valid
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--output", type=Path, default=ROOT / "build/operation_model.py")
@@ -194,15 +208,7 @@ def main():
     if args.compare:
         # A diagnostic for the new stage. Earlier rankers have seen part of
         # this development corpus. Report transfer on independent labels.
-        train, valid = [], []
-        for item, group in data:
-            keys = item["relevant"] or [item["query"]]
-            folds = {int(hashlib.sha256(key.encode()).hexdigest(), 16) % 4 for key in keys}
-            # Omit mixed groups so no target straddles this split.
-            if 0 not in folds:
-                train.append(group)
-            elif folds == {0}:
-                valid.append(group)
+        train, valid = split_by_target(data)
         print("linear", measure(valid, lambda x: x[operations.LINEAR_SCORE]), flush=True)
         for depth in (3, 4, 5, 6):
             trees = list(fit(train, depth=depth))

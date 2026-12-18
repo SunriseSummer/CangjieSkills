@@ -197,10 +197,12 @@ def blend(query, plan, domains, hits, local, args):
     proposal = predict(query, plan, domains, choices)
     if not proposal:
         return hits
+    from . import contracts
     from .operation_ranker import refine
 
     current = combine(query, domains, hits, choices, args, proposal)
-    return refine(query, plan, domains, choices, proposal, current, args)
+    current = refine(query, plan, domains, choices, proposal, current, args)
+    return contracts.refine(query, plan, domains, choices, proposal, current, args)
 
 
 def combine(query, domains, hits, choices, args, proposal):
