@@ -88,12 +88,21 @@ class RerankTests(unittest.TestCase):
                 self.assertEqual(search(query), [])
 
     def test_rules_ablation_uses_no_model(self):
-        q = "怎么从字符串获取 UTF-8 字节？"
-        for strategy in ("rules", "hybrid"):
-            hits = search(q, "--strategy", strategy)
-            self.assertTrue(hits)
-            signals = hits[0]["evidence"]
-            self.assertEqual(any(s.startswith("tree-margin=") for s in signals), strategy == "hybrid")
+        # Check both learned routes. The declaration now answers the byte
+        # conversion question more directly than a guide to byte subscripting.
+        for q, wanted, signal in (
+            ("怎么从字符串获取 UTF-8 字节？", "std.core.struct.string.toarray", "discovery-margin="),
+            ("HashMap怎么遍历", "language.collections.hashmap.7-遍历", "tree-margin="),
+        ):
+            with self.subTest(query=q):
+                rules = search(q, "--strategy", "rules")
+                self.assertTrue(rules)
+                prefixes = ("tree-margin=", "discovery-margin=", "receiver-margin=")
+                for hit in rules:
+                    self.assertFalse(any(s.startswith(prefixes) for s in hit["evidence"]))
+                first = search(q, "--strategy", "hybrid")[0]
+                self.assertEqual(first["id"], wanted)
+                self.assertTrue(any(s.startswith(signal) for s in first["evidence"]))
 
 
 if __name__ == "__main__":
