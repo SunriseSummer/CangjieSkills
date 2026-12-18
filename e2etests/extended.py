@@ -55,13 +55,25 @@ def expected(task):
     return demos[-1] if demos and name != "frame_decoder_fix" else None
 
 
+def mismatch(expected, actual):
+    """Bound the diagnostic around the first difference, even for long JSON output."""
+    offset = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b),
+                  min(len(expected), len(actual)))
+    line = expected.count("\n", 0, offset) + 1
+    column = offset - expected.rfind("\n", 0, offset)
+    context = slice(max(0, offset - 40), offset + 120)
+    return (f"check demo output at line {line}, column {column}, "
+            f"expected {expected[context]!r}, got {actual[context]!r}")
+
+
 def check_demo(task, output):
     demo = output.removesuffix("\ncjpm run finished\n")
     golden = expected(task)
     if task.name == "notebook":
         demo = re.sub(r"^HTTPS server started on port [1-9]\d*", "HTTPS server started on port <随机端口>", demo)
     if golden is not None:
-        require(demo == golden, f"check demo output, expected {golden!r}, got {demo[:800]!r}")
+        if demo != golden:
+            raise ValueError(mismatch(golden, demo))
     elif task.name == "frame_decoder_fix":
         require(re.fullmatch(r"(?:\d+\|\d+\|\d+\n){2}buffered=0\n", demo), "show both frames and remaining buffer")
     elif task.name == "sharded_word_index":

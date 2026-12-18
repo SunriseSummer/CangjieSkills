@@ -2,12 +2,16 @@
 import argparse
 import math
 from pathlib import Path
+import shutil
+import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[2]
 sys.path.insert(0, str(ROOT / "scripts"))
 
+import edition
 import search_docs as search
 from doc_search.contract_model import TREES
 from doc_search.output import hit_payload
@@ -28,11 +32,13 @@ class ContractTests(unittest.TestCase):
 
         prior = [*train_contracts.training.examples()]
         for name in ALL_CORPORA:
-            if name != "contracts106":
+            if name not in ("contracts106", "integration106"):
                 prior.extend(read(LABELS / (name + ".json")))
         dev, held = (read(LABELS / name) for name in ("contracts-dev106.json", "contracts106.json"))
         self.assertEqual(list(train_contracts.examples()), [*train_contracts.training.examples(), *dev])
-        for rows in (dev, held):
+        integration = read(LABELS / "integration106.json")
+        self.assertEqual((len(integration), len(inventory(integration)[1])), (64, 56))
+        for rows in (dev, held, integration):
             queries, targets = inventory(rows)
             others, occupied = inventory(prior)
             self.assertEqual(len(queries), len(rows))
@@ -40,6 +46,81 @@ class ContractTests(unittest.TestCase):
             self.assertTrue(queries.isdisjoint(others))
             self.assertTrue(targets.isdisjoint(occupied))
             prior.extend(rows)
+
+    def test_contrast_requires_evidence_and_respects_direction(self):
+        from doc_search.constraints import building, contrast
+
+        self.assertFalse(building("without creating a file"))
+        self.assertFalse(contrast("minimum and maximum")[0])
+        self.assertFalse(contrast("读写文件")[0])
+        self.assertEqual(contrast("不换行")[0], contrast("without a line break")[0])
+        self.assertNotEqual(contrast("不换行")[0], contrast("追加换行")[0])
+        self.assertEqual(contrast("bitwise OR")[0], ("fetchor",))
+        self.assertEqual(contrast("按位异或")[0], ("fetchxor",))
+        self.assertEqual(contrast("按位与")[0], ("fetchand",))
+        for q, method in (("怎样用 StringWriter 输出一个 UInt16 值并追加换行？", "writeln"),
+                          ("怎么把 Int64 值按小端序写进 UInt8 数组里？", "writeLittleEndian"),
+                          ("把 Int64 字面量字符串解析为整数，想让格式错误直接抛异常，该用哪个方法？", "parse")):
+            with self.subTest(query=q):
+                top = lookup(q)[0].record
+                self.assertIn(method + "(", top["signature"])
+                self.assertEqual(top["id"], lookup(q, 5)[0].record["id"])
+
+    def test_fluent_outline_keeps_parameters_and_distinct_returns(self):
+        from doc_search.outline import compact, type_outline
+
+        text = type_outline("ServerBuilder", lookup("ServerBuilder")[0])
+        self.assertIn("以下方法均返回 ServerBuilder", text)
+        self.assertIn("build(): Server", text)
+        self.assertIn("logger(", text)
+        self.assertLessEqual(len(text), 905)
+        self.assertEqual(compact(["x(): A", "y(v: Int8): A", "z(): B"], "A", 10), "")
+
+    def test_a_reference_in_a_signature_does_not_prove_the_import_path(self):
+        from doc_search.outline import declared_type
+
+        query = "std.math.numeric.RoundingMode"
+        hits = lookup(query)
+        expected = "std.math.RoundingMode"
+        self.assertIn(expected, search.rendered(search.print_manifest, hits, query))
+        groups = [(query, [], hits), ("std.math.numeric", [], hits), (query, [], hits)]
+        rows = [group["results"][0] for group in search.batch_match_payload(groups)]
+        self.assertEqual([row.get("type_declared_as") for row in rows], [expected, None, expected])
+        self.assertEqual(rows[2]["reused_from_query"], query)
+        for text in ("std.math.numeric.Position", "std.math.numeric.Decimal", "std.math.numeric.Unknown",
+                     "std.math.numeric.RoundingMode.HalfUp", "std.math.numeric.round"):
+            self.assertFalse(declared_type(text, hits))
+        self.assertFalse(declared_type(query, []))
+        self.assertFalse(declared_type(expected, lookup(expected)))
+
+    def test_conditional_extension_is_visible_on_the_member(self):
+        query = "std.io.BufferedInputStream.isClosed"
+        member = lookup(query)[0]
+        condition = hit_payload(member)["conditional_extension"]
+        self.assertIn("where T <: Resource", condition)
+        self.assertIn(condition, search.rendered(search.print_manifest, [member], query))
+        self.assertNotIn("conditional_extension", hit_payload(lookup("std.io.BufferedInputStream.readByte")[0]))
+
+    @unittest.skipUnless(shutil.which("cjc"), "requires the Cangjie compiler")
+    def test_resource_constraint_is_required_for_closed_state(self):
+        version = subprocess.check_output(["cjc", "-v"], stderr=subprocess.STDOUT, text=True, timeout=15)
+        if not edition.matches_toolchain(version):
+            self.skipTest(f"requires Cangjie {edition.CANGJIE}")
+        with tempfile.TemporaryDirectory() as tmp:
+            for bound in ("InputStream", "InputStream & Resource"):
+                source = ("package conditional\nimport std.io.{BufferedInputStream, InputStream}\n"
+                          "public func closed<T>(stream: BufferedInputStream<T>): Bool where T <: "
+                          + bound + " { return stream.isClosed() }\n")
+                (Path(tmp) / "condition.cj").write_text(source, encoding="utf-8")
+                result = subprocess.run(["cjc", "--diagnostic-format=noColor", "--output-type=staticlib",
+                                         "condition.cj", "-o", "libcondition.a"], cwd=tmp, text=True,
+                                        stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=60)
+                if bound == "InputStream":
+                    self.assertNotEqual(result.returncode, 0)
+                    self.assertIn("'isClosed' is not a member", result.stdout)
+                else:
+                    self.assertEqual(result.returncode, 0, result.stdout)
+                    self.assertNotIn("warning:", result.stdout)
 
     def test_model_schema(self):
         rows, _ = train_contracts.prepare(read(LABELS / "contracts-dev106.json")[0])

@@ -6,6 +6,19 @@ from .backend import current_backend
 from .models import Hit
 
 
+def compact(declarations, owner, budget):
+    """Factor repeated fluent return types without hiding parameters or changing them."""
+    suffix = "): " + owner
+    fluent = [s[:-len(suffix)] + ")" for s in declarations if s.endswith(suffix)]
+    if len(fluent) < 2:
+        return ""
+    other = [s for s in declarations if not s.endswith(suffix)]
+    label = f"以下方法均返回 {owner}　"
+    parts = ([" · ".join(other)] if other else []) + [label + " · ".join(fluent)]
+    result = "　".join(parts)
+    return result if len(result) <= budget else ""
+
+
 def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
     """List direct declarations only for a verbatim type lookup in the text UI."""
     record = hit.record
@@ -23,8 +36,52 @@ def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
         declarations.extend(child.get("signatures") or [child.get("signature") or names[-1]])
     if not declarations:
         return ""
-    complete = " · ".join(dict.fromkeys(declarations))
+    declarations = list(dict.fromkeys(declarations))
+    complete = " · ".join(declarations)
     if len(complete) <= budget:
         return "直接成员 " + complete
+    if grouped := compact(declarations, name, budget):
+        return "直接成员 " + grouped
     short = " ".join(dict.fromkeys(names))
     return "直接成员名 " + short if len(short) <= budget else ""
+
+
+def conditional_extension(hit: Hit) -> str:
+    """A method signature alone cannot establish a constrained extension's applicability."""
+    if hit.approximate or hit.record.get("kind") not in {"api-member", "api-member-index"}:
+        return ""
+    parent = hit.record.get("parent")
+    for _ in range(2):  # Member → optional overload family → extension.
+        if not parent:
+            break
+        matches = current_backend().exact(parent)
+        if len(matches) != 1:
+            break
+        owner = matches[0]
+        if owner["kind"] == "api-extension" and " where " in owner["title"]:
+            return owner["title"]
+        if owner["kind"] != "api-member-index":
+            break
+        parent = owner.get("parent")
+    return ""
+
+
+def declared_type(query: str, hits: list[Hit]) -> str:
+    """A type mentioned in a package's signatures may be declared elsewhere."""
+    if not hits or hits[0].record.get("kind") not in {"api-package", "api-member", "api-member-index"}:
+        return ""
+    package = hits[0].record.get("package")
+    prefix, _, name = query.strip().strip("`").rpartition(".")
+    if not package or prefix != package or not re.fullmatch(r"[A-Z]\w*", name, re.ASCII):
+        return ""
+    from .receiver import type_names
+
+    backend = current_backend()
+    matches = type_names(backend).get(name, ())
+    if len(matches) != 1 or matches[0][1] != hits[0].record.get("domain"):
+        return ""
+    owners = backend.exact(matches[0][0])
+    if len(owners) != 1 or owners[0].get("availability") == "quarantined":
+        return ""
+    owner = owners[0].get("package")
+    return f"{owner}.{name}" if owner and owner != package else ""

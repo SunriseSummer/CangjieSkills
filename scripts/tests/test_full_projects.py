@@ -38,6 +38,32 @@ class FullProjects(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     extended.check_demo(task, "extra\n" + demo + "\ncjpm run finished\n")
 
+    def test_long_diagnostics_keep_the_first_assertion_and_final_status(self):
+        passed = "    [ PASSED ] CASE: works\n" * 200
+        failed = "    [ FAILED ] CASE: stable\n    Assert Failed: left != right\n"
+        tail = "Summary: TOTAL: 401\n    FAILED: 1\nError: cjpm test failed"
+        text = gate.diagnostic(passed + failed + passed + tail)
+        self.assertLessEqual(len(text), 2500)
+        self.assertIn(failed, text)
+        self.assertTrue(text.endswith(tail))
+        self.assertEqual(gate.diagnostic(failed), failed)
+        self.assertIn("warning: unused", gate.diagnostic(passed + "warning: unused\n" + passed))
+
+    def test_demo_diagnostics_include_late_differences_without_hiding_them(self):
+        task = gate.ROOT / "notebook"
+        demo = extended.expected(task)
+        for actual, line, detail in (
+                (demo.replace('"tutorial":1', '"tutorial":0'), 6, '"tutorial":0'),
+                (demo + "connection closed\n", 7, "connection closed"),
+                (demo[:-1], 6, r"\n")):
+            with self.subTest(line=line, detail=detail), self.assertRaises(ValueError) as caught:
+                extended.check_demo(task, actual + "\ncjpm run finished\n")
+            message = str(caught.exception)
+            self.assertIn(f"check demo output at line {line}, column ", message)
+            self.assertIn(detail, message)
+            self.assertNotIn("HTTPS server started", message)
+        self.assertIn("line 2, column 2", extended.mismatch("a\n仓颉", "a\n仓库"))
+
     def test_cli_dispatches_every_project_once(self):
         all_tasks = {p.parent.name for p in gate.ROOT.glob("*/task.md")}
         for suite, expected in (("all", all_tasks), ("bounded", all_tasks - set(projects.NAMES))):

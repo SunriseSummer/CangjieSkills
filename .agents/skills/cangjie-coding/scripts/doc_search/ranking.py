@@ -11,11 +11,7 @@ from .hybrid import evidence, fields_for, lexical_hits, question_hits, recall
 from .intent import unsupported_request
 from .models import Hit
 from .query import (
-    domain_match,
-    folded_term_present,
-    operator_term,
-    routing_terms_for,
-    with_identifier_aliases,
+    domain_match, folded_term_present, operator_term, routing_terms_for, with_identifier_aliases,
 )
 from .scoped import route, tool_candidates
 from .signals import Plan
@@ -49,8 +45,11 @@ def manifest_hits(
         if not kinds and strategy == "hybrid":
             local = receiver.rank(query, terms, domains)
             if local and local.confident:
+                from .constraints import building, contrast
+
                 found = local.hits(args)
-                if found and found[0].record["kind"] == "api-member-index":
+                if found and (found[0].record["kind"] == "api-member-index"
+                              or building(query) or contrast(query)[0]):
                     from . import contracts, discovery
 
                     initial = discovery.predict(query, local.plan, domains, local.choices)

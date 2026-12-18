@@ -32,6 +32,18 @@ class ContractTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "lost first"):
             sweep.check_history(dict(floor, non_first=[[1, None]]), rows, floor, history)
 
+    def test_extra_excerpts_must_match_the_new_floor_and_every_old_row(self):
+        old = dict(category="excerpts", domain="std", query="b", relevant=["target"])
+        rows = [dict(old, query="a", relevant=["extra"]), old]
+        history = dict(inventory_sha256=sweep.digest([old]), non_first=[])
+        floor = dict(inventory_sha256=sweep.digest(rows), non_first=[], added_excerpts=[1])
+        sweep.check_history(floor, rows, floor, history)
+        for indices in ([2], [], [0], [1, 2], [True]):
+            with self.subTest(indices=indices), self.assertRaises(ValueError):
+                sweep.check_history(floor, rows, dict(floor, added_excerpts=indices), history)
+        with self.assertRaisesRegex(ValueError, "lost first"):
+            sweep.check_history(dict(floor, non_first=[[1, 2]]), rows, floor, history)
+
     def test_batch_shares_each_contract_only_with_equivalent_evidence(self):
         # More signatures than both rendering budgets. Coverage picks different subsets.
         record = {"kind": "api-member", "id": "sample", "title": "sample", "path": "sample.md",

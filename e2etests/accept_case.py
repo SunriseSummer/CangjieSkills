@@ -7,6 +7,7 @@ import os
 from pathlib import Path
 import re
 import shutil
+import signal
 import subprocess
 import sys
 import tempfile
@@ -16,11 +17,44 @@ from xml.etree import ElementTree
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SKILL = ROOT.parent / ".agents/skills/cangjie-coding"
 ANSI = re.compile(r"\x1b(?:\[[0-9;?]*[a-zA-Z]|[78])")
+WARNING = re.compile(r"(?im)^\s*warning\s*:")
 
 
 def require(condition, message):
     if not condition:
         raise ValueError(message)
+
+
+def phase(command):
+    name = Path(command[0]).name
+    action = str(command[1]) if len(command) > 1 else ""
+    if name == "cjpm" and action in ("init", "clean", "build", "test", "run", "bench"):
+        return f"cjpm {action}"
+    if name.startswith("python") and Path(action).name in ("accept.py", "setup_stdx.py"):
+        return Path(action).name
+    return name if name in ("cjdb", "cjfmt", "cc", "openssl") else "command"
+
+
+class CommandFailure(ValueError):
+    def __init__(self, args, code, output):
+        self.phase = phase(args)
+        self.returncode = code
+        self.warned = bool(WARNING.search(output))
+        self.failed_tests = bool(re.search(r"(?m)^\s*(?:\[\s*FAILED\s*\]\s*CASE:|FAILED:\s*[1-9]\d*\b)", output))
+        # Check the full log. A missing API may prevent frozen tests from compiling.
+        self.audit_test_failed = ("cjpm build success" in output
+                                  and output.rstrip().endswith("ACCEPT ERROR: cjpm test failed with exit code 1")
+                                  and (self.failed_tests or ("error:" in output and "_test.cj:" in output)))
+        super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{diagnostic(output)}")
+
+
+def diagnostic(output):
+    """Retain the actual assertion before cjpm repeats the case name in a summary."""
+    if len(output) <= 2500:
+        return output
+    issue = re.search(r"(?im)^[ \t]*(?:\[\s*(?:FAILED|ERROR)\s*\]\s*CASE:|(?:error|warning):)", output)
+    start = min(max(0, issue.start() - 100), len(output) - 2500) if issue else 0
+    return output[start:start + 1895] + "\n...\n" + output[-600:]
 
 
 def run(root, *args, **env):
@@ -29,13 +63,26 @@ def run(root, *args, **env):
         "PATH", "HOME", "LANG", "LD_LIBRARY_PATH", "CANGJIE_HOME", "CANGJIE_PATH",
         "USER", "TMPDIR", "SystemRoot", "TEMP", "TMP", "DYLD_LIBRARY_PATH"
     }}
-    result = subprocess.run(args, cwd=root, text=True, stdin=subprocess.DEVNULL,
-                            stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
-                            env={**inherited, **env}, timeout=120)
-    out = ANSI.sub("", result.stdout)
-    if result.returncode or re.search(r"(?im)^\s*warning\s*:", out):
-        excerpt = out if len(out) <= 2500 else out[:1500] + "\n...\n" + out[-1000:]
-        raise ValueError(f"{' '.join(map(str, args[:2]))} failed ({result.returncode})\n{excerpt}")
+    # A timed-out accept.py may still have cjpm and test children using the tree.
+    grouped = os.name == "posix"
+    with subprocess.Popen(args, cwd=root, text=True, stdin=subprocess.DEVNULL,
+                          stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+                          env={**inherited, **env}, start_new_session=grouped) as result:
+        try:
+            output, _ = result.communicate(timeout=120)
+        except BaseException:  # Also clean up on a cancelled shell or interrupt, then propagate.
+            if grouped:
+                try:
+                    os.killpg(result.pid, signal.SIGKILL)
+                except ProcessLookupError:
+                    pass
+            else:
+                result.kill()
+            result.wait()
+            raise
+    out = ANSI.sub("", output)
+    if result.returncode or WARNING.search(out):
+        raise CommandFailure(args, result.returncode, out)
     return out
 
 
@@ -147,8 +194,7 @@ def workspace(root):
     require(run(root, "cjpm", "run", "--name", "dispatch").splitlines()[0] == "21", "wrong charge")
 
 
-# Keep independent declarations visible across comments. These checks supplement
-# compilation and execution. They are not a Cangjie parser or a security sandbox.
+# Keep declarations separate across comments. These checks supplement compilation and execution.
 _NON_CODE = re.compile(
     r'//[^\n]*|/\*.*?\*/|(?P<hash>#+)(?P<quote>["\']).*?(?P=quote)(?P=hash)|'
     r'(?P<delimiter>"{3}|\'{3}|"|\')(?:\\.|(?!(?P=delimiter)).)*(?P=delimiter)', re.S
@@ -176,7 +222,6 @@ def review(name, root):
         return
     text = (root / "src/solution.cj").read_text(encoding="utf-8")
     code = source_code(text)
-    # Structural signals supplement the behavioural assertions. They are not a proof of style.
     checks = {
         "bench_render": (r"\b(?:StringBuilder|String\.join)\b", r"\+="),
         "resource_scope_fix": (r"\btry\s*\(", r"\.close\s*\(|\bfinally\b"),

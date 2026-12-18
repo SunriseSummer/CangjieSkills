@@ -60,8 +60,8 @@ python3 e2etests/accept_case.py cjpm_profile_fix --check /tmp/cj-profile
 
 ~~~sh
 python3 e2etests/validate.py
-python3 e2etests/measure.py --suite all --skill ../baseline/.agents/skills/cangjie-coding --repeat 2 --jobs 6 --out reports/before
-python3 e2etests/measure.py --suite all --repeat 2 --jobs 6 --out reports/after
+python3 e2etests/measure.py --suite all --skill ../baseline/.agents/skills/cangjie-coding --repeat 2 --jobs 2 --check-jobs 1 --out reports/before
+python3 e2etests/measure.py --suite all --repeat 2 --jobs 2 --check-jobs 1 --out reports/after
 python3 e2etests/compare.py --before reports/before --after reports/after
 ~~~
 
@@ -74,13 +74,18 @@ python3 e2etests/compare.py --before reports/before --after reports/after
 | `bounded` | 以上 22 道，原协议 4 的 all 范围 | 同上 |
 | `all` | 全部 61 道 | 另 39 道按可编辑文件数量分为 60 轮和 120 轮（超过 3 个文件） |
 
-协议 5 在保留原有两类检查的基础上接入另外 39 个工程。已有工程先在副本复现初始故障，提供归一化故障类别。新工程准备空白源文件、依赖和测试，题目考查的清单、实现或质量脚本留给 Agent 编写。每次检查只格式化可改源码，再从冻结输入重建工程、叠加白名单内的修改。测试、夹具和非授权配置逐字节核对。
+协议 6 将 Agent 并发数（`--jobs`）和验证并发数（`--check-jobs`，默认为 1，上限为 Agent 并发数）分开。单次运行中的自检和独立复验共用文件锁，预检也受验证并发数限制。多次运行之间不共享锁。对照组串行运行，保持两项设置相同。
+
+等待者先取得排队锁，找到空位后立刻释放排队锁，防止新请求反复占用刚释放的空位。拿到空位再计检查时间。Claude Code 的 Bash 工具默认等待 480 秒，覆盖排队、格式化和多条命令。指定更短的工具等待时间仍可能提前中断。单条外部命令仍限时 120 秒，超时或收到终止信号时清理进程组，不自动重试。排队计入 Agent 总用时，独立复验在 Agent 退出后执行。小任务的会话上限为 480 秒，另外 39 个工程为 1,800 秒。测量时避免同时执行 SDK 验收或其他构建。先检查等待和执行耗时，再逐步提高并发。
+
+已有工程先在副本复现初始故障，提供归一化故障类别。新工程准备空白源文件、依赖和测试，题目考查的清单、实现或质量脚本留给 Agent 编写。每次检查只格式化可改源码，再从冻结输入重建工程、叠加白名单内的修改。测试、夹具和非授权配置逐字节核对。
 
 - 普通工程检查构建、测试总数、零跳过、零告警与运行结果。题目提供固定演示输出时核对原文。开放演示只检查指定格式或能否运行。程序语义仍由随题测试约束。
 - 通过原有 `accept.py` 复验 3 个源码审计项目、归档账本、本地同步和表达式虚拟机。同步和账本在独立 HOME 预置同一份 stdx 缓存。Kalman 项目编译本地 C 库，笔记服务临时签发回环地址证书。
 - `checks` 和 `failed_checks` 只计 Agent 触发的检查。包含查询的成功输出计入 `characters`。仅按节点展开的次数和字符数分别计入 `node_calls`、`node_characters`。两类字符之和为 `lookup_characters`，混合调用只计一次。
-- 通过要求进程成功、模型匹配、有效检索、最后一次修改后收到检查成功结果，且测评方独立复验通过。`accepted` 仅指后者。原 22 题的目标 ID 命中仅表明检索返回过该条。其余题未标注目标，不用于计算引用率。
-- 对比程序检查任务、脚本、初始失败类别、模型、工具链、归档和重复次数。保留所有失败与超时。有试次未报告用量时，不计算该组的 token 合计与分位数。总用量含输入、缓存读写和输出，不能直接折算费用。
+- `self_checks` 和 `verification` 分别记录实际启动的自检和独立复验。每条只保存结果类别、阶段、排队和检查耗时（毫秒）。工具请求被拒绝可能没有自检记录。阶段标识指出失败的外层命令，不能据此推断其内部具体子步骤。
+- 通过要求进程成功、模型匹配、有效检索、最后一次修改后收到成功标记并有对应的自检通过记录，且测评方独立复验通过。`accepted` 仅指后者。原 22 题的目标 ID 命中仅表明检索返回过该条。其余题未标注目标，不用于计算引用率。
+- 对比程序检查任务、脚本、初始失败类别、模型、工具链、归档和重复次数。保留所有失败与超时。有试次未报告用量时，不计算该组的 token 合计与分位数。总用量含输入、缓存读写和输出。另报扣除缓存读取的 `without_cache_read`，两项均不能直接折算费用。
 - 建议按 A、B、B、A 顺序各跑两批，使用不同输出目录。对比时依次传 `--before A1 A2 --after B1 B2`，加 `--out reports/comparison.json` 保存逐次结果。不同协议的数据分开报告。
 
 ### 题库取舍
