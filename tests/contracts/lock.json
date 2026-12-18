@@ -33,7 +33,7 @@
   "api.stdx.tls.custom-ca.run": "ed729c194ff751e6b5b0c5dd8571e94418f451a059c1953112f38d483249ad5a",
   "api.stdx.url.parse.run": "0a6718528945f2b6060af61facdf17ba2dd36fe443581177d7911bf1b67dae5f",
   "api.stdx.x509.verify-option.run": "5b0d1be8a157bf850585a336ca27c2f3fdcdc3bf6eaf82e74be16ae0a0f0ef18",
-  "api.stdx.zlib.roundtrip.run": "18a33b89f22d3efd191098d5626a632c33d5dfacc943b6022ba764bfc064d455",
+  "api.stdx.zlib.roundtrip.run": "c4a54184583c14a6f004d2109e671a5764b5070855199e25dcf465158b2e42e5",
   "api.test-macro.project": "6b259c4ef618d34533b85dec4bbe9df4ae29e71f7e0b626cfc794c16aa15c6a2",
   "api.time.monotime.elapsed.run": "27b072245876b1d18edba3ffbfdd56b076d4e719979df2e7da0fc3c12e36e57f",
   "api.uint32-position.run": "dca2c7b39529bd537b492fc484d8cc29aa29f7d5c4ee40452b9a53683afa5aba",

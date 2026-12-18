@@ -9,6 +9,7 @@ import subprocess
 import sys
 from tempfile import TemporaryDirectory
 import tomllib
+import zlib
 
 ROOT = Path(__file__).resolve().parents[2]
 SKILL = ROOT / ".agents/skills/cangjie-coding"
@@ -19,7 +20,21 @@ def require(condition, message):
         raise ValueError(message)
 
 
+ENCODING_PROBE = Path(__file__).with_name("encoding.cj")
 HTTP_PROBE = Path(__file__).with_name("http2_limits.cj")
+
+
+def check_encoding(lines):
+    require(lines[:5] == ['"a"', 'a', '[]', '["a",2]', '0aff'], "JSON or hexadecimal rendering changed")
+    require(len(lines) == 13, "missing stream observations")
+    for offset, bits in ((5, -15), (9, 31)):
+        empty, closed, flushed, finished = map(bytes.fromhex, lines[offset:offset + 4])
+        require(not empty and not closed, "empty write should not start the encoder")
+        decoder = zlib.decompressobj(bits)
+        payload = decoder.decompress(flushed)
+        require(not decoder.eof and finished.startswith(flushed), "flush should not finish the stream")
+        payload += decoder.decompress(finished[len(flushed):])
+        require(decoder.eof and not decoder.unused_data and payload == b"test", "wrong wrapper or truncated data")
 
 
 def exercise(folder, archive):
@@ -59,17 +74,21 @@ def exercise(folder, archive):
     }, "concurrent edits changed unrelated fields or duplicated a dependency")
     install(manifest)
     require(manifest.read_bytes() == config, "setup should be idempotent")
-    (app / "src/http2_limits.cj").write_bytes(HTTP_PROBE.read_bytes())
+    for probe in (HTTP_PROBE, ENCODING_PROBE):
+        (app / "src" / probe.name).write_bytes(probe.read_bytes())
     (app / "src/main.cj").write_text(
         'package configtest\nimport stdx.encoding.hex.toHexString\n'
-        'main() {\n    println(toHexString([0x01u8, 0x23u8]))\n    checkHeaderLimits()\n}\n', encoding="utf-8")
+        'main() {\n    println(toHexString([0x01u8, 0x23u8]))\n    checkHeaderLimits()\n    checkLocalLogging()\n    checkEncoding()\n}\n', encoding="utf-8")
     run("cjpm", "build")
     path = os.pathsep.join([str(dynamic), os.environ.get("LD_LIBRARY_PATH", "")])
     actual = run("./target/release/bin/main", LD_LIBRARY_PATH=path).splitlines()
     require(actual[:1] == ["0123"], "bad linked result")
-    require(actual[1:] == ["4294967295", "0", "8192", "32768"], f"HTTP/2 header limits changed: {actual[1:]}")
-    return {"archive_sha256": data["archive_sha256"], "callers": len(results), "result": "0123",
-            "http2_limits": actual[1:], "http2_probe_sha256": sha256(HTTP_PROBE.read_bytes()).hexdigest(),
+    require(actual[1:5] == ["4294967295", "0", "8192", "32768"], f"HTTP/2 header limits changed: {actual[1:5]}")
+    require(actual[5:7] == ["true", "true"], "explicit HTTP loggers not installed")
+    check_encoding(actual[7:])
+    return {"encoding_probe_sha256": sha256(ENCODING_PROBE.read_bytes()).hexdigest(),
+            "archive_sha256": data["archive_sha256"], "callers": len(results), "result": "0123",
+            "http2_limits": actual[1:5], "http2_probe_sha256": sha256(HTTP_PROBE.read_bytes()).hexdigest(),
             "database_sha256": sha256((SKILL / "references/knowledge.sqlite3").read_bytes()).hexdigest(),
             "probe_sha256": sha256(Path(__file__).read_bytes()).hexdigest()}
 
