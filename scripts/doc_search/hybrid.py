@@ -27,6 +27,14 @@ def recall(query, terms, args, domains, kinds):
     backend = current_backend()
     hybrid = getattr(args, "strategy", "hybrid") != "baseline"
     plan = Plan.build(query, terms, hybrid)
+    # An English instruction can lack both a question mark and a known
+    # concept. Keep code, qualified names and short keyword lists literal.
+    if (getattr(args, "strategy", "hybrid") == "hybrid" and not plan.question
+            and not kinds and not getattr(args, "all_terms", False)
+            and 5 <= len(query.split()) and len(query) <= 256
+            and re.fullmatch(r"[a-zA-Z0-9 -]+", query)
+            and re.search(r"\b(?:a|an|the|with|to|of|in|from|for|by|into)\b", query, re.I)):
+        plan.question = True
     if hybrid and unsupported_request(query):
         return [], {}, plan
     ref = reference(query) if hybrid else None

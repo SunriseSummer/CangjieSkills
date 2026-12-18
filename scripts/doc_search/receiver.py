@@ -129,10 +129,11 @@ def score(row, weights):
 
 
 class Ranking:
-    def __init__(self, query, plan, ranked, choices=(), source="receiver"):
+    def __init__(self, query, plan, ranked, choices=(), source="receiver", pool=()):
         self.query = query
         self.plan = plan
         self.ranked = ranked
+        self.pool = pool
         self.choices = choices
         self.source = source
         # Compete both with the next sibling and the outside option (zero).
@@ -162,7 +163,7 @@ class Ranking:
 
     def combine(self, hits, args):
         if not hits:
-            return self.hits(args) if _ACTION.search(self.query) else hits
+            return self.hits(args, limit=max(5, args.max_results)) if _ACTION.search(self.query) else hits
         # A local tie must not overrule a strong global candidate. With
         # intermediate evidence, resolve a type overview to its own member.
         first = hits[0].record
