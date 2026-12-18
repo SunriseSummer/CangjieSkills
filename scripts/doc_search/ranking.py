@@ -4,12 +4,7 @@ import argparse
 import re
 
 from . import receiver
-from .catalog import (
-    normalized_selector,
-    normalized_title,
-    selected_domains,
-    selected_kinds,
-)
+from .catalog import normalized_selector, normalized_title, selected_domains, selected_kinds
 from .constants import BROAD_ROUTING_ROOTS, NON_ACTION_QUERY_TERMS
 from .content import matching_snippets
 from .hybrid import (
@@ -49,13 +44,15 @@ def manifest_hits(
     operator = operator_term(query)
     local = None
     actual_limit = args.max_results if limit == -1 else limit
-    if records is None and not args.all_terms and getattr(args, "strategy", "hybrid") != "baseline":
+    strategy = getattr(args, "strategy", "hybrid")
+    automatic = records is None and not args.all_terms
+    if automatic and strategy != "baseline":
         if unsupported_request(query):
             return []
         result = route(query, args)
         if result is not None:
             return result[:actual_limit]
-        if not kinds and getattr(args, "strategy", "hybrid") == "hybrid":
+        if not kinds and strategy == "hybrid":
             local = receiver.rank(query, terms, domains)
             if local and local.confident:
                 return local.hits(args)[:actual_limit]
@@ -63,17 +60,21 @@ def manifest_hits(
     if records is not None:
         allowed = {r["id"] for r in records}
         candidates = [r for r in candidates if r["id"] in allowed]
-    if getattr(args, "strategy", "hybrid") == "baseline":
+    if strategy == "baseline":
         return lexical_hits(candidates, scores, plan, terms, args)[:actual_limit]
     candidates, matches = qualified_candidates(query, candidates, scores, domains)
     if plan.question:
         hits = question_hits(candidates, scores, plan, query, terms, args, matches)
-        if hits and records is None and not args.all_terms and getattr(args, "strategy", "hybrid") == "hybrid":
+        if hits and automatic and strategy == "hybrid":
             scoped = tool_candidates(query, plan, hits[0].record, candidates)
             if scoped:
                 hits = question_hits(scoped, scores, plan, query, terms, args, matches) or hits
         if local:
             hits = local.combine(hits, args)
+        if automatic and not kinds and strategy == "hybrid":
+            from .discovery import blend
+
+            hits = blend(query, plan, domains, hits, local, args)
         return hits[:actual_limit]
     tokens = query.split()
     for record in candidates:

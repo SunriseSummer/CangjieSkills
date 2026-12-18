@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import re
+from functools import lru_cache
 
 from .tokenizer import words
 from .constants import (GENERIC_ARGUMENT_TERMS, GENERIC_SCOPE_TERMS, QUERY_SHAPE_NOISE, QUERY_TERM_ALIASES, SEARCHABLE_IDENTIFIER_PARTS)
@@ -103,9 +104,12 @@ def ascii_identifier_present(text: str, term: str) -> bool:
 
 def _term_present_folded(text: str, term: str) -> bool:
     aliases = QUERY_TERM_ALIASES.get(term, ())
-    if any(_term_present_folded(text, alias.casefold()) for alias in aliases):
-        return True
-    if term.isascii() and term and all(char.isalnum() or char == "_" for char in term):
+    for alias in aliases:
+        if _term_present_folded(text, alias.casefold()):
+            return True
+    if term.isascii():
+        if not term or not term.replace("_", "a").isalnum():
+            return term in text
         return ascii_identifier_present(text, term)
     if term == "阻塞" and term in text:
         # “非阻塞” is the opposite contract, not evidence for an English
@@ -122,7 +126,7 @@ def _term_present_folded(text: str, term: str) -> bool:
     # action ("文件写入") while documentation separates them in a sentence.
     # Requiring both two-character edge anchors recovers that intent without
     # turning every individual Han character into a noisy search token.
-    if re.fullmatch(r"[\u3400-\u9fff]{4,}", term):
+    if len(term) >= 4 and re.fullmatch(r"[\u3400-\u9fff]+", term):
         return term[:2] in text and term[-2:] in text
     return False
 
@@ -133,34 +137,34 @@ def folded_term_present(folded_text: str, folded_term: str) -> bool:
     """Match values already normalized by the search index without re-folding them."""
     return _term_present_folded(folded_text, folded_term)
 
+_IDENTIFIER = re.compile(r"[A-Za-z][A-Za-z0-9_]*")
+_COMPONENT = re.compile(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+")
+
+
+@lru_cache(maxsize=8192)
+def _identifier_aliases(identifier: str) -> tuple[str, ...]:
+    special = ("ffi",) if identifier.casefold() == "cffi" else ()
+    parts = _COMPONENT.findall(identifier)
+    if len(parts) < 2:
+        return special
+    # Preserve meaningful acronyms without exposing every generic verb.
+    aliases = [part for part in parts if len(part) >= 2 and (
+        part.isupper() or part.casefold() in SEARCHABLE_IDENTIFIER_PARTS
+    )]
+    for start in range(len(parts)):
+        for end in range(start + 2, len(parts) + 1):
+            alias = "".join(parts[start:end])
+            # Do not turn UInt32 into an Int32 match.
+            if not start or alias.casefold() not in GENERIC_ARGUMENT_TERMS:
+                aliases.append(alias)
+    return (*special, *aliases)
+
+
 def with_identifier_aliases(value: str) -> str:
-    """Expose camel-case identifier components without fuzzy prose matching."""
-    aliases: set[str] = set()
-    for identifier in re.findall(r"[A-Za-z][A-Za-z0-9_]*", value):
-        # `CFFI` is commonly written as the repository/path token `cffi`;
-        # expose the user-facing `FFI` concept without enabling arbitrary
-        # substring matches inside identifiers.
-        if identifier.casefold() == "cffi":
-            aliases.add("ffi")
-        parts = re.findall(r"[A-Z]+(?=[A-Z][a-z]|\d|$)|[A-Z]?[a-z]+|\d+", identifier)
-        if len(parts) < 2:
-            continue
-        # Acronyms are often the concept users know (PI, HTTP, TLS), while the
-        # declaration embeds them in getPI/HttpRequest/TlsSocket. Generic
-        # single camel-case words such as get/read stay excluded to avoid noise.
-        aliases.update(
-            part for part in parts
-            if len(part) >= 2 and (part.isupper() or part.casefold() in SEARCHABLE_IDENTIFIER_PARTS)
-        )
-        for start in range(len(parts)):
-            for end in range(start + 2, len(parts) + 1):
-                alias = "".join(parts[start:end])
-                # UInt32 is a complete type. Generating Int32 from its suffix
-                # makes signed and unsigned overloads indistinguishable.
-                if start and alias.casefold() in GENERIC_ARGUMENT_TERMS:
-                    continue
-                aliases.add(alias)
+    """Compute component aliases once per distinct spelling across the batch."""
+    aliases = {alias for word in _IDENTIFIER.findall(value) for alias in _identifier_aliases(word)}
     return value + (" " + " ".join(sorted(aliases)) if aliases else "")
+
 
 def record_domain(record: dict) -> str:
     path = record.get("path", "")

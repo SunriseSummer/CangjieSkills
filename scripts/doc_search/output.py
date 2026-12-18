@@ -11,7 +11,9 @@ import time
 
 from .backend import current_backend
 from .constants import GENERIC_ARGUMENT_TERMS
+from .content import prepare_search_content
 from .models import Hit
+from .outline import type_outline
 from .query import folded_term_present, query_shape_note, terms_for, with_identifier_aliases
 
 
@@ -73,8 +75,9 @@ def print_manifest(
                 print("- evidence: " + ", ".join(hit.evidence))
         if hit.approximate:
             print("- spelling_suggestion，仅提示拼写，使用前核实。")
+        outline = type_outline(query, hit)
         if seen is not None:
-            key = contract_key(hit, 4)
+            key = (*contract_key(hit, 4), outline)
             if key in seen:
                 print(f"- 同 {seen[key]!r}")
                 continue
@@ -85,6 +88,8 @@ def print_manifest(
             print(f"- `{str(signature).replace(chr(10), ' ')}`")
         if record.get("summary"):
             print(f"- {record['summary']}")
+        if outline:
+            print(f"- {outline}")
         for contract in focused_child_contracts(hit):
             print(
                 f"- exact overload `{contract['signature']}` — {contract['summary']} "
@@ -258,7 +263,7 @@ def append_trace(args: argparse.Namespace, event: dict, started: float) -> None:
     with path.open("a", encoding="utf-8", newline="\n") as stream:
         stream.write(json.dumps(record, ensure_ascii=False, separators=(",", ":")) + "\n")
 
-def print_expansion(payload: dict, estimate: bool) -> None:
+def print_expansion(payload: dict, estimate: bool, explain: bool = False) -> None:
     roots = ", ".join(str(item["id"]) for item in payload["roots"])
     stats = payload["stats"]
     print(
@@ -276,7 +281,8 @@ def print_expansion(payload: dict, estimate: bool) -> None:
         return
     for page in payload["pages"]:
         print(f"\n===== {page['id']} · revision {page['revision']} =====")
-        if page.get("provenance"):
+        if explain and page.get("provenance"):
             print(f"Source: {page['provenance']}")
-        content = page["content"]
+        # Machine-readable output retains the original body, provenance and sizes.
+        content = page["content"] if explain else prepare_search_content(page["content"])
         print(content, end="" if content.endswith("\n") else "\n")

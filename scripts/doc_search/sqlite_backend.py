@@ -77,6 +77,30 @@ class SQLiteBackend:
             )
         ]
 
+    def subtrees(self, roots: list[str]) -> list[dict] | None:
+        """Fast path for exact IDs. A missing ID defers the entire batch to alias resolution."""
+        roots = list(dict.fromkeys(roots))
+        if not roots or len(roots) > 64:
+            return None
+        marks = ",".join("?" * len(roots))
+        db = self.connection()
+        if db.execute(f"SELECT count(*) FROM documents WHERE id IN ({marks})", roots).fetchone()[0] != len(roots):
+            return None
+        # UNION visits each node once, also for overlapping roots or a cycle.
+        return [
+            as_record(row)
+            for row in db.execute(
+                f"""WITH RECURSIVE branch(key) AS (
+                    SELECT id FROM documents WHERE id IN ({marks})
+                    UNION
+                    SELECT id FROM branch JOIN documents ON parent_id=branch.key
+                )
+                SELECT {METADATA_COLUMNS} FROM documents WHERE id IN (SELECT key FROM branch)
+                ORDER BY rowid""",
+                roots,
+            )
+        ]
+
     def children(self, parent_id: str) -> list[dict]:
         return [
             as_record(row)
