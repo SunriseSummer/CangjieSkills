@@ -9,11 +9,11 @@ import re
 import sys
 import time
 
-from .overloads import focused_child_contracts, overload_summary
+from .overloads import focused_child_contracts, overload_summary, per_signature
 from .constants import GENERIC_ARGUMENT_TERMS
 from .content import prepare_search_content
 from .models import Hit
-from .outline import conditional_extension, declared_type, type_outline
+from .outline import conditional_extension, declared_type, package_outline, type_outline
 from .query import folded_term_present, query_shape_note, terms_for, with_identifier_aliases
 
 
@@ -28,10 +28,14 @@ def contract_key(hit: Hit, limit: int) -> tuple:
 
 def print_manifest(
     hits: list[Hit], query: str, terms: list[str] | None = None,
-    seen: dict[tuple, str] | None = None, *, explain: bool = False,
+    seen: dict[tuple, str] | None = None, *, explain: bool = False, omitted: int = 0,
 ) -> None:
     shape_note = query_shape_note(query)
-    if shape_note:
+    reason = hits[0].evidence if hits else ()
+    bound = reason and reason[0] in {
+        "bound-member", "type-list", "package-function", "package-members", "partial-members",
+    }
+    if shape_note and not bound:
         print(shape_note)
         print()
     if not hits:
@@ -62,9 +66,13 @@ def print_manifest(
     ]
     if abstracted_arguments:
         print(f"泛型 T 对应 {', '.join(abstracted_arguments)}")
-    if collectively_unmatched:
+    if reason and reason[0] == "partial-members":
+        print(f"未在直接成员中找到 {', '.join(reason[1:])}。请核对拼写、扩展或继承关系。")
+    if bound and omitted > 0:
+        print(f"另有 {omitted} 个已匹配的声明。查看全部请加 --max-results {len(hits) + omitted}。")
+    elif collectively_unmatched and reason[:1] != ("partial-members",):
         print(f"did not match query term(s): {', '.join(collectively_unmatched)}; 请核对拼写。")
-    elif top_unmatched:
+    elif top_unmatched and not bound:
         print("首条未覆盖所有词。需同页匹配用 --all-terms，独立意图分写 --query。")
     for index, hit in enumerate(hits, 1):
         record = hit.record
@@ -77,7 +85,8 @@ def print_manifest(
                 print("- evidence: " + ", ".join(hit.evidence))
         if hit.approximate:
             print("- spelling_suggestion，仅提示拼写，使用前核实。")
-        outline = type_outline(query, hit)
+        package = package_outline(query, hit)
+        outline = package or type_outline(query, hit)
         if seen is not None:
             key = (*contract_key(hit, 4), outline)
             if key in seen:
@@ -95,9 +104,13 @@ def print_manifest(
             if not contracts and record.get("availability") != "quarantined":
                 print("- " + overload_summary(hit))
         else:
-            for signature in output_signatures(hit, limit=4):
-                print(f"- `{str(signature).replace(chr(10), ' ')}`")
-            if record.get("summary"):
+            # A large package's first four signatures are not representative.
+            shown = [] if package and len(record.get("signatures", ())) > 4 else output_signatures(hit, limit=4)
+            notes = per_signature(record, shown)
+            for signature in shown:
+                note = " " + notes[signature] if notes else ""
+                print(f"- `{signature.replace(chr(10), ' ')}`{note}")
+            if not notes and record.get("summary"):
                 print(f"- {record['summary']}")
         if outline:
             print(f"- {outline}")
@@ -106,6 +119,10 @@ def print_manifest(
                 f"- `{contract['signature']}` {contract['summary']} [{contract['id']}]"
             )
         for snippet in hit.matched_snippets:
+            if not explain and snippet.startswith("|"):
+                # Local Markdown links are navigation metadata. Leave code,
+                # signatures and descriptions intact in compact text mode.
+                snippet = re.sub(r"\[(\x60[^\x60]+\x60|[^\[\]]+)\]\([\w./-]+\.md\)", r"\1", snippet)
             print(f"- match: {snippet}")
         if record.get("package"):
             print(f"- package: `{record['package']}`")
@@ -146,6 +163,8 @@ def ordinary_use_ready(hit: Hit) -> bool:
         # Alias expansion may discover an equivalent operation under another
         # name. Never describe that discovery as an exact invocation.
         member = hit.record.get("title", "").rsplit(".", 1)[-1].casefold()
+        if "package-function" in hit.evidence:
+            member = hit.record["title"].partition("(")[0].partition("<")[0].casefold()
         return bool(
             member in hit.matched_terms and output_signatures(hit) and hit.record.get("summary")
         )
@@ -167,6 +186,9 @@ def hit_payload(hit: Hit) -> dict:
         payload["signature"] = signatures[0]
     elif signatures:
         payload["signatures"] = signatures
+    if notes := per_signature(hit.record, signatures):
+        payload["signature_summaries"] = notes
+        payload["summary"] = "同名重载，按签名查看各自的说明。"
     total_signatures = len(hit.record.get("signatures") or [])
     if total_signatures > len(signatures):
         payload["signature_count"] = total_signatures

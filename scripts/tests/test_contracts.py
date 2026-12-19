@@ -32,13 +32,15 @@ class ContractTests(unittest.TestCase):
 
         prior = [*train_contracts.training.examples()]
         for name in ALL_CORPORA:
-            if name not in ("contracts106", "integration106"):
+            if name not in ("contracts106", "integration106", "calls106"):
                 prior.extend(read(LABELS / (name + ".json")))
         dev, held = (read(LABELS / name) for name in ("contracts-dev106.json", "contracts106.json"))
         self.assertEqual(list(train_contracts.examples()), [*train_contracts.training.examples(), *dev])
         integration = read(LABELS / "integration106.json")
         self.assertEqual((len(integration), len(inventory(integration)[1])), (64, 56))
-        for rows in (dev, held, integration):
+        calls = read(LABELS / "calls106.json")
+        self.assertEqual((len(calls), len(inventory(calls)[1])), (42, 36))
+        for rows in (dev, held, integration, calls):
             queries, targets = inventory(rows)
             others, occupied = inventory(prior)
             self.assertEqual(len(queries), len(rows))

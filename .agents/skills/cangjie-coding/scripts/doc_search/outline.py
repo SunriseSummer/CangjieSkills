@@ -19,13 +19,35 @@ def compact(declarations, owner, budget):
     return result if len(result) <= budget else ""
 
 
+def package_outline(query: str, hit: Hit, budget: int = 540) -> str:
+    """Show direct declarations on a package lookup. Do not infer imports from references."""
+    record = hit.record
+    if (record["kind"] != "api-package" or query != record.get("package")
+            or hit.approximate or record.get("availability") == "quarantined"):
+        return ""
+    names = {}
+    for child in current_backend().children(record["id"]):
+        if child.get("availability") != "documented" or child.get("package") != query:
+            continue
+        if match := re.match(r"@?[A-Za-z_]\w*(?=$|[ <(])", child["title"], re.ASCII):
+            names[match[0]] = None
+    if not names:
+        return ""
+    text = "包内声明 " + " ".join(names)
+    if len(text) <= budget:
+        return text
+    suffix = f" …（共 {len(names)} 项）"
+    return text[:budget - len(suffix)].rsplit(" ", 1)[0] + suffix
+
+
 def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
     """List direct declarations only for a verbatim type lookup in the text UI."""
     record = hit.record
     if hit.approximate or record["kind"] != "api-type" or record.get("availability") == "quarantined":
         return ""
     name = re.split(r"[<( ]", record["title"])[0]
-    if query.strip() not in {name, f"{record.get('package')}.{name}"}:
+    if query.strip() not in {name, f"{record.get('package')}.{name}"} and not (
+            {"bound-type", "type-list"} & set(hit.evidence)):
         return ""
     declarations = []
     names = []

@@ -27,6 +27,13 @@ _ACTION = re.compile(
 )
 
 
+def member_question(text):
+    """An API lookup may contain an action but not a request for a guide or example."""
+    return not _OTHER.search(text) and not re.search(
+        r"示范|样例|如何实现|不支持|不可用|递归|\b(?:sample|unsupported|recurs\w*)", text, re.I | re.ASCII
+    )
+
+
 @lru_cache(maxsize=1)
 def type_names(backend):
     names = {}
@@ -209,3 +216,20 @@ def rank(query, terms, domains):
                 other.confident = True
                 return other
     return ranking
+
+
+def declarations(local, args, domains, *, qualified):
+    """Apply contract refinement without letting a global route lose an explicit package."""
+    from .constraints import building, contrast
+
+    found = local.hits(args, limit=max(5, args.max_results))
+    if not found or qualified:
+        return found
+    query = local.query
+    if found[0].record["kind"] == "api-member-index" or building(query) or contrast(query)[0]:
+        from . import contracts, discovery
+
+        initial = discovery.predict(query, local.plan, domains, local.choices)
+        if initial:
+            return contracts.refine(query, local.plan, domains, local.choices, initial, found, args)
+    return found
