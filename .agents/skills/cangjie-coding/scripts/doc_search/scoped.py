@@ -101,7 +101,7 @@ def members(backend, package, owner):
     )
 
 
-def _api_hit(query: str, record: dict, evidence: str) -> Hit:
+def api_hit(query: str, record: dict, evidence: str) -> Hit:
     # Routing uses case-sensitive declarations, but diagnostics compare folded query terms.
     _, text = fields_for(record)
     matched = tuple(term for term in routing_terms_for(query) if folded_term_present(text, term))
@@ -135,7 +135,7 @@ def route(query, args):
     if not ref.owner and query.strip().strip("`") == f"{ref.package}.{owner}":
         types = [r for r in allowed if r["kind"] == "api-type"]
         if len(types) == 1:
-            return [_api_hit(query, types[0], "qualified-type")]
+            return [api_hit(query, types[0], "qualified-type")]
     details = [r for r in allowed if r["kind"] != "api-type"]
     direct = [r for r in details if ref.owner and ref.match(r) == 3]
     if not direct and ref.owner:
@@ -158,7 +158,7 @@ def route(query, args):
         ):
             direct = [r for r in direct if r["parent"] not in groups]
         if len(direct) == 1:
-            return [_api_hit(query, direct[0], "qualified-declaration")]
+            return [api_hit(query, direct[0], "qualified-declaration")]
     # Quoting a distinctive clause is common when looking up the original API
     # from an IDE tooltip. Check for literal source support before ranking.
     text = _NOISE.sub("", query)
@@ -175,5 +175,5 @@ def route(query, args):
     indexes = {r["id"] for r in exact if r["kind"] == "api-member-index"}
     exact = [r for r in exact if r.get("parent") not in indexes]
     if len(exact) == 1:
-        return [_api_hit(query, exact[0], "receiver-and-quote")]
+        return [api_hit(query, exact[0], "receiver-and-quote")]
     return None

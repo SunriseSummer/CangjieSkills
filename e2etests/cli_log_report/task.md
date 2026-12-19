@@ -143,7 +143,17 @@ component\t<升序名称>\t<n>
 
 ## 工程与入口
 
-`cjpm.toml`：包名 `cli_log_report`，输出类型 `executable`。`main()` 无参数时运行内置固定示例并输出：
+`cjpm.toml`：包名 `cli_log_report`，输出类型 `executable`。
+
+无参数时，入口使用以下三行输入调用 `analyzeText`，最低级别为 `WARN`，其他参数用默认值。演示中的组件名是 `worker`，单测还会检查带数字和连字符的其他组件名。
+
+```text
+2026-01-02 03:04:05 [INFO] api: ready
+2026-01-02 03:04:06 [WARN] worker: retry
+2026-01-02 03:04:07 [ERROR] api: failed
+```
+
+用 `runProbe` 执行 `python -c "print('probe-ok')"`。第一行是 `probe=` 加探针输出（自带一个换行），随后是报告正文和一个末尾换行。列之间用单个制表符，不留空行，完整 stdout 如下。
 
 ```text
 probe=probe-ok

@@ -180,7 +180,8 @@ def main() -> int:
                 groups.append((item, item_terms, item_hits))
                 if not args.json:
                     outputs.append(
-                        rendered(print_manifest, item_hits, item, item_terms, seen_documents, explain=args.explain)
+                        rendered(print_manifest, item_hits, item, item_terms, seen_documents,
+                                 explain=args.explain, omitted=len(hits) - len(item_hits))
                     )
             if args.json:
                 result = batch_match_payload(groups)

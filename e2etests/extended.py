@@ -7,6 +7,7 @@ import tempfile
 import tomllib
 
 from accept_case import require, run, source_code
+from diagnostics import mismatch
 import projects as p
 
 
@@ -53,17 +54,6 @@ def expected(task):
         return re.search(r"(?:期望|预期)输出\**：\s*`{3}\n(.*?)`{3}", text, re.S)[1]
     demos = [d for d in re.findall(r"`{3}text\n(.*?)`{3}", text, re.S) if not d.startswith("cjpm ")]
     return demos[-1] if demos and name != "frame_decoder_fix" else None
-
-
-def mismatch(expected, actual):
-    """Bound the diagnostic around the first difference, even for long JSON output."""
-    offset = next((i for i, (a, b) in enumerate(zip(expected, actual)) if a != b),
-                  min(len(expected), len(actual)))
-    line = expected.count("\n", 0, offset) + 1
-    column = offset - expected.rfind("\n", 0, offset)
-    context = slice(max(0, offset - 40), offset + 120)
-    return (f"check demo output at line {line}, column {column}, "
-            f"expected {expected[context]!r}, got {actual[context]!r}")
 
 
 def check_demo(task, output):

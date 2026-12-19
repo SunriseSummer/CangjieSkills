@@ -1,6 +1,9 @@
 """Present overload families without assigning an arbitrary leaf's behavior to its siblings."""
 
+import re
+
 from .backend import current_backend
+from .content import searchable_page_content
 from .models import Hit
 from .query import folded_term_present, with_identifier_aliases
 
@@ -57,3 +60,23 @@ def focused_child_contracts(hit: Hit, limit: int = 4) -> list[dict]:
             "path": str(record.get("path", "")),
         })
     return contracts
+
+
+_SIGNATURE = re.compile(r"^\x60{3}cangjie role=signature\n(.*?)^\x60{3}\n\n([^\n]+)", re.S | re.M)
+
+
+def per_signature(record, shown):
+    """A generated first-overload description does not apply to the entire page."""
+    if record["kind"] != "api-member" or len(record.get("signatures") or ()) < 2 or not shown:
+        return {}
+    descriptions = {}
+    for signature, summary in _SIGNATURE.findall(searchable_page_content(record["path"])):
+        key = " ".join(re.sub(r"\b(?:public|func)\s+", "", signature).split())
+        if descriptions.setdefault(key, summary) != summary:
+            return {}
+    # Preserve edited page-wide advice and identical summaries. Never join
+    # by position: compact signatures may have been reordered or filtered.
+    if (len(set(descriptions.values())) < 2 or record.get("summary") not in descriptions.values()
+            or not all(s in descriptions for s in shown)):
+        return {}
+    return {s: descriptions[s] for s in shown}

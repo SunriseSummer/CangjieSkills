@@ -83,12 +83,7 @@ def query_shape_note(query: str) -> str:
     anchors = symbol_like_anchors(query)
     if len(anchors) < 4:
         return ""
-    return (
-        "Note: this query contains many symbol-like anchors "
-        f"({', '.join(anchors[:8])}). If they are independent lookups, keep one "
-        "script process but repeat --query once per symbol or tightly coupled intent; "
-        "keep them together only when searching for one page where they cooperate."
-    )
+    return "独立符号请在同一命令中分写参数（repeat --query）。"
 
 def ascii_identifier_present(text: str, term: str) -> bool:
     r"""Match an ASCII identifier with ``\w``-like boundaries without regex scans."""

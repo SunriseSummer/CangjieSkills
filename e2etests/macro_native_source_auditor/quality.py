@@ -126,6 +126,13 @@ def format_sources(project: Path, reports: Path, gate: Gate) -> list[str]:
     return diagnostics
 
 
+def findings(rows: list[str]) -> str:
+    if not rows:
+        return ""
+    suffix = f" (+{len(rows) - 3} more)" if len(rows) > 3 else ""
+    return ": " + " | ".join(rows[:3]) + suffix
+
+
 def lint_sources(project: Path, reports: Path, gate: Gate) -> tuple[list[str], int, int]:
     diagnostics: list[str] = []
     project_rows = toolchain_rows = 0
@@ -147,7 +154,10 @@ def lint_sources(project: Path, reports: Path, gate: Gate) -> tuple[list[str], i
         unexpected: list[str] = []
         source_root = (project / member / "src").resolve()
         for row in rows[1:]:
-            if len(row) < 6 or row == expected_header:
+            if not row or row == expected_header:
+                continue
+            if len(row) < 6:
+                gate.check(False, f"malformed cjlint row for {member}")
                 continue
             try:
                 reported = Path(row[0])
@@ -160,12 +170,15 @@ def lint_sources(project: Path, reports: Path, gate: Gate) -> tuple[list[str], i
                 continue
             project_rows += 1
             level, defect = row[-1].strip(), row[-2]
+            # Some SDKs add end-line and end-column fields before the description.
+            location = f"{resolved.relative_to(project)}:{row[1]}:{row[2]}"
+            detail = f"{location} {defect} {row[-3][:140]}"
             if level == "MANDATORY":
-                mandatory.append(",".join(row))
-            elif level == "SUGGESTIONS" and not any(rule in defect for rule in SUGGESTION_ALLOWLIST):
-                unexpected.append(",".join(row))
-        gate.check(not mandatory, f"cjlint MANDATORY defects = 0 for {member}")
-        gate.check(not unexpected, f"cjlint SUGGESTIONS within allow-list for {member}")
+                mandatory.append(detail)
+            elif level == "SUGGESTIONS" and defect not in SUGGESTION_ALLOWLIST:
+                unexpected.append(detail)
+        gate.check(not mandatory, f"cjlint MANDATORY defects = 0 for {member}" + findings(mandatory))
+        gate.check(not unexpected, f"cjlint SUGGESTIONS within allow-list for {member}" + findings(unexpected))
     return diagnostics, project_rows, toolchain_rows
 
 

@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import re
 
-from . import receiver
+from . import bindings, receiver, roles
 from .catalog import normalized_selector, normalized_title, selected_domains, selected_kinds
 from .constants import BROAD_ROUTING_ROOTS, NON_ACTION_QUERY_TERMS
 from .content import matching_snippets
@@ -39,23 +39,18 @@ def manifest_hits(
     if automatic and strategy != "baseline":
         if unsupported_request(query):
             return []
+        if not kinds and strategy == "hybrid":
+            bound = bindings.bind(query, domains)
+            if bound:
+                return bound[:actual_limit]
         result = route(query, args)
         if result is not None:
             return result[:actual_limit]
         if not kinds and strategy == "hybrid":
-            local = receiver.rank(query, terms, domains)
+            local = receiver.rank(query, terms, domains) or bindings.question(query, domains)
             if local and local.confident:
-                from .constraints import building, contrast
-
-                found = local.hits(args)
-                if found and (found[0].record["kind"] == "api-member-index"
-                              or building(query) or contrast(query)[0]):
-                    from . import contracts, discovery
-
-                    initial = discovery.predict(query, local.plan, domains, local.choices)
-                    if initial:
-                        found = contracts.refine(query, local.plan, domains, local.choices, initial, found, args)
-                return found[:actual_limit]
+                found = receiver.declarations(local, args, domains, qualified=local.query != query)
+                return roles.resolve(query, found, getattr(args, "explain", False))[:actual_limit]
     candidates, scores, plan = recall(query, terms, args, domains, kinds)
     if records is not None:
         allowed = {r["id"] for r in records}
@@ -75,6 +70,7 @@ def manifest_hits(
             from .discovery import blend
 
             hits = blend(query, plan, domains, hits, local, args)
+            hits = roles.resolve(query, hits, getattr(args, "explain", False))
         return hits[:actual_limit]
     tokens = query.split()
     for record in candidates:
