@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 
 import edition
 import search_docs as search
-from doc_search import bindings, brief, grounding, relations
+from doc_search import bindings, brief, grounding, outline, relations
 from doc_search.grounding_model import WEIGHTS
 from doc_search.intent import unsupported_request
 from maintenance import train_contracts
@@ -153,6 +153,30 @@ class GroundingTests(unittest.TestCase):
         payload = json.loads(cli(*mixed, "--json"))
         self.assertEqual(len(payload["queries"]), 4)
         self.assertFalse(payload["queries"][2]["results"])
+
+    def test_type_lookup_shows_constraints_without_claiming_member_hits(self):
+        hit = lookup("std.sync.Mutex")[0]
+        text = cli("--query", "std.sync.Mutex", "--query", "std.sync.Condition")
+        self.assertIn("condition(): Condition（仅在当前线程已持有", text)
+        self.assertNotIn("std.sync.class.mutex.condition", text)
+        self.assertIn("必须有一个 endArray", cli("--query", "stdx.encoding.json.stream.JsonWriter"))
+        with patch.object(outline, "call_constraint", return_value=""):
+            plain = outline.type_outline("Mutex", hit)
+        budget = len(plain.removeprefix("直接成员 "))
+        self.assertEqual(outline.type_outline("Mutex", hit, budget), plain)
+        self.assertIn("unlock(): Unit", plain)
+
+    def test_outline_skips_ambiguous_or_incomplete_constraints(self):
+        member = dict(lookup("Mutex.condition")[0].record)
+        self.assertIn("当前线程已持有", outline.call_constraint(member))
+        for change in ({"kind": "api-member-index"}, {"availability": "quarantined"},
+                       {"signatures": ["f()", "f(v: Int64)"]}, {"signatures": ["name: String"]},
+                       {"summary": "必须先检查。\n例外见正文。"}, {"summary": "必须" + "先" * 96}):
+            self.assertFalse(outline.call_constraint(dict(member, **change)))
+        hit = lookup("Mutex")[0]
+        with patch.object(outline, "current_backend") as backend:
+            backend.return_value.children.return_value = [member, dict(member, summary="")]
+            self.assertEqual(outline.type_outline("Mutex", hit), "直接成员 condition(): Condition")
 
     def require_compiler(self):
         version = subprocess.check_output(["cjc", "-v"], stderr=subprocess.STDOUT, text=True, timeout=15)
