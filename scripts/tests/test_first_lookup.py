@@ -158,6 +158,44 @@ class FirstLookupTests(unittest.TestCase):
                             accept_cli.cli(root, root, {})
                         target.return_value = "abc\n" + end
 
+    def test_only_the_final_complete_summary_counts(self):
+        tasks = ("auditor_repair", "auditor_incremental", "macro_native_source_auditor",
+                 "event_ledger_archive", "secure_local_sync")
+        validators = [accept_case.require_passed]
+        validators.extend(runpy.run_path(str(ROOT / name / "accept.py"))["require_passed"] for name in tasks)
+        clean = "Summary: TOTAL: 3\n    PASSED: 3, SKIPPED: 0, ERROR: 0\n    FAILED: 0\n"
+        for validate in validators:
+            validate(clean.replace("3", "1") + clean + "cjpm test success\n", 3)
+            for tail in (clean.replace("SKIPPED: 0", "SKIPPED: 1"), clean.replace("PASSED: 3", "PASSED: 2"),
+                         clean.replace("FAILED: 0", "FAILED: 1"), clean.replace("ERROR: 0", "ERROR: 1"),
+                         clean.replace("TOTAL: 3", "TOTAL: 33"), "Summary: TOTAL: 3\n    FAILED: 0\n"):
+                with self.subTest(script=validate.__module__, tail=tail), self.assertRaises(ValueError):
+                    validate(clean + tail, 3)
+            with self.assertRaises(ValueError):
+                validate("FAILED: 0\n", 3)
+
+    def test_auditor_xml_must_cover_each_frozen_case_once(self):
+        module = runpy.run_path(str(ROOT / "macro_native_source_auditor/quality.py"))
+        suite = '<testsuite tests="2" errors="0" failures="0" skipped="0">'
+        content = suite + '<testcase name="a"/><testcase name="b"/></testsuite>'
+        with tempfile.TemporaryDirectory() as tmp, contextlib.redirect_stdout(io.StringIO()):
+            path = Path(tmp) / "report.xml"
+
+            def errors(text):
+                path.write_text(text, encoding="utf-8")
+                gate = module["Gate"]()
+                module["check_reports"]([path], ["a", "b"], gate)
+                return gate.failures
+
+            self.assertFalse(errors(content))
+            for bad in ("", "<reports/>", content.replace('name="a"', 'name="b"'),
+                        content.replace('name="b"', 'name="c"'), content.replace('tests="2"', 'tests="1"'),
+                        content.replace('skipped="0"', 'skipped="1"'), content.replace(' errors="0"', ''),
+                        *(content.replace('name="b"/>', f'name="b"><{kind}/></testcase>')
+                          for kind in ("skipped", "error", "failure"))):
+                with self.subTest(xml=bad):
+                    self.assertTrue(errors(bad))
+
     def test_lint_csv_keeps_locations_and_limits_output(self):
         programs = [ROOT / task / "quality.py" for task in
                     ("auditor_repair", "auditor_incremental", "macro_native_source_auditor")]

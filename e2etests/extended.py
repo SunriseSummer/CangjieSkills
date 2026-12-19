@@ -6,7 +6,7 @@ import sys
 import tempfile
 import tomllib
 
-from accept_case import require, run, source_code
+from accept_case import require, require_passed, run, source_code
 from diagnostics import mismatch
 import projects as p
 
@@ -115,8 +115,7 @@ def validate(task, root, skill):
     run(root, "cjpm", "clean", **env)
     run(root, "cjpm", "build", **env)
     results = run(root, "cjpm", "test", "--no-color", **env)
-    require(re.search(rf"TOTAL:\s*{count}\s+PASSED:\s*{count},\s*SKIPPED: 0, ERROR: 0\s+FAILED: 0\b", results),
-            f"expected {count} passing tests, no skips: {results[-600:]}")
+    require_passed(results, count)
     where = root / "app" if name == p.WORKSPACE else root
     check_demo(task, run(where, "cjpm", "run", **env))
     if name == "quality_gate_expression_vm":

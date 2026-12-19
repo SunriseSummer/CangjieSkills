@@ -99,9 +99,12 @@ class LiveProtocolTests(unittest.TestCase):
             self.assertIn(failed, str(check.side_effect))
             self.assertEqual(measure.reproduce(args, "auditor_repair"), "种子工程未通过冻结测试")
             compile_error = "error: undeclared identifier\n ==> core/src/policy_test.cj:8:13\n"
-            check.side_effect = accept_case.CommandFailure(command, 1, build + compile_error + end)
-            self.assertEqual(measure.reproduce(args, "auditor_incremental"), "种子工程未通过冻结测试")
+            for suffix in (end, end.replace("test failed", "test --no-color failed")):
+                check.side_effect = accept_case.CommandFailure(command, 1, build + compile_error + suffix)
+                self.assertEqual(measure.reproduce(args, "auditor_incremental"), "种子工程未通过冻结测试")
             for output in (build + "process killed", failed + end, build + "FAILED: 0\n" + end,
+                           build + failed + end.replace("test failed", "test --filter foo failed"),
+                           build + failed + end + "build aborted",
                            build + failed, build + "error: out of memory\n" + end, "no build output"):
                 check.side_effect = accept_case.CommandFailure(command, 1, output)
                 with self.assertRaises(accept_case.CommandFailure):

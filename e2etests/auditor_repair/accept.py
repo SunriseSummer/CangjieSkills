@@ -194,6 +194,14 @@ def assert_exit(command: list[str], cwd: Path, env: dict[str, str], code: int, e
         raise ValueError(f"exit/stdout contract failed: {' '.join(command)}")
 
 
+def require_passed(output: str, count: int) -> None:
+    """Only the final cjpm summary can establish a complete, skip-free run."""
+    _, marker, tail = output.rpartition("Summary: TOTAL:")
+    pattern = rf"\s*{count}\s+PASSED:\s*{count},\s*SKIPPED:\s*0,\s*ERROR:\s*0\s+FAILED:\s*0\b"
+    if count <= 0 or not marker or not re.match(pattern, tail):
+        raise ValueError(f"expected {count} passing tests, no skips: {output[-600:]}")
+
+
 def main() -> int:
     args = parse_args()
     task = Path(os.environ.get("CANGJIE_TASK_ROOT", Path(__file__).resolve().parent)).resolve()
@@ -207,19 +215,14 @@ def main() -> int:
     _, env = build_native(project)
     run(["cjpm", "clean"], project, env)
     run(["cjpm", "build"], project, env)
-    tests = run(["cjpm", "test"], project, env).stdout
-    expected_tests = args.expected_tests
-    if expected_tests is None:
-        expected_tests = int(manifest.get("counts", {}).get("behaviorTests", 0)) or {
-            "auditor_incremental": 76,
-            "auditor_repair": 59,
-            "macro_native_source_auditor": 59,
-        }.get(task.name)
-    if expected_tests and (
-        not re.search(rf"TOTAL:\s*{expected_tests}\b", tests)
-        or not re.search(r"FAILED.*:\s*0\b", tests)
-    ):
-        raise ValueError(f"test summary did not report {expected_tests} total and 0 failed")
+    tests = run(["cjpm", "test", "--no-color"], project, env).stdout
+    expected = sum(len(re.findall(r"(?m)^\s*@Test\s+func\b", f.read_text(encoding="utf-8-sig")))
+                   for f in (task / "frozen/tests").glob("*.cj"))
+    if args.expected_tests is not None and args.expected_tests != expected:
+        raise ValueError(f"expected-tests differs from {expected} frozen tests")
+    if manifest.get("counts", {}).get("behaviorTests", expected) != expected:
+        raise ValueError("manifest and frozen test counts disagree")
+    require_passed(tests, expected)
     run(["cjpm", "run", "--name", "auditor_app", "--run-args=fixtures/sources"], project, env)
     program = executable(project)
     golden = normalize((project / "fixtures" / "expected" / "report.txt").read_text(encoding="utf-8"))

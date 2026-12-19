@@ -1,6 +1,6 @@
 # 任务：`macro_native_source_auditor`
 
-用仓颉 `1.0.6 (cjnative)` 在 **Windows x64** 上实现一个 **仓颉源码审计器** workspace。
+用仓颉 `1.0.6 (cjnative)` 在 Linux x64 或 Windows x64 上实现一个 **仓颉源码审计器** workspace。
 审计器读取一组仓颉样例源文件，用 `std.ast` 解析并统计声明、用正则抽取遗留标记、
 通过 C 动态库计算摘要，最后按规则集产出一份**完全确定**的文本报告。
 
@@ -12,8 +12,8 @@
 
 | 项 | 要求 |
 |---|---|
-| 工具链 | `cjc`/`cjpm` **1.0.6**，`cjnative`，`x86_64-w64-mingw32` |
-| 平台 | Windows x64（本任务不要求跨平台产物） |
+| 工具链 | `cjc`/`cjpm` **1.0.6**，`cjnative` |
+| 平台 | 按当前 Linux x64 或 Windows x64 环境构建。报告使用 §4.6 的固定协议值 |
 | 依赖 | **仅** `std.*`；不使用 `stdx`、不访问公网 |
 | 确定性 | 不依赖时间、随机数、环境变量、目录遍历顺序、反射集合顺序 |
 | 告警 | `cjpm build` / `cjpm test` 输出 **0 条 warning** |
@@ -88,7 +88,7 @@ public macro LexCount(input: Tokens): Tokens
 ```
 
 对 `input[0]` 的字符串字面量在**展开期**执行 `cangjieLex`，返回其 Token 数量的整数字面量。
-`@LexCount("a b c d e f")` 展开为 `6`。用于在编译期推导 §5.4 的声明预算。
+`@LexCount("a b c d e f")` 展开为 `6`。用于在编译期推导 §5.2 的声明预算。
 
 ---
 
@@ -106,14 +106,7 @@ int64_t auditor_scale(int64_t* values, int64_t length, int64_t factor);       //
 
 摘要算法（对每个字节，初值取 `state`）：`h = (h * 131 + b) % 1000000007`。
 
-构建（`quality.py` / `accept.py` 自动执行）：
-
-```shell
-clang -shared -fstack-protector-all native/auditor_native.c -o libs/libauditor_native.dll
-```
-
-> Windows 上 cjpm 链接期需要 `libauditor_native.dll`，运行期需要 **无 `lib` 前缀** 的 `auditor_native.dll`；
-> `accept.py` 会生成所需别名并配置子进程环境；直接启动构建产物时，该 DLL 须与 `.exe` 同目录或在 `PATH` 上。
+由 `accept.py` 调用 clang 构建，启用 `-Wall -Wextra -Werror` 和栈保护。Linux 使用 `-fPIC`，生成 `libs/libauditor_native.so`。Windows 下 cjpm 链接使用 `libauditor_native.dll`，运行使用 `auditor_native.dll`。验收脚本创建别名并配置子进程的库搜索路径。
 
 `core/cjpm.toml` 用 `[ffi.c] auditor_native = { path = "../libs/" }` 配置；
 `app` 无需重复配置（链接由声明 `foreign` 的成员携带）。
@@ -299,7 +292,7 @@ public func auditExitCode(findings: FindingSet): Int64   // 含 Fatal 返回 4�
 `Finding("R.TODO.01", unit.path, t, Info, "unresolved marker")`。
 
 ### 5.4 R.LEG.01 — LegacyRule（Info，weight 1）
-`@RuleTag["legacy", false]`，**永不进入** `ruleRegistry()`，因此不产生任何 finding。
+`@RuleTag["legacy", false]`，**永不进入** `ruleRegistry()`。直接调用其 `analyze` 也总是返回空数组。该实现不读取输入，按仓颉规则声明未使用的位置形参，保持接口兼容和零告警。
 
 ### 5.5 权重
 `FindingSet.weight()` = 各 finding 按 `code` 对应规则 `weight()` 求和：
@@ -320,7 +313,7 @@ marker <tag>=<count>                                                        # �
 summary total=<n> fatal=<n> warn=<n> info=<n> weight=<n>
 ```
 
-`digest` 为 `nativeDigest(unit.text.toArray())`。
+`digest` 为 `nativeDigest(unit.text.toArray())`。报告末行和 `Array<Finding>.summary()` 都按实际级别分别计数，三类互斥，`fatal + warn + info == total`。只有 `filter(minimum)` 使用最低级别阈值。
 
 ---
 
@@ -352,7 +345,7 @@ summary total=<n> fatal=<n> warn=<n> info=<n> weight=<n>
 6. 项目行（`SourceFile` 位于被审计 `src` 下）中 **MANDATORY 级别必须为 0**，
    SUGGESTIONS 级别必须落在显式白名单内；落在工具链自身（如 `std.ast\ffi.cj`）的行单独统计、不计入门禁；
 7. `cjpm test --report-format xml --report-path reports/tests`，断言 XML 存在、
-   `failures="0" errors="0"`，且用例总数 ≥ 28。
+   失败、错误和跳过均为 0，59 个冻结用例逐名核对，每项恰好出现一次。
 
 > 不使用 `cjcov`：Windows 上其长路径行为不稳定，本任务以 cjfmt/cjlint/test-XML 三类产物作为门禁。
 
@@ -367,7 +360,7 @@ summary total=<n> fatal=<n> warn=<n> info=<n> weight=<n>
 3. `clang` 构建 C 动态库；
 4. `cjpm clean`；
 5. `cjpm build`，**断言 warning 数为 0**；
-6. `cjpm test`，断言全部通过且用例数 ≥ 28；
+6. `cjpm test`，断言 59 项全部通过，无跳过；
 7. `cjpm run --name auditor_app --run-args="fixtures/sources"` 冒烟通过；
 8. 直接启动当前平台下 `target/release/bin/auditor_app` 对应的可执行文件：
    - `fixtures/sources` → stdout 与黄金报告逐字节一致（LF 归一后），退出码 `4`；

@@ -6,7 +6,7 @@
 把账目事件规范化、聚合、以流式 JSON 编码，再压缩、加校验和写入自描述二进制归档，并能读回、
 校验完整性、精确分类损坏原因。
 
-这不是玩具示例。评分依据是根目录冻结测试 `event_ledger_archive_test.cj` 的全部用例通过，
+验收要求根目录冻结测试 `event_ledger_archive_test.cj` 的全部用例通过，
 且 `cjpm build` / `cjpm test` / `cjpm run` 均无 warning。**不得修改冻结测试来迁就实现。**
 
 ## 2. 工程与环境
@@ -16,7 +16,7 @@
 - stdx 固定 `1.0.6.1`，用 Skill 的 `scripts/setup_stdx.py --project <工程根>` 安装并配置。
 - 只导入实际使用的符号；1.0.6 不会因 `_` 前缀免除未使用告警。
 - **禁止**：随机数、当前时间/日期、公网访问、依赖哈希遍历顺序的输出、修改冻结测试。
-- 所有对外输出必须完全确定：同一输入在任意主机、任意次运行产生相同字节。
+- 所有对外输出必须完全确定：在固定工具链、依赖与压缩库下，相同输入重复运行产生相同字节。
 
 ## 3. 必须自然使用的能力
 
@@ -164,7 +164,7 @@ public struct RuneProfile {
   首尾不留 `-`。故 `canonicalTag("  Hello, W\u{f6}rld! ") == "hello-w\u{f6}rld"`，
   `canonicalTag("  EU  ") == "eu"`，`canonicalTag("---") == ""`。
 - `extractTags`：用正则 `#([\p{L}\p{N}_-]+)` 按**首次出现顺序**取出 `#tag`，
-  逐个 `canonicalTag`，丢弃规范化后为空的结果，不去重。
+  按 Unicode 码点匹配（`RegexFlag.Unicode`），读取第 1 捕获组后逐个 `canonicalTag`。丢弃规范化后为空的结果，不去重。
 - `classifyRunes`：一趟统计字母、数字、空白三类 Rune；标点与符号不计入任一类，
   因此 `counted()` 可以小于输入的 Rune 长度。
 
@@ -334,7 +334,7 @@ deflate 尾部只有 `close()` 之后才完整，所以 `payload()` 先关闭流
 | 顺序 | 条件 | reason |
 |---|---|---|
 | 1 | 总长 < `HEADER_BYTES + DIGEST_BYTES`，或读大端 u32 时不足 4 字节 | `truncated` |
-| 2 | 前 4 字节不是 `ELA1` | `magic` |
+| 2 | 前 4 字节与 `ELA1` 的字节序列不符，含非法 UTF-8 字节。按字节比较 | `magic` |
 | 3 | `HEADER_BYTES + payloadLength + DIGEST_BYTES != frame.size` | `payload-length` |
 | 4 | 载荷不是合法 deflate 流（`ZlibException`） | `payload` |
 | 5 | 解压结果长度 != 声明的 `rawLength` | `raw-length` |
@@ -454,8 +454,7 @@ public func demoReport(): Array<String>
 - `sortedTags()` 为 `["eu", "fees", "payroll", "rebalance"]`。
 - `net=95.25`，`kinds=credit:1|debit:1|note:1|transfer:1`，`gross=14575`。
 
-`main` 必须逐行输出以下黄金文本（末尾保留换行）。其中压缩后长度是本题固定的
-历史 stdx 1.0.5.1 / Windows x64 环境产物；不得从隐藏哈希猜测措辞：
+`main` 必须逐行输出以下黄金文本（末尾保留换行）。其中压缩后长度已在固定的 stdx 1.0.6.1 / Linux x64 环境复验。不同 zlib 版本可能产生不同的长度。
 
 ```text
 events=4

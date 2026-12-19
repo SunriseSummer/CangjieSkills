@@ -352,6 +352,7 @@ func extractTagsUsesRegexInFirstAppearanceOrder(): Unit {
     let found = extractTags("a #one and #Two-x plus ## none #one again")
     @Expect(String.join(found, delimiter: "|"), "one|two-x|one")
     @Expect(extractTags("no tags here").size, 0)
+    @Expect(String.join(extractTags("#仓颉9 #API #仓颉9"), delimiter: "|"), "仓颉9|api|仓颉9")
     @Expect(String.join(extractTags("#\u{c4}pfel"), delimiter: "|"), "\u{e4}pfel")
     @Expect(String.join(extractTags("#a1 #_b"), delimiter: "|"), "a1|b")
 }
@@ -893,6 +894,10 @@ func corruptMagicIsDetected(): Unit {
     let shifted = demoFrame()
     shifted[3] = b'2'
     @Expect(classifyFrame(shifted), "magic")
+    let binary = demoFrame()
+    binary[1] = 0xFFu8
+    @Expect(classifyFrame(binary), "magic")
+    @Expect(classifyFrame(binary[..4]), "truncated")
 }
 
 @Test
