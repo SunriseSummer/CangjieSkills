@@ -18,6 +18,7 @@ sys.dont_write_bytecode = True
 import accept_case as gate
 import accept_cli
 import protocol
+import diagnostics
 import projects
 import extended
 import verification
@@ -79,6 +80,10 @@ def metrics(stdout, folder):
     records = list(lines(trace.read_text(encoding="utf-8"))) if trace.exists() else []
     # Protocol 3 only measured commands with queries. Count successful node-only
     # expansions separately so a mixed --query/--node command is never counted twice.
+    # The first query batch can fail or return nothing. A later rewrite
+    # cannot make it a first-batch hit. Exclude node-only expansions.
+    first = next((r for r in records if r.get("queries")), {})
+    first_hits = [] if first.get("error") else first.get("result_ids", [])
     complete = [r for r in records if not r.get("error") and "result_ids" in r]
     records = [r for r in complete if r.get("queries")]
     nodes = [r for r in complete if not r.get("queries") and r.get("mode") in ("leaves", "indexes")]
@@ -104,6 +109,7 @@ def metrics(stdout, folder):
                 searches=len(records), queries=sum(len(x["queries"]) for x in records),
                 characters=sum(x.get("response_characters", 0) for x in records),
                 node_calls=len(nodes), node_characters=sum(x["response_characters"] for x in nodes),
+                first_hits=first_hits,
                 hits=sorted({i for r in records for i in r.get("result_ids", [])}))
 
 
@@ -207,6 +213,8 @@ def measure(args, name, rep):
             stats["failure"] = stats["verification"]["phase"]
         stats["usage_reported"] = bool(stats["total"])
         stats.update(task=name, repetition=rep, task_sha256=fingerprint(task),
+                     target_count=len(set(spec["knowledge"])),
+                     first_referenced=sorted(set(stats.pop("first_hits")) & set(spec["knowledge"])),
                      referenced=sorted(set(stats["hits"]) & set(spec["knowledge"])))
         stats["passed"] = protocol.successful(stats)
         path = args.out / f"{name}-{rep}.json"
@@ -242,11 +250,11 @@ def main():
     args.out.mkdir(parents=True)
     args.check_jobs = min(args.jobs, args.check_jobs)
     active = {name: fingerprint(gate.ROOT / name) for name in args.cases}
-    files = [Path(__file__), *(Path(m.__file__) for m in (gate, protocol, accept_cli, projects, extended, verification))]
+    files = [Path(__file__), *(Path(m.__file__) for m in (gate, protocol, accept_cli, projects, extended, verification, diagnostics))]
     harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in files}
     with ThreadPoolExecutor(args.check_jobs) as pool:
         args.initial = dict(zip(args.cases, pool.map(lambda n: reproduce(args, n), args.cases), strict=True))
-    info = {"protocol": 6, "check_jobs": args.check_jobs, "shell_wait_ms": SHELL_WAIT_MS,
+    info = {"protocol": 7, "check_jobs": args.check_jobs, "shell_wait_ms": SHELL_WAIT_MS,
             "initial": args.initial, "model": MODEL,
             "cases": active, "harness": harness,
             "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,

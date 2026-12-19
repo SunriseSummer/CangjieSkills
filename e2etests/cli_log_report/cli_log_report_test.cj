@@ -139,6 +139,16 @@ class TestAnalysis {
     }
 
     @TestCase
+    func keepsSimilarComponentNamesDistinct() {
+        let text = sampleText() + "\n2026-01-02 03:04:08 [WARN] worker: retry"
+        let report = analyzeText(text, minLevel: "WARN")
+        @Assert(report.componentNames(), ["api", "worker", "worker-1"])
+        @Assert(report.componentCount("worker"), 1)
+        @Assert(report.componentCount("worker-1"), 1)
+        @Assert(report.render().endsWith("component\tworker\t1\ncomponent\tworker-1\t1"))
+    }
+
+    @TestCase
     func rejectsInvalidMinimumLevel() {
         expectLogError { => analyzeText(sampleText(), minLevel: "NOTICE") }
     }
@@ -234,7 +244,7 @@ class TestCliEnvironmentAndIo {
     func capturesProbeOutput() {
         let result = runProbe("python", ["-c", "print('local-ok')"])
         @Assert(result.code, 0)
-        @Assert(result.stdout.trimAscii(), "local-ok")
+        @Assert(result.stdout, "local-ok\n")
         @Assert(result.stderr, "")
     }
 
@@ -242,7 +252,7 @@ class TestCliEnvironmentAndIo {
     func capturesProbeExitCode() {
         let result = runProbe("python", ["-c", "import sys; print('notice', file=sys.stderr); sys.exit(7)"])
         @Assert(result.stdout, "")
-        @Assert(result.stderr.trimAscii(), "notice")
+        @Assert(result.stderr, "notice\n")
         @Assert(result.code, 7)
     }
 

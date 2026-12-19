@@ -44,13 +44,22 @@ def validate_verification(r):
 
 
 def validate_trial(meta, r):
-    if meta.get("protocol") == 6:
+    if meta.get("protocol") in (6, 7):
         validate_verification(r)
+    if meta.get("protocol") == 7:
+        count, first, hits = r["target_count"], r["first_referenced"], r["referenced"]
+        retrieved = r["hits"]
+        if (type(count) is not int or count < 0
+                or not all(isinstance(ids, list) and all(isinstance(i, str) and i for i in ids)
+                           and len(ids) == len(set(ids)) for ids in (first, hits, retrieved))
+                or not set(first) <= set(hits) <= set(retrieved) or len(hits) > count
+                or (retrieved and not r["searches"])):
+            raise ValueError("inconsistent retrieval targets")
     if type(r["passed"]) is not bool or type(r["accepted"]) is not bool:
         raise ValueError("expected Boolean outcomes")
-    if meta.get("protocol") in (4, 5, 6) and not all(k in r for k in NODE_COUNTERS):
+    if meta.get("protocol") in (4, 5, 6, 7) and not all(k in r for k in NODE_COUNTERS):
         raise ValueError("missing node expansion counters")
-    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") in (4, 5, 6) else ()):
+    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") in (4, 5, 6, 7) else ()):
         value = r[key]
         if key == "turns" and value is None and not r["passed"]:
             continue
@@ -61,11 +70,11 @@ def validate_trial(meta, r):
         raise ValueError("invalid token or tool counts")
     if sum(r["tokens"].values()) != r["total"] or r["failed_checks"] > r["checks"]:
         raise ValueError("inconsistent token count or checks")
-    if meta.get("protocol", 1) in (2, 3, 4, 5, 6):
+    if meta.get("protocol", 1) in (2, 3, 4, 5, 6, 7):
         from protocol import successful
 
         # One shell tool call may contain several lookup processes.
-        if meta["protocol"] in (4, 5, 6) and (r["node_characters"] < r["node_calls"]
+        if meta["protocol"] in (4, 5, 6, 7) and (r["node_characters"] < r["node_calls"]
                                       or (not r["node_calls"] and r["node_characters"])):
             raise ValueError("inconsistent node expansion counters")
         edits = r["tools"].get("Edit", 0)
@@ -89,10 +98,10 @@ def read_run(directory):
     if (required - meta.keys() or not meta["cases"]
             or any(type(meta[k]) is not int or meta[k] < 1 for k in ("repeat", "jobs"))):
         raise ValueError(f"incomplete manifest: {directory}")
-    if meta.get("protocol") == 6 and (type(meta.get("check_jobs")) is not int
+    if meta.get("protocol") in (6, 7) and (type(meta.get("check_jobs")) is not int
                                       or not 1 <= meta["check_jobs"] <= meta["jobs"]):
         raise ValueError("invalid compiler concurrency")
-    if meta.get("protocol") in (3, 4, 5, 6):
+    if meta.get("protocol") in (3, 4, 5, 6, 7):
         initial = meta["initial"]
         if set(initial) != set(meta["cases"]) or not all(initial.values()):
             raise ValueError("missing seed failure evidence")
@@ -108,13 +117,16 @@ def read_run(directory):
         # Only export measurements. No workspace paths, prompts, queried identifiers or raw logs.
         row = {k: r[k] for k in (*COUNTERS, "task", "repetition", "tokens", "tools", "passed",
                                  "accepted", "status", "exit", "models")}
-        if meta.get("protocol") in (4, 5, 6):
+        if meta.get("protocol") in (4, 5, 6, 7):
             row.update((k, r[k]) for k in NODE_COUNTERS)
-        if meta.get("protocol") == 6:
+        if meta.get("protocol") in (6, 7):
             row.update(verification=r["verification"], self_checks=r["self_checks"])
         for field in ("reproduced", "verified_after_edit"):
             if field in r:
                 row[field] = r[field]
+        if meta.get("protocol") == 7:
+            row.update(target_count=r["target_count"], first_referenced=bool(r["first_referenced"]),
+                       first_reference_count=len(r["first_referenced"]), reference_count=len(r["referenced"]))
         row["referenced"] = bool(r["referenced"])
         row["turns"] = r["turns"] or 0
         rows.append(row)
@@ -127,6 +139,16 @@ def describe(rows):
         totals.update((key, sum(r[key] for r in rows)) for key in NODE_COUNTERS)
         totals["lookup_characters"] = totals["characters"] + totals["node_characters"]
     if "verification" in rows[0]:
+        # The shell transcript proves order relative to Edit. The verifier
+        # independently records completed checks, including noncanonical
+        # invocations. Never infer an edit order from the verifier alone.
+        recorded = [(len(r["self_checks"]), sum(c["kind"] != "pass" for c in r["self_checks"]))
+                    for r in rows]
+        totals["recorded_checks"] = sum(count for count, _ in recorded)
+        totals["recorded_failures"] = sum(failed for _, failed in recorded)
+        totals["check_disagreements"] = sum(
+            pair != (r["checks"], r["failed_checks"]) for r, pair in zip(rows, recorded, strict=True)
+        )
         totals["verification_timeouts"] = sum(r["verification"]["kind"] == "timeout" for r in rows)
         totals["self_timeouts"] = sum(c["kind"] == "timeout" for r in rows for c in r["self_checks"])
         totals["queue_ms"] = sum(c["queue_ms"] for r in rows for c in [*r["self_checks"], r["verification"]])
@@ -136,6 +158,14 @@ def describe(rows):
     totals["accepted"] = sum(r["accepted"] for r in rows)
     totals["referenced"] = sum(r["referenced"] for r in rows)
     totals["trials"] = len(rows)
+    if "first_referenced" in rows[0]:
+        totals["labeled_trials"] = sum(r["target_count"] > 0 for r in rows)
+        totals["first_referenced"] = sum(r["first_referenced"] for r in rows)
+        totals["first_reference_count"] = sum(r["first_reference_count"] for r in rows)
+        totals["reference_count"] = sum(r["reference_count"] for r in rows)
+        totals["target_count"] = sum(r["target_count"] for r in rows)
+        totals["first_clean"] = sum(r["passed"] and r["checks"] == 1 and not r["failed_checks"]
+                                    and len(r["self_checks"]) == 1 for r in rows)
     for key in ("reproduced", "verified_after_edit"):
         if key in rows[0]:
             totals[key] = sum(r[key] for r in rows)
@@ -162,6 +192,7 @@ def compare(before, after):
         raise ValueError("each run directory must be unique")
     groups = {}
     protocol = None
+    target_counts = {}
     for arm, directories in (("before", before), ("after", after)):
         skill = None
         samples = []
@@ -176,6 +207,10 @@ def compare(before, after):
                 raise ValueError("incompatible protocol, tasks, tools, model or repetitions")
             protocol = meta
             for row in rows:
+                if meta.get("protocol") == 7:
+                    count = row["target_count"]
+                    if target_counts.setdefault(row["task"], count) != count:
+                        raise ValueError("inconsistent target counts for the same task")
                 row["block"] = i
                 samples.append(row)
                 by_task[row["task"]].append(row)

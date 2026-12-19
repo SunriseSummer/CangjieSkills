@@ -25,7 +25,7 @@
 | `cjpm_profile_fix` | 测试环境覆盖、宿主环境隔离 | 检查 XML、种子和两种生产运行环境 |
 | `cjpm_workspace_fix` | 本地路径依赖、测试依赖、工作区成员 | 检查依赖图并按产物名运行 |
 | `resource_scope_fix` | 资源所有权与异常传播 | 检查自动关闭机制，禁止手工二次释放 |
-| `safe_fields` | 可失败解析、输入白名单、领域异常、日志脱敏 | 检查解析机制、输出边界和异常类型 |
+| `safe_fields` | 可失败解析、输入白名单、领域异常、日志脱敏 | 检查解析机制、敏感位置参数未绑定、输出边界和异常类型 |
 | `retry_budget` | 注入单调时间，在纳秒边界裁剪预算 | 排除真实等待和读取当前时刻 |
 | `query_multimap` | stdx URL 编码、重复键和查询结果独立性 | 离线配置 stdx，检查使用多值接口 |
 | `saturating_meter` | 结构体复制、可变方法、每步有符号饱和 | 检查整型饱和运算，排除浮点中转 |
@@ -41,7 +41,7 @@ python3 e2etests/accept_case.py cjpm_profile_fix --check /tmp/cj-profile
 
 ### 既有项目的独立复验
 
-`accept_cli.py` 在新建的 1.0.6 工程中复验 13 道题，共 138 个测试。可运行 `python3 e2etests/accept_cli.py json_config --check <已完成的工程目录>`。以题目原始文件名复制冻结测试，核对通过数和完整样例输出。只对三道 stdx 题配置离线扩展库。
+`accept_cli.py` 在新建的 1.0.6 工程中复验 13 道题，共 139 个测试。可运行 `python3 e2etests/accept_cli.py json_config --check <已完成的工程目录>`。以题目原始文件名复制冻结测试，核对通过数和完整样例输出。只对三道 stdx 题配置离线扩展库。
 
 | 任务 | 复验重点 |
 |---|---|
@@ -82,9 +82,11 @@ python3 e2etests/compare.py --before reports/before --after reports/after
 
 - 普通工程检查构建、测试总数、零跳过、零告警与运行结果。题目提供固定演示输出时核对原文。开放演示只检查指定格式或能否运行。程序语义仍由随题测试约束。
 - 通过原有 `accept.py` 复验 3 个源码审计项目、归档账本、本地同步和表达式虚拟机。同步和账本在独立 HOME 预置同一份 stdx 缓存。Kalman 项目编译本地 C 库，笔记服务临时签发回环地址证书。
-- `checks` 和 `failed_checks` 只计 Agent 触发的检查。包含查询的成功输出计入 `characters`。仅按节点展开的次数和字符数分别计入 `node_calls`、`node_characters`。两类字符之和为 `lookup_characters`，混合调用只计一次。
+- `checks` 和 `failed_checks` 只计会话记录中识别出的 `python3 check.py` 和对应失败。比较器另报验收器实际记录的 `recorded_checks` 和 `recorded_failures`，两套计数不一致的试次数见 `check_disagreements`。验收器记录本身无法证明自检与最后一次编辑的顺序。包含查询的成功输出计入 `characters`。仅按节点展开的次数和字符数分别计入 `node_calls`、`node_characters`。两类字符之和为 `lookup_characters`，混合调用只计一次。
 - `self_checks` 和 `verification` 分别记录实际启动的自检和独立复验。每条只保存结果类别、阶段、排队和检查耗时（毫秒）。工具请求被拒绝可能没有自检记录。阶段标识指出失败的外层命令，不能据此推断其内部具体子步骤。
 - 通过要求进程成功、模型匹配、有效检索、最后一次修改后收到成功标记并有对应的自检通过记录，且测评方独立复验通过。`accepted` 仅指后者。原 22 题的目标 ID 命中仅表明检索返回过该条。其余题未标注目标，不用于计算引用率。
+- 协议 7 仅在这 22 题上统计首查。分母 `labeled_trials` 包括检索失败的试次。`first_referenced` 统计第一次带查询的检索记录中至少返回一个目标的试次，空结果、记录报错、后续改写和单独展开节点都不能补记。混合调用按实际返回页面计。全程命中试次看 `referenced`，首查命中、全程命中和应查的目标条数分别看 `first_reference_count`、`reference_count` 和 `target_count`，各条数在题内去重后累加。命中不能证明 Agent 已读懂或采用。
+- `first_clean` 要求最终通过、只发起一次自检、没有失败且恰有一条自检记录。它和首查命中是两个独立指标。
 - 对比程序检查任务、脚本、初始失败类别、模型、工具链、归档和重复次数。保留所有失败与超时。有试次未报告用量时，不计算该组的 token 合计与分位数。总用量含输入、缓存读写和输出。另报扣除缓存读取的 `without_cache_read`，两项均不能直接折算费用。
 - 建议按 A、B、B、A 顺序各跑两批，使用不同输出目录。对比时依次传 `--before A1 A2 --after B1 B2`，加 `--out reports/comparison.json` 保存逐次结果。不同协议的数据分开报告。
 

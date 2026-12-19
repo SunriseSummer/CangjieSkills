@@ -14,6 +14,8 @@ import tempfile
 import tomllib
 from xml.etree import ElementTree
 
+from diagnostics import diagnostic, source_code
+
 ROOT = Path(__file__).resolve().parent
 DEFAULT_SKILL = ROOT.parent / ".agents/skills/cangjie-coding"
 ANSI = re.compile(r"\x1b(?:\[[0-9;?]*[a-zA-Z]|[78])")
@@ -46,15 +48,6 @@ class CommandFailure(ValueError):
                                   and output.rstrip().endswith("ACCEPT ERROR: cjpm test failed with exit code 1")
                                   and (self.failed_tests or ("error:" in output and "_test.cj:" in output)))
         super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{diagnostic(output)}")
-
-
-def diagnostic(output):
-    """Retain the actual assertion before cjpm repeats the case name in a summary."""
-    if len(output) <= 2500:
-        return output
-    issue = re.search(r"(?im)^[ \t]*(?:\[\s*(?:FAILED|ERROR)\s*\]\s*CASE:|(?:error|warning):)", output)
-    start = min(max(0, issue.start() - 100), len(output) - 2500) if issue else 0
-    return output[start:start + 1895] + "\n...\n" + output[-600:]
 
 
 def run(root, *args, **env):
@@ -194,20 +187,6 @@ def workspace(root):
     require(run(root, "cjpm", "run", "--name", "dispatch").splitlines()[0] == "21", "wrong charge")
 
 
-# Keep declarations separate across comments. These checks supplement compilation and execution.
-_NON_CODE = re.compile(
-    r'//[^\n]*|/\*.*?\*/|(?P<hash>#+)(?P<quote>["\']).*?(?P=quote)(?P=hash)|'
-    r'(?P<delimiter>"{3}|\'{3}|"|\')(?:\\.|(?!(?P=delimiter)).)*(?P=delimiter)', re.S
-)
-
-
-def source_code(text):
-    code = _NON_CODE.sub(" ", text)
-    require(not re.search(r"\bfunc\s+`?(?:assertEqual|assertNotEqual|expectEqual|expectNotEqual|fail)\b", code),
-            "do not replace assertion functions")
-    return code
-
-
 def table(value, name):
     require(isinstance(value, dict), f"{name} must be a TOML table")
     return value
@@ -222,6 +201,13 @@ def review(name, root):
         return
     text = (root / "src/solution.cj").read_text(encoding="utf-8")
     code = source_code(text)
+    if name == "safe_fields":
+        # Discarding a bound value still reads it. Require the positional
+        # placeholder in the declaration even when all redaction tests pass.
+        declarations = list(re.finditer(r"\bfunc\s+`?auditLine`?\s*\(", code))
+        require(declarations and all(re.match(r"[^,()]*,\s*_\s*:\s*String\s*\)", code[m.end():])
+                                     for m in declarations),
+                "auditLine must leave the sensitive positional parameter unbound (_: String)")
     checks = {
         "bench_render": (r"\b(?:StringBuilder|String\.join)\b", r"\+="),
         "resource_scope_fix": (r"\btry\s*\(", r"\.close\s*\(|\bfinally\b"),

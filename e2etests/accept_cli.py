@@ -12,9 +12,10 @@ import tempfile
 
 sys.dont_write_bytecode = True
 from accept_case import DEFAULT_SKILL, ROOT, require, run, source_code
+from diagnostics import mismatch
 
 TESTS = {"json_config": 6, "sha256_lines": 4, "zlib_roundtrip": 5, "metric_book_fix": 11,
-         "countdown_latch": 8, "tool_probe": 6, "cli_log_report": 29,
+         "countdown_latch": 8, "tool_probe": 6, "cli_log_report": 30,
          "annotated_registry": 11, "decimal_invoice": 12, "unicode_lexer": 11,
          "binary_frame_fix": 12, "bounded_mailbox_fix": 12, "source_catalog_increment": 11}
 STDX = {"json_config": "stdx.encoding.json", "sha256_lines": "stdx.crypto.digest",
@@ -85,8 +86,12 @@ def cli(task, root, runtime):
         text = (task / "task.md").read_text(encoding="utf-8")
         sections = re.findall(r"```text\n(.*?)```", text, re.S)
         expected = next(block for block in reversed(sections) if not block.startswith("cjpm "))
-        require(execute(root, runtime) == expected, "demo output differs from task.md")
-        require(run(root, "cjpm", "run").startswith(expected), "cjpm run differs from demo")
+        actual = execute(root, runtime)
+        if actual != expected:
+            raise ValueError(mismatch(expected, actual))
+        demo = run(root, "cjpm", "run").removesuffix("\ncjpm run finished\n")
+        if demo != expected:
+            raise ValueError(mismatch(expected, demo))
         return
     sample = root / "fixture"
     if name == "sha256_lines":
