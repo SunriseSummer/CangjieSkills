@@ -2,7 +2,7 @@
 
 `cangjie-coding` 将语言、工具链、标准库和扩展库知识保存在 SQLite 中。已知符号时优先定位声明，只知道用途时结合类型、操作和签名比较候选。查询和新操作模型的训练都能在 CPU 上离线完成，只用 Python 标准库与 SQLite FTS5。
 
-本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。参阅[首批检索与工程对照](docs/retrieval-first-lookup106.md)、[知识库验收范围](docs/quality-106.md)和[61 道端到端任务](e2etests/README.md)。
+本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。参阅[调用检索与工程对照](docs/retrieval-grounding106.md)、[知识库验收范围](docs/quality-106.md)和[61 道端到端任务](e2etests/README.md)。
 
 下图记录早期 v2 相比 `cangjie-1.0.5` 版本（v1）的优化情况：
 
@@ -29,6 +29,8 @@ python scripts/search_docs.py --node examples.collections.hashmap-counting --vie
 | --- | --- |
 | 只知道类型，想看可用成员 | `--query "std.collection.ArrayList" --max-results 1` |
 | 同时核对两个直接成员 | `--query "std.fs.File readFrom writeTo" --max-results 2` |
+| 查子类型继承的成员 | `--query "std.ast.FuncDecl.identifier"` |
+| 查返回值上的下一步操作 | `--query "Regex.find.matchString" --max-results 2` |
 | 掌握具体成员的参数 | `--query "ArrayList.add" --domain std --explain` |
 | 只知道想完成的操作 | `--query "无符号 16 位原子变量按默认内存序写入新值" --max-results 2` |
 | 需要可运行的代码 | `--query "如何统计词频" --domain examples`，从返回项选取 ID |
@@ -67,8 +69,8 @@ python maintain.py triage --reference
 
 - **契约与示例**　Linux 1.0.6 发布验收包含 624 项主测试。415 个语法片段均有工具链检查，其中 114 个还验证执行结果。6,657 条成员声明中，6,653 条通过编译验证，4 条保留隔离标记并核对预期诊断。
 - **知识覆盖**　[知识库验收记录](docs/quality-106.md)列出 6,488 个叶节点的实测范围、工程验证和未覆盖项。每个条目只为关联断言提供证据。
-- **检索回归**　2,212 道查询包含开发样本。1,934 道正例中，1,544 道首位命中，1,677 道进入前二，1,785 道进入前五。278 道负例全部正确留空。相对[上一版](docs/retrieval-integration106.md)有 5 道升至首位，新增 42 题两版持平。
-- **工程实测**　[两轮 61 题对照](docs/retrieval-first-lookup106.md)中，两版独立复验均通过 122 次。22 道预标注题的首批命中从 24/44 提升至 32/44。单题 token 中位数下降 11.9%，P90 下降 13.7%，P95 上升 1.4%。失败自检从 61 次增至 72 次。
+- **检索回归**　[2,254 道查询](docs/retrieval-grounding106.md)中，1,970 个正例有 1,587 个首位、1,721 个前二、1,829 个前五。相对上一版有 29 题升至首位，无降位，284 个负例全部留空。另对 591 个继承成员和 974 条两步声明路径逐项验证。
+- **工程实测**　[61 题重复对照](docs/retrieval-grounding106.md#真实工程对照)逐项记录首批命中、首次自检、独立复验和 token 用量。每轮 1,351 项测试，其中 22 道任务另有 47 个预先标注的检索目标。
 - **适用范围**　实测平台为 Linux x86‑64。详见[检索协议](docs/retrieval-v3.md)、[历史 SDK 验证](docs/verification-1.0.6.md)和[成员检查边界](tests/api_calls/coverage.md)。
 
 ```sh
