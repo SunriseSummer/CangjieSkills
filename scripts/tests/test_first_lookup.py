@@ -18,6 +18,7 @@ with patch.object(sys, "path", [str(ROOT), *sys.path]):
     import compare
     import diagnostics
     import measure
+    import verification
 
 
 class FirstLookupTests(unittest.TestCase):
@@ -77,6 +78,35 @@ class FirstLookupTests(unittest.TestCase):
         # Opposite discrepancies in two trials must not cancel out.
         other = dict(row, self_checks=[], checks=4, failed_checks=3)
         self.assertEqual(compare.describe([row, other])["check_disagreements"], 2)
+
+    def test_receipt_links_noncanonical_commands_to_final_files_only(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            project = root / "project"
+            project.mkdir()
+            source = project / "main.cj"
+            source.write_text("main() {}")
+            mark = "a" * 24
+            record = dict(kind="pass", receipt=mark, snapshot=verification.snapshot(project, [source.name]))
+            log = root / "checks.jsonl"
+            log.write_text(json.dumps(record))
+            bash = dict(name="Bash", id="1", input={"command": "python3  ./check.py"})
+            calls = [dict(name="Edit"), bash]
+            receipt = f"CHECK {mark}\nPASS 3"
+
+            def verify(content):
+                reply = dict(tool_use_id="1", content=content)
+                result = verification.reconcile(root, [source.name], calls, [dict(type="user", message=dict(content=[reply]))])
+                self.assertEqual(result["self_checks"], [{"kind": "pass"}])
+                return result["verified_after_edit"]
+
+            self.assertTrue(verify(receipt))
+            for bad in ("PASS 3", receipt.replace("a", "b"), receipt + "\n" + receipt, "CHECK " + mark):
+                self.assertFalse(verify(bad))
+            source.write_text("main() { 0 }")
+            self.assertFalse(verify(receipt))
+            source.unlink()
+            self.assertFalse(verify(receipt))
 
     def test_package_assertion_guard_ignores_class_methods_strings_and_nested_comments(self):
         source = '''

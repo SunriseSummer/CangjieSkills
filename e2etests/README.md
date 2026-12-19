@@ -82,7 +82,8 @@ python3 e2etests/compare.py --before reports/before --after reports/after
 
 - 普通工程检查构建、测试总数、零跳过、零告警与运行结果。题目提供固定演示输出时核对原文。开放演示只检查指定格式或能否运行。程序语义仍由随题测试约束。
 - 通过原有 `accept.py` 复验 3 个源码审计项目、归档账本、本地同步和表达式虚拟机。同步和账本在独立 HOME 预置同一份 stdx 缓存。Kalman 项目编译本地 C 库，笔记服务临时签发回环地址证书。
-- `checks` 和 `failed_checks` 只计会话记录中识别出的 `python3 check.py` 和对应失败。比较器另报验收器实际记录的 `recorded_checks` 和 `recorded_failures`，两套计数不一致的试次数见 `check_disagreements`。验收器记录本身无法证明自检与最后一次编辑的顺序。包含查询的成功输出计入 `characters`。仅按节点展开的次数和字符数分别计入 `node_calls`、`node_characters`。两类字符之和为 `lookup_characters`，混合调用只计一次。
+- 协议 8 用每次自检独立生成的随机回执关联 Bash 返回和验收记录。末次回执须唯一、对应通过记录、在最后一次编辑后发起且收到 PASS，格式化后送检的可编辑文件摘要也须与提交一致。回执和源码摘要不写入报告。这只用于测量，不能隔离不可信代码。
+- `checks` 和 `failed_checks` 统计有对应回执的 Bash 调用和原样发起的 `python3 check.py` 请求及其失败，交集只计一次。协议 7 及以前仅识别原样请求。比较器另报验收器实际记录的 `recorded_checks` 和 `recorded_failures`，两套计数不一致的试次数见 `check_disagreements`。验收器记录本身无法证明自检与最后一次编辑的顺序。包含查询的成功输出计入 `characters`。仅按节点展开的次数和字符数分别计入 `node_calls`、`node_characters`。两类字符之和为 `lookup_characters`，混合调用只计一次。
 - `self_checks` 和 `verification` 分别记录实际启动的自检和独立复验。每条只保存结果类别、阶段、排队和检查耗时（毫秒）。工具请求被拒绝可能没有自检记录。阶段标识指出失败的外层命令，不能据此推断其内部具体子步骤。
 - 通过要求进程成功、模型匹配、有效检索、最后一次修改后收到成功标记并有对应的自检通过记录，且测评方独立复验通过。`accepted` 仅指后者。原 22 题的目标 ID 命中仅表明检索返回过该条。其余题未标注目标，不用于计算引用率。
 - 协议 7 仅在这 22 题上统计首查。分母 `labeled_trials` 包括检索失败的试次。`first_referenced` 统计第一次带查询的检索记录中至少返回一个目标的试次，空结果、记录报错、后续改写和单独展开节点都不能补记。混合调用按实际返回页面计。全程命中试次看 `referenced`，首查命中、全程命中和应查的目标条数分别看 `first_reference_count`、`reference_count` 和 `target_count`，各条数在题内去重后累加。命中不能证明 Agent 已读懂或采用。

@@ -19,6 +19,14 @@ class RouteCliTests {
         @Assert(plan.inputs, ["a.log", "b.log"])
     }
 
+    @TestCase func keepsEqualsInPatternAndStopsAtTerminator() {
+        let plan = RouteCli.parse(["--route=pair=^k=v$", "-r", "other=^k", "--", "--route=unused=x"])
+        @Assert(plan.rules.size, 2)
+        @Assert(plan.rules[0].pattern, "^k=v$")
+        @Assert(plan.classify(["k=v", "k=a"]), ["pair:k=v", "other:k=a"])
+        @Assert(plan.inputs, ["--route=unused=x"])
+    }
+
     @TestCase func optionalDefaultWithoutValueUsesOther() {
         @Assert(RouteCli.parse(["-r", "x=x", "--default"]).defaultTag.getOrThrow(), "other")
         @Assert(RouteCli.parse(["-r", "x=x", "-d"]).defaultTag.getOrThrow(), "other")

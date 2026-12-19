@@ -44,9 +44,9 @@ def validate_verification(r):
 
 
 def validate_trial(meta, r):
-    if meta.get("protocol") in (6, 7):
+    if meta.get("protocol") in (6, 7, 8):
         validate_verification(r)
-    if meta.get("protocol") == 7:
+    if meta.get("protocol") in (7, 8):
         count, first, hits = r["target_count"], r["first_referenced"], r["referenced"]
         retrieved = r["hits"]
         if (type(count) is not int or count < 0
@@ -57,9 +57,9 @@ def validate_trial(meta, r):
             raise ValueError("inconsistent retrieval targets")
     if type(r["passed"]) is not bool or type(r["accepted"]) is not bool:
         raise ValueError("expected Boolean outcomes")
-    if meta.get("protocol") in (4, 5, 6, 7) and not all(k in r for k in NODE_COUNTERS):
+    if meta.get("protocol") in (4, 5, 6, 7, 8) and not all(k in r for k in NODE_COUNTERS):
         raise ValueError("missing node expansion counters")
-    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") in (4, 5, 6, 7) else ()):
+    for key in COUNTERS + (NODE_COUNTERS if meta.get("protocol") in (4, 5, 6, 7, 8) else ()):
         value = r[key]
         if key == "turns" and value is None and not r["passed"]:
             continue
@@ -70,11 +70,11 @@ def validate_trial(meta, r):
         raise ValueError("invalid token or tool counts")
     if sum(r["tokens"].values()) != r["total"] or r["failed_checks"] > r["checks"]:
         raise ValueError("inconsistent token count or checks")
-    if meta.get("protocol", 1) in (2, 3, 4, 5, 6, 7):
+    if meta.get("protocol", 1) in (2, 3, 4, 5, 6, 7, 8):
         from protocol import successful
 
         # One shell tool call may contain several lookup processes.
-        if meta["protocol"] in (4, 5, 6, 7) and (r["node_characters"] < r["node_calls"]
+        if meta["protocol"] in (4, 5, 6, 7, 8) and (r["node_characters"] < r["node_calls"]
                                       or (not r["node_calls"] and r["node_characters"])):
             raise ValueError("inconsistent node expansion counters")
         edits = r["tools"].get("Edit", 0)
@@ -98,10 +98,10 @@ def read_run(directory):
     if (required - meta.keys() or not meta["cases"]
             or any(type(meta[k]) is not int or meta[k] < 1 for k in ("repeat", "jobs"))):
         raise ValueError(f"incomplete manifest: {directory}")
-    if meta.get("protocol") in (6, 7) and (type(meta.get("check_jobs")) is not int
+    if meta.get("protocol") in (6, 7, 8) and (type(meta.get("check_jobs")) is not int
                                       or not 1 <= meta["check_jobs"] <= meta["jobs"]):
         raise ValueError("invalid compiler concurrency")
-    if meta.get("protocol") in (3, 4, 5, 6, 7):
+    if meta.get("protocol") in (3, 4, 5, 6, 7, 8):
         initial = meta["initial"]
         if set(initial) != set(meta["cases"]) or not all(initial.values()):
             raise ValueError("missing seed failure evidence")
@@ -117,14 +117,14 @@ def read_run(directory):
         # Only export measurements. No workspace paths, prompts, queried identifiers or raw logs.
         row = {k: r[k] for k in (*COUNTERS, "task", "repetition", "tokens", "tools", "passed",
                                  "accepted", "status", "exit", "models")}
-        if meta.get("protocol") in (4, 5, 6, 7):
+        if meta.get("protocol") in (4, 5, 6, 7, 8):
             row.update((k, r[k]) for k in NODE_COUNTERS)
-        if meta.get("protocol") in (6, 7):
+        if meta.get("protocol") in (6, 7, 8):
             row.update(verification=r["verification"], self_checks=r["self_checks"])
         for field in ("reproduced", "verified_after_edit"):
             if field in r:
                 row[field] = r[field]
-        if meta.get("protocol") == 7:
+        if meta.get("protocol") in (7, 8):
             row.update(target_count=r["target_count"], first_referenced=bool(r["first_referenced"]),
                        first_reference_count=len(r["first_referenced"]), reference_count=len(r["referenced"]))
         row["referenced"] = bool(r["referenced"])
@@ -207,7 +207,7 @@ def compare(before, after):
                 raise ValueError("incompatible protocol, tasks, tools, model or repetitions")
             protocol = meta
             for row in rows:
-                if meta.get("protocol") == 7:
+                if meta.get("protocol") in (7, 8):
                     count = row["target_count"]
                     if target_counts.setdefault(row["task"], count) != count:
                         raise ValueError("inconsistent target counts for the same task")

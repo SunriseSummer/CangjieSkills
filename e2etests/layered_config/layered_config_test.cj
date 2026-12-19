@@ -27,6 +27,12 @@ class LayeredConfigTests {
         @Assert(config.requireText("name"), "value with spaces")
     }
 
+    @TestCase func trimsTextBoundariesOnly() {
+        let config = LayeredConfig.parse(" a = s:\t k=v  # note \t\nb=s:   \n")
+        @Assert(config.requireText("a"), "k=v  # note")
+        @Assert(config.requireText("b"), "")
+    }
+
     @TestCase func overlayUsesHigherPrecedence() {
         let low = LayeredConfig.parse("name=s:base\nport=i:80\n")
         let high = LayeredConfig.parse("port=i:443\nsecure=b:true\n")
@@ -49,7 +55,12 @@ class LayeredConfigTests {
     @TestCase func missingKeyFails() { expectConfigError { => LayeredConfig().requireText("missing"); () } }
     @TestCase func wrongTypeFails() { expectConfigError { => LayeredConfig.parse("port=i:80\n").requireText("port"); () } }
     @TestCase func duplicateKeyFails() { expectConfigError { => LayeredConfig.parse("a=s:x\na=s:y\n"); () } }
-    @TestCase func malformedValuesFail() { expectConfigError { => LayeredConfig.parse("a=i:nope\nb=b:yes\nc=x:value\n"); () } }
+    @TestCase func malformedValuesFail() {
+        expectConfigError { => LayeredConfig.parse("a=i:nope\nb=b:yes\nc=x:value\n"); () }
+        for (line in ["a=i:nope", "b=b:yes", "c=x:value", "=s:x", "missing"]) {
+            expectConfigError { => LayeredConfig.parse(line); () }
+        }
+    }
 
     @TestCase func errorMessageContainsEveryLine() {
         try {

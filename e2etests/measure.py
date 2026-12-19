@@ -6,7 +6,6 @@ from concurrent.futures import ThreadPoolExecutor
 from hashlib import sha256
 import json
 import os
-import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -71,7 +70,7 @@ def lines(value):
             continue
 
 
-def metrics(stdout, folder):
+def metrics(stdout, folder, editable=()):
     events = list(lines(stdout))
     calls = [c for e in events if e.get("type") == "assistant"
              for c in e["message"]["content"] if c["type"] == "tool_use"]
@@ -90,21 +89,10 @@ def metrics(stdout, folder):
     usage = result.get("usage", {})
     fields = ("input_tokens", "cache_creation_input_tokens", "cache_read_input_tokens", "output_tokens")
     stats = {k: usage.get(k, 0) for k in fields}
-    checks = [x["id"] for x in calls if x["input"].get("command") == "python3 check.py"]
-    outcomes = {x["tool_use_id"]: x for e in events if e["type"] == "user"
-                for x in e["message"]["content"] if isinstance(x, dict) and x.get("tool_use_id") in checks}
-    failed = [k for k, x in outcomes.items() if x.get("is_error")]
-    first_check = next((i for i, call in enumerate(calls) if call["id"] in checks), len(calls))
-    edits = [i for i, call in enumerate(calls) if call["name"] == "Edit"]
-    last = outcomes.get(checks[-1]) if checks else None
-    last_check = max((i for i, c in enumerate(calls) if c["id"] in checks), default=-1)
-    verified = bool(last and not last.get("is_error") and re.search(r"(?m)^PASS [1-9]\d*\s*$", str(last.get("content", "")))
-                    and edits and last_check > edits[-1])
+    audit = verification.reconcile(folder, editable, calls, events)
     return dict(tokens=stats, total=sum(stats.values()), turns=result.get("num_turns"),
-                tools=dict(Counter(x["name"] for x in calls)), checks=len(checks), failed_checks=len(failed),
-                verified_after_edit=verified,
+                tools=dict(Counter(x["name"] for x in calls)), **audit,
                 denials=len(result.get("permission_denials", [])), status=result.get("subtype", "no_result"),
-                edits_after_check=sum(c["name"] == "Edit" for c in calls[first_check + 1:]),
                 models=sorted({e["message"]["model"] for e in events if e["type"] == "assistant"}),
                 searches=len(records), queries=sum(len(x["queries"]) for x in records),
                 characters=sum(x.get("response_characters", 0) for x in records),
@@ -197,16 +185,12 @@ def measure(args, name, rep):
         try:
             proc = subprocess.run(cmd, cwd=folder, env=env, text=True, capture_output=True,
                                   stdin=subprocess.DEVNULL, timeout=1800 if name in projects.NAMES else 480)
-            stats = metrics(proc.stdout, folder)
+            stats = metrics(proc.stdout, folder, spec["editable"])
             stats["exit"] = proc.returncode
         except subprocess.TimeoutExpired as e:
-            stats = metrics((e.stdout or b"").decode(errors="replace"), folder)
+            stats = metrics((e.stdout or b"").decode(errors="replace"), folder, spec["editable"])
             stats["exit"] = "timeout"
         stats["seconds"] = round(time.monotonic() - start, 2)
-        attempts = folder / "checks.jsonl"
-        stats["self_checks"] = list(lines(attempts.read_text(encoding="utf-8"))) if attempts.exists() else []
-        stats["verified_after_edit"] = bool(stats["verified_after_edit"] and stats["self_checks"]
-                                             and stats["self_checks"][-1]["kind"] == "pass")
         stats["verification"] = verification.check(args.slots, task, project, skill, args.archive)
         stats["accepted"] = stats["verification"]["kind"] == "pass"
         if not stats["accepted"]:
@@ -254,7 +238,7 @@ def main():
     harness = {p.name: sha256(p.read_bytes()).hexdigest() for p in files}
     with ThreadPoolExecutor(args.check_jobs) as pool:
         args.initial = dict(zip(args.cases, pool.map(lambda n: reproduce(args, n), args.cases), strict=True))
-    info = {"protocol": 7, "check_jobs": args.check_jobs, "shell_wait_ms": SHELL_WAIT_MS,
+    info = {"protocol": 8, "check_jobs": args.check_jobs, "shell_wait_ms": SHELL_WAIT_MS,
             "initial": args.initial, "model": MODEL,
             "cases": active, "harness": harness,
             "stdx_zip": sha256(args.archive.read_bytes()).hexdigest() if args.archive else None,
