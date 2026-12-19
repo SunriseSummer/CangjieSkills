@@ -10,6 +10,7 @@ from pathlib import Path
 from edition import CANGJIE
 
 from .backend import configure_backend, current_backend, load_pages, load_records
+from .bindings import retry_hint
 from .catalog import build_catalog, normalized_selector
 from .constants import DEFAULT_MAX_CHARS, DEFAULT_MAX_PAGES
 from .expansion import (
@@ -21,6 +22,7 @@ from .expansion import (
 from .output import (
     append_trace,
     batch_match_payload,
+    ordinary_use_ready,
     print_expansion,
     print_manifest,
     rendered,
@@ -92,6 +94,19 @@ def parse_args() -> argparse.Namespace:
         help="Append one machine-readable JSONL audit record for this invocation",
     )
     return parser.parse_args()
+
+
+def batch_guidance(groups):
+    """Count distinct, usable top results without certifying the whole batch."""
+    ready = {
+        hits[0].record["id"] for _, _, hits in groups
+        if hits and "partial-members" not in hits[0].evidence and ordinary_use_ready(hits[0])
+    }
+    if len(ready) < 2:
+        return ""
+    misses = sum(not hits for _, _, hits in groups)
+    gaps = f"，{misses} 个问题无匹配" if misses else ""
+    return f"本批首位有 {len(ready)} 项可据签名调用{gaps}。开发时先编辑已确认部分，构建后按诊断补查。"
 
 
 def main() -> int:
@@ -179,9 +194,11 @@ def main() -> int:
                     item_terms = [x for x in item_terms if x in anchors and x not in STOP]
                 groups.append((item, item_terms, item_hits))
                 if not args.json:
+                    suggest = not item_hits and args.strategy == "hybrid" and not (args.all_terms or args.domain or args.kind)
                     outputs.append(
                         rendered(print_manifest, item_hits, item, item_terms, seen_documents,
-                                 explain=args.explain, omitted=len(hits) - len(item_hits))
+                                 explain=args.explain, omitted=len(hits) - len(item_hits),
+                                 hint=retry_hint(item) if suggest else "")
                     )
             if args.json:
                 result = batch_match_payload(groups)
@@ -191,6 +208,10 @@ def main() -> int:
                     indent=2,
                 )
             else:
+                if len(groups) > 1 and not args.explain and args.strategy == "hybrid":
+                    guide = batch_guidance(groups)
+                    if guide:
+                        outputs.append(guide)
                 output = "\n".join(part.rstrip() for part in outputs) + "\n"
             sys.stdout.write(output + ("" if output.endswith("\n") else "\n"))
             append_trace(

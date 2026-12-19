@@ -3,6 +3,7 @@
 import re
 
 from .backend import current_backend
+from .brief import field_signature
 from .models import Hit
 
 
@@ -49,17 +50,20 @@ def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
     if query.strip() not in {name, f"{record.get('package')}.{name}"} and not (
             {"bound-type", "type-list"} & set(hit.evidence)):
         return ""
-    declarations = []
+    declarations = {}
     names = []
     for child in current_backend().children(record["id"]):
         if child.get("availability") == "quarantined" or child["kind"] not in {"api-member", "api-member-index"}:
             continue
         names.append(child["title"].rsplit(".", 1)[-1].split("(")[0])
-        declarations.extend(child.get("signatures") or [child.get("signature") or names[-1]])
+        for signature in child.get("signatures") or [child.get("signature") or names[-1]]:
+            declarations[signature] = field_signature(child, signature)
     if not declarations:
         return ""
-    declarations = list(dict.fromkeys(declarations))
-    complete = " · ".join(declarations)
+    complete = " · ".join(declarations.values())
+    if len(complete) > budget:
+        # Restoring a field modifier must never displace a parameter list.
+        complete = " · ".join(declarations)
     if len(complete) <= budget:
         return "直接成员 " + complete
     if grouped := compact(declarations, name, budget):

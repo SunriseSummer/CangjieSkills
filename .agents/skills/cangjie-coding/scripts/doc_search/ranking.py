@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 import re
 
-from . import bindings, receiver, roles
+from . import bindings, grounding, receiver, roles
 from .catalog import normalized_selector, normalized_title, selected_domains, selected_kinds
 from .constants import BROAD_ROUTING_ROOTS, NON_ACTION_QUERY_TERMS
 from .content import matching_snippets
@@ -41,7 +41,7 @@ def manifest_hits(
             return []
         if not kinds and strategy == "hybrid":
             bound = bindings.bind(query, domains)
-            if bound:
+            if bound is not None:
                 return bound[:actual_limit]
         result = route(query, args)
         if result is not None:
@@ -50,7 +50,8 @@ def manifest_hits(
             local = receiver.rank(query, terms, domains) or bindings.question(query, domains)
             if local and local.confident:
                 found = receiver.declarations(local, args, domains, qualified=local.query != query)
-                return roles.resolve(query, found, getattr(args, "explain", False))[:actual_limit]
+                found = roles.resolve(query, found, getattr(args, "explain", False))
+                return grounding.refine(query, local.plan, domains, found, args)[:actual_limit]
     candidates, scores, plan = recall(query, terms, args, domains, kinds)
     if records is not None:
         allowed = {r["id"] for r in records}
@@ -71,6 +72,7 @@ def manifest_hits(
 
             hits = blend(query, plan, domains, hits, local, args)
             hits = roles.resolve(query, hits, getattr(args, "explain", False))
+            hits = grounding.refine(query, plan, domains, hits, args)
         return hits[:actual_limit]
     tokens = query.split()
     for record in candidates:

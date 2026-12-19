@@ -9,6 +9,7 @@ import re
 import sys
 import time
 
+from .brief import field_signature, reminders, snippets
 from .overloads import focused_child_contracts, overload_summary, per_signature
 from .constants import GENERIC_ARGUMENT_TERMS
 from .content import prepare_search_content
@@ -28,18 +29,18 @@ def contract_key(hit: Hit, limit: int) -> tuple:
 
 def print_manifest(
     hits: list[Hit], query: str, terms: list[str] | None = None,
-    seen: dict[tuple, str] | None = None, *, explain: bool = False, omitted: int = 0,
+    seen: dict[tuple, str] | None = None, *, explain: bool = False, omitted: int = 0, hint: str = "",
 ) -> None:
     shape_note = query_shape_note(query)
     reason = hits[0].evidence if hits else ()
     bound = reason and reason[0] in {
-        "bound-member", "type-list", "package-function", "package-members", "partial-members",
+        "exact-id", "bound-member", "inherited", "result-member", "type-list", "package-function", "package-members", "partial-members",
     }
     if shape_note and not bound:
         print(shape_note)
         print()
     if not hits:
-        print(f"{query!r} → 无匹配")
+        print(f"{query!r} → 无匹配" + (f"。{hint}" if hint else ""))
         return
     print(f"## {query}")
     if declaration := declared_type(query, hits):
@@ -70,7 +71,7 @@ def print_manifest(
         print(f"未在直接成员中找到 {', '.join(reason[1:])}。请核对拼写、扩展或继承关系。")
     if bound and omitted > 0:
         print(f"另有 {omitted} 个已匹配的声明。查看全部请加 --max-results {len(hits) + omitted}。")
-    elif collectively_unmatched and reason[:1] != ("partial-members",):
+    elif collectively_unmatched and not bound:
         print(f"did not match query term(s): {', '.join(collectively_unmatched)}; 请核对拼写。")
     elif top_unmatched and not bound:
         print("首条未覆盖所有词。需同页匹配用 --all-terms，独立意图分写 --query。")
@@ -83,6 +84,10 @@ def print_manifest(
             print(f"- {record.get('kind')} L{record.get('level')} score={hit.score}")
             if hit.evidence:
                 print("- evidence: " + ", ".join(hit.evidence))
+        if "inherited" in hit.evidence:
+            print(f"- 继承自 `{record['title'].rsplit('.', 1)[0]}`")
+        if "unwrap-option" in hit.evidence:
+            print("- 先解包上一项的 Option，再访问此成员。")
         if hit.approximate:
             print("- spelling_suggestion，仅提示拼写，使用前核实。")
         package = package_outline(query, hit)
@@ -109,16 +114,19 @@ def print_manifest(
             notes = per_signature(record, shown)
             for signature in shown:
                 note = " " + notes[signature] if notes else ""
-                print(f"- `{signature.replace(chr(10), ' ')}`{note}")
+                shown_signature = field_signature(record, signature)
+                print(f"- `{shown_signature.replace(chr(10), ' ')}`{note}")
             if not notes and record.get("summary"):
                 print(f"- {record['summary']}")
+            if reminder := reminders(record, shown):
+                print(f"- {reminder}")
         if outline:
             print(f"- {outline}")
         for contract in contracts:
             print(
                 f"- `{contract['signature']}` {contract['summary']} [{contract['id']}]"
             )
-        for snippet in hit.matched_snippets:
+        for snippet in snippets(hit, explain):
             if not explain and snippet.startswith("|"):
                 # Local Markdown links are navigation metadata. Leave code,
                 # signatures and descriptions intact in compact text mode.
@@ -169,6 +177,7 @@ def ordinary_use_ready(hit: Hit) -> bool:
             member in hit.matched_terms and output_signatures(hit) and hit.record.get("summary")
         )
     return bool(focused_child_contracts(hit))
+
 
 def hit_payload(hit: Hit) -> dict:
     # Ignore legacy provenance keys if a caller supplies an old in-memory

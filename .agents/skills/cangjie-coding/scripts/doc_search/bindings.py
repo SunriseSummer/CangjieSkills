@@ -4,9 +4,10 @@ from __future__ import annotations
 
 import re
 
-from . import receiver
+from . import receiver, relations
 from .backend import current_backend
 from .query import domain_match, routing_terms_for
+from .relations import owner_record
 from .scoped import api_hit
 from .symbols import Reference, exact_declarations
 
@@ -18,20 +19,14 @@ _LIST = re.compile(
     rf"(?:(?:\s+|\.)(?P<actions>[a-z_]\w*(?:\(\))?(?:[ ,]+(?:{_OWNER}\.)?[a-z_]\w*(?:\(\))?){{0,7}}))?",
     re.ASCII,
 )
+# Only the package may be separated by a space. A trailing package
+# qualifier after a search term is not a chain of method calls.
+_PATH = re.compile(
+    rf"(?:({_PACKAGE})[ .])?({_OWNER})\.([a-z_]\w*(?:\.[a-z_]\w*)*)", re.ASCII,
+)
 _TYPES = re.compile(rf"({_PACKAGE})[ .]({_OWNER}(?:[ ,]+{_OWNER}){{1,5}})", re.ASCII)
 _FUNCTION = re.compile(rf"({_PACKAGE})\s+([a-z_]\w*(?:\(\))?(?:[ ,]+[a-z_]\w*(?:\(\))?){{0,5}})", re.ASCII)
 _QUESTION = re.compile(rf"({_PACKAGE})[ .]({_OWNER}){_GENERIC}\s+(.+)", re.ASCII)
-
-
-def owner_record(name, package, domains):
-    backend = current_backend()
-    choices = [
-        r for key, _ in receiver.type_names(backend).get(name, ())
-        for r in backend.exact(key)
-        if (not package or r.get("package") == package) and domain_match(r, domains)
-        and r.get("availability") != "quarantined"
-    ]
-    return choices[0] if len(choices) == 1 else None
 
 
 def ordered(hits):
@@ -83,21 +78,68 @@ def functions(match, domains):
     return ordered(result)
 
 
+_NAMED = re.compile(rf"(?:({_PACKAGE})\.)?({_OWNER})\.([a-z_]\w*)(?:\(\))?", re.ASCII)
+
+
+def qualified_list(text, domains):
+    """Resolve separate calls, not a call with a type argument or prose tail."""
+    parts = re.split(r"[, ]+", text)
+    package = parts.pop(0) if re.fullmatch(_PACKAGE, parts[0], re.ASCII) else ""
+    if not 2 <= len(parts) <= 8 or not all(_NAMED.fullmatch(p) for p in parts):
+        return None
+    result = {}
+    for part in parts:
+        prefix, name, action = _NAMED.fullmatch(part).groups()
+        if package and prefix and prefix != package:
+            return None
+        ref = Reference(prefix or package, name, action, True)
+        choices = exact_declarations(ref, domains, set())
+        if len(choices) != 1 or choices[0][0]["availability"] != "documented":
+            return None
+        record = choices[0][0]
+        result[record["id"]] = api_hit(part, record, "bound-member")
+    return ordered(list(result.values()))
+
+
+def extension_list(package, name, actions, domains):
+    """An extension package may differ from the package declaring the receiver."""
+    if not actions or not owner_record(name, None, domains):
+        return None
+    items = list(dict.fromkeys(re.split(r"[, ]+", actions)))
+    if len(items) < 2 or any("." in item for item in items):
+        return None
+    return qualified_list(" ".join(f"{package}.{name}.{item}" for item in items), domains)
+
+
 def bind(query, domains):
-    """Require direct evidence. Leave ambiguous receivers and constraints to normal search."""
+    """Return None to fall back, or an empty list for a rejected explicit path."""
     text = query.strip().strip("`")
+    if match := _PATH.fullmatch(text):
+        package, name, actions = match.groups()
+        owner = owner_record(name, package, domains)
+        if "." in actions:
+            # A prefix may be callable even when its result lacks the next
+            # member. Never label that prefix as the answer to the chain.
+            if not owner or actions.count(".") >= 4:
+                return []
+            return ordered(relations.follow(owner, actions.split("."), domains) or [])
+        if owner and relations.single_base(owner):
+            if result := relations.follow(owner, [actions], domains):
+                return ordered(result)
     if " " not in text and "," not in text and "<" not in text:
         # A pasted result ID is a navigation request. It should disclose the
         # same direct members as its type name, without a random second hit.
-        if text.startswith(("std.", "stdx.")):
+        if text.startswith(("std.", "stdx.", "examples.", "tools.", "language.")):
             records = current_backend().exact(text)
             if len(records) == 1:
                 record = records[0]
-                if (record["id"] == text and record["kind"] in {"api-type", "api-package"}
+                if (record["id"] == text
                         and record.get("availability") != "quarantined" and domain_match(record, domains)):
-                    reason = "bound-type" if record["kind"] == "api-type" else "bound-package"
+                    reason = {"api-type": "bound-type", "api-package": "bound-package"}.get(record["kind"], "exact-id")
                     return [api_hit(text, record, reason)]
         return None
+    if text.count(".") >= 2 and (result := qualified_list(text, domains)):
+        return result
     if match := _TYPES.fullmatch(text):
         names = dict.fromkeys(re.split("[ ,]+", match[2]))
         records = [owner_record(name, match[1], domains) for name in names]
@@ -113,23 +155,22 @@ def bind(query, domains):
     package, name, actions = match.groups()
     owner = owner_record(name, package, domains)
     if not owner:
-        return None
+        return extension_list(package, name, actions, domains) if package else None
     if not actions:
         return [api_hit(query, owner, "bound-type")]
     # Direct children keep an overloaded family intact. An extension or a
     # method of an unrelated type must never masquerade as a direct member.
-    records = current_backend().children(owner["id"])
     names = dict.fromkeys(s.removeprefix(name + ".").removesuffix("()") for s in re.split("[ ,]+", actions))
     result, missing = [], []
     for action in names:
-        choices = [r for r in records if r["kind"] in {"api-member", "api-member-index"}
-                   and r.get("availability") != "quarantined" and r["title"].rsplit(".", 1)[-1] == action]
-        if len(choices) != 1:
+        choice = relations.resolve(owner, action, domains)
+        if not choice:
             missing.append(action)
             continue
         # Sibling words appearing in an example are not overload constraints.
         phrase = f"{package + '.' if package else ''}{name}.{action}"
-        hit = api_hit(phrase if len(names) > 1 else query, choices[0], "bound-member")
+        hit = api_hit(phrase if len(names) > 1 else query, choice,
+                      "bound-member" if choice["parent"] == owner["id"] else "inherited")
         result.append(hit)
     if missing:
         # Two independent exact matches establish list intent. Do not guess
@@ -166,3 +207,28 @@ def question(query, domains):
     if other and other.ranked[0][0] > 0 and other.ranked[0][1]["id"] == winner["id"]:
         return rank
     return None
+
+
+def retry_hint(query):
+    """Suggest a new lookup on a miss, never report it as a hit."""
+    text = query.strip().strip("`")
+    path = _PATH.fullmatch(text)
+    if path and "." in path[3]:
+        prefix = text[:path.start(3)] + path[3].partition(".")[0]
+        return f"无法核实整条路径。先查 `{prefix}`，按实际返回类型分步查询。"
+    if match := re.fullmatch(r"(stdx?(?:\.[a-z_]\w*)+)[ .]([A-Z]\w+)", text, re.ASCII):
+        owner = owner_record(match[2], None, set())
+        if owner and owner["package"] != match[1]:
+            return f"同名类型声明在 `{owner['package']}.{match[2]}`，请核对导入路径。"
+    if match := re.fullmatch(r"([A-Z]\w+)\.([a-z_]\w*)", text, re.ASCII):
+        owner = owner_record(match[1], None, set())
+        if not owner:
+            return ""
+        functions = exact_declarations(Reference("", "", match[2], True), set(), set())
+        argument = re.compile(rf"^[^(]+\(\w+: {match[1]}(?=[<,)])")
+        choices = {r["package"] for r, _ in functions if r.get("availability") == "documented"
+                   and r.get("parent") == r.get("package")
+                   and any(argument.match(s) for s in r.get("signatures", []))}
+        if len(choices) == 1:
+            return f"同名顶层函数可接收 {match[1]}，请查 `{choices.pop()}.{match[2]}`。"
+    return ""
