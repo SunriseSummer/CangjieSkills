@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 sys.dont_write_bytecode = True
-from accept_case import DEFAULT_SKILL, ROOT, require, run, source_code
+from accept_case import DEFAULT_SKILL, ROOT, require, require_passed, run, source_code
 from diagnostics import mismatch
 
 TESTS = {"json_config": 6, "sha256_lines": 4, "zlib_roundtrip": 5, "metric_book_fix": 11,
@@ -136,9 +136,7 @@ def check(name, project, skill, archive):
         run(root, "cjpm", "clean")
         run(root, "cjpm", "build")
         output = run(root, "cjpm", "test", "--no-color", **runtime)
-        n = TESTS[name]
-        require(re.search(rf"TOTAL:\s*{n}\s+PASSED:\s*{n},\s*SKIPPED: 0, ERROR: 0\s+FAILED: 0\b", output),
-                "unexpected test summary: " + output[-500:])
+        require_passed(output, TESTS[name])
         cli(task, root, runtime)
 
 

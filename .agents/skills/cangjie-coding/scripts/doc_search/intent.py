@@ -24,7 +24,7 @@ NUMBER = re.compile(r"\b(?:u?int(?:8|16|32|64|native)|float(?:16|32|64))\b", re.
 
 def unsupported_request(query: str) -> bool:
     if re.search(
-        r"输入法|仓颉造字|五笔|五线谱|调号|小调|重码|键盘|\bmoon\b", query, re.I
+        r"输入法|仓颉造字|五笔|五线谱|调号|(?<!大)小调(?!整)|重码|键盘|\bmoon\b", query, re.I
     ) and not re.search(r"代码|程序|仓颉语言|cangjie|\b(?:stdx?|class|package)\b", query, re.I):
         return True
     if (

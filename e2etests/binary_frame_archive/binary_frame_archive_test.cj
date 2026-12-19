@@ -31,16 +31,19 @@ class TestPrimitives {
     @TestCase
     func checkedBudgetAddsAllParts() {
         @Assert(FrameArchive.checkedStorageBudget(10, 7), 65)
+        @Assert(FrameArchive.checkedStorageBudget(0, Int64.Max - 48), Int64.Max)
     }
 
     @TestCase
     func checkedBudgetRejectsNegative() {
         expectArchiveError { => FrameArchive.checkedStorageBudget(-1, 0) }
+        expectArchiveError { => FrameArchive.checkedStorageBudget(0, -1) }
     }
 
     @TestCase
     func checkedBudgetRejectsOverflow() {
         expectArchiveError { => FrameArchive.checkedStorageBudget(Int64.Max, 1) }
+        expectArchiveError { => FrameArchive.checkedStorageBudget(0, Int64.Max - 47) }
     }
 
     @TestCase
@@ -90,7 +93,11 @@ class TestEncodingRoundTrip {
     @TestCase
     func singleEntryRoundTrip() {
         let entries = [ArchiveEntry("hello.txt", "hello".toArray())]
-        let decoded = FrameArchive.decode(FrameArchive.encode(entries, compress: false))
+        let frame = FrameArchive.encode(entries, compress: false)
+        // The 6-byte entry header, 9-byte name and 5-byte content appear once on the wire.
+        @Assert(frame.size, 48 + 20)
+        @Assert(FrameArchive.checkedStorageBudget(20, 20), 48 + 20 + 20)
+        let decoded = FrameArchive.decode(frame)
         @Assert(decoded.size, 1)
         @Assert(decoded[0].name, "hello.txt")
         @Assert(decoded[0].data, "hello".toArray())

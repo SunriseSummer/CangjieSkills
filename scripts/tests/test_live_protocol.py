@@ -22,18 +22,21 @@ with patch.object(sys, "path", [str(ROOT / "e2etests"), *sys.path]), patch.objec
 
 
 def trial(actions, *, error=False, valid=True):
-    events = []
+    events, records = [], []
     for i, tool in enumerate(actions):
         check = tool == "Bash"
         action = dict(type="tool_use", name=tool, id=str(i), input={"command": "python3 check.py"} if check else {})
         events.append(dict(type="assistant", message=dict(model="deepseek-flash", content=[action])))
         if check:
-            reply = dict(tool_use_id=str(i), is_error=error, content="failed" if error else "PASS 6")
+            token = f"{i:024x}"
+            records.append(dict(kind="exit" if error else "pass", receipt=token, snapshot=verification.snapshot(ROOT, [])))
+            reply = dict(tool_use_id=str(i), is_error=error, content=f"CHECK {token}\n" + ("failed" if error else "PASS 6"))
             events.append(dict(type="user", message=dict(content=[reply])))
     events.append(dict(type="result", subtype="success", usage=dict(input_tokens=3, output_tokens=4), num_turns=2))
     record = {"queries": ["how"], "result_ids": ["example"]} if valid else {"queries": ["bad"], "error": "invalid"}
     with tempfile.TemporaryDirectory() as tmp:
         (Path(tmp) / "trace.jsonl").write_text(json.dumps(record))
+        (Path(tmp) / "checks.jsonl").write_text("\n".join(map(json.dumps, records)))
         row = measure.metrics("\n".join(map(json.dumps, events)), Path(tmp))
     row.update(accepted=True, exit=0, seconds=1.5)
     row["passed"] = protocol.successful(row)
@@ -96,9 +99,12 @@ class LiveProtocolTests(unittest.TestCase):
             self.assertIn(failed, str(check.side_effect))
             self.assertEqual(measure.reproduce(args, "auditor_repair"), "种子工程未通过冻结测试")
             compile_error = "error: undeclared identifier\n ==> core/src/policy_test.cj:8:13\n"
-            check.side_effect = accept_case.CommandFailure(command, 1, build + compile_error + end)
-            self.assertEqual(measure.reproduce(args, "auditor_incremental"), "种子工程未通过冻结测试")
+            for suffix in (end, end.replace("test failed", "test --no-color failed")):
+                check.side_effect = accept_case.CommandFailure(command, 1, build + compile_error + suffix)
+                self.assertEqual(measure.reproduce(args, "auditor_incremental"), "种子工程未通过冻结测试")
             for output in (build + "process killed", failed + end, build + "FAILED: 0\n" + end,
+                           build + failed + end.replace("test failed", "test --filter foo failed"),
+                           build + failed + end + "build aborted",
                            build + failed, build + "error: out of memory\n" + end, "no build output"):
                 check.side_effect = accept_case.CommandFailure(command, 1, output)
                 with self.assertRaises(accept_case.CommandFailure):

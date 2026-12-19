@@ -7,6 +7,7 @@ import argparse
 import csv
 import hashlib
 import os
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -182,6 +183,31 @@ def lint_sources(project: Path, reports: Path, gate: Gate) -> tuple[list[str], i
     return diagnostics, project_rows, toolchain_rows
 
 
+def check_reports(paths, expected, gate):
+    """Compare actual case identities as well as the counters on each suite."""
+    seen = []
+    for path in paths:
+        try:
+            suites = list(ET.parse(path).iter("testsuite"))
+        except (ET.ParseError, OSError):
+            gate.check(False, f"invalid test XML: {path.name}")
+            continue
+        if not suites:
+            gate.check(False, f"missing testsuite: {path.name}")
+        for suite in suites:
+            cases = suite.findall("testcase")
+            if (suite.get("tests") != str(len(cases))
+                    or any(suite.get(k) != "0" for k in ("failures", "errors", "skipped"))
+                    or any(case.find(k) is not None for case in cases for k in ("failure", "error", "skipped"))):
+                gate.check(False, f"inconsistent or unsuccessful test XML: {path.name}")
+            seen.extend(case.get("name", "") for case in cases)
+    missing = sorted(set(expected) - set(seen))
+    extra = sorted(set(seen) - set(expected))
+    valid = bool(expected) and len(seen) == len(set(seen)) == len(expected) and not missing and not extra
+    gate.check(valid, f"frozen XML tests {len(seen)}/{len(expected)}, "
+               f"missing={missing[:3]}, unexpected={extra[:3]}, duplicates={len(seen)-len(set(seen))}")
+
+
 def test_project(project: Path, reports: Path, gate: Gate) -> None:
     env = os.environ.copy()
     env["PATH"] = str(project / "libs") + os.pathsep + env.get("PATH", "")
@@ -191,20 +217,10 @@ def test_project(project: Path, reports: Path, gate: Gate) -> None:
         env,
     )
     gate.check(code == 0, "cjpm test exit 0")
-    xml_files = list((reports / "tests").rglob("*.xml"))
-    gate.check(bool(xml_files), f"cjpm test XML reports produced ({len(xml_files)} file(s))")
-    total_cases = 0
-    bad_suites: list[str] = []
-    for path in xml_files:
-        if path.stat().st_size == 0:
-            bad_suites.append(f"{path.name}: empty")
-            continue
-        for suite in ET.parse(path).iter("testsuite"):
-            total_cases += int(suite.get("tests", "0"))
-            if int(suite.get("failures", "0")) or int(suite.get("errors", "0")):
-                bad_suites.append(suite.get("name", path.name))
-    gate.check(not bad_suites, "test XML reports zero failures/errors")
-    gate.check(total_cases >= 28, f"test XML case count >= 28 (actual {total_cases})")
+    task = Path(os.environ.get("CANGJIE_TASK_ROOT", Path(__file__).resolve().parent))
+    names = [name for path in (task / "frozen/tests").glob("*.cj")
+             for name in re.findall(r"(?m)^\s*@Test\s+func\s+(\w+)", path.read_text(encoding="utf-8-sig"))]
+    check_reports(sorted((reports / "tests").rglob("*.xml")), names, gate)
 
 
 def main() -> int:

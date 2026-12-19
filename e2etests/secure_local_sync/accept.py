@@ -59,6 +59,14 @@ def run(command: list[str], cwd: Path) -> str:
     return result.stdout.replace("\r\n", "\n").rstrip()
 
 
+def require_passed(output: str, count: int) -> None:
+    """Only the final cjpm summary can establish a complete, skip-free run."""
+    _, marker, tail = output.rpartition("Summary: TOTAL:")
+    pattern = rf"\s*{count}\s+PASSED:\s*{count},\s*SKIPPED:\s*0,\s*ERROR:\s*0\s+FAILED:\s*0\b"
+    if count <= 0 or not marker or not re.match(pattern, tail):
+        raise ValueError(f"expected {count} passing tests, no skips: {output[-600:]}")
+
+
 def main() -> int:
     args = parse_args()
     task = Path(__file__).resolve().parent
@@ -86,7 +94,9 @@ def main() -> int:
     run([sys.executable, str(setup), "--project", str(project)], task)
     run(["cjpm", "clean"], project)
     run(["cjpm", "build"], project)
-    run(["cjpm", "test"], project)
+    tests = run(["cjpm", "test", "--no-color"], project)
+    frozen = (task / "secure_local_sync_test.cj").read_text(encoding="utf-8-sig")
+    require_passed(tests, len(re.findall(r"(?m)^\s*@Test\s+func\b", frozen)))
     first = run(["cjpm", "run"], project)
     for round_number in range(2, 4):
         if run(["cjpm", "run"], project) != first:

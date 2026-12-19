@@ -49,6 +49,8 @@ public class FrameArchive {
 | 16 | 32 | 解压后负载的 SHA-256 |
 | 48 | N | 存储负载 |
 
+帧中只写一份存储负载，帧长严格等于 `48 + storedLength`。未压缩时两个长度相等，头后仍只写一份数据。
+
 解压后负载按条目顺序连接，每条：
 
 | 长度 | 内容 |
@@ -58,14 +60,14 @@ public class FrameArchive {
 | nameLength | UTF-8 名称 |
 | dataLength | 原始数据 |
 
-空归档、空数据条目和 Unicode 名称均合法；空名称非法；重复名称合法且保持顺序。条目数和名称 UTF-8 长度必须分别不超过 `UInt16.max`，数据及两个负载长度必须不超过 `UInt32.max`。
+空归档、空数据条目和 Unicode 名称均合法；空名称非法；重复名称合法且保持顺序。条目数和名称 UTF-8 长度必须分别不超过 `UInt16.Max`，数据及两个负载长度必须不超过 `UInt32.Max`。
 
 `compress: true` 必须用 `CompressOutputStream(..., wrap: DeflateFormat)`，解码使用配对的 `DecompressInputStream`，持续读取至 EOF，并关闭流以完成尾部或释放资源。压缩结果在相同工具链/输入下必须字节确定。
 
 ## 契约与错误
 
 - 所有长度字段通过 `std.binary` 大小端接口读写。
-- `checkedStorageBudget(rawLength, storedLength)` 返回 `48 + rawLength + storedLength`；负数或任一步 `CheckedOp.checkedAdd` 溢出时抛 `ArchiveException`。
+- `checkedStorageBudget(rawLength, storedLength)` 估算固定头、原始负载和存储负载同时驻留的预算，返回 `48 + rawLength + storedLength`。任一输入为负数或任一步 `CheckedOp.checkedAdd` 溢出时抛 `ArchiveException`。
 - SHA-256 通过 `std.crypto.digest.digest(SHA256(), bytes)` 计算，并用 `stdx.encoding.hex.toHexString` 输出小写 Hex。
 - `frameFromHex` 接受 `fromHexString` 可解码的大小写 Hex；奇数长度或非法字符抛 `ArchiveException`。
 - `decode` 严格验证魔数、版本、flags、外层长度、解压长度、SHA-256、条目边界、非空名称、条目计数和无尾随负载。任一失败抛 `ArchiveException`。

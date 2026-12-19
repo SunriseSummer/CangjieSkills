@@ -32,7 +32,7 @@ CORPORA = (
 # Independent evaluation sets have no original v3 reference files.
 EXTRAS = (
     "maintenance106", "intent106", "bilingual106", "discovery106", "transfer106",
-    "operations106", "contracts106", "integration106", "calls106",
+    "operations106", "contracts106", "integration106", "calls106", "usage106",
 )
 ALL_CORPORA = CORPORA + EXTRAS
 

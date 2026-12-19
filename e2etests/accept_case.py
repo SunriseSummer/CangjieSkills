@@ -27,6 +27,14 @@ def require(condition, message):
         raise ValueError(message)
 
 
+def require_passed(output: str, count: int) -> None:
+    """Only the final cjpm summary can establish a complete, skip-free run."""
+    _, marker, tail = output.rpartition("Summary: TOTAL:")
+    pattern = rf"\s*{count}\s+PASSED:\s*{count},\s*SKIPPED:\s*0,\s*ERROR:\s*0\s+FAILED:\s*0\b"
+    if count <= 0 or not marker or not re.match(pattern, tail):
+        raise ValueError(f"expected {count} passing tests, no skips: {output[-600:]}")
+
+
 def phase(command):
     name = Path(command[0]).name
     action = str(command[1]) if len(command) > 1 else ""
@@ -44,8 +52,8 @@ class CommandFailure(ValueError):
         self.warned = bool(WARNING.search(output))
         self.failed_tests = bool(re.search(r"(?m)^\s*(?:\[\s*FAILED\s*\]\s*CASE:|FAILED:\s*[1-9]\d*\b)", output))
         # Check the full log. A missing API may prevent frozen tests from compiling.
-        self.audit_test_failed = ("cjpm build success" in output
-                                  and output.rstrip().endswith("ACCEPT ERROR: cjpm test failed with exit code 1")
+        terminal = re.search(r"(?m)^ACCEPT ERROR: cjpm test(?: --no-color)? failed with exit code 1\s*\Z", output)
+        self.audit_test_failed = ("cjpm build success" in output and terminal is not None
                                   and (self.failed_tests or ("error:" in output and "_test.cj:" in output)))
         super().__init__(f"{' '.join(map(str, args[:2]))} failed ({code})\n{diagnostic(output)}")
 
@@ -256,8 +264,7 @@ def check(task, project, skill=DEFAULT_SKILL, archive=None):
         run(root, "cjpm", "build")
         text = run(root, "cjpm", "test", "--no-color", CJ_SUITE_MODE="host")
         count = spec["tests"]
-        require(re.search(rf"TOTAL:\s*{count}\s+PASSED:\s*{count},\s*SKIPPED: 0, ERROR: 0\s+FAILED: 0\b",
-                          text), "test count or status mismatch\n" + text[-600:])
+        require_passed(text, count)
         review(task.name, root)
         return count
 

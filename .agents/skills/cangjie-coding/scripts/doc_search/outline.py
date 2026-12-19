@@ -3,6 +3,7 @@
 import re
 
 from .backend import current_backend
+from .brief import field_signature
 from .models import Hit
 
 
@@ -40,6 +41,18 @@ def package_outline(query: str, hit: Hit, budget: int = 540) -> str:
     return text[:budget - len(suffix)].rsplit(" ", 1)[0] + suffix
 
 
+def call_constraint(member):
+    """Keep an explicit constraint intact. A family summary can describe one overload only."""
+    signatures = member.get("signatures") or ()
+    if (member["kind"] != "api-member" or member.get("availability") != "documented"
+            or len(signatures) != 1 or "(" not in signatures[0]):
+        return ""
+    summary = member.get("summary") or ""
+    if len(summary) > 96 or len(summary.splitlines()) != 1 or not re.search(r"仅在|必须|不得|不允许", summary):
+        return ""
+    return summary.removesuffix("。")
+
+
 def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
     """List direct declarations only for a verbatim type lookup in the text UI."""
     record = hit.record
@@ -49,17 +62,32 @@ def type_outline(query: str, hit: Hit, budget: int = 900) -> str:
     if query.strip() not in {name, f"{record.get('package')}.{name}"} and not (
             {"bound-type", "type-list"} & set(hit.evidence)):
         return ""
-    declarations = []
+    declarations = {}
+    constraints = {}
     names = []
     for child in current_backend().children(record["id"]):
         if child.get("availability") == "quarantined" or child["kind"] not in {"api-member", "api-member-index"}:
             continue
         names.append(child["title"].rsplit(".", 1)[-1].split("(")[0])
-        declarations.extend(child.get("signatures") or [child.get("signature") or names[-1]])
+        for signature in child.get("signatures") or [child.get("signature") or names[-1]]:
+            if signature in declarations:
+                constraints.pop(signature, None)
+            elif note := call_constraint(child):
+                constraints[signature] = note
+            declarations[signature] = field_signature(child, signature)
     if not declarations:
         return ""
-    declarations = list(dict.fromkeys(declarations))
-    complete = " · ".join(declarations)
+    complete = " · ".join(declarations.values())
+    # Never trade away a declaration or field modifier for a note.
+    extra = sum(len(note) + 2 for note in constraints.values())
+    if 0 < extra <= min(120, budget - len(complete)):
+        complete = " · ".join(
+            f"{text}（{constraints[sig]}）" if sig in constraints else text
+            for sig, text in declarations.items()
+        )
+    if len(complete) > budget:
+        # Restoring a field modifier must never displace a parameter list.
+        complete = " · ".join(declarations)
     if len(complete) <= budget:
         return "直接成员 " + complete
     if grouped := compact(declarations, name, budget):

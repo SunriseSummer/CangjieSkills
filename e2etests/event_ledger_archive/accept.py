@@ -103,6 +103,14 @@ def executable(project: Path) -> Path:
     return next((path for path in candidates if path.is_file()), candidates[0])
 
 
+def require_passed(output: str, count: int) -> None:
+    """Only the final cjpm summary can establish a complete, skip-free run."""
+    _, marker, tail = output.rpartition("Summary: TOTAL:")
+    pattern = rf"\s*{count}\s+PASSED:\s*{count},\s*SKIPPED:\s*0,\s*ERROR:\s*0\s+FAILED:\s*0\b"
+    if count <= 0 or not marker or not re.match(pattern, tail):
+        raise ValueError(f"expected {count} passing tests, no skips: {output[-600:]}")
+
+
 def main() -> int:
     args = parse_args()
     task = Path(__file__).resolve().parent
@@ -116,20 +124,19 @@ def main() -> int:
     run([sys.executable, str(setup), "--project", str(project)], task)
     run(["cjpm", "clean"], project)
     run(["cjpm", "build"], project)
-    tests = run(["cjpm", "test"], project).stdout
+    tests = run(["cjpm", "test", "--no-color"], project).stdout
     expected_tests = int(manifest["expectedTestSummary"]["total"])
-    if not re.search(rf"TOTAL:\s*{expected_tests}\b", tests) or not re.search(r"FAILED.*:\s*0\b", tests):
-        raise ValueError(f"test summary did not report {expected_tests} total and 0 failed")
+    require_passed(tests, expected_tests)
     program = executable(project)
     env = loader_environment(project)
     outputs: list[str] = []
     for round_number in range(1, 4):
         result = subprocess.run(
-            [str(program)], cwd=project, env=env, capture_output=True, text=True, encoding="utf-8", check=False
+            [str(program)], cwd=project, env=env, capture_output=True, check=False
         )
         if result.returncode:
             raise RuntimeError(f"application failed on stability round {round_number}")
-        outputs.append(result.stdout.replace("\r\n", "\n").rstrip("\n") + "\n")
+        outputs.append(result.stdout.decode("utf-8").replace("\r\n", "\n"))
     if len(set(outputs)) != 1:
         raise ValueError("application output is not stable across three runs")
     actual = hashlib.sha256(outputs[0].encode()).hexdigest()

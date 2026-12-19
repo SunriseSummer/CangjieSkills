@@ -315,6 +315,11 @@ def stages(args):
             "Inspect the console flow in Chromium",
         )
         yield (
+            "relationships",
+            ["scripts/evaluation/relationships106.py", "--check", "--stdx", args.stdx],
+            "Check inherited calls, result types and optional unwrapping",
+        )
+        yield (
             "sdk",
             [
                 "scripts/validation/verify_sdk.py",
