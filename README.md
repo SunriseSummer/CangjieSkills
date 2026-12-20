@@ -1,13 +1,12 @@
-# 仓颉通用程序开发 Skill· 1.0.6
+# 仓颉通用程序开发 Skill
 
-`cangjie-coding` 将语言、工具链、标准库和扩展库知识保存在 SQLite 中。已知符号时优先定位声明，只知道用途时结合类型、操作和签名比较候选。查询和新操作模型的训练都能在 CPU 上离线完成，只用 Python 标准库与 SQLite FTS5。
+> 本分支适配 Cangjie SDK 1.0.6 和 stdx 1.0.6.1。
 
-本分支面向仓颉 1.0.6 和 stdx 1.0.6.1。参阅[调用检索与工程对照](docs/retrieval-grounding106.md)、[知识库验收范围](docs/quality-106.md)和[61 道端到端任务](e2etests/README.md)。
+将仓颉语言特性、工具链、标准库和扩展标准库等核心知识，精炼整理后写入 SQLite 数据库，并基于自训练的轻量梯度提升树模型增强知识检索，离线支持自然语言查询，不依赖机器学习框架或云服务。最后将知识库、脚本工具和用法指导等封装为 cangjie-coding Skill，可有效指导 AI Agent 开发仓颉项目，实现仓颉编码自由🎉
 
-下图记录早期 v2 相比 `cangjie-1.0.5` 版本（v1）的优化情况：
+相比 `cangjie-1.0.5` 版本的优化情况：
 
-<img width="1920" height="1502" alt="download" src="https://github.com/user-attachments/assets/c68c1234-394c-4549-a8b1-db98cc099d2c" />
-
+<img width="1639" height="1814" alt="image" src="https://github.com/user-attachments/assets/0af3a9a2-d01c-4555-95e3-d7db6f459377" />
 
 ## 快速使用
 
@@ -15,7 +14,7 @@
 
 npx skills add SunriseSummer/CangjieSkills
 
-> 基于这套 Skill 开发仓颉项目之前，请确保系统已安装 `Cangjie SDK 1.0.6` 和 `Python 3.11+`。使用扩展标准库时配套 `stdx 1.0.6.1`。
+> 基于这套 Skill 开发仓颉项目之前，请确保系统已安装 `Cangjie SDK 1.0.6` 和 `Python 3.11+`，使用扩展标准库时配套 `stdx 1.0.6.1`。
 
 ## 知识库查询
 
@@ -39,21 +38,21 @@ python scripts/search_docs.py --node examples.collections.hashmap-counting --vie
 
 ## 知识库管理
 
-![仓颉知识库维护台，查看用 HashMap 统计词频的代码与测试](docs/workbench.png)
+![仓颉知识库维护台](docs/workbench.png)
 
 ```sh
 python web/server.py
 ```
 
-打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/)。可按来源与隔离状态筛选条目，查看双向引用，直接试查 Agent 会得到的候选。编辑时支持草稿恢复、差异预览、并发冲突检测和历史回退。只监听本机回环地址，适合可信本地环境。详见[操作说明](web/README.md)。
+打开 [http://127.0.0.1:8765/](http://127.0.0.1:8765/) 进入本地管理控制台，详见[操作说明](web/README.md)。
 
-唯一活动知识库为 [knowledge.sqlite3](.agents/skills/cangjie-coding/references/knowledge.sqlite3)。维护台直接写入该数据库，保存后同一数据库上的下次查询即可看到修改。发布副本需要重新同步。正文支持 Markdown 排版，旧式 `.md` 路径仅用于导航和兼容查询。日常维护无需重建文档树。
+唯一活动知识库为 [knowledge.sqlite3](.agents/skills/cangjie-coding/references/knowledge.sqlite3)。管理平台直接写入该数据库，保存后同一数据库上的下次查询即可看到修改。发布副本需要重新同步。正文支持 Markdown 排版，旧式 `.md` 路径仅用于导航和兼容查询。日常维护无需重建文档树。
 
 升级前先[比较两版官方资料](docs/source-delta.md)，定位变更的声明及引用它们的条目。多人修订与新版本合入可用[三份数据库对照](docs/maintenance.md#多人勘误与版本迁移)，只将复核后的修改写入新副本。
 
 ## 交给 Agent 维护
 
-日常使用只需安装 Skill。若要升级，在此仓库中直接告诉 Agent 目标版本，例如“把项目适配到仓颉 X.Y.Z”。[仓库维护规则](AGENTS.md)和[升级流程](docs/agent-maintenance.md)负责指引 Agent 核对官方资料、生成影响清单、迁移勘误、验证 SDK 与浏览器、打包和核验交付。管理台的“Agent 试查 → 检索报告”可查看待改进问题、跳转到目标条目或按当前知识库重查。
+日常使用只需安装 Skill。若要升级，在此仓库中直接告诉 Agent 目标版本，例如“把项目适配到仓颉 X.Y.Z”。[仓库维护规则](AGENTS.md)和[升级流程](docs/agent-maintenance.md)负责指引 Agent 核对官方资料、生成影响清单、迁移勘误、验证 SDK 与浏览器、打包和核验交付。管理台的`Agent 试查 → 检索报告`可查看待改进问题、跳转到目标条目或按当前知识库重查。
 
 ```sh
 python maintain.py doctor
@@ -69,9 +68,9 @@ python maintain.py triage --reference
 
 - **契约与示例**　Linux 1.0.6 发布验收包含 624 项主测试。415 个语法片段均有工具链检查，其中 114 个还验证执行结果。6,657 条成员声明中，6,653 条通过编译验证，4 条保留隔离标记并核对预期诊断。
 - **知识覆盖**　[知识库验收记录](docs/quality-106.md)列出 6,488 个叶节点的实测范围、工程验证和未覆盖项。每个条目只为关联断言提供证据。
-- **检索回归**　[2,254 道查询](docs/retrieval-grounding106.md)中，1,970 个正例有 1,587 个首位、1,721 个前二、1,829 个前五。相对上一版有 29 题升至首位，无降位，284 个负例全部留空。另对 591 个继承成员和 974 条两步声明路径逐项验证。
-- **工程实测**　[61 题重复对照](docs/retrieval-grounding106.md#真实工程对照)逐项记录首批命中、首次自检、独立复验和 token 用量。每轮 1,351 项测试，其中 22 道任务另有 47 个预先标注的检索目标。
-- **适用范围**　实测平台为 Linux x86‑64。详见[检索协议](docs/retrieval-v3.md)、[历史 SDK 验证](docs/verification-1.0.6.md)和[成员检查边界](tests/api_calls/coverage.md)。
+- **检索回归**　[2,254 道查询](docs/retrieval-grounding106.md)中，1,970 个正例有 1,587 个首位、1,721 个前二、1,829 个前五。另对 591 个继承成员和 974 条两步声明路径逐项验证。
+- **工程实测**　[61 题重复对照](docs/retrieval-grounding106.md#真实工程对照)逐项记录首批命中、首次自检、独立复验和 token 用量。
+- **适用范围**　测试平台为 Linux x86‑64。详见[检索协议](docs/retrieval-v3.md)、[历史 SDK 验证](docs/verification-1.0.6.md)和[成员检查边界](tests/api_calls/coverage.md)。
 
 ```sh
 python verify.py
