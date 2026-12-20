@@ -4,7 +4,7 @@
 
 将仓颉语言特性、工具链、标准库和扩展标准库等核心知识，精炼整理后写入 SQLite 数据库，并基于自训练的轻量梯度提升树模型增强知识检索，离线支持自然语言查询，不依赖机器学习框架或云服务。最后将知识库、脚本工具和用法指导等封装为 cangjie-coding Skill，可有效指导 AI Agent 开发仓颉项目，实现仓颉编码自由🎉
 
-相比 `cangjie-1.0.5` 版本的优化情况：
+基于 `claude code` + `deepseek 4.1 flash` + `e2etests` 测试，相比 `cangjie-1.0.5` 版本的优化情况：
 
 <img width="1639" height="1814" alt="image" src="https://github.com/user-attachments/assets/0af3a9a2-d01c-4555-95e3-d7db6f459377" />
 
