@@ -12,7 +12,9 @@
 
 `.agents/skills/cangjie-coding` 是 Skill 发布件，将该目录复制到您的 Coding Agent 所支持的 Skills 路径，即可体验仓颉 AI Coding。如果系统已安装 node/npx，也可以执行以下命令一键安装配置：
 
+```shell
 npx skills add SunriseSummer/CangjieSkills
+```
 
 > 基于这套 Skill 开发仓颉项目之前，请确保系统已安装 `Cangjie SDK 1.0.6` 和 `Python 3.11+`，使用扩展标准库时配套 `stdx 1.0.6.1`。
 
